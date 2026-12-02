@@ -207,6 +207,7 @@ export default {
   ],
   "footerTagline": "Private, lokale ZIP-Kompression und -Entpackung, die vollständig auf deinem Gerät läuft.",
   "footerCredit": "Teil der oLoveTools-Suite",
-  "seo_title": "ZipFlow | Kostenloser ZIP-Packer und -Entpacker, 100 % lokal",
+  "seo_title": "ZIP online erstellen und entpacken – kostenlos, ohne Upload | ZipFlow",
+  "seoH1": "ZIP-Dateien online erstellen und entpacken",
   "seo_description": "Erstelle ZIP-Archive aus Dateien und Ordnern oder öffne und durchsuche ein ZIP im Browser. Kompression pro Datei, Ordnerunterstützung und Vorschauen. Nichts wird hochgeladen."
 };

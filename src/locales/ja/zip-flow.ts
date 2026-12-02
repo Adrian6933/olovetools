@@ -207,6 +207,7 @@ export default {
   ],
   "footerTagline": "端末の中だけで動く、プライベートでローカルなZIP圧縮・展開ツール。",
   "footerCredit": "oLoveTools スイートの一部",
-  "seo_title": "ZipFlow | 無料のZIP圧縮・解凍ツール、100%ローカル",
+  "seo_title": "ZIPの圧縮・解凍（オンライン・無料・アップロード不要）| ZipFlow",
+  "seoH1": "ZIPをオンラインで圧縮・解凍",
   "seo_description": "ファイルやフォルダーからZIPを作成し、ブラウザーの中でZIPを開いて中身をたどれます。ファイル単位の圧縮、フォルダー対応、プレビュー付き。アップロードは一切ありません。"
 };

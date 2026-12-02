@@ -207,6 +207,7 @@ export default {
   ],
   "footerTagline": "Compresión y extracción de ZIP privadas y locales, ejecutadas por completo en tu dispositivo.",
   "footerCredit": "Parte de la suite oLoveTools",
-  "seo_title": "ZipFlow | Compresor y extractor de ZIP gratis, 100% local",
+  "seo_title": "Comprimir y descomprimir ZIP online gratis, sin subir archivos | ZipFlow",
+  "seoH1": "Comprimir y descomprimir ZIP online",
   "seo_description": "Crea comprimidos ZIP con archivos y carpetas, o abre y recorre un ZIP en el navegador. Compresión por archivo, soporte de carpetas y vistas previas. No se sube nada."
 };

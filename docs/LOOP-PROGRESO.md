@@ -46,6 +46,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **favicon-bolt** ✅ 2 dic. H1 "Crea favicons e iconos de web app al instante" → búsqueda en 9 idiomas ("Generador de favicon: favicon.ico e iconos", "ファビコン作成ツール（favicon.ico）"…) y `<title>` que empieza por ella. Fuera la ilustración y chapas; cabecera de una fila; anuncio tras el fragmento `<head>`, antes de "Cómo funciona". En 375 px: H1, texto y el editor (emoji/texto/imagen) ya usable. Probado ja, consola limpia.
 - **svg-optimizer** ✅ 2 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora después de la herramienta, antes de "Cómo funciona". H1 "SVG Optimizer: el svgo de verdad…" → búsqueda en 9 idiomas ("Optimizar y comprimir SVG online", "SVGをオンラインで最適化・圧縮"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila. En 375 px: H1, zona de soltar, pegar código y demos. Probado es: la demo carga (1,8 KB), consola limpia.
 - **pdf-flow** ✅ 2 dic. H1 "Edición de PDF 100% local…" → búsqueda en 9 idiomas ("Editar PDF online: unir, dividir y comprimir"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. Build OK y H1 comprobado en el HTML; no mirado en navegador (se acabó el uso de la sesión).
+- **zip-flow** ✅ 3 dic. H1 "Un compresor y extractor de ZIP que no sube tus archivos" → búsqueda en 9 idiomas ("Comprimir y descomprimir ZIP online", "ZIPをオンラインで圧縮・解凍"…) y `<title>` que empieza por ella. Fuera la ilustración y las chapas; cabecera de una fila; anuncio tras la herramienta, antes de "Cómo funciona". En 375 px: H1, pestañas Comprimir/Extraer y la zona de soltar. Probado es, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -88,7 +89,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] favicon-bolt
 - [x] svg-optimizer
 - [x] pdf-flow
-- [ ] zip-flow
+- [x] zip-flow
 - [ ] qr-bolt
 - [ ] json-flow
 - [ ] xml-json

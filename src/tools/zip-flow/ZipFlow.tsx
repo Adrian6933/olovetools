@@ -39,7 +39,6 @@ import { useHandoffIntake } from '../../lib/useHandoff';
 import { FileTree } from './components/FileTree';
 import { EntryPreview } from './components/EntryPreview';
 import {
-  ZipHeroArt,
   UnzipArt,
   IconWorker,
   IconSmart,
@@ -607,43 +606,17 @@ export const ZipFlow: React.FC<ZipFlowProps> = ({ lang, dictionary }) => {
       {/* Keep the workspace centered within its own maximum width. */}
       {/* pt-36 (144px), not pt-32: the header stacks into two rows below md and
           measures 133px there, so 128px of padding slides the hero under it. */}
-      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-36 pb-24 relative z-10 flex flex-col">
-        <AdBanner id="adsense-zip-flow-top" className="order-last mt-16" />
+      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-24 md:pt-28 pb-24 relative z-10 flex flex-col">
 
         {/* ================================================================== */}
         {/* Hero                                                               */}
         {/* ================================================================== */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-14">
-          <div className="space-y-6 text-center lg:text-left">
-            <div className="inline-flex max-w-full items-center gap-2 px-4 py-2 rounded-full bg-amber-950/40 border border-amber-800/40 text-amber-400 text-[11px] font-black tracking-[0.2em] uppercase shadow-[0_0_25px_rgba(245,158,11,0.15)]">
-              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{t.badge || 'Local ZIP workshop'}</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-outfit tracking-tight text-white leading-[1.08]">
-              {t.heroTitle || 'Pack and unpack ZIP files without uploading anything'}
-            </h1>
-            <p className="text-slate-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
-              {t.heroText ||
-                'Drop files or entire folders, pick how hard to compress, and get a standard ZIP. Or open an archive, browse it like a file manager and pull out only what you need.'}
-            </p>
-            <div className="flex flex-wrap justify-center lg:justify-start gap-2">
-              {(t.heroChips || ['Folders kept intact', 'Worker thread', 'Per-file compression', 'Nothing uploaded']).map(
-                (chip: string) => (
-                  <span
-                    key={chip}
-                    className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300"
-                  >
-                    {chip}
-                  </span>
-                )
-              )}
-            </div>
-          </div>
-          <ZipHeroArt
-            className="w-full max-w-lg mx-auto drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)]"
-            animated={!prefersReduced}
-          />
-        </section>
+        <header className="mb-5 max-w-3xl space-y-2">
+          <h1 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white text-balance">
+            {t.seoH1 || t.heroTitle}
+          </h1>
+          <p className="text-slate-400 text-sm md:text-base leading-relaxed text-pretty">{t.heroText}</p>
+        </header>
 
         {/* ================================================================== */}
         {/* Tabs                                                               */}
@@ -1436,6 +1409,9 @@ export const ZipFlow: React.FC<ZipFlowProps> = ({ lang, dictionary }) => {
             </div>
           )}
         </div>
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-zip-flow-top" className="mt-10" />
 
         {/* ================================================================== */}
         {/* How it works                                                       */}

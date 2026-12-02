@@ -207,6 +207,7 @@ export default {
   ],
   "footerTagline": "完全在你的设备上运行的、私密的本地 ZIP 压缩与解压工具。",
   "footerCredit": "oLoveTools 工具套件的一部分",
-  "seo_title": "ZipFlow | 免费在线 ZIP 压缩解压工具，100% 本地",
+  "seo_title": "在线压缩和解压 ZIP – 免费，无需上传 | ZipFlow",
+  "seoH1": "在线压缩与解压 ZIP 文件",
   "seo_description": "用文件和文件夹创建 ZIP 压缩包，或者直接在浏览器中打开并浏览 ZIP。逐个文件的压缩方式、文件夹支持和内容预览，不上传任何内容。"
 };

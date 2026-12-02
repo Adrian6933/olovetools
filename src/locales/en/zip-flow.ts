@@ -207,6 +207,7 @@ export default {
   ],
   "footerTagline": "Private, local ZIP compression and extraction that runs entirely on your device.",
   "footerCredit": "Part of the oLoveTools suite",
-  "seo_title": "ZipFlow | Free Online ZIP Compressor & Extractor, 100% Local",
+  "seo_title": "Create and Extract ZIP Files Online – Free, No Upload | ZipFlow",
+  "seoH1": "Create and Extract ZIP Files Online",
   "seo_description": "Create ZIP archives from files and folders, or open and browse a ZIP in your browser. Per-file compression, folder support and file previews. Nothing is uploaded."
 };
