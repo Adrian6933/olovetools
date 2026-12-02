@@ -1,7 +1,8 @@
 export default {
   "resetHint": "重新开始",
   "title": "CleanSnap",
-  "seo_title": "CleanSnap | 去除照片里的水印和杂物",
+  "seo_title": "在线去除照片水印和杂物 – 免费 | CleanSnap",
+  "seoH1": "去除照片中的水印和杂物",
   "seo_description": "在水印、logo 或碍事的东西上涂一笔，CleanSnap 就会从照片自身复制碎片，把它背后原本的样子重建出来。全程在浏览器里运行，带进度条和取消按钮。什么都不上传。",
   "seoHeroTitle": "CleanSnap",
   "seoHeroText": "在想去掉的东西上涂一笔，那块空缺就会用照片的其余部分重建出来——连纹理和边缘一起，而不是糊成一团。",

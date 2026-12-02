@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Neu anfangen",
   "title": "CleanSnap",
-  "seo_title": "CleanSnap | Wasserzeichen und Objekte aus Fotos entfernen",
+  "seo_title": "Wasserzeichen und Objekte aus Fotos entfernen – online | CleanSnap",
+  "seoH1": "Wasserzeichen und Objekte aus Fotos entfernen",
   "seo_description": "Male über ein Wasserzeichen, ein Logo oder ein störendes Objekt, und CleanSnap baut wieder auf, was dahinter war — indem es Stücke aus dem Foto selbst kopiert. Läuft im Browser, mit Fortschrittsbalken und Abbrechen-Knopf. Nichts wird hochgeladen.",
   "seoHeroTitle": "CleanSnap",
   "seoHeroText": "Male über das, was weg soll, und die Lücke wird aus dem Rest des Fotos wiederaufgebaut — samt Textur und Kanten, nicht als Schmierfleck.",

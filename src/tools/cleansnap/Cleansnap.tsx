@@ -10,7 +10,7 @@ import EditorStage from './components/EditorStage';
 import FillPanel from './components/FillPanel';
 import NextStepBar from './components/NextStepBar';
 import {
-  HeroArt, IconHistory, IconLocal, IconMask, IconPatch, IconStructure, IconWorker, STEP_ART,
+  IconHistory, IconLocal, IconMask, IconPatch, IconStructure, IconWorker, STEP_ART,
 } from './components/Illustrations';
 import { HeavyTaskNote } from '../../components/shared/HeavyTaskNote';
 import { AdBanner } from '../../components/shared/AdBanner';
@@ -145,7 +145,7 @@ export default function Cleansnap({ lang, dictionary }: CleansnapProps) {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0a0408] text-slate-200 font-sans relative overflow-x-hidden pt-24">
+    <div className="min-h-screen flex flex-col bg-[#0a0408] text-slate-200 font-sans relative overflow-x-hidden pt-16 md:pt-20">
       <div className="absolute top-[-10%] left-[20%] w-[600px] h-[600px] rounded-full bg-violet-600/10 blur-[150px] pointer-events-none z-0" />
       <div className="absolute bottom-[10%] right-[10%] w-[400px] h-[400px] rounded-full bg-violet-600/10 blur-[120px] pointer-events-none z-0" />
 
@@ -177,19 +177,15 @@ export default function Cleansnap({ lang, dictionary }: CleansnapProps) {
         {!image ? (
           /* ------------------------------ Portada ------------------------------ */
           <>
-            <section className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-              <div className="space-y-6 text-center lg:text-left">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-[10px] font-black uppercase tracking-[0.2em]">
-                  {t.hero?.badge}
-                </span>
-                <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight text-white leading-[1.1] break-words">
-                  {t.hero?.title}{' '}
-                  <span className="text-violet-400">{t.hero?.titleHighlight}</span>
+            <section className="max-w-3xl">
+              <div className="space-y-3">
+                <h1 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white text-balance">
+                  {t.seoH1 || <>{t.hero?.title}{' '}<span className="text-violet-400">{t.hero?.titleHighlight}</span></>}
                 </h1>
-                <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+                <p className="text-slate-400 text-sm sm:text-base leading-relaxed text-pretty">
                   {t.hero?.subtitle}
                 </p>
-                <ul className="flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2">
+                <ul className="flex flex-wrap gap-x-5 gap-y-2">
                   {[t.hero?.trust1, t.hero?.trust2, t.hero?.trust3].filter(Boolean).map((line, i) => (
                     <li key={i} className="flex items-center gap-2 text-xs font-bold text-slate-400">
                       <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> {line}
@@ -197,7 +193,6 @@ export default function Cleansnap({ lang, dictionary }: CleansnapProps) {
                   ))}
                 </ul>
               </div>
-              <HeroArt className="w-full max-w-md mx-auto h-auto" />
             </section>
 
             <div

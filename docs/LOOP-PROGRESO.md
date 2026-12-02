@@ -39,6 +39,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **compresssnap** ✅ 2 dic. H1 "El compresor de imágenes que te dice cuánto ha costado…" → búsqueda en 9 idiomas ("Comprimir imágenes online a un tamaño exacto", "画像を指定サイズに圧縮"…) y `<title>` que empieza por ella (con KB y formatos). Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, chapas y la zona para soltar entera, con los preajustes justo debajo. Probado ja, consola limpia. No probado: comprimir una imagen real (motor sin tocar).
 - **cropsnap** ✅ 2 dic. H1 "Recorta sin tirar tus píxeles por el camino" → búsqueda en 9 idiomas ("Recortar y redimensionar imágenes online", "画像を切り抜き・リサイズ"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, chapas, zona de soltar entera y las pestañas Recorte/Ajustes/Salida. Probado es, consola limpia. No probado: recortar una imagen real (motor sin tocar).
 - **colorsnap** ✅ 2 dic. H1 "Una paleta que coincide con la imagen…" → búsqueda en 9 idiomas ("Extraer la paleta de colores de una imagen", "画像からカラーパレットを抽出"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, texto y la zona de soltar entera, con el panel de paleta debajo. Probado ja, consola limpia. No probado: extraer de una imagen real (motor sin tocar).
+- **cleansnap** ✅ 2 dic. `seoHeroTitle` era "CleanSnap" en los 9 idiomas: ahora `seoH1` con la búsqueda ("Quitar marcas de agua y objetos de fotos", "写真から透かしや不要物を消す"…) y `<title>` que empieza por ella. Portada sin ilustración ni chapa; cabecera de una fila. En 375 px: H1, texto, garantías y la zona de soltar entera. Anuncio ya estaba al final. Probado es, consola limpia. No probado: borrar algo de una foto real (motor sin tocar).
 
 ## Cola (orden de trabajo)
 
@@ -74,7 +75,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] compresssnap
 - [x] cropsnap
 - [x] colorsnap
-- [ ] cleansnap
+- [x] cleansnap
 - [ ] watermark-snap
 - [ ] gif-bolt
 - [ ] meme-bolt

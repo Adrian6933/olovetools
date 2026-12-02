@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Recommencer",
   "title": "CleanSnap",
-  "seo_title": "CleanSnap | Effacez filigranes et objets de vos photos",
+  "seo_title": "Supprimer un filigrane ou un objet d'une photo en ligne | CleanSnap",
+  "seoH1": "Supprimer filigranes et objets d'une photo",
   "seo_description": "Peignez sur un filigrane, un logo ou un objet de trop : CleanSnap reconstruit ce qu'il y avait derrière en copiant des morceaux de la photo elle-même. Tout dans votre navigateur, avec barre de progression et bouton d'annulation. Rien n'est envoyé.",
   "seoHeroTitle": "CleanSnap",
   "seoHeroText": "Peignez sur ce que vous voulez faire disparaître : le trou est reconstruit à partir du reste de la photo, texture et contours compris, pas juste une tache floue.",

@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Start over",
   "title": "CleanSnap",
-  "seo_title": "CleanSnap | Remove watermarks and objects from photos",
+  "seo_title": "Remove Watermark and Objects From Photos Online – Free | CleanSnap",
+  "seoH1": "Remove Watermarks and Objects From Photos",
   "seo_description": "Paint over a watermark, a logo or an unwanted object and CleanSnap rebuilds what was behind it by copying patches from the photo itself. Runs in your browser, with a progress bar you can cancel. Nothing is uploaded.",
   "seoHeroTitle": "CleanSnap",
   "seoHeroText": "Paint over what you want gone and the gap is rebuilt from the rest of the photo — texture and edges included, not just a smudge.",
