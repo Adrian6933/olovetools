@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, onOpenModal }) => {
           </div>
         </a>
 
-        <p className="text-gray-500 text-lg md:text-xl font-medium leading-relaxed max-w-2xl">
+        <p className="text-gray-400 text-lg md:text-xl font-medium leading-relaxed max-w-2xl">
           {t.footerTagline}
         </p>
 

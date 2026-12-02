@@ -3,10 +3,10 @@ export default {
   "artSameText": "même texte",
   "resetHint": "Recommencer",
   "title": "LoremFlow",
-  "seo_title": "Générateur de faux texte en huit écritures",
-  "seo_description": "Générateur de faux texte gratuit. Le Lorem ipsum classique plus l'espagnol, le japonais, le chinois, le russe, l'hindi, le grec et l'arabe, par paragraphes, phrases, mots ou nombre exact de caractères. Avec une graine le résultat est reproductible, et l'export se fait en texte brut, HTML ou Markdown avec titres et listes. Tout dans votre navigateur.",
-  "seoHeroTitle": "LoremFlow",
-  "seoHeroText": "Du faux texte en huit écritures, pas seulement en latin : testez une maquette avec le japonais, le russe ou l'arabe qu'elle portera vraiment. Demandez des paragraphes, des mots ou un nombre exact de caractères, figez le résultat avec une graine pour qu'il revienne à l'identique, et exportez en texte, HTML ou Markdown.",
+  "seo_title": "Générateur de Lorem Ipsum – Faux texte gratuit en 8 langues",
+  "seo_description": "Générateur de Lorem Ipsum gratuit : copiez du faux texte par paragraphes, mots ou nombre exact de caractères en un clic. Aussi en japonais, chinois, arabe, russe et plus, en HTML ou Markdown. Sans inscription, dans votre navigateur.",
+  "seoHeroTitle": "Générateur de Lorem Ipsum",
+  "seoHeroText": "Choisissez une taille, copiez, collez. Lorem ipsum classique ou faux texte en japonais, chinois, arabe, russe et trois autres écritures, en texte brut, HTML ou Markdown.",
   "label_unit_type": "Type d'unité",
   "label_count": "Quantité",
   "label_start_lorem": "Commencer par « Lorem ipsum »",
@@ -36,6 +36,18 @@ export default {
   "faqTitle": "Questions Fréquentes",
   "faq": [
     {
+      "question": "Qu'est-ce que le Lorem Ipsum ?",
+      "answer": "Un faux texte utilisé en design et en développement web pour remplir une maquette avant que le texte final soit prêt. C'est du latin mélangé : il a l'air d'un vrai texte sans que son sens distraie."
+    },
+    {
+      "question": "Que veut dire Lorem Ipsum ?",
+      "answer": "Tel quel, rien. C'est un passage mélangé du « De finibus bonorum et malorum » de Cicéron (45 av. J.-C.). La phrase d'origine dit que personne n'aime la douleur elle-même (« dolorem ipsum ») pour elle-même ; découpée, elle ne forme plus de vraies phrases latines."
+    },
+    {
+      "question": "Comment copier du Lorem Ipsum rapidement ?",
+      "answer": "Choisissez une taille dans les boutons rapides (1 paragraphe, 5 paragraphes, 50 mots, 280 caractères…) et cliquez sur Copier. Le texte est déjà généré à l'ouverture de la page, et Ctrl + Entrée en donne un nouveau."
+    },
+    {
       "question": "Mes données sont-elles envoyées à un serveur ?",
       "answer": "Non. Les listes de mots sont livrées avec la page et le texte est construit dans votre navigateur. Rien n'est téléchargé, téléversé ni conservé."
     },
@@ -61,8 +73,6 @@ export default {
   "emailAddress": "adrian.contact.me.69@gmail.com",
   "emailCopied": "Copié !",
   "contactForIdeas": "Contact pour idées et commentaires :",
-  "heroBadge": "Tourne dans votre navigateur",
-  "heroSecondary": "Voir comment ça marche",
   "label_script": "Écriture",
   "label_format": "Format",
   "label_seed": "Graine (facultatif)",
@@ -97,5 +107,23 @@ export default {
   "feat5Text": "Avec titres et listes en option, pour maquetter un article entier et pas seulement un bloc gris.",
   "feat6Title": "Ne quitte jamais la page",
   "feat6Text": "Généré dans votre navigateur à partir d'une liste de mots intégrée. Rien n'est téléchargé ni téléversé.",
-  "scrollTop": "Retour en haut"
+  "scrollTop": "Retour en haut",
+  "presetsLabel": "Tailles rapides",
+  "presets": {
+    "p1": "1 paragraphe",
+    "p3": "3 paragraphes",
+    "p5": "5 paragraphes",
+    "w50": "50 mots",
+    "w100": "100 mots",
+    "c280": "280 caractères"
+  },
+  "newText": "Nouveau texte",
+  "viewPreview": "Aperçu",
+  "shortcutHint": "Ctrl + Entrée : nouveau texte",
+  "whatTitle": "Qu'est-ce que le Lorem Ipsum ?",
+  "whatText1": "Le lorem ipsum est le faux texte que les graphistes et les développeurs placent dans une maquette avant d'avoir le vrai contenu. Il ressemble à du latin : l'œil le lit comme du texte sans être distrait par le sens, ce qui permet de juger la typographie, les espacements et l'allure de la page.",
+  "whatText2": "Il vient du « De finibus bonorum et malorum » de Cicéron (45 av. J.-C.), passages 1.10.32–33, avec des mots coupés et mélangés : « dolorem ipsum » (« la douleur elle-même ») est devenu « lorem ipsum ». Il s'est répandu avec les planches Letraset dans les années 1960 puis avec la PAO dans les années 1980, et c'est aujourd'hui le faux texte standard des outils de design.",
+  "whatQuoteLabel": "Le passage standard du Lorem ipsum",
+  "copyStandard": "Copier ce paragraphe",
+  "seo_title_exact": true
 };

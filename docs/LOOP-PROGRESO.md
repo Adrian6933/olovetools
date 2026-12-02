@@ -1,0 +1,109 @@
+# Progreso del loop de mejora total
+
+Prompt: `docs/PROMPT-LOOP-MEJORA-TOTAL.md`. Rama: `mejora-total` (no se hace push a `main`).
+
+## Línea base A1 (2 dic 2026)
+Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageSpeed dio cuota agotada.
+
+| Página | Perf | SEO | A11y | BP | LCP | CLS | TBT | Peso |
+|---|---|---|---|---|---|---|---|---|
+| /en/ (home) | 46 | 100 | 91 | 100 | 6,4 s | 0,141 | 490 ms | 811 KiB |
+| lorem-flow | 52 | 100 | 91 | 100 | 4,2 s | 0,196 | 650 ms | 662 KiB |
+| qr-reader | 50 | 100 | 91 | 100 | 9,5 s | 0,021 | 470 ms | 758 KiB |
+| aspect-ratio | 51 | 100 | 88 | 100 | 8,8 s | 0,021 | 690 ms | 677 KiB |
+| lottie-viewer | 51 | 100 | 87 | 100 | 10,1 s | 0,021 | 450 ms | 813 KiB |
+| base64-bolt | 43 | 100 | 91 | 100 | 7,8 s | 0,259 | 340 ms | 696 KiB |
+
+- Build de producción: 126 s. JS más pesado del build: heic2any 1,35 MB, output 675 KB, motor de fondo 557 KB, pdf 431 KB, onnxruntime 396 KB (se cargan solo en sus herramientas). Isla de Lorem Flow: 47 KB.
+- Conclusión: SEO técnico bien en todas; rendimiento móvil malo en toda la web (LCP 4-10 s) → A5 es la tarea global más rentable. CLS alto en home, lorem-flow y base64-bolt.
+- Fallos de accesibilidad comunes (para A2/A3): botón de cerrar del banner de cookies sin nombre, contraste de la etiqueta "Advertisement" y del pie de cada herramienta.
+
+## Registro
+- **A1** ✅ 2 dic. Línea base de arriba.
+- **lorem-flow** ✅ 2 dic. H1 con la búsqueda en 9 idiomas, herramienta arriba con texto en vivo (sin botón Generar), tamaños rápidos, Copiar grande, Ctrl+Enter, vista previa HTML/Markdown, opciones recordadas, anuncio debajo de la herramienta, sección "¿Qué es Lorem Ipsum?" con el párrafo estándar copiable, 3 FAQ nuevas. Arreglado: el recuento exacto de caracteres salía 1-2 por debajo (probado en 4.320 casos, 8 alfabetos). Lighthouse móvil local (workerd): perf 85, CLS 0, TBT 30 ms, a11y 90 (producción antes: 52 / 0,196 / 650 ms / 91; no es comparable del todo, medir en producción tras publicar). Probado en 375 px y escritorio, en/es/ja, árabe RTL, consola limpia. Pendiente: medir en producción cuando se publique.
+
+## Cola (orden de trabajo)
+
+### Fase A: base común (primero, afecta a todo)
+- [x] A1. Auditoría rápida: Lighthouse móvil de home + 5 herramientas, tamaño de JS por página,
+      tiempo de build. Apunta la línea base en el progreso.
+- [ ] A2. Sistema de diseño: tokens (colores, tipografía, espacios, radios, sombras), componentes
+      comunes para la cabecera de herramienta, zona de soltar archivos, botones, pestañas, tarjetas
+      de resultado, toasts, bloque de FAQ y bloque de "cómo se usa". Que todas las herramientas
+      puedan usarlos.
+- [ ] A3. Cabecera, menú, buscador de herramientas y pie: más claros, rápidos y útiles (buscar con
+      `/` o Ctrl+K, categorías, favoritas/recientes). Comprueba Clipy/TwitchBolt/KickBolt/Klipy.
+- [ ] A4. Home: que se entienda en 3 segundos qué es, buscador arriba, categorías, las más usadas,
+      SEO de la home en 9 idiomas.
+- [ ] A5. Rendimiento global: fuentes, CSS crítico, imágenes, carga de AdSense y analítica diferida,
+      caché en Cloudflare, prefetch de enlaces internos.
+- [ ] A6. Anuncios global: revisar ubicaciones, hueco reservado, sin CLS, ads.txt, consentimiento.
+- [ ] A7. SEO global: sitemap, robots, hreflang, OG images, schema común, `llms.txt`, páginas de
+      categoría ("herramientas de imagen", "herramientas para desarrolladores"…) con enlaces internos.
+
+### Fase B: herramientas con más demanda (de `docs/PRIORIDAD-REDISENO.md`)
+- [x] lorem-flow
+- [ ] base64-bolt
+- [ ] recordsnap
+- [ ] hex-to-rgb
+- [ ] framesnap
+- [ ] audiosnap
+- [ ] pastesnap
+- [ ] exif-clear
+- [ ] backgroundremover
+
+### Fase C: el resto
+- [ ] compresssnap
+- [ ] cropsnap
+- [ ] colorsnap
+- [ ] cleansnap
+- [ ] watermark-snap
+- [ ] gif-bolt
+- [ ] meme-bolt
+- [ ] favicon-bolt
+- [ ] svg-optimizer
+- [ ] pdf-flow
+- [ ] zip-flow
+- [ ] qr-bolt
+- [ ] json-flow
+- [ ] xml-json
+- [ ] regex-flow
+- [ ] sql-flow
+- [ ] jwt-bolt
+- [ ] hash-bolt
+- [ ] url-bolt
+- [ ] cron-flow
+- [ ] epoch-flow
+- [ ] time-bolt
+- [ ] binary-flow
+- [ ] morse-flow
+- [ ] unitflow
+- [ ] entropy-bolt
+- [ ] key-doctor
+- [ ] diffsnap
+- [ ] markdown-live
+- [ ] formatflow
+- [ ] wordflow
+- [ ] list-mixer
+- [ ] codecard
+- [ ] css-designer
+- [ ] graph-flow
+- [ ] whiteboard-flow
+- [ ] device-test
+- [ ] whois-bolt
+- [ ] tts-bolt
+- [ ] subtitles-bolt
+- [ ] socialbolt
+- [ ] framebolt
+- [ ] clip-flow (solo si no forma parte del flujo de Clipy/TwitchBolt; si lo es, sáltala)
+
+### Fase D: repaso de las ya rehechas y cierre
+- [ ] Pasar el nuevo sistema de diseño y el listón de la sección 3 a qr-reader, aspect-ratio,
+      lottie-viewer, html-sanitizer, drawsnap y uuid-generator.
+- [ ] Pasada final: coherencia visual entre todas, enlaces internos rotos, traducciones que falten
+      (`scripts/check-translations.mjs`), Lighthouse final comparado con la línea base de A1.
+- [ ] Resumen final en `docs/LOOP-PROGRESO.md`: qué se hizo, métricas, qué revisar yo antes de
+      mergear a `main`.
+
+> Si al llegar aparece una herramienta nueva en `src/tools/` que no está en la cola, añádela al
+> final de la Fase C (salvo que sea de la zona prohibida).

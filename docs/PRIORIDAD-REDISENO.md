@@ -14,7 +14,7 @@ Fuera del rediseño: Clipy y TwitchBolt (por decisión del dueño). KickBolt y K
 | 4 | HTML Sanitizer ✅ rehecho 17 nov | 132 | 60,3 | 32 (pt) | 148 | Tiene visitas de verdad y ya ha conseguido algún clic ("sanitize html online"). |
 | 5 | DrawSnap ✅ mejorado 19 nov | 155 | 64,2 | 6 (ru) | 114 | Un clic y una posición alta en ruso. |
 | 6 | UUID Generator ✅ mejorado 19 nov | 193 | 62,9 | 37 (zh) | 69 | Mucho volumen de búsqueda entre desarrolladores. |
-| 7 | Lorem Flow | 188 | 76,0 | 25 (ja) | 87 | "lorem ipsum" es de las búsquedas de herramientas con más volumen, pero estamos en la posición 94. |
+| 7 | Lorem Flow ✅ rehecho 2 dic (rama mejora-total) | 188 | 76,0 | 25 (ja) | 87 | "lorem ipsum" es de las búsquedas de herramientas con más volumen, pero estamos en la posición 94. |
 | 8 | Base64 Bolt | 114 | 70,2 | 42 (es) | 77 | Mucho volumen entre desarrolladores. |
 | 9 | RecordSnap | 137 | 63,0 | 46 (ru) | 79 | Grabador de pantalla online, búsqueda grande. |
 | 10 | Hex to RGB | 86 | 52,5 | 40 (fr) | 80 | Tiene la búsqueda "code couleur hex rgb". |

@@ -138,8 +138,15 @@ function buildBlocks(opts: Options, rng: Rng): Block[] {
       text = words.join(' ').replace(/[,،、]$/, '');
       if (!/[.。।]$/.test(text)) text += meta.sentenceEnd;
     } else {
-      const chars = [...text].slice(0, target);
-      text = chars.join('').replace(/[,،、\s]+$/, '');
+      // A cut that lands on a space or comma used to come back a character or
+      // two short. Cut earlier and close with a full stop instead, so the
+      // count is exactly the one asked for.
+      // Commas right at the cut are dropped first, so the only thing left to
+      // fix is a single trailing space, which becomes the full stop.
+      const chars = [...text].filter((c, i) => !(i >= target - 3 && i <= target && /[,،、]/.test(c)));
+      let exact = chars.slice(0, target).join('');
+      if (/\s$/.test(exact)) exact = exact.replace(/\s+$/, '') + meta.sentenceEnd;
+      text = exact;
     }
     return [{ kind: 'p', text }];
   }
@@ -211,9 +218,16 @@ function render(blocks: Block[], format: Options['format'], rtl: boolean): strin
 }
 
 export function generate(opts: Options): string {
+  return generateWithBlocks(opts).text;
+}
+
+export type { Block };
+
+/** Same output as generate(), plus the blocks it was built from, for the preview. */
+export function generateWithBlocks(opts: Options): { text: string; blocks: Block[] } {
   const rng = makeRng(opts.seed);
   const blocks = buildBlocks(opts, rng);
-  return render(blocks, opts.format, metaFor(opts.script).rtl);
+  return { text: render(blocks, opts.format, metaFor(opts.script).rtl), blocks };
 }
 
 /** A short random seed, so "give me a repeatable one" is one click away. */

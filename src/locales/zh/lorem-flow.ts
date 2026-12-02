@@ -3,10 +3,10 @@ export default {
   "artSameText": "同样的文本",
   "resetHint": "重新开始",
   "title": "LoremFlow",
-  "seo_title": "支持八种文字的占位文本生成器",
-  "seo_description": "免费的占位文本生成器。除了经典的 Lorem ipsum，还支持西班牙语、日语、中文、俄语、印地语、希腊语和阿拉伯语，可按段落、句子、词或精确字符数生成。设定种子后输出可复现，并能导出纯文本、HTML 或带标题与列表的 Markdown。全部在浏览器中完成。",
-  "seoHeroTitle": "LoremFlow",
-  "seoHeroText": "八种文字的填充文本，不只是拉丁文：用版式真正会承载的日语、俄语或阿拉伯语来测试它。按段落、词或精确字符数生成，用种子把结果固定下来以便原样复现，再导出为文本、HTML 或 Markdown。",
+  "seo_title": "Lorem Ipsum 生成器 – 免费假文/占位文本，支持 8 种文字",
+  "seo_description": "免费 Lorem Ipsum 生成器：按段落、单词或精确字符数一键复制占位文本。还支持中文、日文、阿拉伯文、俄文等假文，可导出 HTML 或 Markdown。无需注册，在浏览器中运行。",
+  "seoHeroTitle": "Lorem Ipsum 假文生成器",
+  "seoHeroText": "选好长度，复制粘贴即可。经典 Lorem ipsum，或中文、日文、阿拉伯文、俄文等共 8 种文字的占位文本，支持纯文本、HTML 和 Markdown。",
   "label_unit_type": "单位类型",
   "label_count": "数量",
   "label_start_lorem": "以「Lorem ipsum」开头",
@@ -36,6 +36,18 @@ export default {
   "faqTitle": "常见问题",
   "faq": [
     {
+      "question": "Lorem Ipsum 是什么？",
+      "answer": "它是设计和网页开发中使用的占位文本，在最终文案完成前用来填充版面。它是打乱的拉丁文：看起来像真实文字，但内容不会分散注意力。"
+    },
+    {
+      "question": "Lorem Ipsum 是什么意思？",
+      "answer": "按现在的样子，它没有意思。它是西塞罗《论善恶之极》（公元前 45 年）中一段被打乱的文字。原句说的是没有人因为痛苦本身（“dolorem ipsum”）而爱痛苦；被拆开后，已经不再是通顺的拉丁文句子。"
+    },
+    {
+      "question": "怎样快速复制 Lorem Ipsum？",
+      "answer": "在常用长度按钮（1 段、5 段、50 词、280 字符等）中选一个，然后点击复制。打开页面时文本就已生成，按 Ctrl + Enter 可以换一段。"
+    },
+    {
       "question": "我的数据会被发送到服务器吗？",
       "answer": "不会。词表随页面一起提供，文本在你的浏览器中生成。既不下载，也不上传，更不保存。"
     },
@@ -61,8 +73,6 @@ export default {
   "emailAddress": "adrian.contact.me.69@gmail.com",
   "emailCopied": "已复制！",
   "contactForIdeas": "联系提交想法和评论:",
-  "heroBadge": "在你的浏览器中运行",
-  "heroSecondary": "了解使用方法",
   "label_script": "文字",
   "label_format": "格式",
   "label_seed": "种子（可选）",
@@ -97,5 +107,23 @@ export default {
   "feat5Text": "可选加入标题和列表，于是你能排出一整篇文章，而不只是一块灰色。",
   "feat6Title": "从不离开页面",
   "feat6Text": "在你的浏览器里用内置词表生成。既不下载，也不上传。",
-  "scrollTop": "回到顶部"
+  "scrollTop": "回到顶部",
+  "presetsLabel": "常用长度",
+  "presets": {
+    "p1": "1 段",
+    "p3": "3 段",
+    "p5": "5 段",
+    "w50": "50 词",
+    "w100": "100 词",
+    "c280": "280 字符"
+  },
+  "newText": "换一段",
+  "viewPreview": "预览",
+  "shortcutHint": "Ctrl + Enter：换一段",
+  "whatTitle": "Lorem Ipsum 是什么？",
+  "whatText1": "Lorem ipsum 是设计师和开发者在正式文案出来之前填进版面的假文。它看起来像拉丁文，眼睛会把它当成文字来读，却不会被内容分心，因此可以用来判断字体、间距和页面整体效果。",
+  "whatText2": "它出自西塞罗的《论善恶之极》（公元前 45 年）第 1.10.32–33 节，单词被截断并打乱：“dolorem ipsum”（“痛苦本身”）变成了“lorem ipsum”。20 世纪 60 年代随 Letraset 转印纸流行，80 年代又随桌面排版软件普及，如今是设计工具里的标准占位文本。",
+  "whatQuoteLabel": "标准 Lorem ipsum 段落",
+  "copyStandard": "复制这一段",
+  "seo_title_exact": true
 };

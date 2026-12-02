@@ -3,10 +3,10 @@ export default {
   "artSameText": "same text",
   "resetHint": "Start over",
   "title": "LoremFlow",
-  "seo_title": "Placeholder text generator in eight scripts",
-  "seo_description": "Free placeholder text generator. Classic Lorem ipsum plus Spanish, Japanese, Chinese, Russian, Hindi, Greek and Arabic, by paragraphs, sentences, words or an exact character count. Seeded output is repeatable, and you can export plain text, HTML or Markdown with headings and lists. Runs entirely in your browser.",
-  "seoHeroTitle": "LoremFlow",
-  "seoHeroText": "Filler text in eight scripts, not just Latin: test a layout with the Japanese, Russian or Arabic it will actually carry. Ask for paragraphs, words or an exact character count, lock the result with a seed so it comes back identical, and export it as text, HTML or Markdown.",
+  "seo_title": "Lorem Ipsum Generator – Free Placeholder Text in 8 Languages",
+  "seo_description": "Free Lorem Ipsum generator: copy placeholder text by paragraphs, words or an exact character count in one click. Also dummy text in Japanese, Chinese, Arabic, Russian and more, as HTML or Markdown. No sign-up, runs in your browser.",
+  "seoHeroTitle": "Lorem Ipsum Generator",
+  "seoHeroText": "Pick a size, copy and paste. Classic Lorem ipsum or dummy text in Japanese, Chinese, Arabic, Russian and three more scripts, as plain text, HTML or Markdown.",
   "label_unit_type": "Unit Type",
   "label_count": "Count",
   "label_start_lorem": "Start with \"Lorem ipsum\"",
@@ -36,6 +36,18 @@ export default {
   "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
+      "question": "What is Lorem Ipsum?",
+      "answer": "Placeholder text used in design and web development to fill a layout before the final text is ready. It is scrambled Latin, so it looks like real text without distracting anyone with its meaning."
+    },
+    {
+      "question": "What does Lorem Ipsum mean?",
+      "answer": "Nothing, as written. It is a scrambled passage from Cicero's De finibus bonorum et malorum (45 BC). The original sentence says that nobody loves pain itself (“dolorem ipsum”) for its own sake; cut up, it no longer forms real Latin sentences."
+    },
+    {
+      "question": "How do I copy Lorem Ipsum fast?",
+      "answer": "Pick a size from the quick buttons (1 paragraph, 5 paragraphs, 50 words, 280 characters…) and press Copy. The text is already generated when the page opens, and Ctrl + Enter gives you a new one."
+    },
+    {
       "question": "Is my data sent to any server?",
       "answer": "No. The word lists ship with the page and the text is built in your browser. Nothing is fetched, uploaded or stored."
     },
@@ -61,8 +73,6 @@ export default {
   "emailAddress": "adrian.contact.me.69@gmail.com",
   "emailCopied": "Copied!",
   "contactForIdeas": "Contact for ideas and comments:",
-  "heroBadge": "Runs in your browser",
-  "heroSecondary": "See how it works",
   "label_script": "Script",
   "label_format": "Format",
   "label_seed": "Seed (optional)",
@@ -97,5 +107,23 @@ export default {
   "feat5Text": "With optional headings and lists, so you can mock up a whole article, not just a grey block.",
   "feat6Title": "Never leaves the page",
   "feat6Text": "Generated in your browser from a built-in word list. Nothing is fetched and nothing is uploaded.",
-  "scrollTop": "Back to top"
+  "scrollTop": "Back to top",
+  "presetsLabel": "Quick sizes",
+  "presets": {
+    "p1": "1 paragraph",
+    "p3": "3 paragraphs",
+    "p5": "5 paragraphs",
+    "w50": "50 words",
+    "w100": "100 words",
+    "c280": "280 characters"
+  },
+  "newText": "New text",
+  "viewPreview": "Preview",
+  "shortcutHint": "Ctrl + Enter: new text",
+  "whatTitle": "What is Lorem Ipsum?",
+  "whatText1": "Lorem ipsum is dummy text that designers and developers put in a layout before the real copy exists. It looks like Latin, so the eye reads it as text without getting caught by the meaning, which lets people judge fonts, spacing and the shape of a page.",
+  "whatText2": "It comes from Cicero's “De finibus bonorum et malorum” (45 BC), sections 1.10.32–33, with words cut and scrambled: “dolorem ipsum” (“pain itself”) became “lorem ipsum”. It spread with Letraset transfer sheets in the 1960s and with desktop publishing software in the 1980s, and today it is the standard filler in design tools.",
+  "whatQuoteLabel": "The standard Lorem ipsum passage",
+  "copyStandard": "Copy this paragraph",
+  "seo_title_exact": true
 };

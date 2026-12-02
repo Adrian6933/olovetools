@@ -3,10 +3,10 @@ export default {
   "artSameText": "mesmo texto",
   "resetHint": "Começar de novo",
   "title": "LoremFlow",
-  "seo_title": "Gerador de texto de exemplo em oito alfabetos",
-  "seo_description": "Gerador de texto de exemplo grátis. O Lorem ipsum clássico mais espanhol, japonês, chinês, russo, hindi, grego e árabe, por parágrafos, frases, palavras ou um número exato de caracteres. Com semente o resultado é repetível, e podes exportar texto simples, HTML ou Markdown com títulos e listas. Corre todo no teu navegador.",
-  "seoHeroTitle": "LoremFlow",
-  "seoHeroText": "Texto de exemplo em oito alfabetos, não só latim: testa um layout com o japonês, o russo ou o árabe que vai mesmo levar. Pede parágrafos, palavras ou um número exato de caracteres, fixa o resultado com uma semente para voltar igual, e exporta como texto, HTML ou Markdown.",
+  "seo_title": "Gerador de Lorem Ipsum – Texto de preenchimento grátis em 8 idiomas",
+  "seo_description": "Gerador de Lorem Ipsum grátis: copie texto de preenchimento por parágrafos, palavras ou número exato de caracteres com um clique. Também em japonês, chinês, árabe, russo e mais, em HTML ou Markdown. Sem cadastro, direto no navegador.",
+  "seoHeroTitle": "Gerador de Lorem Ipsum",
+  "seoHeroText": "Escolha um tamanho, copie e cole. Lorem ipsum clássico ou texto de preenchimento em japonês, chinês, árabe, russo e mais três escritas, em texto, HTML ou Markdown.",
   "label_unit_type": "Tipo de unidade",
   "label_count": "Quantidade",
   "label_start_lorem": "Começar com \"Lorem ipsum\"",
@@ -36,6 +36,18 @@ export default {
   "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
+      "question": "O que é Lorem Ipsum?",
+      "answer": "É um texto de preenchimento usado em design e desenvolvimento web para ocupar um layout antes de o texto final ficar pronto. É latim embaralhado: parece texto de verdade sem que o significado distraia."
+    },
+    {
+      "question": "O que significa Lorem Ipsum?",
+      "answer": "Do jeito que está, nada. É um trecho embaralhado de “De finibus bonorum et malorum”, de Cícero (45 a.C.). A frase original diz que ninguém ama a própria dor (“dolorem ipsum”) por si mesma; cortada, ela deixa de formar frases latinas de verdade."
+    },
+    {
+      "question": "Como copiar Lorem Ipsum rápido?",
+      "answer": "Escolha um tamanho nos botões rápidos (1 parágrafo, 5 parágrafos, 50 palavras, 280 caracteres…) e clique em Copiar. O texto já está gerado quando a página abre, e Ctrl + Enter gera outro."
+    },
+    {
       "question": "Os meus dados são enviados para algum servidor?",
       "answer": "Não. As listas de palavras vêm com a página e o texto é construído no teu navegador. Nada é descarregado, carregado ou guardado."
     },
@@ -61,8 +73,6 @@ export default {
   "emailAddress": "adrian.contact.me.69@gmail.com",
   "emailCopied": "Copiado!",
   "contactForIdeas": "Contato para ideias e comentários:",
-  "heroBadge": "Funciona no teu navegador",
-  "heroSecondary": "Ver como funciona",
   "label_script": "Alfabeto",
   "label_format": "Formato",
   "label_seed": "Semente (opcional)",
@@ -97,5 +107,23 @@ export default {
   "feat5Text": "Com títulos e listas opcionais, para maquetares um artigo inteiro e não só um bloco cinzento.",
   "feat6Title": "Nunca sai da página",
   "feat6Text": "Gerado no teu navegador a partir de uma lista de palavras incluída. Nada é descarregado nem carregado.",
-  "scrollTop": "Voltar ao topo"
+  "scrollTop": "Voltar ao topo",
+  "presetsLabel": "Tamanhos rápidos",
+  "presets": {
+    "p1": "1 parágrafo",
+    "p3": "3 parágrafos",
+    "p5": "5 parágrafos",
+    "w50": "50 palavras",
+    "w100": "100 palavras",
+    "c280": "280 caracteres"
+  },
+  "newText": "Outro texto",
+  "viewPreview": "Prévia",
+  "shortcutHint": "Ctrl + Enter: outro texto",
+  "whatTitle": "O que é Lorem Ipsum?",
+  "whatText1": "Lorem ipsum é o texto de preenchimento que designers e desenvolvedores colocam num layout antes de ter o texto definitivo. Parece latim, então o olho lê como texto sem se prender ao significado, o que permite avaliar a tipografia, os espaçamentos e a forma da página.",
+  "whatText2": "Ele vem de “De finibus bonorum et malorum”, de Cícero (45 a.C.), trechos 1.10.32–33, com palavras cortadas e embaralhadas: “dolorem ipsum” (“a própria dor”) virou “lorem ipsum”. Popularizou-se com as cartelas Letraset nos anos 1960 e com os programas de editoração eletrônica nos anos 1980, e hoje é o texto de preenchimento padrão nas ferramentas de design.",
+  "whatQuoteLabel": "O parágrafo padrão de Lorem ipsum",
+  "copyStandard": "Copiar este parágrafo",
+  "seo_title_exact": true
 };

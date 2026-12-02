@@ -3,10 +3,10 @@ export default {
   "artSameText": "gleicher Text",
   "resetHint": "Neu anfangen",
   "title": "LoremFlow",
-  "seo_title": "Blindtext-Generator in acht Schriften",
-  "seo_description": "Kostenloser Blindtext-Generator. Klassisches Lorem ipsum plus Spanisch, Japanisch, Chinesisch, Russisch, Hindi, Griechisch und Arabisch, nach Absätzen, Sätzen, Wörtern oder exakter Zeichenzahl. Mit Startwert ist die Ausgabe wiederholbar, und exportiert wird als reiner Text, HTML oder Markdown mit Überschriften und Listen. Läuft komplett im Browser.",
-  "seoHeroTitle": "LoremFlow",
-  "seoHeroText": "Blindtext in acht Schriften statt nur Latein: teste ein Layout mit dem Japanisch, Russisch oder Arabisch, das es später wirklich trägt. Verlang Absätze, Wörter oder eine exakte Zeichenzahl, halte das Ergebnis mit einem Startwert fest, damit es identisch wiederkommt, und exportiere als Text, HTML oder Markdown.",
+  "seo_title": "Blindtext-Generator – Lorem Ipsum kostenlos in 8 Sprachen",
+  "seo_description": "Kostenloser Blindtext-Generator: Lorem Ipsum nach Absätzen, Wörtern oder exakter Zeichenzahl mit einem Klick kopieren. Auch Blindtext auf Japanisch, Chinesisch, Arabisch, Russisch und mehr, als HTML oder Markdown. Ohne Anmeldung, direkt im Browser.",
+  "seoHeroTitle": "Lorem-Ipsum- und Blindtext-Generator",
+  "seoHeroText": "Größe wählen, kopieren, einfügen. Klassisches Lorem ipsum oder Blindtext auf Japanisch, Chinesisch, Arabisch, Russisch und in drei weiteren Schriften, als Text, HTML oder Markdown.",
   "label_unit_type": "Einheitstyp",
   "label_count": "Anzahl",
   "label_start_lorem": "Mit „Lorem ipsum\" beginnen",
@@ -36,6 +36,18 @@ export default {
   "faqTitle": "Häufig Gestellte Fragen",
   "faq": [
     {
+      "question": "Was ist Lorem Ipsum?",
+      "answer": "Blindtext, der in Design und Webentwicklung ein Layout füllt, bevor der endgültige Text fertig ist. Es ist durcheinandergewürfeltes Latein: Es wirkt wie echter Text, ohne mit seinem Inhalt abzulenken."
+    },
+    {
+      "question": "Was bedeutet Lorem Ipsum?",
+      "answer": "So wie er dasteht, nichts. Es ist eine verwürfelte Stelle aus Ciceros „De finibus bonorum et malorum“ (45 v. Chr.). Der Originalsatz sagt, dass niemand den Schmerz selbst („dolorem ipsum“) um seiner selbst willen liebt; zerstückelt ergibt er keine echten lateinischen Sätze mehr."
+    },
+    {
+      "question": "Wie kopiere ich schnell Lorem Ipsum?",
+      "answer": "Wähle eine Größe in der Schnellauswahl (1 Absatz, 5 Absätze, 50 Wörter, 280 Zeichen …) und klicke auf Kopieren. Der Text ist beim Öffnen der Seite schon erzeugt, und mit Strg + Enter kommt ein neuer."
+    },
+    {
       "question": "Werden meine Daten an einen Server gesendet?",
       "answer": "Nein. Die Wortlisten kommen mit der Seite, und der Text wird in deinem Browser gebaut. Es wird nichts geladen, hochgeladen oder gespeichert."
     },
@@ -61,8 +73,6 @@ export default {
   "emailAddress": "adrian.contact.me.69@gmail.com",
   "emailCopied": "Kopiert!",
   "contactForIdeas": "Kontakt für Ideen und Kommentare:",
-  "heroBadge": "Läuft in deinem Browser",
-  "heroSecondary": "So funktioniert es",
   "label_script": "Schrift",
   "label_format": "Format",
   "label_seed": "Startwert (optional)",
@@ -97,5 +107,23 @@ export default {
   "feat5Text": "Mit optionalen Überschriften und Listen, damit du einen ganzen Artikel entwerfen kannst, nicht nur einen grauen Block.",
   "feat6Title": "Verlässt die Seite nie",
   "feat6Text": "Im Browser aus einer eingebauten Wortliste erzeugt. Es wird nichts geladen und nichts hochgeladen.",
-  "scrollTop": "Nach oben"
+  "scrollTop": "Nach oben",
+  "presetsLabel": "Schnellauswahl",
+  "presets": {
+    "p1": "1 Absatz",
+    "p3": "3 Absätze",
+    "p5": "5 Absätze",
+    "w50": "50 Wörter",
+    "w100": "100 Wörter",
+    "c280": "280 Zeichen"
+  },
+  "newText": "Neuer Text",
+  "viewPreview": "Vorschau",
+  "shortcutHint": "Strg + Enter: neuer Text",
+  "whatTitle": "Was ist Lorem Ipsum?",
+  "whatText1": "Lorem ipsum ist Blindtext, den Designer und Entwickler in ein Layout setzen, bevor der echte Text da ist. Er sieht aus wie Latein: Das Auge liest ihn als Text, ohne am Inhalt hängen zu bleiben, und so lassen sich Schrift, Abstände und die Wirkung der Seite beurteilen.",
+  "whatText2": "Er stammt aus Ciceros „De finibus bonorum et malorum“ (45 v. Chr.), Abschnitte 1.10.32–33, mit gekürzten und vertauschten Wörtern: Aus „dolorem ipsum“ („den Schmerz selbst“) wurde „lorem ipsum“. Verbreitet hat er sich mit den Letraset-Abreibebögen in den 1960ern und mit Desktop-Publishing-Programmen in den 1980ern; heute ist er der Standard-Blindtext in Designwerkzeugen.",
+  "whatQuoteLabel": "Der Standardabsatz von Lorem ipsum",
+  "copyStandard": "Diesen Absatz kopieren",
+  "seo_title_exact": true
 };
