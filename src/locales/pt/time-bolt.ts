@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Começar de novo",
   "title": "TimeBolt",
-  "seo_title": "Relógio mundial e planeador de reuniões entre fusos",
+  "seo_title": "Relógio mundial e conversor de fusos horários – planejador de reuniões | TimeBolt",
+  "seoH1": "Relógio mundial e conversor de fusos horários",
   "seo_description": "Relógio mundial e planeador de reuniões grátis. Adiciona qualquer um dos ~400 fusos IANA que o teu navegador conhece, vê as 24 horas lado a lado com o horário de trabalho sombreado, recebe um aviso se nesse dia mudar a hora, e exporta a reunião como ficheiro .ics. Tudo corre no teu navegador e os teus fusos ficam guardados.",
   "seoHeroTitle": "TimeBolt",
   "seoHeroText": "Adiciona os lugares de onde a tua equipa trabalha e vê as vinte e quatro horas de uma vez, com o horário de trabalho sombreado e uma contagem de quem está acordado em cada coluna. Avisa-te se um fuso mudar a hora nesse dia e dá-te um .ics para o horário que escolheres.",

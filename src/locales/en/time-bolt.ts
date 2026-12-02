@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Start over",
   "title": "TimeBolt",
-  "seo_title": "World clock and meeting planner across time zones",
+  "seo_title": "World Clock and Time Zone Converter – Meeting Planner | TimeBolt",
+  "seoH1": "World Clock and Time Zone Meeting Planner",
   "seo_description": "Free world clock and meeting planner. Add any of the ~400 IANA time zones your browser knows, see all 24 hours side by side with working hours shaded, get warned when the clocks change that day, and export the meeting as an .ics file. Everything runs in your browser and your zones are remembered.",
   "seoHeroTitle": "TimeBolt",
   "seoHeroText": "Add the places your team works from and see all twenty-four hours at once, with working hours shaded and a count of who is awake in every column. It warns you when a zone changes its clocks that day, and hands you an .ics for the slot you pick.",

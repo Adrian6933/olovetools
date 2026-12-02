@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Empezar de nuevo",
   "title": "TimeBolt",
-  "seo_title": "Reloj mundial y planificador de reuniones entre zonas",
+  "seo_title": "Reloj mundial y conversor de zonas horarias – planificador de reuniones | TimeBolt",
+  "seoH1": "Reloj mundial y conversor de zonas horarias",
   "seo_description": "Reloj mundial y planificador de reuniones gratis. Añade cualquiera de las ~400 zonas IANA que conoce tu navegador, mira las 24 horas en paralelo con el horario laboral sombreado, recibe un aviso si ese día cambia la hora y exporta la reunión como archivo .ics. Todo funciona en tu navegador y tus zonas se recuerdan.",
   "seoHeroTitle": "TimeBolt",
   "seoHeroText": "Añade los sitios desde donde trabaja tu equipo y mira las veinticuatro horas de golpe, con el horario laboral sombreado y un recuento de quién está despierto en cada columna. Te avisa si una zona cambia la hora ese día y te da un .ics del hueco que elijas.",

@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Neu anfangen",
   "title": "TimeBolt",
-  "seo_title": "Weltuhr und Besprechungsplaner über Zeitzonen",
+  "seo_title": "Weltzeituhr und Zeitzonenrechner – Meeting-Planer | TimeBolt",
+  "seoH1": "Weltzeituhr und Zeitzonenrechner",
   "seo_description": "Kostenlose Weltuhr und Besprechungsplaner. Füge jede der ~400 IANA-Zeitzonen hinzu, die dein Browser kennt, sieh alle 24 Stunden nebeneinander mit hinterlegter Arbeitszeit, werde gewarnt, wenn an dem Tag die Uhr umgestellt wird, und exportiere das Treffen als .ics-Datei. Alles läuft im Browser, und deine Zonen bleiben gespeichert.",
   "seoHeroTitle": "TimeBolt",
   "seoHeroText": "Füge die Orte hinzu, von denen dein Team arbeitet, und sieh alle vierundzwanzig Stunden auf einmal — mit hinterlegter Arbeitszeit und einer Zählung, wer in jeder Spalte wach ist. Es warnt, wenn eine Zone an dem Tag die Uhr umstellt, und liefert ein .ics für den gewählten Slot.",

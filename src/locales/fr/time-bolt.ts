@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Recommencer",
   "title": "TimeBolt",
-  "seo_title": "Horloge mondiale et planificateur de réunions entre fuseaux",
+  "seo_title": "Horloge mondiale et convertisseur de fuseaux horaires – planificateur | TimeBolt",
+  "seoH1": "Horloge mondiale et convertisseur de fuseaux horaires",
   "seo_description": "Horloge mondiale et planificateur de réunions gratuits. Ajoutez n'importe lequel des ~400 fuseaux IANA que connaît votre navigateur, voyez les 24 heures côte à côte avec les heures de travail ombrées, soyez prévenu si l'heure change ce jour-là, et exportez la réunion en fichier .ics. Tout tourne dans votre navigateur et vos fuseaux sont mémorisés.",
   "seoHeroTitle": "TimeBolt",
   "seoHeroText": "Ajoutez les lieux d'où travaille votre équipe et voyez les vingt-quatre heures d'un coup, heures de travail ombrées et décompte de qui est réveillé dans chaque colonne. Il vous prévient si un fuseau change d'heure ce jour-là et vous donne un .ics pour le créneau choisi.",
