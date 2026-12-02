@@ -239,7 +239,8 @@ export default {
   ],
 
   // SEO y textos
-  "seo_title": "JSONFlow | Formateador, validador, visor y conversor de JSON",
+  "seo_title": "Formatear y validar JSON online – visor y conversor gratis | JSONFlow",
+  "seoH1": "Formatear y validar JSON online",
   "seo_description": "Formatea, valida y explora JSON con la posición exacta del error y un árbol que aguanta archivos grandes. Convierte a CSV, XML, YAML o JSON Lines, genera JSON Schema y tipos de TypeScript, y lanza consultas JSONPath, todo en tu navegador.",
   "seoHeroTitle": "Formatea, explora y convierte JSON con seguridad.",
   "seoHeroText": "Las respuestas de una API llevan tokens, datos de clientes e identificadores internos. JSONFlow no envía nada a ninguna parte: el analizador, el árbol, las consultas y las exportaciones se ejecutan dentro de esta pestaña, así que pegar aquí una respuesta de producción es tan privado como abrirla en tu editor.",

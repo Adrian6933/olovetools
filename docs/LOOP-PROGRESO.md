@@ -48,6 +48,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **pdf-flow** ✅ 2 dic. H1 "Edición de PDF 100% local…" → búsqueda en 9 idiomas ("Editar PDF online: unir, dividir y comprimir"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. Build OK y H1 comprobado en el HTML; no mirado en navegador (se acabó el uso de la sesión).
 - **zip-flow** ✅ 3 dic. H1 "Un compresor y extractor de ZIP que no sube tus archivos" → búsqueda en 9 idiomas ("Comprimir y descomprimir ZIP online", "ZIPをオンラインで圧縮・解凍"…) y `<title>` que empieza por ella. Fuera la ilustración y las chapas; cabecera de una fila; anuncio tras la herramienta, antes de "Cómo funciona". En 375 px: H1, pestañas Comprimir/Extraer y la zona de soltar. Probado es, consola limpia.
 - **qr-bolt** ✅ 3 dic. H1 "Códigos QR personalizados con el escaneo demostrado" → búsqueda en 9 idiomas ("Generador de códigos QR gratis con logo", "QRコード作成（無料・ロゴ入り）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, pestañas Contenido/Diseño/Logo y los tipos de QR. Probado ja, consola limpia.
+- **json-flow** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora después del editor y la salida. H1 en inglés en ja y otros ("Format, explore and convert JSON safely.") → búsqueda en 9 idiomas ("Formatear y validar JSON online", "JSONをオンラインで整形・検証"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de 2 filas → 1. En 375 px: H1 y el editor con "cargar ejemplo". Probado ja, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -92,7 +93,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] pdf-flow
 - [x] zip-flow
 - [x] qr-bolt
-- [ ] json-flow
+- [x] json-flow
 - [ ] xml-json
 - [ ] regex-flow
 - [ ] sql-flow

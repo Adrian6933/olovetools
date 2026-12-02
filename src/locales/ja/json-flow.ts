@@ -239,7 +239,8 @@ export default {
   ],
 
   // SEO とテキスト
-  "seo_title": "JSONFlow | JSON フォーマッター・バリデーター・ビューア・コンバーター",
+  "seo_title": "JSON整形・検証（オンライン）– ビューア・変換 | JSONFlow",
+  "seoH1": "JSONをオンラインで整形・検証",
   "seo_description": "エラー位置を正確に示し、大きなファイルでも軽いツリーで JSON を整形・検証・閲覧できます。CSV・XML・YAML・JSON Lines への変換、JSON Schema と TypeScript 型の生成、JSONPath クエリまで、すべてブラウザ内で完結します。",
   "seoHeroTitle": "Format, explore and convert JSON safely.",
   "seoHeroText": "API のレスポンスにはトークンや顧客情報、内部 ID が含まれます。JSONFlow はそれをどこにも送りません。パーサーもツリーもクエリも書き出しもこのタブの中で動くので、本番のレスポンスを貼り付けても、自分のエディタで開くのと同じくらい安全です。",

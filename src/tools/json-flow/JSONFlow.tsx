@@ -41,7 +41,6 @@ import {
   IconSchema,
   IconTable,
   IconWorker,
-  JsonHeroArt,
   STEP_ART,
 } from './components/Illustrations';
 
@@ -396,35 +395,17 @@ export const JSONFlow: React.FC<JSONFlowProps> = ({ lang, dictionary }) => {
         onReset={handleSoftReset} currentLang={lang} onLanguageChange={handleLanguageChange} t={t} />
 
       {/* Keep the workspace centered within its own maximum width. */}
-      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-32 md:pt-36 pb-20">
-        <AdBanner id="adsense-json-flow-top" />
+      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-24 md:pt-28 pb-20">
 
         {/* ================================================================ */}
         {/* Hero                                                             */}
         {/* ================================================================ */}
-        <section className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-center mb-12">
-          <div className="space-y-5 min-w-0">
-            <span className="inline-block px-3.5 py-1.5 bg-emerald-500/10 text-emerald-400 text-[11px] font-black uppercase tracking-[0.2em] rounded-full border border-emerald-500/20">
-              {t.title} · {t.hero_badge || 'Workbench'}
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white font-outfit tracking-tight leading-[1.08]">
-              {t.seoHeroTitle}
-            </h1>
-            <p className="text-slate-400 text-base md:text-lg font-medium leading-relaxed">{t.description}</p>
-            <div className="flex flex-wrap gap-2">
-              {(Array.isArray(t.seoHeroList) ? t.seoHeroList : []).map((point: string, i: number) => (
-                <span
-                  key={i}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/5 text-[12px] font-bold text-slate-300"
-                >
-                  <Check className="w-3.5 h-3.5 text-emerald-400 stroke-[3]" />
-                  {point}
-                </span>
-              ))}
-            </div>
-          </div>
-          <JsonHeroArt className="w-full h-auto max-w-lg mx-auto" animated={!prefersReduced} />
-        </section>
+        <header className="mb-5 max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || t.seoHeroTitle}
+          </h1>
+          <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{t.description}</p>
+        </header>
 
         {/* ================================================================ */}
         {/* Workspace                                                        */}
@@ -872,6 +853,9 @@ export const JSONFlow: React.FC<JSONFlowProps> = ({ lang, dictionary }) => {
             </button>
           </div>
         </section>
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-json-flow-top" className="mt-12" />
 
         {/* ================================================================ */}
         {/* How it works                                                     */}

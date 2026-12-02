@@ -239,7 +239,8 @@ export default {
   ],
 
   // SEO & Texts
-  "seo_title": "JSONFlow | JSON formatter, validator, viewer and converter",
+  "seo_title": "JSON Formatter and Validator Online – Viewer and Converter | JSONFlow",
+  "seoH1": "JSON Formatter and Validator Online",
   "seo_description": "Format, validate and explore JSON with exact error positions and a tree that stays fast on large files. Convert to CSV, XML, YAML or JSON Lines, generate JSON Schema and TypeScript types, and run JSONPath queries — all in your browser.",
   "seoHeroTitle": "Format, explore and convert JSON safely.",
   "seoHeroText": "API payloads carry tokens, customer records and internal ids. JSONFlow never sends any of it anywhere: the parser, the tree, the queries and the exports all run inside this tab, so pasting a production response here is as private as opening it in your editor.",

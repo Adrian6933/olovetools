@@ -239,7 +239,8 @@ export default {
   ],
 
   // SEO 与文案
-  "seo_title": "JSONFlow | JSON 格式化、校验、查看与转换工具",
+  "seo_title": "JSON 在线格式化与校验 – 查看器和转换器 | JSONFlow",
+  "seoH1": "JSON 在线格式化与校验",
   "seo_description": "格式化、校验并浏览 JSON，报错精确到行列，面对大文件的树依然流畅。可转换为 CSV、XML、YAML 或 JSON Lines，生成 JSON Schema 与 TypeScript 类型，并运行 JSONPath 查询——全部在浏览器里完成。",
   "seoHeroTitle": "Format, explore and convert JSON safely.",
   "seoHeroText": "API 响应里带着令牌、客户资料和内部标识符。JSONFlow 不会把这些送到任何地方：解析器、树、查询和导出都在这个标签页内运行，所以把生产环境的响应粘进来，和在自己的编辑器里打开一样私密。",
