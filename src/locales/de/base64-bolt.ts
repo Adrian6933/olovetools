@@ -19,9 +19,9 @@ export default {
   "button_swap": "Ergebnis zurück in die Eingabe",
   "resetHint": "Neu anfangen",
   "title": "Base64Bolt",
-  "seo_title": "Base64Bolt | Base64-Encoder, -Decoder und Byte-Inspektor",
+  "seo_title": "Base64 dekodieren und kodieren – online & kostenlos | Base64Bolt",
   "seo_description": "Kodiere Text oder beliebige Dateien nach Base64, dekodiere eine Nutzlast zurück in die echte Datei, lies die Bytes in Hexadezimal, wechsle zum URL-sicheren Alphabet, lass das Padding weg und brich bei 76 Spalten um. Kostenlos und vollständig im Browser.",
-  "seoHeroTitle": "Base64 Encoder, Decoder & Inspector",
+  "seoHeroTitle": "Base64 online dekodieren und kodieren",
   "badge": "Base64-Werkzeugkasten",
   "description": "Kodiere jede Datei – nicht nur Bilder – mit dem Alphabet, dem Padding und der Zeilenbreite, die die Gegenseite wirklich erwartet. Dekodiere eine Nutzlast und sieh, was sie tatsächlich ist: das aus den Magic Bytes gelesene Format, die ersten Bytes in Hexadezimal, die Größe nach gzip und der SHA-256.",
   "heroPoints": [

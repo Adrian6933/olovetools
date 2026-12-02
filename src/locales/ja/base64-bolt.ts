@@ -19,9 +19,9 @@ export default {
   "button_swap": "結果を入力に戻す",
   "resetHint": "最初からやり直す",
   "title": "Base64Bolt",
-  "seo_title": "Base64Bolt | Base64 エンコーダー・デコーダー・バイト検査ツール",
+  "seo_title": "Base64 デコード・エンコード（オンライン・無料）| Base64Bolt",
   "seo_description": "テキストでも任意のファイルでも Base64 に変換し、ペイロードを本物のファイルへ復元し、バイトを16進数で読み、URL セーフな英数字に切り替え、パディングを外し、76桁で改行できます。無料で、すべてブラウザー内で動作します。",
-  "seoHeroTitle": "Base64 Encoder, Decoder & Inspector",
+  "seoHeroTitle": "Base64 デコード・エンコード（オンライン）",
   "badge": "Base64 ツールキット",
   "description": "画像だけでなくあらゆるファイルを、受け取る側が本当に求めている英数字セット・パディング・行幅でエンコードできます。ペイロードをデコードすれば、その正体が分かります。マジックバイトから読み取った形式、先頭バイトの16進ダンプ、gzip 後のサイズ、そして SHA-256 です。",
   "heroPoints": [

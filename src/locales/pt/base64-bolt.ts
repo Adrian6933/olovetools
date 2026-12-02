@@ -19,9 +19,9 @@ export default {
   "button_swap": "Enviar o resultado de volta à entrada",
   "resetHint": "Começar de novo",
   "title": "Base64Bolt",
-  "seo_title": "Base64Bolt | Codificador e decodificador Base64 com inspetor de bytes",
+  "seo_title": "Decodificar e codificar Base64 online grátis | Base64Bolt",
   "seo_description": "Codifique texto ou qualquer ficheiro para Base64, decodifique um payload e recupere o ficheiro real, leia os bytes em hexadecimal, use o alfabeto seguro para URL, retire o padding e quebre as linhas às 76 colunas. Grátis e inteiramente no seu navegador.",
-  "seoHeroTitle": "Base64 Encoder, Decoder & Inspector",
+  "seoHeroTitle": "Decodificar e codificar Base64 online",
   "badge": "Kit Base64",
   "description": "Codifique qualquer ficheiro — não apenas imagens — com o alfabeto, o padding e a largura de linha que quem vai ler realmente espera. Decodifique um payload e descubra o que ele é de facto: o formato lido dos seus bytes mágicos, os primeiros bytes em hexadecimal, o tamanho depois do gzip e o SHA-256.",
   "heroPoints": [

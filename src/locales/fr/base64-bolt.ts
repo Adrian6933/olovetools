@@ -19,9 +19,9 @@ export default {
   "button_swap": "Renvoyer le résultat vers l’entrée",
   "resetHint": "Recommencer",
   "title": "Base64Bolt",
-  "seo_title": "Base64Bolt | Encodeur et décodeur Base64 avec inspecteur d'octets",
+  "seo_title": "Décoder et encoder en Base64 en ligne gratuitement | Base64Bolt",
   "seo_description": "Encodez du texte ou n'importe quel fichier en Base64, décodez une charge utile pour récupérer le vrai fichier, lisez les octets en hexadécimal, passez à l'alphabet compatible URL, retirez le remplissage et coupez à 76 colonnes. Gratuit et entièrement dans votre navigateur.",
-  "seoHeroTitle": "Base64 Encoder, Decoder & Inspector",
+  "seoHeroTitle": "Décoder et encoder en Base64 en ligne",
   "badge": "Boîte à outils Base64",
   "description": "Encodez n'importe quel fichier — pas seulement des images — avec l'alphabet, le remplissage et la largeur de ligne que le destinataire attend vraiment. Décodez une charge utile et découvrez ce qu'elle est réellement : le format lu dans ses octets magiques, les premiers octets en hexadécimal, sa taille après gzip et son SHA-256.",
   "heroPoints": [

@@ -19,9 +19,9 @@ export default {
   "button_swap": "Send the result back to the input",
   "resetHint": "Start over",
   "title": "Base64Bolt",
-  "seo_title": "Base64Bolt | Base64 Encoder, Decoder & Payload Inspector",
+  "seo_title": "Base64 Decode and Encode Online – Free | Base64Bolt",
   "seo_description": "Encode text or any file to Base64, decode a payload back to the real file, read the bytes in hex, switch to the URL-safe alphabet, drop the padding and wrap at 76 columns. Free and entirely in your browser.",
-  "seoHeroTitle": "Base64 Encoder, Decoder & Inspector",
+  "seoHeroTitle": "Base64 Decode and Encode Online",
   "badge": "Base64 toolkit",
   "description": "Encode any file — not just images — with the alphabet, padding and line width the consumer actually expects. Decode a payload and see what it really is: the format read from its magic bytes, the first bytes in hex, its gzipped size and its SHA-256.",
   "heroPoints": [

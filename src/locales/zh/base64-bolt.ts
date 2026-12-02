@@ -19,9 +19,9 @@ export default {
   "button_swap": "把结果放回输入框",
   "resetHint": "重新开始",
   "title": "Base64Bolt",
-  "seo_title": "Base64Bolt | Base64 编码器、解码器与字节检查器",
+  "seo_title": "Base64 在线解码与编码 – 免费 | Base64Bolt",
   "seo_description": "把文本或任意文件编码为 Base64，把载荷解码还原成真正的文件，用十六进制查看字节，切换到 URL 安全字母表，去掉填充，并在 76 列处换行。免费，全部在你的浏览器里完成。",
-  "seoHeroTitle": "Base64 Encoder, Decoder & Inspector",
+  "seoHeroTitle": "Base64 在线解码与编码",
   "badge": "Base64 工具箱",
   "description": "编码任意文件——不只是图片——使用对方真正需要的字母表、填充和行宽。解码一段载荷，就能看清它究竟是什么：从魔数读出的格式、开头字节的十六进制、gzip 之后的体积，以及它的 SHA-256。",
   "heroPoints": [
