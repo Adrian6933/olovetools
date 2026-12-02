@@ -42,7 +42,8 @@ export default {
   ],
   "footerCredit": "oLoveToolsスイートの一部",
   "seoHeroTitle": "クリップボードから数秒で貼り付けて保存。",
-  "seo_title": "PasteSnap | クリップボードの画像を保存",
+  "seo_title": "クリップボードの画像を貼り付けてPNG・JPG・WebPで保存 | PasteSnap",
+  "seoH1": "クリップボードの画像を貼り付けて保存",
   "seoHeroText": "Ctrl+Vを押すだけで、すぐに画像をダウンロードできます。",
   "seo_description": "Ctrl+Vでスクリーンショットを貼り付け、数秒でPNG・JPG・WebPとしてダウンロード。無料・登録不要、画像はブラウザ内で処理され外部に送信されません。",
   "seoHeroList": [

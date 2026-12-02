@@ -33,6 +33,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **hex-to-rgb** ✅ 2 dic. H1 era "Estudio de conversión de color" (no se busca): ahora "Convertir HEX a RGB" / "HEX→RGB 変換ツール"… en 9 idiomas; `<title>` empieza por la búsqueda (`seo_title_exact` para que no se anteponga el nombre). Fuera la ilustración del héroe: en 375 px se ven H1, paleta, muestra del color y el campo para escribirlo. Cabecera de una fila. Anuncio después de la herramienta y sus derivados. Probado en es (convierte, consola limpia) y title en ja.
 - **framesnap** ✅ 2 dic. Anuncio manual estaba ENCIMA del H1 (era de las 12 sin arreglar en A6): ahora va justo después de la herramienta. H1 con la búsqueda real en 9 idiomas ("Extraer fotogramas de un vídeo online", "動画から静止画を切り出す"…) y `<title>` que empieza por ella. Fuera la ilustración del héroe; cabecera de 2 filas en móvil (tapaba el H1) → 1 fila. En 375 px: H1, texto, chapas y la zona para soltar el vídeo. Probado es y ja, consola limpia. No probado: extraer de un vídeo real (motor sin tocar).
 - **audiosnap** ✅ 2 dic. Anuncio manual estaba encima del H1 → ahora después de la herramienta. H1 era "AudioSnap": ahora la búsqueda en 9 idiomas ("Grabadora de voz online y cortar audio", "オンラインで録音して音声をカット"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila. En 375 px: H1, pestañas Grabar/Abrir archivo y el botón de micrófono. Probado ja, consola limpia. No probado: grabar/cortar de verdad (motor sin tocar).
+- **pastesnap** ✅ 2 dic. Anuncio estaba entre el héroe y la herramienta → ahora después de la herramienta. H1 era "PasteSnap / Online clipboard utility": ahora la búsqueda en 9 idiomas ("Pegar imagen del portapapeles y guardarla", "クリップボードの画像を貼り付けて保存"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila. En 375 px se ve entera la zona de pegar/soltar con los botones Pegar y Seleccionar. Probado es y ja, consola limpia. No probado: pegar una imagen real (motor sin tocar).
 
 ## Cola (orden de trabajo)
 
@@ -60,7 +61,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] hex-to-rgb
 - [x] framesnap
 - [x] audiosnap
-- [ ] pastesnap
+- [x] pastesnap
 - [ ] exif-clear
 - [ ] backgroundremover
 

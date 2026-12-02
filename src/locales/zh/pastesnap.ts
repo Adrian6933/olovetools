@@ -42,7 +42,8 @@ export default {
   ],
   "footerCredit": "oLoveTools 系列工具",
   "seoHeroTitle": "几秒钟内从剪贴板粘贴并保存。",
-  "seo_title": "PasteSnap | 在线保存剪贴板图片",
+  "seo_title": "粘贴剪贴板图片并保存为 PNG、JPG、WebP | PasteSnap",
+  "seoH1": "粘贴剪贴板图片并保存",
   "seoHeroText": "只需按 Ctrl+V，即可立即下载图像。",
   "seo_description": "使用 Ctrl+V 粘贴截图，几秒内即可下载为 PNG、JPG 或 WebP。免费、私密、无需上传服务器、无需注册，全部在浏览器本地完成。",
   "seoHeroList": [

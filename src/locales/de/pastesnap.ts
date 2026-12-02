@@ -42,7 +42,8 @@ export default {
   ],
   "footerCredit": "Teil der oLoveTools-Suite",
   "seoHeroTitle": "In Sekunden aus der Zwischenablage einfügen und speichern.",
-  "seo_title": "PasteSnap | Bilder aus der Zwischenablage speichern",
+  "seo_title": "Bild aus Zwischenablage einfügen und als PNG, JPG, WebP speichern | PasteSnap",
+  "seoH1": "Bild aus der Zwischenablage einfügen und speichern",
   "seoHeroText": "Drücken Sie einfach Strg+V und laden Sie Ihr Bild sofort herunter.",
   "seo_description": "Screenshot mit Strg+V einfügen und in Sekunden als PNG, JPG oder WebP herunterladen. Kostenlos, privat, ohne Uploads und ohne Registrierung.",
   "seoHeroList": [

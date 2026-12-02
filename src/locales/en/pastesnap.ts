@@ -42,7 +42,8 @@ export default {
   ],
   "footerCredit": "Part of oLoveTools suite",
   "seoHeroTitle": "Paste and save from your Clipboard in seconds.",
-  "seo_title": "PasteSnap | Save Clipboard Images as PNG, JPG & WebP",
+  "seo_title": "Paste Image From Clipboard and Save as PNG, JPG or WebP | PasteSnap",
+  "seoH1": "Paste an Image From Your Clipboard and Save It",
   "seoHeroText": "Ever taken a screenshot and needed the image file instantly? With PasteSnap, just hit Ctrl+V and get your image ready for download.",
   "seo_description": "Paste a screenshot with Ctrl+V and download it as PNG, JPG or WebP in seconds. Free online clipboard image saver — private, no uploads, no sign-up.",
   "seoHeroList": [

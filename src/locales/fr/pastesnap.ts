@@ -42,7 +42,8 @@ export default {
   ],
   "footerCredit": "Fait partie de la suite oLoveTools",
   "seoHeroTitle": "Collez et enregistrez depuis votre presse-papiers en quelques secondes.",
-  "seo_title": "PasteSnap | Enregistrer les images du presse-papiers",
+  "seo_title": "Coller une image du presse-papiers et l'enregistrer en PNG, JPG, WebP | PasteSnap",
+  "seoH1": "Coller une image du presse-papiers et l'enregistrer",
   "seoHeroText": "Appuyez simplement sur Ctrl+V et téléchargez votre image instantanément.",
   "seo_description": "Collez une capture avec Ctrl+V et téléchargez-la en PNG, JPG ou WebP en quelques secondes. Gratuit, privé, sans envoi de fichiers ni inscription.",
   "seoHeroList": [

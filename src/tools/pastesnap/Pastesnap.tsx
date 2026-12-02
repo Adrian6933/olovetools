@@ -21,7 +21,6 @@ import {
   ClipboardIcon,
   FormatsIcon,
   LocalIcon,
-  PasteHeroArt,
   StepChooseArt,
   StepExportArt,
   StepPasteArt,
@@ -307,33 +306,17 @@ const Pastesnap: React.FC<PastesnapProps> = ({ lang, dictionary }) => {
 
       {/* pt-36 en móvil: el header apilado mide 133px y con pt-32 la insignia
           quedaba por debajo de la barra fija. */}
-      <main className="flex-1 flex flex-col items-center pt-36 md:pt-36 pb-24 px-4 md:px-8 relative z-10 w-full max-w-5xl mx-auto min-[1400px]:max-w-[min(64rem,calc(100vw-440px))]">
+      <main className="flex-1 flex flex-col items-center pt-24 md:pt-28 pb-24 px-4 md:px-8 relative z-10 w-full max-w-5xl mx-auto min-[1400px]:max-w-[min(64rem,calc(100vw-440px))]">
         <div className="w-full space-y-14 md:space-y-20">
           {/* ---------------------------------------------------------------- */}
           {/* Héroe                                                            */}
           {/* ---------------------------------------------------------------- */}
-          <header className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 items-center pt-2">
-            <div className="space-y-5 text-center lg:text-left">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-[11px] font-bold tracking-[0.2em] uppercase">
-                <ClipboardPaste className="w-3.5 h-3.5" />
-                {tr('heroBadge', 'Clipboard to image file')}
-              </span>
-
-              <h1 className="text-4xl md:text-6xl font-black text-white tracking-tighter leading-[1.05]">
-                {t.title}
-                <span className="block bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-pink-400">
-                  {t.onlineClipboardUtility}
-                </span>
-              </h1>
-
-              <p className="text-gray-400 text-base md:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                {t.description}
-              </p>
-            </div>
-            <PasteHeroArt className="w-full max-w-[420px] mx-auto h-auto" />
+          <header className="space-y-2 max-w-3xl">
+            <h1 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white text-balance">
+              {t.seoH1 || t.title}
+            </h1>
+            <p className="text-gray-400 text-sm md:text-base leading-relaxed text-pretty">{t.description}</p>
           </header>
-
-          <AdBanner id="adsense-pastesnap-top" />
 
           {/* ---------------------------------------------------------------- */}
           {/* Espacio de trabajo                                               */}
@@ -664,6 +647,9 @@ const Pastesnap: React.FC<PastesnapProps> = ({ lang, dictionary }) => {
               </div>
             )}
           </section>
+
+          {/* One manual ad, after the tool and never above it. */}
+          <AdBanner id="adsense-pastesnap-top" />
 
           {/* ---------------------------------------------------------------- */}
           {/* Cómo funciona                                                    */}

@@ -42,7 +42,8 @@ export default {
   ],
   "footerCredit": "Parte de la suite oLoveTools",
   "seoHeroTitle": "Pega y guarda desde tu portapapeles en segundos.",
-  "seo_title": "PasteSnap | Guardar imágenes del portapapeles online",
+  "seo_title": "Pegar imagen del portapapeles y guardarla en PNG, JPG o WebP | PasteSnap",
+  "seoH1": "Pegar imagen del portapapeles y guardarla",
   "seoHeroText": "¿Alguna vez has hecho una captura y necesitado el archivo al instante? Con PasteSnap, solo pulsa Ctrl+V y descarga tu imagen.",
   "seo_description": "Pega una captura con Ctrl+V y descárgala como PNG, JPG o WebP en segundos. Guarda imágenes del portapapeles online: gratis, privado y sin registro.",
   "seoHeroList": [

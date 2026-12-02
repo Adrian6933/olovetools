@@ -42,7 +42,8 @@ export default {
   ],
   "footerCredit": "Parte da suíte oLoveTools",
   "seoHeroTitle": "Cole e salve da sua área de transferência em segundos.",
-  "seo_title": "PasteSnap | Salvar imagens da área de transferência",
+  "seo_title": "Colar imagem da área de transferência e salvar em PNG, JPG ou WebP | PasteSnap",
+  "seoH1": "Colar imagem da área de transferência e salvar",
   "seoHeroText": "Basta pressionar Ctrl+V e baixar sua imagem instantaneamente.",
   "seo_description": "Cole uma captura com Ctrl+V e baixe como PNG, JPG ou WebP em segundos. Salve imagens da área de transferência: grátis, privado e sem cadastro.",
   "seoHeroList": [
