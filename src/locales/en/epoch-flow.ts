@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Start over",
   "title": "EpochFlow",
-  "seo_title": "Unix timestamp converter with time zones",
+  "seo_title": "Unix Timestamp Converter – Epoch to Date and Back, With Time Zones | EpochFlow",
+  "seoH1": "Unix Timestamp Converter (Epoch to Date)",
   "seo_description": "Free Unix timestamp converter. Seconds, milliseconds, microseconds and nanoseconds, any IANA time zone with the offset that applied at that instant, daylight-saving detection, and the same moment as a Windows FILETIME, .NET ticks, an Excel serial or a Julian day. Runs in your browser, with BigInt so nanoseconds are not rounded away.",
   "seoHeroTitle": "EpochFlow",
   "seoHeroText": "Paste a timestamp in seconds, milliseconds, microseconds or nanoseconds and read it in any time zone, with the offset that actually applied at that moment and whether daylight saving was in force. The same instant is shown as a Windows FILETIME, .NET ticks, an Excel serial and a Julian day.",

@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Começar de novo",
   "title": "EpochFlow",
-  "seo_title": "Conversor de timestamps Unix com fusos horários",
+  "seo_title": "Converter timestamp Unix para data – conversor epoch com fusos | EpochFlow",
+  "seoH1": "Converter timestamp Unix (epoch) para data",
   "seo_description": "Conversor de timestamps Unix gratuito. Segundos, milissegundos, microssegundos e nanossegundos, qualquer fuso IANA com o desvio que se aplicava nesse instante, deteção de horário de verão e o mesmo momento como FILETIME do Windows, ticks do .NET, serial do Excel ou dia juliano. Corre no teu navegador, com BigInt, sem arredondar nanossegundos.",
   "seoHeroTitle": "EpochFlow",
   "seoHeroText": "Cola um timestamp em segundos, milissegundos, microssegundos ou nanossegundos e lê-o em qualquer fuso horário, com o desvio que se aplicava mesmo nesse momento e se vigorava o horário de verão. O mesmo instante aparece como FILETIME do Windows, ticks do .NET, serial do Excel e dia juliano.",

@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Neu anfangen",
   "title": "EpochFlow",
-  "seo_title": "Unix-Zeitstempel-Rechner mit Zeitzonen",
+  "seo_title": "Unix Timestamp umrechnen – Epoch in Datum und zurück | EpochFlow",
+  "seoH1": "Unix-Timestamp (Epoch) in Datum umrechnen",
   "seo_description": "Kostenloser Unix-Zeitstempel-Rechner. Sekunden, Millisekunden, Mikrosekunden und Nanosekunden, jede IANA-Zeitzone mit der damals gültigen Verschiebung, Sommerzeit-Erkennung und derselbe Moment als Windows-FILETIME, .NET-Ticks, Excel-Serial oder Julianischer Tag. Läuft im Browser, mit BigInt, damit Nanosekunden nicht wegfallen.",
   "seoHeroTitle": "EpochFlow",
   "seoHeroText": "Füg einen Zeitstempel in Sekunden, Millisekunden, Mikrosekunden oder Nanosekunden ein und lies ihn in jeder Zeitzone — mit der Verschiebung, die damals wirklich galt, und dem Hinweis auf Sommerzeit. Derselbe Zeitpunkt erscheint als Windows-FILETIME, .NET-Ticks, Excel-Serial und Julianischer Tag.",

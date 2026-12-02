@@ -1,7 +1,8 @@
 export default {
   "resetHint": "最初からやり直す",
   "title": "EpochFlow",
-  "seo_title": "タイムゾーン対応の Unix タイムスタンプ変換",
+  "seo_title": "Unixタイムスタンプ変換（エポック⇄日時・タイムゾーン対応）| EpochFlow",
+  "seoH1": "Unixタイムスタンプを日時に変換",
   "seo_description": "無料の Unix タイムスタンプ変換ツール。秒・ミリ秒・マイクロ秒・ナノ秒、その時点で有効だったオフセット付きの任意の IANA タイムゾーン、夏時間の判定、そして同じ時刻の Windows FILETIME・.NET ティック・Excel シリアル値・ユリウス日への変換に対応。BigInt で動くので、ブラウザー内でもナノ秒が丸められません。",
   "seoHeroTitle": "EpochFlow",
   "seoHeroText": "秒・ミリ秒・マイクロ秒・ナノ秒のタイムスタンプを貼り付けると、任意のタイムゾーンで読み取れます。その時点で実際に適用されていたオフセットと、夏時間だったかどうかも表示。同じ時刻を Windows FILETIME、.NET ティック、Excel シリアル値、ユリウス日でも確認できます。",

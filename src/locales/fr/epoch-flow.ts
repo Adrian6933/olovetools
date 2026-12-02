@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Recommencer",
   "title": "EpochFlow",
-  "seo_title": "Convertisseur d'horodatage Unix avec fuseaux horaires",
+  "seo_title": "Convertir un timestamp Unix en date – convertisseur epoch | EpochFlow",
+  "seoH1": "Convertir un timestamp Unix (epoch) en date",
   "seo_description": "Convertisseur d'horodatage Unix gratuit. Secondes, millisecondes, microsecondes et nanosecondes, n'importe quel fuseau IANA avec le décalage en vigueur à cet instant, détection de l'heure d'été, et le même moment en FILETIME Windows, ticks .NET, série Excel ou jour julien. Tourne dans votre navigateur, en BigInt, sans arrondir les nanosecondes.",
   "seoHeroTitle": "EpochFlow",
   "seoHeroText": "Collez un horodatage en secondes, millisecondes, microsecondes ou nanosecondes et lisez-le dans n'importe quel fuseau, avec le décalage réellement en vigueur à ce moment-là et l'indication de l'heure d'été. Le même instant est affiché en FILETIME Windows, ticks .NET, série Excel et jour julien.",

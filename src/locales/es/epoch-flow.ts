@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Empezar de nuevo",
   "title": "EpochFlow",
-  "seo_title": "Conversor de timestamps Unix con zonas horarias",
+  "seo_title": "Convertir timestamp Unix a fecha – conversor epoch con zonas horarias | EpochFlow",
+  "seoH1": "Convertir timestamp Unix (epoch) a fecha",
   "seo_description": "Conversor de timestamps Unix gratuito. Segundos, milisegundos, microsegundos y nanosegundos, cualquier zona horaria IANA con el desfase que se aplicaba en ese instante, detección de horario de verano y el mismo momento como FILETIME de Windows, ticks de .NET, serial de Excel o día juliano. Funciona en tu navegador y con BigInt, así que los nanosegundos no se redondean.",
   "seoHeroTitle": "EpochFlow",
   "seoHeroText": "Pega un timestamp en segundos, milisegundos, microsegundos o nanosegundos y léelo en cualquier zona horaria, con el desfase que se aplicaba de verdad en ese momento y si regía el horario de verano. El mismo instante se muestra como FILETIME de Windows, ticks de .NET, serial de Excel y día juliano.",

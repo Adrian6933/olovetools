@@ -56,6 +56,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **hash-bolt** ✅ 3 dic. H1 "Comprueba una descarga antes de fiarte de ella" → búsqueda en 9 idiomas ("Generador de hash: MD5, SHA-256 y checksum"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, chapas, pestañas Archivos/Texto/Comparar y la zona de soltar. Probado es, consola limpia.
 - **url-bolt** ✅ 3 dic. H1 "Codificador, decodificador e inspector de URLs" → búsqueda en 9 idiomas ("Codificar y decodificar URL online", "URLをオンラインでエンコード・デコード"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, modos (codificar/analizar/construir/lotes), "cargar ejemplo" y opciones. Probado ja, consola limpia.
 - **cron-flow** ✅ 3 dic. H1 era "CronFlow" en los 9 idiomas → búsqueda real ("Generador y traductor de expresiones cron", "cron式の作成と日本語訳"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la herramienta y sus plataformas, antes de "Cómo funciona". En 375 px: H1, chapas y el editor de la expresión con `*/5 * * * *`. Probado es, consola limpia.
+- **epoch-flow** ✅ 3 dic. H1 era "EpochFlow" en los 9 idiomas → búsqueda real ("Convertir timestamp Unix (epoch) a fecha", "Unixタイムスタンプを日時に変換"…) y `<title>` que empieza por ella. Fuera la ilustración y el botón "ver cómo funciona"; cabecera de una fila; anuncio tras el conversor, antes de "Cómo funciona". En 375 px: H1, epoch en vivo con zona horaria y el conversor. Probado ja, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -108,7 +109,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] hash-bolt
 - [x] url-bolt
 - [x] cron-flow
-- [ ] epoch-flow
+- [x] epoch-flow
 - [ ] time-bolt
 - [ ] binary-flow
 - [ ] morse-flow

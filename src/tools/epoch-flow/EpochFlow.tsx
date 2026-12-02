@@ -6,7 +6,6 @@ import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
 import { ZonePicker } from './components/ZonePicker';
 import {
-  HeroArt,
   IconDst,
   IconOffline,
   IconPrecise,
@@ -231,34 +230,20 @@ export default function EpochFlow({ lang, dictionary }: EpochFlowProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#020813] text-slate-200 font-sans relative overflow-x-hidden pt-36 md:pt-24">
+    <div className="min-h-screen flex flex-col bg-[#020813] text-slate-200 font-sans relative overflow-x-hidden pt-16 md:pt-20">
       <Header
         onReset={handleSoftReset} currentLang={lang} onLanguageChange={l => (window.location.href = `/${l.toLowerCase()}/epoch-flow`)} t={t} />
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-grow w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 py-8 relative z-10 flex flex-col gap-12 md:gap-20">
-        <AdBanner id="adsense-epoch-flow-top" className="order-last mt-16" />
 
         {/* Hero ------------------------------------------------------------ */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <div className="space-y-5">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-sky-500/25 bg-sky-500/10 text-[11px] font-black uppercase tracking-[0.2em] text-sky-300">
-              <Clock className="w-3.5 h-3.5" />
-              {t.heroBadge || 'Runs in your browser'}
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
-              {t.seoHeroTitle || 'EpochFlow'}
-            </h1>
-            <p className="text-slate-400 text-sm md:text-base leading-relaxed max-w-xl">{t.seoHeroText}</p>
-            <a
-              href="#how-it-works"
-              className="inline-block px-5 py-3 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:border-sky-500/30 font-bold text-sm transition-all"
-            >
-              {t.heroSecondary || 'See how it works'}
-            </a>
-          </div>
-          <HeroArt className="w-full h-auto max-w-lg mx-auto" />
-        </section>
+        <header className="-mb-6 md:-mb-12 max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || t.seoHeroTitle || 'Unix Timestamp Converter'}
+          </h1>
+          <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{t.seoHeroText}</p>
+        </header>
 
         {/* Live bar --------------------------------------------------------- */}
         <section className="flex items-center justify-between flex-wrap gap-4 bg-sky-500/5 border border-sky-500/20 rounded-2xl px-5 py-4 backdrop-blur-xl">
@@ -484,6 +469,9 @@ export default function EpochFlow({ lang, dictionary }: EpochFlowProps) {
             </div>
           )}
         </section>
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-epoch-flow-top" />
 
         {/* How it works ---------------------------------------------------- */}
         <section id="how-it-works" className="space-y-8 scroll-mt-28">
