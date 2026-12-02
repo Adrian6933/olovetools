@@ -412,3 +412,66 @@ cropper-grid {
     scroll-behavior: auto !important;
   }
 }
+
+/* ══ Sistema de diseño común (A2) ══════════════════════════════════════════
+   Tokens semánticos para todas las herramientas nuevas o rehechas. Los usan
+   los componentes de src/components/ui (ver docs/DESIGN-SYSTEM.md).
+   - Colores de superficie y texto: fijos, tema oscuro de la web. Están con
+     nombre de función (surface, muted…) y no de color para que un tema claro
+     sea solo redefinir este bloque.
+   - Acento: cada herramienta pone su color con `accentVars()` en su raíz
+     (style), sin tocar el --color-accent-rgb que usan Clipy y compañía.
+   Contraste comprobado sobre ui-surface (#15151c): text 16:1, muted 7,6:1,
+   subtle 5,1:1, accent-text 9:1. */
+:root {
+  --ui-accent: #8b5cf6;
+  --ui-accent-hover: #a78bfa;
+  --ui-accent-text: #c4b5fd;
+  --ui-accent-ink: #ffffff;
+}
+
+@theme {
+  --color-ui-bg: #0b0b10;
+  --color-ui-sunken: #09090d;
+  --color-ui-surface: #15151c;
+  --color-ui-raised: #1c1c25;
+  --color-ui-border: rgb(255 255 255 / 0.08);
+  --color-ui-border-strong: rgb(255 255 255 / 0.16);
+  --color-ui-text: #f1f5f9;
+  --color-ui-muted: #a1a1aa;
+  --color-ui-subtle: #8b8b96;
+  --color-ui-success: #34d399;
+  --color-ui-danger: #f87171;
+  --color-ui-warning: #fbbf24;
+
+  --radius-ui-sm: 0.625rem;
+  --radius-ui: 0.875rem;
+  --radius-ui-lg: 1.25rem;
+  --radius-ui-xl: 1.5rem;
+
+  --shadow-ui-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -12px rgb(0 0 0 / 0.55);
+  --shadow-ui-pop: 0 18px 48px -12px rgb(0 0 0 / 0.7);
+
+  --animate-ui-toast-in: ui-toast-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes ui-toast-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+@theme inline {
+  --color-acc: var(--ui-accent);
+  --color-acc-hover: var(--ui-accent-hover);
+  --color-acc-text: var(--ui-accent-text);
+  --color-acc-ink: var(--ui-accent-ink);
+}
+
+/* Foco visible común: anillo del acento, solo con teclado. */
+@utility ui-focus {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--ui-accent-text);
+    outline-offset: 2px;
+  }
+}
