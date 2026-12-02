@@ -41,6 +41,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **colorsnap** ✅ 2 dic. H1 "Una paleta que coincide con la imagen…" → búsqueda en 9 idiomas ("Extraer la paleta de colores de una imagen", "画像からカラーパレットを抽出"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, texto y la zona de soltar entera, con el panel de paleta debajo. Probado ja, consola limpia. No probado: extraer de una imagen real (motor sin tocar).
 - **cleansnap** ✅ 2 dic. `seoHeroTitle` era "CleanSnap" en los 9 idiomas: ahora `seoH1` con la búsqueda ("Quitar marcas de agua y objetos de fotos", "写真から透かしや不要物を消す"…) y `<title>` que empieza por ella. Portada sin ilustración ni chapa; cabecera de una fila. En 375 px: H1, texto, garantías y la zona de soltar entera. Anuncio ya estaba al final. Probado es, consola limpia. No probado: borrar algo de una foto real (motor sin tocar).
 - **watermark-snap** ✅ 2 dic. H1 "Marca de agua por lotes, segura y en local" → búsqueda en 9 idiomas ("Poner marca de agua a fotos online", "写真に透かしを入れる（一括対応）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de 2 filas → 1; anuncio después de la herramienta. En 375 px: H1, texto, chapas y la zona de soltar entera. Probado es y ja, consola limpia. No probado: marcar fotos reales (motor sin tocar).
+- **gif-bolt** ✅ 2 dic. H1 "Convierte un vídeo o un montón de imágenes en un GIF…" → búsqueda en 9 idiomas ("Convertir vídeo a GIF online", "動画をGIFに変換"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, texto, chapas y la zona de soltar entera. Probado ja, consola limpia. No probado: convertir un vídeo real (motor sin tocar).
 
 ## Cola (orden de trabajo)
 
@@ -78,7 +79,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] colorsnap
 - [x] cleansnap
 - [x] watermark-snap
-- [ ] gif-bolt
+- [x] gif-bolt
 - [ ] meme-bolt
 - [ ] favicon-bolt
 - [ ] svg-optimizer
