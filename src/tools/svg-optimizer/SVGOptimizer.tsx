@@ -16,7 +16,6 @@ import { PluginEditor } from './components/PluginEditor';
 import { StatsPanel, formatBytes } from './components/StatsPanel';
 import { NextStepBar } from './components/NextStepBar';
 import { Faq, Features, HowItWorks } from './components/ToolStory';
-import { OptimizerHeroArt } from './components/Illustrations';
 
 import { DEFAULT_SETTINGS, detectProfile, settingsForProfile } from './lib/catalog';
 import { readSvgFile } from './lib/repair';
@@ -230,25 +229,19 @@ const SVGOptimizer: React.FC<SVGOptimizerProps> = ({ lang, dictionary }) => {
       <Header currentLang={lang} onLanguageChange={handleLanguageChange} onReset={reset} t={t} />
 
       {/* Keep the workspace centered within its own maximum width. */}
-      <main className="flex-1 pt-40 md:pt-32 pb-8 px-4 md:px-8 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))]">
-        <AdBanner id="adsense-svg-optimizer-top" />
-
+      <main className="flex-1 pt-24 md:pt-28 pb-8 px-4 md:px-8 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))]">
         <div className="space-y-8">
           {/* -- Hero: only before a file is in hand ------------------------ */}
           {!hasSource && (
-            <section className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 items-center">
-              <div className="space-y-3 text-center lg:text-left">
-                <h1 className="text-2xl md:text-4xl font-black text-white tracking-tight">
-                  {t.seoHeroTitle}
+            <section className="max-w-3xl">
+              <div className="space-y-2">
+                <h1 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white text-balance">
+                  {t.seoH1 || t.seoHeroTitle}
                 </h1>
-                <p className="text-gray-400 text-sm md:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+                <p className="text-gray-400 text-sm md:text-base leading-relaxed text-pretty">
                   {t.seoHeroText}
                 </p>
               </div>
-              <OptimizerHeroArt
-                className="w-full max-w-sm mx-auto lg:w-[380px] h-auto"
-                animated={!prefersReducedMotion}
-              />
             </section>
           )}
 
@@ -676,6 +669,9 @@ const SVGOptimizer: React.FC<SVGOptimizerProps> = ({ lang, dictionary }) => {
               )}
             </section>
           )}
+
+          {/* One manual ad, after the tool and never above it. */}
+          <AdBanner id="adsense-svg-optimizer-top" />
 
           <HowItWorks t={t} animated={!prefersReducedMotion} />
           <Features t={t} />

@@ -44,6 +44,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **gif-bolt** ✅ 2 dic. H1 "Convierte un vídeo o un montón de imágenes en un GIF…" → búsqueda en 9 idiomas ("Convertir vídeo a GIF online", "動画をGIFに変換"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, texto, chapas y la zona de soltar entera. Probado ja, consola limpia. No probado: convertir un vídeo real (motor sin tocar).
 - **meme-bolt** ✅ 2 dic. H1 "Un editor de memes que funciona entero en tu navegador" → búsqueda en 9 idiomas ("Generador de memes: crea un meme online", "ミーム作成ツール（画像に文字入れ）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, chapas y el editor con la plantilla ya cargada. Probado es, consola limpia.
 - **favicon-bolt** ✅ 2 dic. H1 "Crea favicons e iconos de web app al instante" → búsqueda en 9 idiomas ("Generador de favicon: favicon.ico e iconos", "ファビコン作成ツール（favicon.ico）"…) y `<title>` que empieza por ella. Fuera la ilustración y chapas; cabecera de una fila; anuncio tras el fragmento `<head>`, antes de "Cómo funciona". En 375 px: H1, texto y el editor (emoji/texto/imagen) ya usable. Probado ja, consola limpia.
+- **svg-optimizer** ✅ 2 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora después de la herramienta, antes de "Cómo funciona". H1 "SVG Optimizer: el svgo de verdad…" → búsqueda en 9 idiomas ("Optimizar y comprimir SVG online", "SVGをオンラインで最適化・圧縮"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila. En 375 px: H1, zona de soltar, pegar código y demos. Probado es: la demo carga (1,8 KB), consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -84,7 +85,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] gif-bolt
 - [x] meme-bolt
 - [x] favicon-bolt
-- [ ] svg-optimizer
+- [x] svg-optimizer
 - [ ] pdf-flow
 - [ ] zip-flow
 - [ ] qr-bolt
