@@ -52,6 +52,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **xml-json** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras la herramienta. H1 "XML to JSON" en inglés en los 9 idiomas → búsqueda real ("Convertir XML a JSON (y JSON a XML)", "XML⇄JSON 変換ツール"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de 2 filas → 1. En 375 px: H1, dirección XML→JSON y el editor con un ejemplo cargado. Probado es, consola limpia.
 - **regex-flow** ✅ 3 dic. H1 ya era buena búsqueda; ahora `seoH1` más directo en 9 idiomas ("Probar expresiones regulares (regex) online", "正規表現をオンラインでテスト"…) y `<title>` que empieza por la búsqueda. Fuera la ilustración y la lista de puntos; cabecera de una fila; anuncio justo tras la herramienta (antes al final de todo). En 375 px: H1, editor de regex con banderas y 3 coincidencias del ejemplo. Probado ja, consola limpia.
 - **sql-flow** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras la herramienta, antes de "Funciones". H1 "Formatea, revisa y entiende cualquier consulta SQL." → búsqueda en 9 idiomas ("Formatear y validar SQL online", "SQLをオンラインで整形・検証"…) y `<title>` que empieza por ella. Fuera la ilustración y la chapa; cabecera de una fila. En 375 px: H1, "Cargar un ejemplo", opciones de dialecto y el editor. Probado es, consola limpia.
+- **jwt-bolt** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras la herramienta. H1 → búsqueda en 9 idiomas ("Decodificar y verificar JWT online", "JWTをオンラインでデコード・検証"…) y `<title>` que empieza por ella. Fuera la ilustración y chapas; cabecera de 2 filas → 1. En 375 px: H1, pestañas Analizar/Crear y el campo del token. Probado ja, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -100,7 +101,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] xml-json
 - [x] regex-flow
 - [x] sql-flow
-- [ ] jwt-bolt
+- [x] jwt-bolt
 - [ ] hash-bolt
 - [ ] url-bolt
 - [ ] cron-flow
