@@ -50,7 +50,6 @@ import {
   IconWorker,
   IconXPath,
   STEP_ART,
-  XmlHeroArt,
 } from './components/Illustrations';
 
 import type { Direction, ParseIssue, ToJsonOptions, ToXmlOptions } from './types';
@@ -446,37 +445,17 @@ export default function XmlJson({ lang, dictionary }: XmlJsonProps) {
         onReset={resetWorkspace} currentLang={lang} onLanguageChange={l => (window.location.href = `/${l.toLowerCase()}/xml-json`)} t={t} />
 
       {/* Keep the workspace centered within its own maximum width. */}
-      <main className="w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] flex-1 px-4 pb-20 pt-28 md:px-8 md:pt-36">
-        <AdBanner id="adsense-xml-json-top" />
+      <main className="w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] flex-1 px-4 pb-20 pt-24 md:px-8 md:pt-28">
 
         {/* ================================================================ */}
         {/* Hero                                                             */}
         {/* ================================================================ */}
-        <section className="mb-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
-          <div className="min-w-0 space-y-5">
-            <span className="inline-block rounded-full border border-teal-500/20 bg-teal-500/10 px-3.5 py-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-teal-400">
-              {t.hero_badge || 'Converter'}
-            </span>
-            <h1 className="text-3xl font-black leading-[1.08] tracking-tight text-white sm:text-4xl md:text-5xl">
-              {t.seoHeroTitle || 'XML ⇄ JSON'}
-            </h1>
-            <p className="text-base font-medium leading-relaxed text-slate-400 md:text-lg">
-              {t.hero_text || t.seoHeroText}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {(Array.isArray(t.seoHeroList) ? t.seoHeroList : []).map((point: string, i: number) => (
-                <span
-                  key={i}
-                  className="flex items-center gap-2 rounded-xl border border-white/5 bg-white/5 px-3 py-1.5 text-[12px] font-bold text-slate-300"
-                >
-                  <Check className="h-3.5 w-3.5 stroke-[3] text-teal-400" />
-                  {point}
-                </span>
-              ))}
-            </div>
-          </div>
-          <XmlHeroArt className="mx-auto h-auto w-full max-w-lg" animated={!reduceMotion} />
-        </section>
+        <header className="mb-5 max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || t.seoHeroTitle || 'XML ⇄ JSON'}
+          </h1>
+          <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{t.hero_text || t.seoHeroText}</p>
+        </header>
 
         {/* ================================================================ */}
         {/* Workspace                                                        */}
@@ -990,6 +969,9 @@ export default function XmlJson({ lang, dictionary }: XmlJsonProps) {
 
         <div className="mt-10">
         </div>
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-xml-json-top" className="mt-12" />
 
         {/* ================================================================ */}
         {/* How it works                                                     */}
