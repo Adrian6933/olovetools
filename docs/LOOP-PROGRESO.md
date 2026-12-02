@@ -42,6 +42,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **cleansnap** ✅ 2 dic. `seoHeroTitle` era "CleanSnap" en los 9 idiomas: ahora `seoH1` con la búsqueda ("Quitar marcas de agua y objetos de fotos", "写真から透かしや不要物を消す"…) y `<title>` que empieza por ella. Portada sin ilustración ni chapa; cabecera de una fila. En 375 px: H1, texto, garantías y la zona de soltar entera. Anuncio ya estaba al final. Probado es, consola limpia. No probado: borrar algo de una foto real (motor sin tocar).
 - **watermark-snap** ✅ 2 dic. H1 "Marca de agua por lotes, segura y en local" → búsqueda en 9 idiomas ("Poner marca de agua a fotos online", "写真に透かしを入れる（一括対応）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de 2 filas → 1; anuncio después de la herramienta. En 375 px: H1, texto, chapas y la zona de soltar entera. Probado es y ja, consola limpia. No probado: marcar fotos reales (motor sin tocar).
 - **gif-bolt** ✅ 2 dic. H1 "Convierte un vídeo o un montón de imágenes en un GIF…" → búsqueda en 9 idiomas ("Convertir vídeo a GIF online", "動画をGIFに変換"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, texto, chapas y la zona de soltar entera. Probado ja, consola limpia. No probado: convertir un vídeo real (motor sin tocar).
+- **meme-bolt** ✅ 2 dic. H1 "Un editor de memes que funciona entero en tu navegador" → búsqueda en 9 idiomas ("Generador de memes: crea un meme online", "ミーム作成ツール（画像に文字入れ）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, chapas y el editor con la plantilla ya cargada. Probado es, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -80,7 +81,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] cleansnap
 - [x] watermark-snap
 - [x] gif-bolt
-- [ ] meme-bolt
+- [x] meme-bolt
 - [ ] favicon-bolt
 - [ ] svg-optimizer
 - [ ] pdf-flow

@@ -5,7 +5,8 @@ export default {
   "title": "MemeBolt",
   "badge": "Meme studio",
   "description": "Build a meme from a vector template or your own picture. Captions, stickers, outlines and export all happen inside your browser — nothing is uploaded.",
-  "seo_title": "MemeBolt | Free Offline Meme Generator and Caption Editor",
+  "seo_title": "Meme Generator – Make a Meme Online Free, No Watermark | MemeBolt",
+  "seoH1": "Meme Generator: Make a Meme Online",
   "seo_description": "Make memes in your browser: 7 vector templates, real text wrapping, Impact outlines, stickers, undo and 4x export. No upload, no account, no watermark.",
   "seoHeroList": [
     "Seven vector templates that stay sharp at any export size",

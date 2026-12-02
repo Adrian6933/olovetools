@@ -5,7 +5,8 @@ export default {
   "title": "MemeBolt",
   "badge": "Meme-Studio",
   "description": "Bau ein Meme aus einer Vektorvorlage oder aus deinem eigenen Bild. Texte, Sticker, Konturen und Export laufen in deinem Browser – nichts wird hochgeladen.",
-  "seo_title": "MemeBolt | Kostenloser Offline-Meme-Generator mit Text-Editor",
+  "seo_title": "Meme Generator – Meme online erstellen, kostenlos, ohne Wasserzeichen | MemeBolt",
+  "seoH1": "Meme Generator: Meme online erstellen",
   "seo_description": "Memes im Browser bauen: 7 Vektorvorlagen, echter Zeilenumbruch, Impact-Kontur, Sticker, Rückgängig und 4x-Export. Ohne Upload, ohne Konto, ohne Wasserzeichen.",
   "seoHeroList": [
     "Sieben Vektorvorlagen, die in jeder Exportgröße scharf bleiben",

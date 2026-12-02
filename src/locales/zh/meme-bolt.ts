@@ -5,7 +5,8 @@ export default {
   "title": "MemeBolt",
   "badge": "梗图工作室",
   "description": "用矢量模板或你自己的照片做梗图。文字、贴纸、描边和导出全部在浏览器里完成，图片不会被上传到任何地方。",
-  "seo_title": "MemeBolt | 免费离线梗图生成器与文字编辑器",
+  "seo_title": "表情包制作器 – 在线免费制作梗图，无水印 | MemeBolt",
+  "seoH1": "在线表情包 / 梗图制作",
   "seo_description": "在浏览器里做梗图：7 个矢量模板、真正的自动换行、Impact 风格描边、贴纸、撤销和 4 倍导出。无需上传、无需账号、没有水印。",
   "seoHeroList": [
     "七个矢量模板，导出到任何尺寸都保持清晰",

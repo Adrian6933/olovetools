@@ -5,7 +5,8 @@ export default {
   "title": "MemeBolt",
   "badge": "Studio de mèmes",
   "description": "Créez un mème à partir d'un modèle vectoriel ou de votre propre photo. Textes, autocollants, contours et export se font dans votre navigateur : rien n'est envoyé.",
-  "seo_title": "MemeBolt | Générateur de Mèmes Gratuit et Hors Ligne",
+  "seo_title": "Générateur de mèmes – créer un mème en ligne gratuit, sans filigrane | MemeBolt",
+  "seoH1": "Générateur de mèmes : créez un mème en ligne",
   "seo_description": "Fabriquez des mèmes dans votre navigateur : 7 modèles vectoriels, vrai retour à la ligne, contour façon Impact, autocollants, annulation et export 4x. Sans envoi, sans compte, sans filigrane.",
   "seoHeroList": [
     "Sept modèles vectoriels qui restent nets à n'importe quelle taille d'export",

@@ -5,7 +5,8 @@ export default {
   "title": "MemeBolt",
   "badge": "Estúdio de memes",
   "description": "Cria um meme a partir de um modelo vetorial ou da tua própria foto. Textos, autocolantes, contornos e exportação acontecem dentro do teu navegador: nada é enviado.",
-  "seo_title": "MemeBolt | Gerador de Memes Grátis e Offline com Editor de Texto",
+  "seo_title": "Gerador de memes – criar memes online grátis, sem marca d'água | MemeBolt",
+  "seoH1": "Gerador de memes: crie um meme online",
   "seo_description": "Cria memes no navegador: 7 modelos vetoriais, quebra de linha real, contorno estilo Impact, autocolantes, desfazer e exportação 4x. Sem envio, sem conta e sem marca de água.",
   "seoHeroList": [
     "Sete modelos vetoriais que continuam nítidos em qualquer tamanho",
