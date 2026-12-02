@@ -1,0 +1,20 @@
+---
+// Astro registra cada fuente con un nombre con hash ("Outfit-73d4…"), pero
+// Clipy, TwitchBolt, KickBolt, PasteSnap, Watermark Snap (canvas) y Markdown
+// Live la piden por su nombre de siempre. Este bloque declara esos nombres
+// apuntando a los mismos ficheros autoalojados, así nada cambia de aspecto.
+import { fontData } from 'astro:assets';
+
+const ALIASES: Array<[string, string]> = [
+  ['--ff-jakarta', 'Plus Jakarta Sans'],
+  ['--ff-outfit', 'Outfit'],
+];
+
+const css = ALIASES.flatMap(([cssVar, family]) =>
+  (fontData[cssVar as keyof typeof fontData] || []).map(f => {
+    const src = f.src.map(s => `url("${s.url}")${s.format ? ` format("${s.format}")` : ''}`).join(',');
+    return `@font-face{font-family:"${family}";src:${src};font-weight:${f.weight ?? 400};font-style:${f.style ?? 'normal'};font-display:swap}`;
+  }),
+).join('');
+---
+<style is:inline set:html={css}></style>

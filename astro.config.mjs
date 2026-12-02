@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import { loadEnv } from 'vite';
 
 // `astro dev` carga el .env en import.meta.env, no en process.env, así que el
@@ -24,6 +24,17 @@ import { NOINDEX_LANGS } from './src/config/search-languages.mjs';
 // page keeps `export const prerender = true` and ships as a static asset, which
 // Cloudflare serves without running the Worker. Config lives in wrangler.jsonc.
 export default defineConfig({
+  // Fuentes autoalojadas (antes CSS de Google Fonts cargado tarde): llegaban a
+  // los ~5 s en 4G, el texto se repintaba (LCP) y todo saltaba (CLS 0,3-0,4).
+  // Astro las descarga en el build, las sirve desde el mismo dominio y crea una
+  // fuente de reserva con las mismas métricas, así el cambio no mueve nada.
+  // Solo subset latin en Jakarta y Outfit: FontAliases.astro les da también su
+  // nombre de siempre y, sin unicode-range, un segundo subset chocaría.
+  fonts: [
+    { provider: fontProviders.google(), name: 'Plus Jakarta Sans', cssVariable: '--ff-jakarta', weights: [400, 500, 600, 700, 800], styles: ['normal'], subsets: ['latin'], fallbacks: ['sans-serif'] },
+    { provider: fontProviders.google(), name: 'Outfit', cssVariable: '--ff-outfit', weights: [300, 400, 500, 600, 700, 800], styles: ['normal'], subsets: ['latin'], fallbacks: ['sans-serif'] },
+    { provider: fontProviders.google(), name: 'Inter', cssVariable: '--ff-inter', weights: [300, 400, 500, 600, 700], styles: ['normal'], subsets: ['latin', 'latin-ext', 'cyrillic'], fallbacks: ['sans-serif'] },
+  ],
   site: 'https://olovetools.com',
   output: 'server',
   // Prerenderiza en Node, como antes: las 578 páginas no tienen por qué

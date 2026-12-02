@@ -32,8 +32,6 @@
   --color-dark-700: #1f1f23;
   --color-dark-600: #2f2f35;
 
-  --font-sans: "Inter", "Plus Jakarta Sans", sans-serif;
-  --font-outfit: "Outfit", sans-serif;
 
   /* Curvas de aceleración con nombre. Como clase arbitraria
      (ease-[cubic-bezier(...)]) Tailwind no las genera, así que viven aquí:
@@ -424,6 +422,7 @@ cropper-grid {
    Contraste comprobado sobre ui-surface (#15151c): text 16:1, muted 7,6:1,
    subtle 5,1:1, accent-text 9:1. */
 :root {
+  --ff-sans: var(--ff-jakarta, "Plus Jakarta Sans", sans-serif);
   --ui-accent: #8b5cf6;
   --ui-accent-hover: #a78bfa;
   --ui-accent-text: #c4b5fd;
@@ -461,6 +460,11 @@ cropper-grid {
 }
 
 @theme inline {
+  /* Fuentes: las variables --ff-* las pone <Font> (astro.config.mjs) con su
+     reserva de métricas iguales. --ff-sans elige la de cada página: Plus
+     Jakarta en las herramientas, Inter en la home y las legales. */
+  --font-sans: var(--ff-sans);
+  --font-outfit: var(--ff-outfit, "Outfit", sans-serif);
   --color-acc: var(--ui-accent);
   --color-acc-hover: var(--ui-accent-hover);
   --color-acc-text: var(--ui-accent-text);

@@ -39,6 +39,22 @@ import { GA_MEASUREMENT_ID, ANALYTICS_ENABLED } from '../config/analytics';
       gtag('js', new Date());
       gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
     </script>
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
+    <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+      // gtag.js después de pintar: la cola dataLayer guarda lo de antes.
+      (function () {
+        var done = false, evs = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+        function load() {
+          if (done) return; done = true;
+          evs.forEach(function (e) { removeEventListener(e, load); });
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
+          document.head.appendChild(s);
+        }
+        evs.forEach(function (e) { addEventListener(e, load, { passive: true, once: true }); });
+        if (document.readyState === 'complete') setTimeout(load, 2500);
+        else addEventListener('load', function () { setTimeout(load, 2500); });
+      })();
+    </script>
   </>
 )}

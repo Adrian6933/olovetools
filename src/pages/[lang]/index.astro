@@ -1,4 +1,6 @@
 ---
+import { Font } from 'astro:assets';
+import FontAliases from '../../components/FontAliases.astro';
 
 import { Home } from '../../components/Home';
 import { CookieBanner } from '../../components/CookieBanner';
@@ -85,17 +87,34 @@ const organizationSchema = {
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <meta name="google-adsense-account" content="ca-pub-4601581729676999">
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4601581729676999" crossorigin="anonymous"></script>
+    <!-- AdSense se carga al primer gesto (scroll, toque, tecla) o 3,5 s después
+         de cargar: su script (~150 KB y mucho trabajo en el hilo principal) ya
+         no compite con la herramienta por pintar. Los push() que lleguen antes
+         esperan en la cola window.adsbygoogle. -->
+    <script is:inline>
+      (function () {
+        var done = false, evs = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+        function load() {
+          if (done) return; done = true;
+          evs.forEach(function (e) { removeEventListener(e, load); });
+          var s = document.createElement('script');
+          s.async = true; s.crossOrigin = 'anonymous';
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4601581729676999';
+          document.head.appendChild(s);
+        }
+        evs.forEach(function (e) { addEventListener(e, load, { passive: true, once: true }); });
+        addEventListener('load', function () { setTimeout(load, 3500); });
+      })();
+    </script>
     
     <link rel="icon" type="image/svg+xml" href="/icon.svg">
     <link rel="apple-touch-icon" href="/icon.svg">
     <link rel="manifest" href="/manifest.json">
 
-    <!-- Preconnect to Google Fonts for faster font loading -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <Font cssVariable="--ff-inter" preload={[{ weight: 400, subset: 'latin' }]} />
+    <Font cssVariable="--ff-outfit" preload={[{ weight: 800, subset: 'latin' }]} />
+    <style is:inline>html:root { --ff-sans: var(--ff-inter); }</style>
+    <FontAliases />
     
     {searchLangs.map(l => (
       <link rel="alternate" hreflang={l} href={`${baseUrl}/${l}/`} />
