@@ -58,6 +58,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **cron-flow** ✅ 3 dic. H1 era "CronFlow" en los 9 idiomas → búsqueda real ("Generador y traductor de expresiones cron", "cron式の作成と日本語訳"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la herramienta y sus plataformas, antes de "Cómo funciona". En 375 px: H1, chapas y el editor de la expresión con `*/5 * * * *`. Probado es, consola limpia.
 - **epoch-flow** ✅ 3 dic. H1 era "EpochFlow" en los 9 idiomas → búsqueda real ("Convertir timestamp Unix (epoch) a fecha", "Unixタイムスタンプを日時に変換"…) y `<title>` que empieza por ella. Fuera la ilustración y el botón "ver cómo funciona"; cabecera de una fila; anuncio tras el conversor, antes de "Cómo funciona". En 375 px: H1, epoch en vivo con zona horaria y el conversor. Probado ja, consola limpia.
 - **time-bolt** ✅ 3 dic. H1 era "TimeBolt" en los 9 idiomas → búsqueda real ("Reloj mundial y conversor de zonas horarias", "世界時計と時差計算・会議プランナー"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras relojes y planificador, antes de "Cómo funciona". En 375 px: H1, relojes (Madrid, Nueva York…) en vivo. Probado es, consola limpia.
+- **binary-flow** ✅ 3 dic. H1 era "BinaryFlow" en los 9 idiomas → búsqueda real ("Conversor de binario, decimal y hexadecimal", "2進数・10進数・16進数の変換"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras el conversor. En 375 px: H1, modos número/texto/bytes y bases. Probado ja, consola limpia. Script nuevo `scripts/loop/compact_family_b.py` para esta familia (epoch/time/binary/morse/unitflow…).
 
 ## Cola (orden de trabajo)
 
@@ -112,7 +113,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] cron-flow
 - [x] epoch-flow
 - [x] time-bolt
-- [ ] binary-flow
+- [x] binary-flow
 - [ ] morse-flow
 - [ ] unitflow
 - [ ] entropy-bolt
