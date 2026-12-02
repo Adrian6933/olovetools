@@ -30,7 +30,6 @@ import {
   CATEGORY_ICONS,
   FEATURE_ICONS,
   STEP_ART,
-  UnitHeroArt,
 } from './components/Illustrations';
 import {
   DEFAULT_FORMAT,
@@ -507,43 +506,17 @@ export default function Unitflow({ lang, dictionary }: UnitflowProps) {
       />
 
       {/* Keep the workspace centered within its own maximum width. */}
-      <main className="flex-grow w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-40 md:pt-32 pb-16 relative z-10 flex flex-col gap-8">
-        <AdBanner id="adsense-unitflow-top" className="order-last mt-16" />
+      <main className="flex-grow w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-24 md:pt-28 pb-16 relative z-10 flex flex-col gap-8">
 
         {/* ---------------------------------------------------------------- */}
         {/* Héroe                                                             */}
         {/* ---------------------------------------------------------------- */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <div className="space-y-4 min-w-0">
-            <span className="inline-flex max-w-full items-center gap-2 px-4 py-2 rounded-full bg-blue-950/40 border border-blue-800/40 text-blue-300 text-[10px] sm:text-[11px] font-black tracking-[0.18em] uppercase">
-              <Sigma className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{t.badge || 'Exact unit converter'}</span>
-            </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
-              {t.seoHeroTitle || 'UnitFlow'}
-            </h1>
-            <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
-              {t.description || t.seoHeroText || 'Convert units without the rounding errors.'}
-            </p>
-            {Array.isArray(t.seoHeroList) && (
-              <ul className="flex flex-wrap gap-2 list-none p-0 m-0">
-                {t.seoHeroList.map((item: string) => (
-                  <li
-                    key={item}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-300/80 bg-blue-500/10 border border-blue-500/20 rounded-lg px-2.5 py-1.5"
-                  >
-                    <Check className="w-3 h-3 shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-          <UnitHeroArt
-            className="w-full max-w-md mx-auto drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)]"
-            animated={!reducedMotion}
-          />
-        </section>
+        <header className="max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || t.seoHeroTitle || 'Unit Converter'}
+          </h1>
+          <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{t.description || t.seoHeroText}</p>
+        </header>
 
         {/* ---------------------------------------------------------------- */}
         {/* Categorías                                                        */}
@@ -1031,6 +1004,9 @@ export default function Unitflow({ lang, dictionary }: UnitflowProps) {
             <NextStepBar lang={lang} t={t} disabled={exportRows.length === 0} getResult={buildResult} />
           </div>
         </section>
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-unitflow-top" />
 
         {/* ---------------------------------------------------------------- */}
         {/* Cómo funciona                                                     */}

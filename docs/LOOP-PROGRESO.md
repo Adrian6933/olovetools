@@ -60,6 +60,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **time-bolt** ✅ 3 dic. H1 era "TimeBolt" en los 9 idiomas → búsqueda real ("Reloj mundial y conversor de zonas horarias", "世界時計と時差計算・会議プランナー"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras relojes y planificador, antes de "Cómo funciona". En 375 px: H1, relojes (Madrid, Nueva York…) en vivo. Probado es, consola limpia.
 - **binary-flow** ✅ 3 dic. H1 era "BinaryFlow" en los 9 idiomas → búsqueda real ("Conversor de binario, decimal y hexadecimal", "2進数・10進数・16進数の変換"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras el conversor. En 375 px: H1, modos número/texto/bytes y bases. Probado ja, consola limpia. Script nuevo `scripts/loop/compact_family_b.py` para esta familia (epoch/time/binary/morse/unitflow…).
 - **morse-flow** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras la herramienta. H1 → búsqueda en 9 idiomas ("Traductor de código morse online", "モールス信号の変換・解読"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de 2 filas → 1. En 375 px: H1, texto "SOS HELP" ya traducido a morse y la línea de tiempo. Probado es, consola limpia. Script nuevo `scripts/loop/compact_family_c.py` (familia jwt/xml/morse).
+- **unitflow** ✅ 3 dic. H1 "El conversor que no redondea a tus espaldas" → búsqueda en 9 idiomas ("Conversor de unidades online", "単位変換ツール（オンライン）"…) y `<title>` que empieza por ella. Fuera la ilustración y chapas; cabecera de una fila; anuncio tras tabla y lotes, antes de "Cómo funciona". En 375 px: H1 y las 18 categorías; el conversor queda justo debajo (mejorable en Fase D: compactar categorías en móvil). Probado ja, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -116,7 +117,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] time-bolt
 - [x] binary-flow
 - [x] morse-flow
-- [ ] unitflow
+- [x] unitflow
 - [ ] entropy-bolt
 - [ ] key-doctor
 - [ ] diffsnap
