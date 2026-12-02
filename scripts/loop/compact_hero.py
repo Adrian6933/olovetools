@@ -11,7 +11,8 @@ b = s.index(MARK + '          {/* Workspace')
 hero = s[a:b]
 m = re.search(r"\{\((t\.\w+) \|\| \[\]\)\.slice\(0, 3\)", hero)
 pts = m.group(1) if m else None
-desc = '{t.description}' if '{t.description}' in hero else ''
+m2 = re.search(r"<p[^>]*>\s*(\{t\.description[^}]*\})\s*</p>", hero)
+desc = m2.group(1) if m2 else ""
 head = (
     '          {/* Heading + workspace: compact so the tool is on screen at 375 px. */}\n'
     '          <div className="space-y-5">\n'

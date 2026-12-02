@@ -38,6 +38,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **backgroundremover** ✅ 2 dic. H1 "Eliminador de fondos con IA 100% local." → búsqueda en 9 idiomas ("Quitar el fondo de una imagen gratis", "画像の背景を無料で透過・削除"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, chapas, calidad del recorte, aviso de recursos y el inicio de la zona de soltar (asoma en la primera pantalla). Probado es, consola limpia. Pendiente: poner la zona de soltar antes de las opciones de calidad (en Fase D); no probado un recorte real. **Fase B completa.**
 - **compresssnap** ✅ 2 dic. H1 "El compresor de imágenes que te dice cuánto ha costado…" → búsqueda en 9 idiomas ("Comprimir imágenes online a un tamaño exacto", "画像を指定サイズに圧縮"…) y `<title>` que empieza por ella (con KB y formatos). Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, chapas y la zona para soltar entera, con los preajustes justo debajo. Probado ja, consola limpia. No probado: comprimir una imagen real (motor sin tocar).
 - **cropsnap** ✅ 2 dic. H1 "Recorta sin tirar tus píxeles por el camino" → búsqueda en 9 idiomas ("Recortar y redimensionar imágenes online", "画像を切り抜き・リサイズ"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, chapas, zona de soltar entera y las pestañas Recorte/Ajustes/Salida. Probado es, consola limpia. No probado: recortar una imagen real (motor sin tocar).
+- **colorsnap** ✅ 2 dic. H1 "Una paleta que coincide con la imagen…" → búsqueda en 9 idiomas ("Extraer la paleta de colores de una imagen", "画像からカラーパレットを抽出"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, texto y la zona de soltar entera, con el panel de paleta debajo. Probado ja, consola limpia. No probado: extraer de una imagen real (motor sin tocar).
 
 ## Cola (orden de trabajo)
 
@@ -72,7 +73,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 ### Fase C: el resto
 - [x] compresssnap
 - [x] cropsnap
-- [ ] colorsnap
+- [x] colorsnap
 - [ ] cleansnap
 - [ ] watermark-snap
 - [ ] gif-bolt
