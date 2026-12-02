@@ -38,7 +38,6 @@ import { ContrastPanel, CvdPanel, NearestPanel } from './components/AnalysisPane
 import { ExportPanel } from './components/ExportPanel';
 import { NextStepBar } from './components/NextStepBar';
 import {
-  ColorHeroArt,
   IconContrast,
   IconCvd,
   IconDropper,
@@ -315,27 +314,15 @@ export default function HexToRgb({ lang, dictionary }: HexToRgbProps) {
       />
 
       {/* Keep the workspace centered within its own maximum width. */}
-      <main className="flex-grow w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-10 pt-32 md:pt-32 pb-20 relative z-10 flex flex-col gap-10">
-        <AdBanner id="adsense-hex-to-rgb-top" className="order-last mt-16" />
+      <main className="flex-grow w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-10 pt-24 md:pt-28 pb-20 relative z-10 flex flex-col gap-10">
 
-        {/* ------------------------------------------------------------- Héroe */}
-        <section className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-8 items-center">
-          <div className="space-y-5 text-center lg:text-left">
-            <span className="inline-flex max-w-full items-center gap-2 px-4 py-2 rounded-full bg-teal-950/50 border border-teal-800/40 text-teal-400 text-[11px] font-black tracking-[0.2em] uppercase">
-              {t.badge || 'Colour conversion'}
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-[1.1] break-words">
-              {t.seoHeroTitle || 'Colour Converter Studio'}
-            </h1>
-            <p className="text-slate-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-              {t.description || t.seoHeroText}
-            </p>
-          </div>
-          <ColorHeroArt
-            className="w-full max-w-lg mx-auto drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)]"
-            animated={!prefersReduced}
-          />
-        </section>
+        {/* Compact heading: the converter stays on the first phone screen. */}
+        <header className="space-y-2 max-w-3xl -mb-4">
+          <h1 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white text-balance">
+            {t.seoH1 || t.seoHeroTitle || 'HEX to RGB Converter'}
+          </h1>
+          <p className="text-slate-400 text-sm md:text-base leading-relaxed text-pretty">{t.description || t.seoHeroText}</p>
+        </header>
 
         {/* -------------------------------------------------------- Banco de trabajo */}
         <section className="glass-card rounded-3xl p-5 md:p-8 space-y-6 border border-white/5">
@@ -698,6 +685,9 @@ export default function HexToRgb({ lang, dictionary }: HexToRgbProps) {
         </div>
 
         <ExportPanel t={t} colors={colors} onCopy={copyText} />
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-hex-to-rgb-top" />
 
         {/* ------------------------------------------------------------ Cómo funciona */}
         {steps.length > 0 && (

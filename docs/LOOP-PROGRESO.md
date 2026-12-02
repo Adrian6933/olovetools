@@ -30,6 +30,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **A7** ✅ 2 dic. 10 páginas de categoría × 9 idiomas en `/{lang}/tools/{categoria}/` (`src/pages/[lang]/tools/[category]`, textos en `src/lib/categories.ts`): H1, intro, tarjetas con enlace a cada herramienta, enlaces a las otras categorías, schema CollectionPage + ItemList, canonical, hreflang, noindex en zh/hi (heredado de LegalLayout, que gana la opción `plain`). Entran solas en el sitemap. Enlaces a ellas desde la home (bloque "Categorías" rastreable) y nivel de categoría en el BreadcrumbList de cada herramienta. `llms.txt`: resumen honesto (no todo es local: clips y WHOIS usan APIs, hay anuncios), categorías, URLs con barra final y cómo pasar a otros idiomas. robots/sitemap/hreflang/OG ya estaban bien. Probado es y ja en 375 px. Pendiente: texto + FAQ propios en la home (mejor cuando se rehaga la home a fondo, Fase D).
 - **base64-bolt** ✅ 2 dic. El H1 estaba en inglés en los 9 idiomas: ahora es la búsqueda real de cada uno ("Decodificar y codificar Base64 online", "Base64 デコード・エンコード（オンライン）"…) y el `<title>` empieza por ella. Fuera el héroe con ilustración: cabecera compacta y la herramienta en la primera pantalla de 375 px (antes el editor salía a 1083 px en escritorio). Cabecera de una fila en móvil. Anuncio justo después de la herramienta. Probado: codifica "Hola, oLoveTools ✓" → `SG9sYSwgb0xvdmVUb29scyDinJM=` (correcto), es y ja. Lighthouse móvil local: perf 49 (A1, prod) → 84, CLS 0,259 → 0, LCP 3,6 s, a11y 92, SEO 100. Pendiente: no se pasó a los componentes de `src/components/ui` (1.700 líneas; la lógica ya era buena) ni se añadieron FAQ (ya tiene 7).
 - **recordsnap** ✅ 2 dic. H1 era "RecordSnap" (marca, no búsqueda): ahora `seoH1` con la búsqueda de cada idioma ("Grabar pantalla online gratis", "無料のオンライン画面録画"…) y `<title>` que empieza por ella. Héroe a dos columnas con ilustración → cabecera compacta; en 375 px se ven H1, el escenario y el botón principal "Elegir qué grabar" sin bajar. Cabecera de una fila. Anuncio justo después de la herramienta. Probado en ja (consola limpia). No probado: grabar de verdad (pide permiso de pantalla; el motor no se tocó). Scripts reutilizables en la carpeta temporal: `compact_hero.py`, `one_row_header.sh`, `set_seo.py` (copiados a `scripts/loop/`).
+- **hex-to-rgb** ✅ 2 dic. H1 era "Estudio de conversión de color" (no se busca): ahora "Convertir HEX a RGB" / "HEX→RGB 変換ツール"… en 9 idiomas; `<title>` empieza por la búsqueda (`seo_title_exact` para que no se anteponga el nombre). Fuera la ilustración del héroe: en 375 px se ven H1, paleta, muestra del color y el campo para escribirlo. Cabecera de una fila. Anuncio después de la herramienta y sus derivados. Probado en es (convierte, consola limpia) y title en ja.
 
 ## Cola (orden de trabajo)
 
@@ -54,7 +55,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] lorem-flow
 - [x] base64-bolt
 - [x] recordsnap
-- [ ] hex-to-rgb
+- [x] hex-to-rgb
 - [ ] framesnap
 - [ ] audiosnap
 - [ ] pastesnap
