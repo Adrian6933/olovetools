@@ -5,7 +5,8 @@ export default {
   "title": "EXIF Cleaner",
   "badge": "Image metadata cleaner",
   "description": "See every tag hidden inside a photo — coordinates, serial numbers, edit history — then remove exactly the ones you want. The pixels are never re-encoded.",
-  "seo_title": "EXIF Cleaner | Remove GPS and Metadata From Photos Online",
+  "seo_title": "Remove EXIF and GPS Metadata From Photos Online – Free | EXIF Cleaner",
+  "seoH1": "Remove EXIF Data and GPS From Photos",
   "seo_description": "Inspect and strip EXIF, GPS, XMP and IPTC metadata from JPEG, PNG, WebP and iPhone HEIC photos. Per-tag control, no quality loss, entirely in your browser.",
 
   "dropTitle": "Drop your photos here",

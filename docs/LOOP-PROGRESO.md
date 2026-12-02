@@ -34,6 +34,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **framesnap** ✅ 2 dic. Anuncio manual estaba ENCIMA del H1 (era de las 12 sin arreglar en A6): ahora va justo después de la herramienta. H1 con la búsqueda real en 9 idiomas ("Extraer fotogramas de un vídeo online", "動画から静止画を切り出す"…) y `<title>` que empieza por ella. Fuera la ilustración del héroe; cabecera de 2 filas en móvil (tapaba el H1) → 1 fila. En 375 px: H1, texto, chapas y la zona para soltar el vídeo. Probado es y ja, consola limpia. No probado: extraer de un vídeo real (motor sin tocar).
 - **audiosnap** ✅ 2 dic. Anuncio manual estaba encima del H1 → ahora después de la herramienta. H1 era "AudioSnap": ahora la búsqueda en 9 idiomas ("Grabadora de voz online y cortar audio", "オンラインで録音して音声をカット"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila. En 375 px: H1, pestañas Grabar/Abrir archivo y el botón de micrófono. Probado ja, consola limpia. No probado: grabar/cortar de verdad (motor sin tocar).
 - **pastesnap** ✅ 2 dic. Anuncio estaba entre el héroe y la herramienta → ahora después de la herramienta. H1 era "PasteSnap / Online clipboard utility": ahora la búsqueda en 9 idiomas ("Pegar imagen del portapapeles y guardarla", "クリップボードの画像を貼り付けて保存"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila. En 375 px se ve entera la zona de pegar/soltar con los botones Pegar y Seleccionar. Probado es y ja, consola limpia. No probado: pegar una imagen real (motor sin tocar).
+- **exif-clear** ✅ 2 dic. H1 era una frase ("Cada foto que envías lleva mucho más…"): ahora la búsqueda en 9 idiomas ("Borrar metadatos EXIF y GPS de tus fotos", "写真のEXIF・位置情報を削除"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila (en móvil queda solo el icono de la herramienta). Anuncio después de la herramienta. En 375 px: H1, chapas y la zona para soltar/pegar fotos. Probado ja, consola limpia. No probado: limpiar una foto real (motor sin tocar).
 
 ## Cola (orden de trabajo)
 
@@ -62,7 +63,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] framesnap
 - [x] audiosnap
 - [x] pastesnap
-- [ ] exif-clear
+- [x] exif-clear
 - [ ] backgroundremover
 
 ### Fase C: el resto
