@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, t }) => {
   return (
     <footer className="py-20 md:py-32 border-t border-white/5 flex flex-col items-center gap-14 relative z-10 bg-[#04050a] w-full">
       <div className="flex flex-col items-center gap-14 max-w-5xl px-8 text-center">
-        <div className="text-gray-600 text-xs font-black tracking-[0.5em] uppercase opacity-40">
+        <div className="text-gray-400 text-xs font-black tracking-[0.5em] uppercase">
           {t.footerCredit}
         </div>
 
@@ -40,12 +40,12 @@ export const Footer: React.FC<FooterProps> = ({ lang, t }) => {
           </div>
         </a>
 
-        <p className="text-gray-500 text-base md:text-lg font-medium leading-relaxed max-w-2xl">
+        <p className="text-gray-400 text-base md:text-lg font-medium leading-relaxed max-w-2xl">
           {t.footerTagline}
         </p>
 
-        <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-y-2 md:gap-y-6 gap-x-4 md:gap-x-8 text-gray-700 font-black text-[11px] md:text-xs tracking-widest pt-10 uppercase border-t border-white/5 w-full">
-          <span className="w-full md:w-auto mb-4 md:mb-0 opacity-40">
+        <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-y-2 md:gap-y-6 gap-x-4 md:gap-x-8 text-gray-400 font-black text-[11px] md:text-xs tracking-widest pt-10 uppercase border-t border-white/5 w-full">
+          <span className="w-full md:w-auto mb-4 md:mb-0">
             &copy; {new Date().getFullYear()} oLoveTools
           </span>
 

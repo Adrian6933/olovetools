@@ -9,9 +9,9 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ lang, t, onOpenModal }) => {
   return (
-    <footer className="py-24 md:py-36 border-t border-white/5 flex flex-col items-center space-y-16 relative z-10 bg-[#08050f] w-full">
+    <footer className="py-16 md:py-24 border-t border-white/5 flex flex-col items-center space-y-16 relative z-10 bg-[#08050f] w-full">
       <div className="flex flex-col items-center space-y-16 max-w-5xl px-8 text-center">
-        <div className="text-gray-600 text-xs font-black tracking-[0.6em] uppercase opacity-40">
+        <div className="text-gray-400 text-xs font-black tracking-[0.6em] uppercase">
           {t.footerCredit || 'Part of the oLoveTools suite'}
         </div>
         <a href={`/${lang.toLowerCase()}/`} className="flex items-center space-x-6 group scale-[1.1] md:scale-[1.5] outline-none shrink-0">
@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, onOpenModal }) => {
             <span className="text-red-400 group-hover:translate-x-1 group-hover:text-white transition-all">Tools</span>
           </div>
         </a>
-        <p className="text-gray-500 text-lg md:text-xl font-medium leading-relaxed max-w-2xl">{t.footerTagline}</p>
+        <p className="text-gray-400 text-lg md:text-xl font-medium leading-relaxed max-w-2xl">{t.footerTagline}</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left max-w-4xl border-t border-white/5 pt-16 mt-8">
           <div>
             <h3 className="text-white font-bold text-lg mb-3">{t.seoBrowserSpeedTitle}</h3>
@@ -38,13 +38,13 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, onOpenModal }) => {
             <p className="text-gray-400 text-sm leading-relaxed mb-4">{t.seoPrivacyText}</p>
             <div className="flex flex-wrap gap-2 pt-2">
               {Array.isArray(t.seoKeywords) && t.seoKeywords.map((kw: string) => (
-                <span key={kw} className="text-[10px] text-gray-500 bg-white/5 border border-white/10 px-2 py-1 rounded">{kw}</span>
+                <span key={kw} className="text-[10px] text-gray-400 bg-white/5 border border-white/10 px-2 py-1 rounded">{kw}</span>
               ))}
             </div>
           </div>
         </div>
-        <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-y-2 md:gap-y-6 gap-x-4 md:gap-x-8 text-gray-800 font-black text-[11px] md:text-xs tracking-widest pt-12 border-t border-white/5 w-full uppercase">
-          <span className="w-full md:w-auto mb-4 md:mb-0 opacity-40">&copy; {new Date().getFullYear()} oLoveTools</span>
+        <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-y-2 md:gap-y-6 gap-x-4 md:gap-x-8 text-gray-400 font-black text-[11px] md:text-xs tracking-widest pt-12 border-t border-white/5 w-full uppercase">
+          <span className="w-full md:w-auto mb-4 md:mb-0">&copy; {new Date().getFullYear()} oLoveTools</span>
           <button onClick={() => onOpenModal('privacy')} className="w-full md:w-auto py-3 md:py-0 border-none bg-transparent hover:text-violet-400 active:bg-white/5 active:scale-95 transition-all cursor-pointer whitespace-nowrap rounded-xl text-center font-black outline-none">{legalTranslations[lang]?.nav.privacy || 'Privacy Policy'}</button>
           <button onClick={() => onOpenModal('terms')} className="w-full md:w-auto py-3 md:py-0 border-none bg-transparent hover:text-violet-400 active:bg-white/5 active:scale-95 transition-all cursor-pointer whitespace-nowrap rounded-xl text-center font-black outline-none">{legalTranslations[lang]?.nav.terms || 'Terms of Service'}</button>
           <button onClick={() => onOpenModal('cookies')} className="w-full md:w-auto py-3 md:py-0 border-none bg-transparent hover:text-violet-400 active:bg-white/5 active:scale-95 transition-all cursor-pointer whitespace-nowrap rounded-xl text-center font-black outline-none">{legalTranslations[lang]?.nav.cookies || 'Cookie Policy'}</button>

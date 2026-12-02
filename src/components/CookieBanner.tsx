@@ -88,7 +88,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ lang }) => {
   const t = translations[lang] || translations['en'];
 
   return (
-    <div className="fixed bottom-0 left-0 w-full z-[9999] p-4 md:p-6 pointer-events-none flex justify-center">
+    <div role="region" aria-label="Cookies" className="fixed bottom-0 left-0 w-full z-[9999] p-4 md:p-6 pointer-events-none flex justify-center">
       <div className="bg-[#111114]/95 backdrop-blur-xl border border-white/10 p-5 md:p-6 rounded-3xl shadow-2xl max-w-4xl w-full flex flex-col md:flex-row items-center gap-6 pointer-events-auto animate-slide-up">
         <div className="flex-1 text-sm md:text-base text-gray-300 font-medium leading-relaxed">
           {t.text}
@@ -96,21 +96,23 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ lang }) => {
         <div className="flex items-center gap-3 w-full md:w-auto shrink-0">
           <button 
             onClick={handleDecline}
-            className="flex-1 md:flex-none px-6 py-3 rounded-xl border border-white/10 text-white font-bold text-xs uppercase tracking-widest hover:bg-white/5 transition-colors cursor-pointer"
+            className="flex-1 md:flex-none px-6 py-3 min-h-11 rounded-xl border border-white/10 text-white font-bold text-xs uppercase tracking-widest hover:bg-white/5 transition-colors cursor-pointer"
           >
             {t.decline}
           </button>
           <button 
             onClick={handleAccept}
-            className="flex-1 md:flex-none px-6 py-3 rounded-xl bg-indigo-600 text-white font-bold text-xs uppercase tracking-widest hover:bg-indigo-500 transition-colors shadow-lg shadow-indigo-600/20 cursor-pointer"
+            className="flex-1 md:flex-none px-6 py-3 min-h-11 rounded-xl bg-indigo-600 text-white font-bold text-xs uppercase tracking-widest hover:bg-indigo-500 transition-colors shadow-lg shadow-indigo-600/20 cursor-pointer"
           >
             {t.accept}
           </button>
           <button 
             onClick={handleDecline}
-            className="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/5 transition-colors md:hidden cursor-pointer"
+            aria-label={t.decline}
+            title={t.decline}
+            className="w-11 h-11 shrink-0 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5 transition-colors md:hidden cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
       </div>

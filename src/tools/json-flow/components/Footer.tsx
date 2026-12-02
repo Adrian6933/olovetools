@@ -14,7 +14,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, onOpenModal }) => {
   return (
     <footer className="py-20 md:py-28 border-t border-white/5 flex flex-col items-center gap-12 relative z-10 bg-[#040505] w-full">
       <div className="flex flex-col items-center gap-12 max-w-5xl px-6 sm:px-8 text-center w-full">
-        <div className="text-gray-600 text-[10px] sm:text-xs font-black tracking-[0.4em] sm:tracking-[0.6em] uppercase opacity-40">
+        <div className="text-gray-400 text-[10px] sm:text-xs font-black tracking-[0.4em] sm:tracking-[0.6em] uppercase">
           {t.footerCredit || 'Part of the oLoveTools suite'}
         </div>
 
@@ -33,10 +33,10 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, onOpenModal }) => {
           </span>
         </a>
 
-        <p className="text-gray-500 text-base md:text-xl font-medium leading-relaxed max-w-2xl">{t.footerTagline}</p>
+        <p className="text-gray-400 text-base md:text-xl font-medium leading-relaxed max-w-2xl">{t.footerTagline}</p>
 
-        <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-y-2 md:gap-y-6 gap-x-4 md:gap-x-8 text-gray-800 font-black text-[11px] md:text-xs tracking-widest pt-10 border-t border-white/5 w-full uppercase">
-          <span className="w-full md:w-auto mb-4 md:mb-0 opacity-40">&copy; {new Date().getFullYear()} oLoveTools</span>
+        <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-y-2 md:gap-y-6 gap-x-4 md:gap-x-8 text-gray-400 font-black text-[11px] md:text-xs tracking-widest pt-10 border-t border-white/5 w-full uppercase">
+          <span className="w-full md:w-auto mb-4 md:mb-0">&copy; {new Date().getFullYear()} oLoveTools</span>
 
           <button
             onClick={() => onOpenModal('privacy')}

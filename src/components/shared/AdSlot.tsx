@@ -90,7 +90,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
   return (
     <div ref={containerRef} hidden={unfilled} data-ad-placement={position}
       className="w-full mx-auto" role="complementary" aria-label={texts.anuncio}>
-      <p className="mb-2 text-center text-[10px] uppercase tracking-widest text-slate-500">{texts.anuncio}</p>
+      <p className="mb-2 text-center text-[10px] uppercase tracking-widest text-slate-400">{texts.anuncio}</p>
       <div className={`w-full mx-auto ${SIZE_CLASSES[size]}`}>
         {active && nearViewport ? (
           <ins ref={insRef} className="adsbygoogle" style={{ display: 'block', width: '100%' }}

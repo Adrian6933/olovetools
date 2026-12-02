@@ -77,6 +77,7 @@ import { TOOL_CTAS, CTA_HEADING } from '../../../config/tool-ctas';
 import { useTranslation, Language } from '../../../locales/dictionary';
 import { ClientRouter } from 'astro:transitions';
 import { TOOL_FAVICONS, TOOL_THEME_COLORS, MOCK_PROJECTS } from '../../../constants';
+import { ProjectCategory } from '../../../types';
 import Analytics from '../../../components/Analytics.astro';
 import '../../../styles/global.css';
 import { resolveOgImage } from '../../../lib/ogImage';
@@ -101,8 +102,11 @@ const { t, dictionary } = useTranslation(castLang, tool as any);
 const hub = useTranslation(castLang, 'hub');
 const navigatorTools = MOCK_PROJECTS.map(project => {
   const key = `projects.${project.id}.description`, translated = hub.t(key);
-  return { slug: project.slug, name: project.name, description: translated === key ? project.description : translated };
+  return { slug: project.slug, name: project.name, description: translated === key ? project.description : translated, category: project.category as string };
 });
+const navigatorCategories: Record<string, string> = Object.fromEntries(
+  Object.values(ProjectCategory).map(c => { const k = `categories.${c}`, v = hub.t(k); return [c, v === k ? c : v]; }),
+);
 
 const langs = ['en', 'es', 'fr', 'de', 'pt', 'ru', 'hi', 'ja', 'zh'];
 // Solo los idiomas que se ofrecen a Google se anuncian como alternativas.
@@ -2351,6 +2355,6 @@ const appSchema = {
     {tool === 'pastesnap' && <PastesnapFooter lang={castLang} t={dictionary} client:load />}
 
     <CookieBanner lang={castLang} client:load />
-    {!['clipy', 'kickbolt', 'twitchbolt'].includes(tool as string) && <ToolNavigator lang={castLang} tools={navigatorTools} current={tool as string} client:idle />}
+    {!['clipy', 'kickbolt', 'twitchbolt'].includes(tool as string) && <ToolNavigator lang={castLang} tools={navigatorTools} categories={navigatorCategories} current={tool as string} client:idle />}
   </body>
 </html>

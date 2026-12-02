@@ -23,6 +23,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **lorem-flow** ✅ 2 dic. H1 con la búsqueda en 9 idiomas, herramienta arriba con texto en vivo (sin botón Generar), tamaños rápidos, Copiar grande, Ctrl+Enter, vista previa HTML/Markdown, opciones recordadas, anuncio debajo de la herramienta, sección "¿Qué es Lorem Ipsum?" con el párrafo estándar copiable, 3 FAQ nuevas. Arreglado: el recuento exacto de caracteres salía 1-2 por debajo (probado en 4.320 casos, 8 alfabetos). Lighthouse móvil local (workerd): perf 85, CLS 0, TBT 30 ms, a11y 90 (producción antes: 52 / 0,196 / 650 ms / 91; no es comparable del todo, medir en producción tras publicar). Probado en 375 px y escritorio, en/es/ja, árabe RTL, consola limpia. Pendiente: medir en producción cuando se publique.
 
 - **A2** ✅ 2 dic. Sistema de diseño en `src/components/ui/` + tokens `ui-*`/`acc` en `global.css` + guía `docs/DESIGN-SYSTEM.md`: ToolHeading, Button/CopyButton, Card/FieldLabel, Segmented (pestañas/radio con flechas y RTL), Chip, DropZone (caja o página entera, Ctrl+V, accept/maxSize), ResultCard (progreso/error), Toaster+toast(), HowToSteps, FeatureGrid, FaqBlock; `lib/clipboard.ts` y `lib/download.ts` (revoca URL). Acento por herramienta con `accentVars(ACCENTS.x)`, 9 acentos con contraste AA. Lorem Flow migrado como primer uso (−60 líneas). Probado en build (workerd): pestañas con teclado, copiar, 375 px, ja, consola limpia; Clipy sin cambios. Pendiente: tema claro (decisión de toda la web; los tokens ya lo permiten).
+- **A3** ✅ 2 dic. Buscador de herramientas (`ToolNavigator`): Ctrl+K, `/` y Alt+K, filtros por categoría (10, traducidas), favoritas, orden por las que más usa cada visitante (ahora sí se registran las visitas, también alimenta "las que más usas" de la home), zonas de 44 px y tokens ui. Botón "Buscar herramientas" en la cabecera de 58 herramientas (`components/chrome/ToolSearchButton.tsx`, abre el buscador por evento). Contraste AA en el pie de todas (gris 500-800 y opacity-40 → gray-400; menos relleno), etiqueta "Advertisement" a slate-400, botón cerrar del banner de cookies con nombre y 44 px. Sin tocar clipy/twitchbolt/kickbolt/klipy (comprobado: cargan 200 con su isla). Pendiente: formatflow no tiene selector de idioma en su cabecera (sin botón de búsqueda; se hará en su vuelta).
 
 ## Cola (orden de trabajo)
 
@@ -33,7 +34,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
       comunes para la cabecera de herramienta, zona de soltar archivos, botones, pestañas, tarjetas
       de resultado, toasts, bloque de FAQ y bloque de "cómo se usa". Que todas las herramientas
       puedan usarlos.
-- [ ] A3. Cabecera, menú, buscador de herramientas y pie: más claros, rápidos y útiles (buscar con
+- [x] A3. Cabecera, menú, buscador de herramientas y pie: más claros, rápidos y útiles (buscar con
       `/` o Ctrl+K, categorías, favoritas/recientes). Comprueba Clipy/TwitchBolt/KickBolt/Klipy.
 - [ ] A4. Home: que se entienda en 3 segundos qué es, buscador arriba, categorías, las más usadas,
       SEO de la home en 9 idiomas.

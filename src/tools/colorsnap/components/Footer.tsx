@@ -9,9 +9,9 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ lang, t, onOpenModal }) => {
   return (
-    <footer className="py-24 md:py-36 border-t border-white/5 flex flex-col items-center space-y-16 relative z-10 bg-[#0a0204] w-full">
+    <footer className="py-16 md:py-24 border-t border-white/5 flex flex-col items-center space-y-16 relative z-10 bg-[#0a0204] w-full">
       <div className="flex flex-col items-center space-y-16 max-w-5xl px-8 text-center">
-        <div className="text-gray-600 text-xs font-black tracking-[0.6em] uppercase opacity-40">
+        <div className="text-gray-400 text-xs font-black tracking-[0.6em] uppercase">
           {t.footerCredit || 'Part of the oLoveTools suite'}
         </div>
 
@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, onOpenModal }) => {
           </div>
         </a>
 
-        <p className="text-gray-500 text-lg md:text-xl font-medium leading-relaxed max-w-2xl">
+        <p className="text-gray-400 text-lg md:text-xl font-medium leading-relaxed max-w-2xl">
           {t.footerTagline}
         </p>
 
@@ -36,8 +36,8 @@ export const Footer: React.FC<FooterProps> = ({ lang, t, onOpenModal }) => {
             page body — the same text twice on the same URL. They now live only
             in the main content, where they belong. */}
 
-        <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-y-2 md:gap-y-6 gap-x-4 md:gap-x-8 text-gray-800 font-black text-[11px] md:text-xs tracking-widest pt-12 border-t border-white/5 w-full uppercase">
-          <span className="w-full md:w-auto mb-4 md:mb-0 opacity-40">&copy; {new Date().getFullYear()} oLoveTools</span>
+        <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-y-2 md:gap-y-6 gap-x-4 md:gap-x-8 text-gray-400 font-black text-[11px] md:text-xs tracking-widest pt-12 border-t border-white/5 w-full uppercase">
+          <span className="w-full md:w-auto mb-4 md:mb-0">&copy; {new Date().getFullYear()} oLoveTools</span>
 
           <button
             onClick={() => onOpenModal('privacy')}

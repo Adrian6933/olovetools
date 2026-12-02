@@ -1,4 +1,5 @@
 import React from 'react';
+import { ToolSearchButton } from '../../../components/chrome/ToolSearchButton';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ScanLine } from 'lucide-react';
 import { propsAbrirEnOtraPestana, withScrollToTop } from '../../../lib/softReset';
@@ -44,7 +45,8 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, onLanguageChange, o
               <span className="text-lg md:text-2xl font-black text-white tracking-tight group-hover:text-cyan-400 transition-all truncate">{t.title}</span>
             </button>
           </div>
-          <div className="shrink-0">
+          <div className="shrink-0 flex items-center gap-2">
+            <ToolSearchButton lang={currentLang} />
             <LanguageSwitcher currentLang={currentLang} onLanguageChange={onLanguageChange} />
           </div>
         </div>

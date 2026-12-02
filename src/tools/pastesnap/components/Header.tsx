@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { ToolSearchButton } from '../../../components/chrome/ToolSearchButton';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { propsAbrirEnOtraPestana, withScrollToTop } from '../../../lib/softReset';
 
@@ -63,7 +64,8 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, onLanguageChange, o
             </button>
           </div>
 
-          <div className="flex items-center justify-center w-full md:w-auto">
+          <div className="flex items-center justify-center gap-2 w-full md:w-auto">
+            <ToolSearchButton lang={currentLang} />
             <LanguageSwitcher currentLang={currentLang} onLanguageChange={onLanguageChange} />
           </div>
         </div>
