@@ -5,7 +5,8 @@ export default {
   "title": "FaviconBolt",
   "description": "Build a complete favicon pack from an emoji, a couple of letters or your own logo. Everything is generated inside your browser.",
   "badge": "Favicon & app icon generator",
-  "seo_title": "FaviconBolt | Free Online Favicon Generator & ICO Compiler",
+  "seo_title": "Favicon Generator – Create favicon.ico and App Icons Free | FaviconBolt",
+  "seoH1": "Favicon Generator: favicon.ico and App Icons",
   "seo_description": "Turn an emoji, letters or a logo into a multi-resolution favicon.ico, a vector favicon.svg, Apple touch icons, Android maskable icons and a web manifest. Runs entirely offline in your browser.",
 
   "label_mode_emoji": "Emoji",
