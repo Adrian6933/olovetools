@@ -30,7 +30,7 @@ import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
 import { NextStepBar } from './components/NextStepBar';
 import { SqlEditor, type EditorFocus } from './components/SqlEditor';
-import { FEATURE_ART, SqlHeroArt, STEP_ART } from './components/Illustrations';
+import { FEATURE_ART, STEP_ART } from './components/Illustrations';
 import { AdBanner } from '../../components/shared/AdBanner';
 import { legalTranslations } from '../../locales/legal';
 import { useHandoffIntake } from '../../lib/useHandoff';
@@ -413,20 +413,15 @@ export default function SqlFlow({ lang, dictionary }: SqlFlowProps) {
       />
 
       {/* Keep the workspace centered within its own maximum width. */}
-      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-28 md:pt-32 pb-16 space-y-6">
-        <AdBanner id="adsense-sql-flow-top" />
+      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-24 md:pt-28 pb-16 space-y-6">
 
         {/* ---------------------------------------------------------------- */}
         {/* Héroe                                                            */}
         {/* ---------------------------------------------------------------- */}
-        <section className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-center pb-4">
+        <section className="max-w-3xl">
           <div className="space-y-5">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-[11px] font-black uppercase tracking-[0.2em] text-amber-300">
-              <Sparkles className="w-3.5 h-3.5" />
-              {tx('hero_badge', 'SQL workbench')}
-            </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.1]">
-              {tx('seoHeroTitle', 'Format, check and understand any SQL query.')}
+            <h1 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white text-balance">
+              {tx('seoH1', tx('seoHeroTitle', 'SQL Formatter and Validator Online'))}
             </h1>
             <p className="text-stone-400 text-sm md:text-base leading-relaxed max-w-xl">
               {tx(
@@ -451,7 +446,6 @@ export default function SqlFlow({ lang, dictionary }: SqlFlowProps) {
               </button>
             </div>
           </div>
-          <SqlHeroArt className="w-full h-auto max-w-lg mx-auto" animated={!prefersReduced} />
         </section>
 
         {/* ---------------------------------------------------------------- */}
@@ -979,6 +973,9 @@ export default function SqlFlow({ lang, dictionary }: SqlFlowProps) {
         </section>
 
         <NextStepBar lang={lang} t={t} getResult={getResult} disabled={!hasText} />
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-sql-flow-top" />
 
         {/* ---------------------------------------------------------------- */}
         {/* Features                                                         */}

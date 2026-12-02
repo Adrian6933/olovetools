@@ -169,7 +169,8 @@ export default {
   "deepText3": "And because the same pass builds an outline, you get more than pretty text: the statements in the file, the tables each one touches, the CTEs, the joins and the placeholders waiting for a value. It is the difference between a query that looks tidy and a query you actually understand before running it against production.",
 
   // --- SEO -----------------------------------------------------------------
-  "seo_title": "SQLFlow | SQL formatter, beautifier and validator for 19 dialects",
+  "seo_title": "SQL Formatter and Validator Online – 19 Dialects, Free | SQLFlow",
+  "seoH1": "SQL Formatter and Validator Online",
   "seo_description": "Format, minify and check SQL in your browser. Nineteen dialects, syntax highlighting, a linter that points at the line, and a query outline. Nothing is uploaded.",
   "seoHeroTitle": "Format, check and understand any SQL query.",
   "seoHeroText": "Nineteen dialects, a linter that names the line and column, syntax highlighting and a breakdown of every statement — all inside this tab, with nothing uploaded anywhere.",
