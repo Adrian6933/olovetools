@@ -1,0 +1,78 @@
+---
+import LegalLayout from '../../../../layouts/LegalLayout.astro';
+import { MOCK_PROJECTS } from '../../../../constants';
+import { ProjectCategory } from '../../../../types';
+import { useTranslation, type Language } from '../../../../locales/dictionary';
+import { CATEGORY_COPY, CATEGORY_SLUGS, categoryPath, fill } from '../../../../lib/categories';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  const languages = ['en', 'es', 'fr', 'de', 'pt', 'ru', 'hi', 'ja', 'zh'];
+  const cats = Object.values(ProjectCategory).filter(c => MOCK_PROJECTS.some(p => p.category === c));
+  return languages.flatMap(lang => cats.map(c => ({ params: { lang, category: CATEGORY_SLUGS[c] }, props: { cat: c } })));
+}
+
+const { lang } = Astro.params as { lang: string };
+const { cat } = Astro.props as { cat: ProjectCategory };
+const hub = useTranslation(lang as Language, 'hub');
+const tr = (k: string, fb: string) => { const v = hub.t(k); return v === k ? fb : v; };
+const copy = CATEGORY_COPY[lang] || CATEGORY_COPY.en;
+const catName = tr(`categories.${cat}`, cat);
+const tools = MOCK_PROJECTS.filter(p => p.category === cat).map(p => ({
+  slug: p.slug,
+  name: p.name,
+  description: tr(`projects.${p.id}.description`, p.description),
+}));
+const vars = { cat: catName, n: tools.length, list: tools.slice(0, 5).map(t => t.name).join(', ') };
+const title = fill(copy.title, vars);
+const description = fill(copy.meta, vars).slice(0, 300);
+const otherCats = Object.values(ProjectCategory).filter(c => c !== cat && MOCK_PROJECTS.some(p => p.category === c));
+const baseUrl = 'https://olovetools.com';
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  inLanguage: lang,
+  url: `${baseUrl}${categoryPath(lang, cat)}`,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: tools.length,
+    itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `${baseUrl}/${lang}/${t.slug}/` })),
+  },
+};
+---
+
+<LegalLayout title={title} description={description} lang={lang} plain>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(itemList)} />
+  <div class="space-y-10">
+    <header class="space-y-3">
+      <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white text-balance font-outfit">{fill(copy.h1, vars)}</h1>
+      <p class="text-base md:text-lg text-slate-300 leading-relaxed text-pretty">{fill(copy.intro, vars)}</p>
+    </header>
+
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      {tools.map(t => (
+        <li>
+          <a href={`/${lang}/${t.slug}/`} class="group block h-full rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-indigo-400/50 hover:bg-white/[0.06] transition-colors focus-visible:outline-2 focus-visible:outline-indigo-300">
+            <span class="flex items-center justify-between gap-3">
+              <span class="text-base font-bold text-white">{t.name}</span>
+              <span class="text-xs font-bold text-indigo-300 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">{copy.open} →</span>
+            </span>
+            <span class="block mt-2 text-sm text-slate-400 leading-relaxed">{t.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <nav aria-labelledby="other-cats" class="space-y-3 border-t border-white/10 pt-8">
+      <h2 id="other-cats" class="text-sm font-black uppercase tracking-widest text-slate-400">{copy.other}</h2>
+      <ul class="flex flex-wrap gap-2">
+        {otherCats.map(c => (
+          <li><a href={categoryPath(lang, c)} class="inline-flex items-center min-h-11 px-4 rounded-xl border border-white/10 bg-white/[0.03] text-sm font-semibold text-slate-200 hover:border-indigo-400/50 hover:text-white transition-colors">{tr(`categories.${c}`, c)}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</LegalLayout>

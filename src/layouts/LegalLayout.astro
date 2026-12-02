@@ -17,9 +17,11 @@ interface Props {
   title: string;
   description: string;
   lang: string;
+  /** Collection pages (tool categories): wider, no legal article frame, own H1. */
+  plain?: boolean;
 }
 
-const { title, description, lang } = Astro.props;
+const { title, description, lang, plain = false } = Astro.props;
 const castLang = lang as Language;
 const { t } = useTranslation(castLang, 'hub');
 
@@ -169,17 +171,21 @@ const breadcrumbSchema = {
     </header>
 
     <!-- Content -->
-    <main class="flex-1 max-w-3xl mx-auto px-6 py-16 md:py-24 w-full">
-      <a href={`/${lang}`} class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500 hover:text-indigo-400 transition-colors mb-10">
+    <main class={`flex-1 ${plain ? 'max-w-5xl' : 'max-w-3xl'} mx-auto px-6 py-16 md:py-24 w-full`}>
+      <a href={`/${lang}`} class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-indigo-400 transition-colors mb-10">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         {navText.home || 'Home'}
       </a>
 
-      <article class="bg-white/[0.02] border border-white/5 rounded-3xl p-8 md:p-12 shadow-2xl">
-        <h1 class="text-3xl md:text-4xl font-black text-white mb-2 font-outfit tracking-tight">{title}</h1>
-        <p class="text-sm text-slate-500 mb-8 border-b border-white/5 pb-8">{description}</p>
-        <div class="legal-prose max-w-none"><slot /></div>
-      </article>
+      {plain ? (
+        <slot />
+      ) : (
+        <article class="bg-white/[0.02] border border-white/5 rounded-3xl p-8 md:p-12 shadow-2xl">
+          <h1 class="text-3xl md:text-4xl font-black text-white mb-2 font-outfit tracking-tight">{title}</h1>
+          <p class="text-sm text-slate-400 mb-8 border-b border-white/5 pb-8">{description}</p>
+          <div class="legal-prose max-w-none"><slot /></div>
+        </article>
+      )}
     </main>
 
     <!-- Footer -->

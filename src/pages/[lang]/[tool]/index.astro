@@ -80,6 +80,7 @@ import { useTranslation, Language } from '../../../locales/dictionary';
 import { ClientRouter } from 'astro:transitions';
 import { TOOL_FAVICONS, TOOL_THEME_COLORS, MOCK_PROJECTS } from '../../../constants';
 import { ProjectCategory } from '../../../types';
+import { categoryPath } from '../../../lib/categories';
 import Analytics from '../../../components/Analytics.astro';
 import '../../../styles/global.css';
 import { resolveOgImage } from '../../../lib/ogImage';
@@ -218,12 +219,15 @@ const currentOgLocale = ogLocaleMap[lang as string] || 'en_US';
 // y el sitemap generado usa barra final — canonical/hreflang/og deben coincidir.
 const toolUrl = `${baseUrl}/${lang}/${tool}/`;
 
+const toolCategory = MOCK_PROJECTS.find(p => p.slug === tool)?.category;
+const toolCategoryName = toolCategory ? (navigatorCategories[toolCategory] || toolCategory) : '';
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "oLoveTools", "item": `${baseUrl}/${lang}/` },
-    { "@type": "ListItem", "position": 2, "name": name, "item": toolUrl }
+    ...(toolCategory ? [{ "@type": "ListItem", "position": 2, "name": toolCategoryName, "item": `${baseUrl}${categoryPath(lang as string, toolCategory)}` }] : []),
+    { "@type": "ListItem", "position": toolCategory ? 3 : 2, "name": name, "item": toolUrl }
   ]
 };
 

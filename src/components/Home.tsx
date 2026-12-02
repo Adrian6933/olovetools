@@ -14,6 +14,7 @@ import { Layout } from './Layout';
 import { ProjectCategory } from '../types';
 import { MOCK_PROJECTS, LANGUAGES } from '../constants';
 import { leerVisitasPropias } from '../lib/toolVisits';
+import { categoryPath } from '../lib/categories';
 import { createTranslator } from '../locales/meta';
 
 const categoryIconMap: Record<string, React.ComponentType<any>> = {
@@ -846,6 +847,20 @@ export const Home: React.FC<{ lang: string, dictionary?: any }> = ({ lang = 'en'
                 )}
               </div>
             </div>
+
+            {/* Crawlable links to the category pages (the sidebar filters are buttons). */}
+            <nav aria-labelledby="home-cat-links" className="mt-16 border-t border-white/10 pt-10">
+              <h2 id="home-cat-links" className="text-sm font-black uppercase tracking-widest text-slate-400 mb-4">{t('categoriesTitle')}</h2>
+              <ul className="flex flex-wrap gap-2">
+                {Object.values(ProjectCategory).filter(c => MOCK_PROJECTS.some(p => p.category === c)).map(c => (
+                  <li key={c}>
+                    <a href={categoryPath(lang, c)} className="inline-flex items-center min-h-11 px-4 rounded-xl border border-white/10 bg-white/[0.03] text-sm font-semibold text-slate-200 hover:border-blue-400/50 hover:text-white transition-colors">
+                      {t(`categories.${c}`)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
             {/* Bottom Leaderboard Ad Slot — hidden in production until ads.ts is configured */}
             {(ADS_ENABLED || import.meta.env.DEV) && (
