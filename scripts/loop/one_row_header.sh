@@ -1,0 +1,9 @@
+f=$1
+sed -i -e 's/w-full h-auto md:h-24 py-4 md:py-0 border-b/w-full h-16 md:h-20 border-b/' \
+ -e 's/px-4 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0/px-4 md:px-12 flex items-center justify-between gap-3/' \
+ -e 's/flex min-w-0 items-center justify-between w-full md:w-auto gap-3 md:gap-12/flex min-w-0 items-center gap-2 md:gap-8/' \
+ -e 's/flex items-center justify-between w-full md:w-auto gap-3 md:gap-12 min-w-0/flex min-w-0 items-center gap-2 md:gap-8/' \
+ -e 's/<div className="flex items-center justify-center gap-2 w-full md:w-auto">/<div className="flex items-center gap-2 shrink-0">/' \
+ -e 's/<div className="text-xl sm:text-2xl md:text-3xl font-black tracking-tighter/<div className="hidden sm:block text-xl sm:text-2xl md:text-3xl font-black tracking-tighter/' \
+ -e 's/<div className="text-2xl md:text-3xl font-black tracking-tighter/<div className="hidden sm:block text-2xl md:text-3xl font-black tracking-tighter/' "$f"
+grep -c "h-16 md:h-20" "$f"
