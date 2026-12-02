@@ -1,7 +1,8 @@
 export default {
   "resetHint": "最初からやり直す",
   "title": "FrameSnap",
-  "seo_title": "FrameSnap | 動画からフレームを抽出 オンライン",
+  "seo_title": "動画から静止画を切り出す（オンライン・無料）| FrameSnap",
+  "seoH1": "動画から静止画を切り出す",
   "seoHeroTitle": "どんな動画からも完璧なフレームを抽出",
   "seoPrivacyTitle": "100%プライベートで安全",
   "seoPrivacyText": "動画は端末内に留まります。アップロード・データベース・トラッキングは一切なし — ファイルはローカルメモリだけに存在し、タブを閉じると消えます。",

@@ -1,7 +1,8 @@
 export default {
   "resetHint": "重新开始",
   "title": "FrameSnap",
-  "seo_title": "FrameSnap | 在线从视频提取帧",
+  "seo_title": "在线从视频中提取帧 – 免费、原画质 | FrameSnap",
+  "seoH1": "在线从视频中提取帧",
   "seoHeroTitle": "从任何视频中提取完美的一帧",
   "seoPrivacyTitle": "100% 私密且安全",
   "seoPrivacyText": "你的视频保留在你的设备上。没有上传、没有数据库、没有跟踪——文件只存在于本地内存中，关闭标签页即消失。",

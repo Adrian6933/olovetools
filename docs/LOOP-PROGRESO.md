@@ -31,6 +31,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **base64-bolt** ✅ 2 dic. El H1 estaba en inglés en los 9 idiomas: ahora es la búsqueda real de cada uno ("Decodificar y codificar Base64 online", "Base64 デコード・エンコード（オンライン）"…) y el `<title>` empieza por ella. Fuera el héroe con ilustración: cabecera compacta y la herramienta en la primera pantalla de 375 px (antes el editor salía a 1083 px en escritorio). Cabecera de una fila en móvil. Anuncio justo después de la herramienta. Probado: codifica "Hola, oLoveTools ✓" → `SG9sYSwgb0xvdmVUb29scyDinJM=` (correcto), es y ja. Lighthouse móvil local: perf 49 (A1, prod) → 84, CLS 0,259 → 0, LCP 3,6 s, a11y 92, SEO 100. Pendiente: no se pasó a los componentes de `src/components/ui` (1.700 líneas; la lógica ya era buena) ni se añadieron FAQ (ya tiene 7).
 - **recordsnap** ✅ 2 dic. H1 era "RecordSnap" (marca, no búsqueda): ahora `seoH1` con la búsqueda de cada idioma ("Grabar pantalla online gratis", "無料のオンライン画面録画"…) y `<title>` que empieza por ella. Héroe a dos columnas con ilustración → cabecera compacta; en 375 px se ven H1, el escenario y el botón principal "Elegir qué grabar" sin bajar. Cabecera de una fila. Anuncio justo después de la herramienta. Probado en ja (consola limpia). No probado: grabar de verdad (pide permiso de pantalla; el motor no se tocó). Scripts reutilizables en la carpeta temporal: `compact_hero.py`, `one_row_header.sh`, `set_seo.py` (copiados a `scripts/loop/`).
 - **hex-to-rgb** ✅ 2 dic. H1 era "Estudio de conversión de color" (no se busca): ahora "Convertir HEX a RGB" / "HEX→RGB 変換ツール"… en 9 idiomas; `<title>` empieza por la búsqueda (`seo_title_exact` para que no se anteponga el nombre). Fuera la ilustración del héroe: en 375 px se ven H1, paleta, muestra del color y el campo para escribirlo. Cabecera de una fila. Anuncio después de la herramienta y sus derivados. Probado en es (convierte, consola limpia) y title en ja.
+- **framesnap** ✅ 2 dic. Anuncio manual estaba ENCIMA del H1 (era de las 12 sin arreglar en A6): ahora va justo después de la herramienta. H1 con la búsqueda real en 9 idiomas ("Extraer fotogramas de un vídeo online", "動画から静止画を切り出す"…) y `<title>` que empieza por ella. Fuera la ilustración del héroe; cabecera de 2 filas en móvil (tapaba el H1) → 1 fila. En 375 px: H1, texto, chapas y la zona para soltar el vídeo. Probado es y ja, consola limpia. No probado: extraer de un vídeo real (motor sin tocar).
 
 ## Cola (orden de trabajo)
 
@@ -56,7 +57,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] base64-bolt
 - [x] recordsnap
 - [x] hex-to-rgb
-- [ ] framesnap
+- [x] framesnap
 - [ ] audiosnap
 - [ ] pastesnap
 - [ ] exif-clear

@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Neu anfangen",
   "title": "FrameSnap",
-  "seo_title": "FrameSnap | Frames aus Video Extrahieren Online",
+  "seo_title": "Standbild aus Video extrahieren – online & kostenlos | FrameSnap",
+  "seoH1": "Standbild aus Video extrahieren",
   "seoHeroTitle": "Extrahiere das perfekte Bild aus jedem Video",
   "seoPrivacyTitle": "100% Privat & Sicher",
   "seoPrivacyText": "Dein Video bleibt auf deinem Gerät. Keine Uploads, keine Datenbanken, kein Tracking — die Datei lebt nur im lokalen Speicher und verschwindet beim Schließen des Tabs.",

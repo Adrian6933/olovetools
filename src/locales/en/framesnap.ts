@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Start over",
   "title": "FrameSnap",
-  "seo_title": "FrameSnap | Extract Frames From Video Online",
+  "seo_title": "Extract Frames From Video Online – Free, Full Quality | FrameSnap",
+  "seoH1": "Extract Frames From a Video Online",
   "seoHeroTitle": "Extract the perfect frame from any video",
   "seoPrivacyTitle": "100% Private & Secure",
   "seoPrivacyText": "Your video stays on your device. There are no uploads, no databases and no tracking — the file lives only in local memory and disappears when you close the tab.",

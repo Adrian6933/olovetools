@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Empezar de nuevo",
   "title": "FrameSnap",
-  "seo_title": "FrameSnap | Extraer Fotogramas de un Vídeo Online",
+  "seo_title": "Extraer fotogramas de un vídeo online gratis, sin subirlo | FrameSnap",
+  "seoH1": "Extraer fotogramas de un vídeo online",
   "seoHeroTitle": "Extrae el fotograma perfecto de cualquier vídeo",
   "seoPrivacyTitle": "100% Privado y Seguro",
   "seoPrivacyText": "Tu vídeo permanece en tu dispositivo. No hay subidas, ni bases de datos, ni seguimiento: el archivo vive solo en la memoria local y desaparece al cerrar la pestaña.",

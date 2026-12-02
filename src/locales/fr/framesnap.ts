@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Recommencer",
   "title": "FrameSnap",
-  "seo_title": "FrameSnap | Extraire des Images d'une Vidéo en Ligne",
+  "seo_title": "Extraire une image d'une vidéo en ligne, gratuit | FrameSnap",
+  "seoH1": "Extraire une image d'une vidéo en ligne",
   "seoHeroTitle": "Extrayez l'image parfaite de n'importe quelle vidéo",
   "seoPrivacyTitle": "100% Privé et Sécurisé",
   "seoPrivacyText": "Votre vidéo reste sur votre appareil. Aucun téléversement, aucune base de données, aucun suivi — le fichier ne vit que dans la mémoire locale et disparaît à la fermeture de l'onglet.",
