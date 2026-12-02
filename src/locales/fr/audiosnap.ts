@@ -153,7 +153,8 @@ export default {
       "text": "Décodage, tracé, rendu et encodage se font dans cet onglet avec le moteur audio du navigateur. Pas de serveur, pas de compte, aucune bibliothèque tierce chargée depuis un CDN."
     }
   ],
-  "seo_title": "AudioSnap | Enregistreur vocal et découpeur audio en ligne gratuit",
+  "seo_title": "Enregistreur vocal en ligne gratuit et couper un audio | AudioSnap",
+  "seoH1": "Enregistreur vocal en ligne et couper un audio",
   "seo_description": "Enregistrez votre voix ou ouvrez un MP3, WAV, M4A, OGG ou FLAC, découpez-le sur une forme d'onde zoomable, normalisez-le et téléchargez du WAV sans perte ou un clip compressé. 100% dans votre navigateur, gratuit, sans inscription.",
   "seoHeroTitle": "Enregistrez, coupez et exportez sans rien envoyer",
   "seoHeroText": "AudioSnap est un enregistreur de micro et un découpeur de forme d'onde sur la même page. Il décode votre fichier avec le moteur audio du navigateur, dessine une vraie enveloppe min/max dans laquelle vous pouvez zoomer, et calcule la coupe finale en local : l'audio ne part nulle part.",

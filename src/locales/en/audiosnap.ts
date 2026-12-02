@@ -153,7 +153,8 @@ export default {
       "text": "Decoding, drawing, rendering and encoding all happen in this tab with the browser's own audio engine. No server, no account, no third-party library fetched from a CDN."
     }
   ],
-  "seo_title": "AudioSnap | Free Online Voice Recorder & Audio Trimmer",
+  "seo_title": "Online Voice Recorder and Audio Trimmer – Free | AudioSnap",
+  "seoH1": "Online Voice Recorder and Audio Cutter",
   "seo_description": "Record your voice or open an MP3, WAV, M4A, OGG or FLAC, trim it on a zoomable waveform, normalise it, and download lossless WAV or a compressed clip. 100% in your browser, free, no sign-up.",
   "seoHeroTitle": "Record, Cut and Export Audio Without Uploading Anything",
   "seoHeroText": "AudioSnap is a microphone recorder and a waveform trimmer in one page. It decodes your file with the browser's own audio engine, draws a real min/max envelope you can zoom into, and renders the finished cut offline — so the audio never travels anywhere.",

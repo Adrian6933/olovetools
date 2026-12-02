@@ -153,7 +153,8 @@ export default {
       "text": "Dekodieren, Zeichnen, Rendern und Kodieren passieren alle in diesem Tab mit der Audio-Engine des Browsers. Kein Server, kein Konto, keine Fremdbibliothek von einem CDN."
     }
   ],
-  "seo_title": "AudioSnap | Kostenloser Online-Sprachrekorder & Audio-Schnitt",
+  "seo_title": "Online-Diktiergerät und Audio schneiden – kostenlos | AudioSnap",
+  "seoH1": "Sprachaufnahme online und Audio schneiden",
   "seo_description": "Nimm deine Stimme auf oder öffne MP3, WAV, M4A, OGG oder FLAC, schneide an einer zoombaren Wellenform, normalisiere und lade verlustfreies WAV oder einen komprimierten Clip herunter. 100% im Browser, kostenlos, ohne Anmeldung.",
   "seoHeroTitle": "Aufnehmen, schneiden und exportieren, ohne etwas hochzuladen",
   "seoHeroText": "AudioSnap ist Mikrofonrekorder und Wellenform-Schnitt auf einer Seite. Die Datei wird mit der Audio-Engine des Browsers dekodiert, als echte Min/Max-Hüllkurve gezeichnet, in die du hineinzoomen kannst, und der fertige Schnitt wird lokal gerendert — der Ton geht also nirgendwo hin.",

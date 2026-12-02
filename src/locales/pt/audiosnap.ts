@@ -153,7 +153,8 @@ export default {
       "text": "Descodificar, desenhar, renderizar e codificar acontecem neste separador com o motor de áudio do próprio navegador. Sem servidor, sem conta e sem bibliotecas vindas de um CDN."
     }
   ],
-  "seo_title": "AudioSnap | Gravador de voz e cortador de áudio online grátis",
+  "seo_title": "Gravador de voz online grátis e cortar áudio | AudioSnap",
+  "seoH1": "Gravador de voz online e cortar áudio",
   "seo_description": "Grave a sua voz ou abra um MP3, WAV, M4A, OGG ou FLAC, corte numa forma de onda com zoom, normalize e transfira WAV sem perdas ou um clipe comprimido. 100% no navegador, grátis e sem registo.",
   "seoHeroTitle": "Grave, corte e exporte áudio sem enviar nada",
   "seoHeroText": "O AudioSnap é um gravador de microfone e um cortador de forma de onda na mesma página. Descodifica o ficheiro com o motor de áudio do navegador, desenha uma envolvente real de mínimos e máximos onde pode aproximar, e renderiza o corte final localmente — o áudio não viaja para lado nenhum.",
