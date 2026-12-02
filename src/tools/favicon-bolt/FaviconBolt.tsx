@@ -391,7 +391,7 @@ export const FaviconBolt: React.FC<FaviconBoltProps> = ({ lang, dictionary }) =>
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-36 pb-24 relative z-10 flex flex-col">
-        <AdBanner id="adsense-favicon-bolt-top" />
+        <AdBanner id="adsense-favicon-bolt-top" className="order-last mt-16" />
 
         <div className="w-full space-y-20 md:space-y-28">
           {/* ============================== Hero ============================== */}

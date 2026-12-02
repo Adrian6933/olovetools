@@ -218,7 +218,7 @@ const Formatflow: React.FC<FormatflowProps> = ({ lang, dictionary: propDictionar
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-10">
-        <AdBanner id="adsense-formatflow-top" />
+        <AdBanner id="adsense-formatflow-top" className="order-last mt-16" />
 
         {notice && (
           <div role="status" className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3">

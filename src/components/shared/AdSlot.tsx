@@ -76,11 +76,28 @@ export const AdSlot: React.FC<AdSlotProps> = ({
   useEffect(() => {
     const element = insRef.current;
     if (!active || !element) return;
-    const updateStatus = () => setUnfilled(element.getAttribute('data-ad-status') === 'unfilled');
+    // Collapsing an empty slot that is on screen pulls everything below it up
+    // (layout shift). Only collapse it while it is out of view; otherwise wait
+    // until the visitor scrolls it away.
+    let io: IntersectionObserver | null = null;
+    const updateStatus = () => {
+      if (element.getAttribute('data-ad-status') !== 'unfilled') return setUnfilled(false);
+      io?.disconnect();
+      io = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) {
+          setUnfilled(true);
+          io?.disconnect();
+        }
+      });
+      io.observe(containerRef.current || element);
+    };
     const observer = new MutationObserver(updateStatus);
     observer.observe(element, { attributes: true, attributeFilter: ['data-ad-status'] });
     updateStatus();
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      io?.disconnect();
+    };
   }, [active, nearViewport]);
 
   if (!configured && !import.meta.env.DEV) return null;

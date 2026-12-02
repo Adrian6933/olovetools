@@ -324,7 +324,7 @@ export default function Colorsnap({ lang, dictionary }: ColorsnapProps) {
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-1 flex flex-col items-center pt-36 md:pt-32 pb-24 px-4 md:px-12 relative z-10 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))]">
-        <AdBanner id="adsense-colorsnap-top" />
+        <AdBanner id="adsense-colorsnap-top" className="order-last mt-16" />
 
         <div className="w-full space-y-20 md:space-y-28">
           {/* ================================================================ */}

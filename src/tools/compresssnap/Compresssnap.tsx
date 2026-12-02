@@ -402,7 +402,7 @@ export const Compresssnap: React.FC<CompresssnapProps> = ({ lang, dictionary }) 
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-1 flex flex-col items-center pt-40 md:pt-36 pb-24 px-4 md:px-12 relative z-10 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))]">
-        <AdBanner id="adsense-compresssnap-top" />
+        <AdBanner id="adsense-compresssnap-top" className="order-last mt-16" />
 
         <div className="w-full space-y-20 md:space-y-28">
           {/* ================================================================ */}

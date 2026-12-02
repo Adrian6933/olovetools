@@ -608,7 +608,7 @@ export const ZipFlow: React.FC<ZipFlowProps> = ({ lang, dictionary }) => {
       {/* pt-36 (144px), not pt-32: the header stacks into two rows below md and
           measures 133px there, so 128px of padding slides the hero under it. */}
       <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-36 pb-24 relative z-10 flex flex-col">
-        <AdBanner id="adsense-zip-flow-top" />
+        <AdBanner id="adsense-zip-flow-top" className="order-last mt-16" />
 
         {/* ================================================================== */}
         {/* Hero                                                               */}

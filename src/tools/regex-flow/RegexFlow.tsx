@@ -515,7 +515,7 @@ export const RegexFlow: React.FC<RegexFlowProps> = ({ lang, dictionary }) => {
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="relative z-10 mx-auto flex w-full max-w-6xl min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] flex-1 flex-col gap-16 px-4 pb-20 pt-28 sm:px-6 md:pt-36">
-        <AdBanner id="adsense-regex-flow-top" />
+        <AdBanner id="adsense-regex-flow-top" className="order-last mt-16" />
 
         {/* ================================================================= */}
         {/* Hero                                                              */}

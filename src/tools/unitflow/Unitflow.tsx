@@ -508,7 +508,7 @@ export default function Unitflow({ lang, dictionary }: UnitflowProps) {
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-grow w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-40 md:pt-32 pb-16 relative z-10 flex flex-col gap-8">
-        <AdBanner id="adsense-unitflow-top" />
+        <AdBanner id="adsense-unitflow-top" className="order-last mt-16" />
 
         {/* ---------------------------------------------------------------- */}
         {/* Héroe                                                             */}

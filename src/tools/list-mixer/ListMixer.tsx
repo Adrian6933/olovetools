@@ -417,7 +417,7 @@ export default function ListMixer({ lang, dictionary }: ListMixerProps) {
           md (brand + language switcher) and measures 125 px, so 112 px of
           padding left the top ad banner sitting behind it. */}
       <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 sm:px-6 pt-36 pb-20 flex flex-col gap-16 relative z-10">
-        <AdBanner id="adsense-list-mixer-top" />
+        <AdBanner id="adsense-list-mixer-top" className="order-last mt-16" />
 
         {/* ================================================================= */}
         {/* Hero                                                              */}

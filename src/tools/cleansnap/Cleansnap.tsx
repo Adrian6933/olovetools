@@ -158,7 +158,7 @@ export default function Cleansnap({ lang, dictionary }: CleansnapProps) {
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-grow w-full max-w-5xl mx-auto min-[1400px]:max-w-[min(64rem,calc(100vw-440px))] px-4 md:px-8 py-8 relative z-10 flex flex-col gap-8">
-        <AdBanner id="adsense-cleansnap-top" />
+        <AdBanner id="adsense-cleansnap-top" className="order-last mt-16" />
 
         {error && (
           <div role="status" className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3">

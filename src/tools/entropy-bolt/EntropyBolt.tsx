@@ -347,7 +347,7 @@ export default function EntropyBolt({ lang, dictionary }: EntropyBoltProps) {
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-grow w-full max-w-5xl mx-auto min-[1400px]:max-w-[min(64rem,calc(100vw-440px))] px-4 sm:px-6 py-8 relative z-10 flex flex-col gap-12 md:gap-16">
-        <AdBanner id="adsense-entropy-bolt-top" />
+        <AdBanner id="adsense-entropy-bolt-top" className="order-last mt-16" />
 
         {/* --- héroe --- */}
         <section className="grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-center">

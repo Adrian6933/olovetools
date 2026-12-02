@@ -237,7 +237,7 @@ export default function EpochFlow({ lang, dictionary }: EpochFlowProps) {
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-grow w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 py-8 relative z-10 flex flex-col gap-12 md:gap-20">
-        <AdBanner id="adsense-epoch-flow-top" />
+        <AdBanner id="adsense-epoch-flow-top" className="order-last mt-16" />
 
         {/* Hero ------------------------------------------------------------ */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">

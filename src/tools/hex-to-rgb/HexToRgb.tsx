@@ -316,7 +316,7 @@ export default function HexToRgb({ lang, dictionary }: HexToRgbProps) {
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-grow w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-10 pt-32 md:pt-32 pb-20 relative z-10 flex flex-col gap-10">
-        <AdBanner id="adsense-hex-to-rgb-top" />
+        <AdBanner id="adsense-hex-to-rgb-top" className="order-last mt-16" />
 
         {/* ------------------------------------------------------------- Héroe */}
         <section className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-8 items-center">
