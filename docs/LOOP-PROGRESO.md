@@ -59,6 +59,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **epoch-flow** ✅ 3 dic. H1 era "EpochFlow" en los 9 idiomas → búsqueda real ("Convertir timestamp Unix (epoch) a fecha", "Unixタイムスタンプを日時に変換"…) y `<title>` que empieza por ella. Fuera la ilustración y el botón "ver cómo funciona"; cabecera de una fila; anuncio tras el conversor, antes de "Cómo funciona". En 375 px: H1, epoch en vivo con zona horaria y el conversor. Probado ja, consola limpia.
 - **time-bolt** ✅ 3 dic. H1 era "TimeBolt" en los 9 idiomas → búsqueda real ("Reloj mundial y conversor de zonas horarias", "世界時計と時差計算・会議プランナー"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras relojes y planificador, antes de "Cómo funciona". En 375 px: H1, relojes (Madrid, Nueva York…) en vivo. Probado es, consola limpia.
 - **binary-flow** ✅ 3 dic. H1 era "BinaryFlow" en los 9 idiomas → búsqueda real ("Conversor de binario, decimal y hexadecimal", "2進数・10進数・16進数の変換"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras el conversor. En 375 px: H1, modos número/texto/bytes y bases. Probado ja, consola limpia. Script nuevo `scripts/loop/compact_family_b.py` para esta familia (epoch/time/binary/morse/unitflow…).
+- **morse-flow** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras la herramienta. H1 → búsqueda en 9 idiomas ("Traductor de código morse online", "モールス信号の変換・解読"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de 2 filas → 1. En 375 px: H1, texto "SOS HELP" ya traducido a morse y la línea de tiempo. Probado es, consola limpia. Script nuevo `scripts/loop/compact_family_c.py` (familia jwt/xml/morse).
 
 ## Cola (orden de trabajo)
 
@@ -114,7 +115,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] epoch-flow
 - [x] time-bolt
 - [x] binary-flow
-- [ ] morse-flow
+- [x] morse-flow
 - [ ] unitflow
 - [ ] entropy-bolt
 - [ ] key-doctor
