@@ -47,6 +47,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **svg-optimizer** ✅ 2 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora después de la herramienta, antes de "Cómo funciona". H1 "SVG Optimizer: el svgo de verdad…" → búsqueda en 9 idiomas ("Optimizar y comprimir SVG online", "SVGをオンラインで最適化・圧縮"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila. En 375 px: H1, zona de soltar, pegar código y demos. Probado es: la demo carga (1,8 KB), consola limpia.
 - **pdf-flow** ✅ 2 dic. H1 "Edición de PDF 100% local…" → búsqueda en 9 idiomas ("Editar PDF online: unir, dividir y comprimir"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. Build OK y H1 comprobado en el HTML; no mirado en navegador (se acabó el uso de la sesión).
 - **zip-flow** ✅ 3 dic. H1 "Un compresor y extractor de ZIP que no sube tus archivos" → búsqueda en 9 idiomas ("Comprimir y descomprimir ZIP online", "ZIPをオンラインで圧縮・解凍"…) y `<title>` que empieza por ella. Fuera la ilustración y las chapas; cabecera de una fila; anuncio tras la herramienta, antes de "Cómo funciona". En 375 px: H1, pestañas Comprimir/Extraer y la zona de soltar. Probado es, consola limpia.
+- **qr-bolt** ✅ 3 dic. H1 "Códigos QR personalizados con el escaneo demostrado" → búsqueda en 9 idiomas ("Generador de códigos QR gratis con logo", "QRコード作成（無料・ロゴ入り）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, pestañas Contenido/Diseño/Logo y los tipos de QR. Probado ja, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -90,7 +91,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] svg-optimizer
 - [x] pdf-flow
 - [x] zip-flow
-- [ ] qr-bolt
+- [x] qr-bolt
 - [ ] json-flow
 - [ ] xml-json
 - [ ] regex-flow
