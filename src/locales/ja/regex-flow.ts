@@ -338,6 +338,7 @@ export default {
   ],
   "footerTagline": "正規表現のための、無料で非公開、ローカル完結の作業台。",
   "footerCredit": "oLoveTools スイートの一部",
-  "seo_title": "RegexFlow | 無料オンライン正規表現テスター・デバッガ・解説ツール",
+  "seo_title": "正規表現テスター（オンライン）– テスト・デバッグ・解説 | RegexFlow",
+  "seoH1": "正規表現をオンラインでテスト",
   "seo_description": "無料の正規表現テスター。リアルタイムのハイライト、キャプチャグループの位置、構文ツリーによる解説、バックトラッキング警告、Python・Go・Java などへの書き出し。100% ブラウザ内で完結。"
 };

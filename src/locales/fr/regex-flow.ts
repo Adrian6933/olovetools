@@ -338,6 +338,7 @@ export default {
   ],
   "footerTagline": "Un établi gratuit, privé et local pour les expressions régulières.",
   "footerCredit": "Fait partie de la suite oLoveTools",
-  "seo_title": "RegexFlow | Testeur et débogueur d'expressions régulières gratuit",
+  "seo_title": "Tester une expression régulière en ligne – débogueur et explication | RegexFlow",
+  "seoH1": "Tester une expression régulière (regex) en ligne",
   "seo_description": "Testeur de regex gratuit avec surlignage en direct, positions des groupes de capture, explication en arbre, alertes de retour arrière et export vers Python, Go, Java et plus. 100% dans votre navigateur."
 };

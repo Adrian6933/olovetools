@@ -338,6 +338,7 @@ export default {
   ],
   "footerTagline": "Eine kostenlose, private, lokale Werkbank für reguläre Ausdrücke.",
   "footerCredit": "Teil der oLoveTools-Suite",
-  "seo_title": "RegexFlow | Kostenloser Regex-Tester, Debugger & Erklärer",
+  "seo_title": "Regex Tester online – reguläre Ausdrücke testen und erklären | RegexFlow",
+  "seoH1": "Reguläre Ausdrücke (Regex) online testen",
   "seo_description": "Kostenloser Regex-Tester mit Live-Hervorhebung, Positionen der Erfassungsgruppen, Erklärung als Syntaxbaum, Backtracking-Warnungen und Export nach Python, Go, Java und mehr. 100% im Browser."
 };

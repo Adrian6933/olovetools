@@ -358,6 +358,7 @@ export default {
 
   "footerTagline": "A free, private, local workbench for regular expressions.",
   "footerCredit": "Part of the oLoveTools suite",
-  "seo_title": "RegexFlow | Free Online Regex Tester, Debugger & Explainer",
+  "seo_title": "Regex Tester Online – Test, Debug and Explain Regular Expressions | RegexFlow",
+  "seoH1": "Online Regex Tester, Debugger and Explainer",
   "seo_description": "Free regex tester with live highlighting, capture-group offsets, a syntax tree explanation, backtracking warnings and code export to Python, Go, Java and more. 100% in your browser."
 };

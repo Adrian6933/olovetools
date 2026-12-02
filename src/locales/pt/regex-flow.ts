@@ -338,6 +338,7 @@ export default {
   ],
   "footerTagline": "Uma bancada gratuita, privada e local para expressões regulares.",
   "footerCredit": "Faz parte da suite oLoveTools",
-  "seo_title": "RegexFlow | Testador e depurador de expressões regulares grátis",
+  "seo_title": "Testar expressões regulares online – tester, depurador e explicação | RegexFlow",
+  "seoH1": "Testar expressões regulares (regex) online",
   "seo_description": "Testador de regex gratuito com destaque ao vivo, posições dos grupos de captura, explicação em árvore, avisos de backtracking e exportação para Python, Go, Java e mais. 100% no seu navegador."
 };

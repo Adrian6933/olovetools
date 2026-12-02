@@ -52,7 +52,6 @@ import {
   IconSandbox,
   IconTree,
   IconWatchdog,
-  RegexHeroArt,
   StepRun,
   StepShip,
   StepTune,
@@ -514,43 +513,17 @@ export const RegexFlow: React.FC<RegexFlowProps> = ({ lang, dictionary }) => {
       />
 
       {/* Keep the workspace centered within its own maximum width. */}
-      <main className="relative z-10 mx-auto flex w-full max-w-6xl min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] flex-1 flex-col gap-16 px-4 pb-20 pt-28 sm:px-6 md:pt-36">
-        <AdBanner id="adsense-regex-flow-top" className="order-last mt-16" />
+      <main className="relative z-10 mx-auto flex w-full max-w-6xl min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] flex-1 flex-col gap-16 px-4 pb-20 pt-24 sm:px-6 md:pt-28">
 
         {/* ================================================================= */}
         {/* Hero                                                              */}
         {/* ================================================================= */}
-        <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="space-y-6 text-center lg:text-left">
-            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-fuchsia-800/40 bg-fuchsia-950/40 px-4 py-2 text-[11px] font-black uppercase tracking-[0.2em] text-fuchsia-400">
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{t('badge')}</span>
-            </div>
-            <h1 className="text-balance text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl">
-              {t('seoHeroTitle')}
-            </h1>
-            <p className="mx-auto max-w-xl text-base leading-relaxed text-slate-400 lg:mx-0 md:text-lg">
-              {t('description')}
-            </p>
-            <div className="mx-auto grid max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-2 lg:mx-0">
-              {(Array.isArray(dictionary?.heroPoints) ? dictionary.heroPoints : []).map((point: string, index: number) => (
-                <div key={index} className="flex items-center gap-2.5 rounded-xl border border-white/5 bg-white/5 p-3 text-left">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-fuchsia-500/20 text-fuchsia-300">
-                    <Check className="w-3.5 h-3.5 stroke-[3]" />
-                  </span>
-                  <span className="text-[13px] font-bold leading-snug text-slate-300">{point}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="relative">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full bg-fuchsia-500/10 blur-3xl" />
-            <RegexHeroArt
-              className="relative mx-auto w-full max-w-lg drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)]"
-              animated={!prefersReduced}
-            />
-          </div>
-        </section>
+        <header className="-mb-10 max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {dictionary?.seoH1 || t('seoHeroTitle')}
+          </h1>
+          <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{t('description')}</p>
+        </header>
 
         {/* ================================================================= */}
         {/* Workspace                                                         */}
@@ -1021,6 +994,9 @@ export const RegexFlow: React.FC<RegexFlowProps> = ({ lang, dictionary }) => {
             </div>
           </div>
         </section>
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-regex-flow-top" />
 
         {/* ================================================================= */}
         {/* Library / cheat sheet / code export                               */}

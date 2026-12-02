@@ -338,6 +338,7 @@ export default {
   ],
   "footerTagline": "一个免费、私密、完全本地的正则表达式工作台。",
   "footerCredit": "oLoveTools 工具套件的一部分",
-  "seo_title": "RegexFlow | 免费在线正则表达式测试、调试与解释工具",
+  "seo_title": "正则表达式在线测试 – 调试与解释 | RegexFlow",
+  "seoH1": "正则表达式在线测试",
   "seo_description": "免费的正则表达式测试工具：实时高亮、捕获组位置、语法树解释、回溯警告，并可导出到 Python、Go、Java 等语言。100% 在浏览器中运行。"
 };

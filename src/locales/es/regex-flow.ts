@@ -338,6 +338,7 @@ export default {
   ],
   "footerTagline": "Un banco de trabajo para expresiones regulares gratuito, privado y local.",
   "footerCredit": "Parte de la suite oLoveTools",
-  "seo_title": "RegexFlow | Probador y depurador de expresiones regulares gratis",
+  "seo_title": "Probar expresiones regulares online – tester, depurador y explicación | RegexFlow",
+  "seoH1": "Probar expresiones regulares (regex) online",
   "seo_description": "Probador de regex gratuito con resaltado en vivo, posiciones de los grupos de captura, explicación en árbol, avisos de backtracking y exportación a Python, Go, Java y más. 100% en tu navegador."
 };
