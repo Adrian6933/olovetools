@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Começar de novo",
   "title": "EntropyBolt",
-  "seo_title": "EntropyBolt — gerador de senhas e frases-senha com entropia exata",
+  "seo_title": "Gerador de senhas fortes e frases-senha – entropia exata | EntropyBolt",
+  "seoH1": "Gerador de senhas fortes",
   "seo_description": "Gere senhas ou frases-senha no seu navegador, veja a entropia exata das suas definições e teste uma senha existente para descobrir quais padrões a enfraquecem. Nada é enviado para lugar nenhum.",
   "seoHeroTitle": "EntropyBolt",
   "seoHeroText": "Gere uma senha ou uma frase-senha, veja exatamente quantos bits valem as suas definições e confira uma senha que já usa contra os padrões que a tornam adivinhável. Tudo acontece nesta aba.",

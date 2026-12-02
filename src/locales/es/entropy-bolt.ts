@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Empezar de nuevo",
   "title": "EntropyBolt",
-  "seo_title": "EntropyBolt — generador de contraseñas y frases con entropía exacta",
+  "seo_title": "Generador de contraseñas seguras y frases de paso – entropía exacta | EntropyBolt",
+  "seoH1": "Generador de contraseñas seguras",
   "seo_description": "Genera contraseñas o frases de contraseña en tu navegador, mira la entropía exacta de tus ajustes y comprueba una contraseña existente para saber qué patrones la debilitan. No se envía nada a ninguna parte.",
   "seoHeroTitle": "EntropyBolt",
   "seoHeroText": "Genera una contraseña o una frase, mira exactamente cuántos bits valen tus ajustes y comprueba una que ya uses contra los patrones que la hacen adivinable. Todo ocurre en esta pestaña.",

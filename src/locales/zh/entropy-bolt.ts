@@ -1,7 +1,8 @@
 export default {
   "resetHint": "重新开始",
   "title": "EntropyBolt",
-  "seo_title": "EntropyBolt — 熵值精确的密码与密码短语生成器",
+  "seo_title": "密码生成器 – 强密码和密码短语，精确熵值 | EntropyBolt",
+  "seoH1": "强密码生成器",
   "seo_description": "在浏览器里生成密码或密码短语，查看当前设置对应的精确熵值，并检测现有密码、找出哪些模式在削弱它。任何内容都不会外发。",
   "seoHeroTitle": "EntropyBolt",
   "seoHeroText": "生成一条密码或一句密码短语，看清你的设置究竟值多少比特，并把正在用的密码放到那些让它变得可猜的模式面前检验一遍。这一切都在本标签页内完成。",

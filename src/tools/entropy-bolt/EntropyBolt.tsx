@@ -18,7 +18,6 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
 import {
-  HeroArt,
   IconDice,
   IconGauge,
   IconInspect,
@@ -341,28 +340,20 @@ export default function EntropyBolt({ lang, dictionary }: EntropyBoltProps) {
   return (
     // pt-36 en móvil: el header se apila en dos filas por debajo de `md` y mide
     // 133px, no los 96px de la barra de escritorio. Con pt-24 tapaba 37px.
-    <div className="min-h-screen flex flex-col bg-[#020a08] text-slate-200 font-sans relative overflow-x-hidden pt-36 md:pt-28">
+    <div className="min-h-screen flex flex-col bg-[#020a08] text-slate-200 font-sans relative overflow-x-hidden pt-16 md:pt-20">
       <Header
         onReset={handleSoftReset} currentLang={lang} onLanguageChange={l => (window.location.href = `/${l.toLowerCase()}/entropy-bolt`)} t={t} />
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-grow w-full max-w-5xl mx-auto min-[1400px]:max-w-[min(64rem,calc(100vw-440px))] px-4 sm:px-6 py-8 relative z-10 flex flex-col gap-12 md:gap-16">
-        <AdBanner id="adsense-entropy-bolt-top" className="order-last mt-16" />
 
         {/* --- héroe --- */}
-        <section className="grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-center">
-          <div className="space-y-4">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-[11px] font-black uppercase tracking-[0.2em] text-emerald-300">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              {t.heroBadge || 'Nothing leaves this tab'}
-            </span>
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-              {t.seoHeroTitle || 'EntropyBolt'}
-            </h1>
-            <p className="text-slate-400 text-sm md:text-base leading-relaxed max-w-xl">{t.seoHeroText}</p>
-          </div>
-          <HeroArt className="w-full h-auto max-w-md mx-auto" />
-        </section>
+        <header className="-mb-6 md:-mb-8 max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || t.seoHeroTitle || 'Password Generator'}
+          </h1>
+          <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{t.seoHeroText}</p>
+        </header>
 
         {/* --- selector de modo --- */}
         <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl border border-white/10 bg-white/[0.02] self-start max-w-full">
@@ -873,6 +864,9 @@ export default function EntropyBolt({ lang, dictionary }: EntropyBoltProps) {
             ))}
           </div>
         </section>
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-entropy-bolt-top" />
 
         {/* --- cómo funciona --- */}
         <section className="space-y-6">

@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Recommencer",
   "title": "EntropyBolt",
-  "seo_title": "EntropyBolt — générateur de mots de passe et de phrases secrètes à entropie exacte",
+  "seo_title": "Générateur de mots de passe forts et phrases de passe – entropie exacte | EntropyBolt",
+  "seoH1": "Générateur de mots de passe sécurisés",
   "seo_description": "Générez des mots de passe ou des phrases secrètes dans votre navigateur, voyez l'entropie exacte de vos réglages et testez un mot de passe existant pour savoir quels motifs l'affaiblissent. Rien n'est envoyé nulle part.",
   "seoHeroTitle": "EntropyBolt",
   "seoHeroText": "Générez un mot de passe ou une phrase secrète, voyez exactement combien de bits valent vos réglages, et vérifiez un mot de passe existant face aux motifs qui le rendent devinable. Tout se passe dans cet onglet.",

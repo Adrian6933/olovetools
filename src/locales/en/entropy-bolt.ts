@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Start over",
   "title": "EntropyBolt",
-  "seo_title": "EntropyBolt — password and passphrase generator with exact entropy",
+  "seo_title": "Password Generator – Strong Passwords and Passphrases With Exact Entropy | EntropyBolt",
+  "seoH1": "Strong Password and Passphrase Generator",
   "seo_description": "Generate passwords or passphrases in your browser, see the exact entropy for your settings, and test an existing password to find out which patterns weaken it. Nothing is sent anywhere.",
   "seoHeroTitle": "EntropyBolt",
   "seoHeroText": "Generate a password or a passphrase, see exactly how many bits your settings are worth, and check an existing one against the patterns that make it guessable. Everything runs in this tab.",

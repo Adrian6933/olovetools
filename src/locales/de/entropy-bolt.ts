@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Neu anfangen",
   "title": "EntropyBolt",
-  "seo_title": "EntropyBolt — Passwort- und Passphrasen-Generator mit exakter Entropie",
+  "seo_title": "Passwort Generator – sichere Passwörter und Passphrasen | EntropyBolt",
+  "seoH1": "Sicherer Passwort-Generator",
   "seo_description": "Erzeuge Passwörter oder Passphrasen im Browser, sieh die exakte Entropie deiner Einstellungen und prüfe ein vorhandenes Passwort darauf, welche Muster es schwächen. Nichts wird irgendwohin gesendet.",
   "seoHeroTitle": "EntropyBolt",
   "seoHeroText": "Erzeuge ein Passwort oder eine Passphrase, sieh genau, wie viele Bit deine Einstellungen wert sind, und prüfe ein vorhandenes gegen die Muster, die es erratbar machen. Alles läuft in diesem Tab.",
