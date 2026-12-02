@@ -629,32 +629,23 @@ export const Home: React.FC<{ lang: string, dictionary?: any }> = ({ lang = 'en'
               
           {/* Hero Header Area */}
           {/* The entire hero must sit above the grid's stacking context. */}
-          <div className="relative z-20 pt-20 pb-12 selection:bg-indigo-500/30 selection:text-white">
+          <div className="relative z-20 pt-16 md:pt-20 pb-8 md:pb-12 selection:bg-indigo-500/30 selection:text-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-              <motion.h1
-                initial={{ y: prefersReduced ? 0 : 20 }}
-                animate={{ y: 0 }}
-                transition={{ duration: prefersReduced ? 0 : 0.5, delay: prefersReduced ? 0 : 0.05, ease: "easeOut" }}
-                className="text-5xl md:text-7xl font-black text-white mb-6 tracking-[-0.04em] leading-[1.15] font-outfit"
+              <h1
+                className="text-[2.5rem] sm:text-5xl md:text-7xl font-black text-white mb-4 md:mb-6 text-balance tracking-[-0.04em] leading-[1.15] font-outfit"
               >
                 {t('heroTitle')}{' '}
                 <span className="font-outfit" style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundImage: 'linear-gradient(to right, #60a5fa, #c084fc, #f472b6)', display: 'inline-block', paddingBottom: '0.12em', marginBottom: '-0.12em' }}>
                   {t('heroHighlight')}
                 </span>
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: prefersReduced ? 0 : 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: prefersReduced ? 0 : 0.5, delay: prefersReduced ? 0 : 0.15, ease: "easeOut" }}
-                className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed font-light font-sans"
+              </h1>
+              <p
+                className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-6 md:mb-10 text-pretty leading-relaxed font-light font-sans"
               >
                 {t('heroSubtitle')}
-              </motion.p>
+              </p>
 
-              <motion.div
-                initial={{ opacity: 0, y: prefersReduced ? 0 : 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: prefersReduced ? 0 : 0.7, delay: prefersReduced ? 0 : 0.25, ease: "easeOut" }}
+              <div
                 className="relative group max-w-2xl mx-auto z-30"
                 ref={buscadorRef}
               >
@@ -711,7 +702,7 @@ export const Home: React.FC<{ lang: string, dictionary?: any }> = ({ lang = 'en'
                     })}
                   </ul>
                 )}
-              </motion.div>
+              </div>
             </div>
           </div>
 
@@ -802,7 +793,7 @@ export const Home: React.FC<{ lang: string, dictionary?: any }> = ({ lang = 'en'
 
                 {orderedProjects.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                    <AnimatePresence mode="popLayout">
+                    <AnimatePresence mode="popLayout" initial={false}>
                       {orderedProjects.map((project, index) => (
                         <div key={project.id} className="contents">
                           <motion.div

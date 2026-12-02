@@ -24,6 +24,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 
 - **A2** ✅ 2 dic. Sistema de diseño en `src/components/ui/` + tokens `ui-*`/`acc` en `global.css` + guía `docs/DESIGN-SYSTEM.md`: ToolHeading, Button/CopyButton, Card/FieldLabel, Segmented (pestañas/radio con flechas y RTL), Chip, DropZone (caja o página entera, Ctrl+V, accept/maxSize), ResultCard (progreso/error), Toaster+toast(), HowToSteps, FeatureGrid, FaqBlock; `lib/clipboard.ts` y `lib/download.ts` (revoca URL). Acento por herramienta con `accentVars(ACCENTS.x)`, 9 acentos con contraste AA. Lorem Flow migrado como primer uso (−60 líneas). Probado en build (workerd): pestañas con teclado, copiar, 375 px, ja, consola limpia; Clipy sin cambios. Pendiente: tema claro (decisión de toda la web; los tokens ya lo permiten).
 - **A3** ✅ 2 dic. Buscador de herramientas (`ToolNavigator`): Ctrl+K, `/` y Alt+K, filtros por categoría (10, traducidas), favoritas, orden por las que más usa cada visitante (ahora sí se registran las visitas, también alimenta "las que más usas" de la home), zonas de 44 px y tokens ui. Botón "Buscar herramientas" en la cabecera de 58 herramientas (`components/chrome/ToolSearchButton.tsx`, abre el buscador por evento). Contraste AA en el pie de todas (gris 500-800 y opacity-40 → gray-400; menos relleno), etiqueta "Advertisement" a slate-400, botón cerrar del banner de cookies con nombre y 44 px. Sin tocar clipy/twitchbolt/kickbolt/klipy (comprobado: cargan 200 con su isla). Pendiente: formatflow no tiene selector de idioma en su cabecera (sin botón de búsqueda; se hará en su vuelta).
+- **A4** ✅ 2 dic. Home: el subtítulo, el buscador y las tarjetas nacían con opacity 0 (framer) y no se veían hasta hidratar (hueco vacío en móvil, malo para LCP). Ahora salen pintados desde el HTML; H1 más pequeño en móvil. En 375 px se ven arriba qué es, buscador, categorías y la primera herramienta. SEO de la home ya estaba en 9 idiomas (title, description, hreflang, WebSite/Organization). Pendiente (A7): bloque de texto + FAQ en la home y schema ItemList de herramientas.
 
 ## Cola (orden de trabajo)
 
@@ -36,7 +37,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
       puedan usarlos.
 - [x] A3. Cabecera, menú, buscador de herramientas y pie: más claros, rápidos y útiles (buscar con
       `/` o Ctrl+K, categorías, favoritas/recientes). Comprueba Clipy/TwitchBolt/KickBolt/Klipy.
-- [ ] A4. Home: que se entienda en 3 segundos qué es, buscador arriba, categorías, las más usadas,
+- [x] A4. Home: que se entienda en 3 segundos qué es, buscador arriba, categorías, las más usadas,
       SEO de la home en 9 idiomas.
 - [ ] A5. Rendimiento global: fuentes, CSS crítico, imágenes, carga de AdSense y analítica diferida,
       caché en Cloudflare, prefetch de enlaces internos.
