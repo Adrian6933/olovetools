@@ -55,6 +55,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **jwt-bolt** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras la herramienta. H1 → búsqueda en 9 idiomas ("Decodificar y verificar JWT online", "JWTをオンラインでデコード・検証"…) y `<title>` que empieza por ella. Fuera la ilustración y chapas; cabecera de 2 filas → 1. En 375 px: H1, pestañas Analizar/Crear y el campo del token. Probado ja, consola limpia.
 - **hash-bolt** ✅ 3 dic. H1 "Comprueba una descarga antes de fiarte de ella" → búsqueda en 9 idiomas ("Generador de hash: MD5, SHA-256 y checksum"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, chapas, pestañas Archivos/Texto/Comparar y la zona de soltar. Probado es, consola limpia.
 - **url-bolt** ✅ 3 dic. H1 "Codificador, decodificador e inspector de URLs" → búsqueda en 9 idiomas ("Codificar y decodificar URL online", "URLをオンラインでエンコード・デコード"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio después de la herramienta. En 375 px: H1, modos (codificar/analizar/construir/lotes), "cargar ejemplo" y opciones. Probado ja, consola limpia.
+- **cron-flow** ✅ 3 dic. H1 era "CronFlow" en los 9 idiomas → búsqueda real ("Generador y traductor de expresiones cron", "cron式の作成と日本語訳"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la herramienta y sus plataformas, antes de "Cómo funciona". En 375 px: H1, chapas y el editor de la expresión con `*/5 * * * *`. Probado es, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -106,7 +107,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] jwt-bolt
 - [x] hash-bolt
 - [x] url-bolt
-- [ ] cron-flow
+- [x] cron-flow
 - [ ] epoch-flow
 - [ ] time-bolt
 - [ ] binary-flow
