@@ -243,6 +243,7 @@ export default {
 
   "footerTagline": "A free, private, local Markdown editor with live preview.",
   "footerCredit": "Part of the oLoveTools suite",
-  "seo_title": "MarkdownLive | Free Online Markdown Editor with Live Preview",
+  "seo_title": "Markdown Editor Online – Free, With Live Preview and Export | MarkdownLive",
+  "seoH1": "Online Markdown Editor With Live Preview",
   "seo_description": "Write Markdown and see it rendered as you type. Nested lists, tables, footnotes, task lists and syntax-coloured code. Export to MD, HTML or PDF. Free and fully local."
 };

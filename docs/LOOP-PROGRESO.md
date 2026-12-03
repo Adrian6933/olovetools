@@ -64,6 +64,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **entropy-bolt** ✅ 3 dic. H1 era "EntropyBolt" en los 9 idiomas → búsqueda real ("Generador de contraseñas seguras", "強力なパスワード生成ツール"…) y `<title>` que empieza por ella. Fuera la ilustración y la chapa; cabecera de una fila; anuncio tras el medidor, antes de "Cómo funciona". En 375 px: H1, modos y una contraseña ya generada con Copiar/Regenerar. Probado es, consola limpia.
 - **key-doctor** ✅ 3 dic. H1 "Inspector de teclas" → búsqueda en 9 idiomas ("Probar teclado online: comprueba cada tecla", "キーボードテスター（全キー確認）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la herramienta. En 375 px: H1, zona de captura, modificadores y distribución ANSI/ISO/JIS. Probado ja, consola limpia.
 - **diffsnap** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras el resultado, antes de "Cómo funciona". H1 "Ve exactamente qué cambió…" → búsqueda en 9 idiomas ("Comparar dos textos o códigos online", "テキスト・コードの差分を比較"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila. En 375 px: H1, ejemplos y el editor original. Probado es, consola limpia.
+- **markdown-live** ✅ 3 dic. H1 ya era búsqueda; ahora `seoH1` más directo en 9 idiomas ("Editor de Markdown online con vista previa", "Markdownエディター（ライブプレビュー付き）"…) y `<title>` que empieza por ella. Fuera la ilustración y lista de puntos; cabecera de una fila; anuncio justo tras el editor (antes al final). En 375 px: H1, barra del editor y el documento de ejemplo. Probado ja, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -124,7 +125,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] entropy-bolt
 - [x] key-doctor
 - [x] diffsnap
-- [ ] markdown-live
+- [x] markdown-live
 - [ ] formatflow
 - [ ] wordflow
 - [ ] list-mixer

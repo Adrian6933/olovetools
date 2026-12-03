@@ -226,6 +226,7 @@ export default {
   ],
   "footerTagline": "一个免费、私密、完全本地的 Markdown 编辑器,带实时预览。",
   "footerCredit": "oLoveTools 实用工具集成员",
-  "seo_title": "MarkdownLive | 免费在线 Markdown 编辑器,带实时预览",
+  "seo_title": "在线 Markdown 编辑器 – 免费，实时预览与导出 | MarkdownLive",
+  "seoH1": "带实时预览的在线 Markdown 编辑器",
   "seo_description": "写 Markdown,边打边看渲染结果。支持嵌套列表、表格、脚注、任务清单和语法高亮代码。可导出 MD、HTML 或 PDF。免费且完全本地。"
 };

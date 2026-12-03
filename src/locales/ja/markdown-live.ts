@@ -226,6 +226,7 @@ export default {
   ],
   "footerTagline": "ライブプレビュー付きの、無料で非公開、完全ローカルな Markdown エディター。",
   "footerCredit": "oLoveToolsスイートの一部",
-  "seo_title": "MarkdownLive | プレビュー付き無料オンライン Markdown エディター",
+  "seo_title": "Markdownエディター（オンライン無料・ライブプレビュー）| MarkdownLive",
+  "seoH1": "Markdownエディター（ライブプレビュー付き）",
   "seo_description": "Markdown を書きながら描画結果を確認。入れ子リスト、表、脚注、タスク、色付きコードに対応。MD・HTML・PDF に書き出せます。無料で完全にローカル。"
 };

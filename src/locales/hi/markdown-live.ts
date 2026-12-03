@@ -226,6 +226,7 @@ export default {
   ],
   "footerTagline": "लाइव झलक के साथ एक मुफ़्त, निजी और पूरी तरह स्थानीय Markdown एडिटर।",
   "footerCredit": "oLoveTools सूट का हिस्सा",
-  "seo_title": "MarkdownLive | झलक के साथ मुफ़्त ऑनलाइन Markdown एडिटर",
+  "seo_title": "Markdown एडिटर ऑनलाइन – मुफ़्त, लाइव प्रीव्यू के साथ | MarkdownLive",
+  "seoH1": "लाइव प्रीव्यू वाला Markdown एडिटर",
   "seo_description": "Markdown लिखिए और लिखते-लिखते उसे रेंडर होते देखिए। नेस्टेड सूचियाँ, तालिकाएँ, फ़ुटनोट, कार्य और रंगीन कोड। MD, HTML या PDF में निर्यात। मुफ़्त और पूरी तरह स्थानीय।"
 };

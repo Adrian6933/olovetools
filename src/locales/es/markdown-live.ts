@@ -226,6 +226,7 @@ export default {
   ],
   "footerTagline": "Un editor de Markdown gratuito, privado y local con vista previa en vivo.",
   "footerCredit": "Parte de la suite oLoveTools",
-  "seo_title": "MarkdownLive | Editor de Markdown online gratis con vista previa",
+  "seo_title": "Editor de Markdown online gratis – vista previa en vivo y exportar | MarkdownLive",
+  "seoH1": "Editor de Markdown online con vista previa",
   "seo_description": "Escribe Markdown y velo renderizado mientras escribes. Listas anidadas, tablas, notas al pie, tareas y código con colores. Exporta a MD, HTML o PDF. Gratis y totalmente local."
 };
