@@ -63,6 +63,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **unitflow** ✅ 3 dic. H1 "El conversor que no redondea a tus espaldas" → búsqueda en 9 idiomas ("Conversor de unidades online", "単位変換ツール（オンライン）"…) y `<title>` que empieza por ella. Fuera la ilustración y chapas; cabecera de una fila; anuncio tras tabla y lotes, antes de "Cómo funciona". En 375 px: H1 y las 18 categorías; el conversor queda justo debajo (mejorable en Fase D: compactar categorías en móvil). Probado ja, consola limpia.
 - **entropy-bolt** ✅ 3 dic. H1 era "EntropyBolt" en los 9 idiomas → búsqueda real ("Generador de contraseñas seguras", "強力なパスワード生成ツール"…) y `<title>` que empieza por ella. Fuera la ilustración y la chapa; cabecera de una fila; anuncio tras el medidor, antes de "Cómo funciona". En 375 px: H1, modos y una contraseña ya generada con Copiar/Regenerar. Probado es, consola limpia.
 - **key-doctor** ✅ 3 dic. H1 "Inspector de teclas" → búsqueda en 9 idiomas ("Probar teclado online: comprueba cada tecla", "キーボードテスター（全キー確認）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la herramienta. En 375 px: H1, zona de captura, modificadores y distribución ANSI/ISO/JIS. Probado ja, consola limpia.
+- **diffsnap** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras el resultado, antes de "Cómo funciona". H1 "Ve exactamente qué cambió…" → búsqueda en 9 idiomas ("Comparar dos textos o códigos online", "テキスト・コードの差分を比較"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila. En 375 px: H1, ejemplos y el editor original. Probado es, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -122,7 +123,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] unitflow
 - [x] entropy-bolt
 - [x] key-doctor
-- [ ] diffsnap
+- [x] diffsnap
 - [ ] markdown-live
 - [ ] formatflow
 - [ ] wordflow

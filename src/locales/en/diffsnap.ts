@@ -179,7 +179,8 @@ export default {
   ],
 
   // SEO
-  "seo_title": "DiffSnap | Free online text and code diff checker",
+  "seo_title": "Diff Checker Online – Compare Text and Code, Free | DiffSnap",
+  "seoH1": "Diff Checker: Compare Text and Code Online",
   "seo_description": "Compare two texts or two versions of a file side by side. Word-level highlighting, syntax colour, whitespace options, folded context and a unified .patch export — all computed in your browser, nothing uploaded.",
   "seoHeroTitle": "See exactly what changed between two versions.",
   "seoHeroText": "A diff is usually the first thing you run on something you are not allowed to share: a config with credentials in it, a contract before signature, a patient export, a competitor's quote. DiffSnap computes the comparison inside this tab, so the two documents stay on the machine you opened them on.",

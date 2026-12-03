@@ -150,7 +150,8 @@ export default {
       "text": "Große Vergleiche wandern in einen Web Worker, damit die Editoren ansprechbar bleiben, nur die sichtbaren Zeilen entstehen überhaupt, und das Rückgängigmachen speichert die geänderten Zeichen statt einer Kopie des Dokuments."
     }
   ],
-  "seo_title": "DiffSnap | Kostenloser Text- und Code-Vergleich online",
+  "seo_title": "Texte vergleichen online – Diff für Text und Code, kostenlos | DiffSnap",
+  "seoH1": "Zwei Texte oder Code online vergleichen",
   "seo_description": "Vergleiche zwei Texte oder zwei Fassungen einer Datei nebeneinander. Hervorhebung auf Wortebene, Syntaxfarben, Leerraum-Optionen, eingeklappter Kontext und Export als vereinheitlichter .patch — alles im Browser berechnet, nichts wird hochgeladen.",
   "seoHeroTitle": "Sieh genau, was sich zwischen zwei Fassungen geändert hat.",
   "seoHeroText": "Ein Diff ist meist das Erste, was man auf etwas loslässt, das man gar nicht weitergeben darf: eine Konfiguration mit Zugangsdaten, ein Vertrag vor der Unterschrift, ein Klinikexport, das Angebot eines Mitbewerbers. DiffSnap berechnet den Vergleich in diesem Tab, also bleiben beide Dokumente auf dem Gerät, auf dem du sie geöffnet hast.",
