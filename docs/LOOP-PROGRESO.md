@@ -75,6 +75,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **device-test** ✅ 3 dic. H1 era "Device Test" en los 9 idiomas → búsqueda real ("Probar cámara, micrófono y altavoces online", "カメラ・マイク・スピーカーのテスト"…) y `<title>` que empieza por ella. Fuera la ilustración, chapa y garantías; cabecera de una fila; anuncio tras las pruebas, antes de "Cómo funciona". En 375 px: H1, pestañas de pruebas y el botón Iniciar de la cámara. Probado ja, consola limpia. No probado: abrir la cámara de verdad (pide permiso).
 - **whois-bolt** ✅ 3 dic. H1 era "WhoisBolt" en los 9 idiomas → búsqueda real ("Consulta DNS y comprobar propagación", "DNSルックアップと浸透確認"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la consulta, antes de "Cómo funciona". En 375 px: H1, campo de dominio/IP y botón Buscar. Probado es, consola limpia. No probado: una consulta real (red).
 - **tts-bolt** ✅ 3 dic. H1 "Convierte cualquier texto en un MP3 narrado…" → búsqueda en 9 idiomas ("Convertir texto a voz gratis (MP3)", "テキスト読み上げ・音声合成（MP3）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la herramienta. En 375 px: H1, chapas, motor (neuronal/local) y voz. Probado ja, consola limpia. Pendiente Fase D: el cuadro de texto queda debajo de los ajustes de motor y voz (subirlo). El texto ya dice con honestidad que el modo neuronal envía el texto al servidor.
+- **subtitles-bolt** ✅ 3 dic. H1 "La herramienta de subtítulos que además te dice qué falla…" → búsqueda en 9 idiomas ("Convertir y sincronizar subtítulos (SRT, VTT)", "字幕の変換とタイミング修正（SRT・VTT）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la herramienta. En 375 px: H1, chapas y el cuadro para pegar/soltar subtítulos. Probado es, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -146,7 +147,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] device-test
 - [x] whois-bolt
 - [x] tts-bolt
-- [ ] subtitles-bolt
+- [x] subtitles-bolt
 - [ ] socialbolt
 - [ ] framebolt
 - [ ] clip-flow (solo si no forma parte del flujo de Clipy/TwitchBolt; si lo es, sáltala)
