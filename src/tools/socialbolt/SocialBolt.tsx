@@ -6,7 +6,6 @@ import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
 import { NextStepBar } from './components/NextStepBar';
 import {
-  SocialHeroArt,
   StepPasteArt,
   StepChooseArt,
   StepDownloadArt,
@@ -422,31 +421,20 @@ export const SocialBolt: React.FC<SocialBoltProps> = ({ lang, dictionary }) => {
       />
 
       {/* Keep the workspace centered within its own maximum width. */}
-      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 sm:px-6 md:px-10 pt-28 md:pt-36 pb-24 flex flex-col gap-16 relative z-10">
-        <AdBanner id="adsense-socialbolt-top" className="order-last mt-16" />
+      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 sm:px-6 md:px-10 pt-24 md:pt-28 pb-24 flex flex-col gap-16 relative z-10">
 
         {/* ================================================================ */}
-        {/* Héroe                                                            */}
+        {/* Hero                                                             */}
         {/* ================================================================ */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div className="space-y-6 text-center lg:text-left">
-            <div className="inline-flex max-w-full items-center gap-2 px-4 py-2 rounded-full bg-indigo-950/50 border border-indigo-700/40 text-indigo-300 text-[11px] font-black tracking-[0.2em] uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
-              <span className="truncate">{t.heroKicker}</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter text-white leading-[1.05]">
-              {t.title}
-            </h1>
-            <p className="text-slate-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-              {t.description}
-            </p>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-400/80">{t.noAutoNote}</p>
-          </div>
-          <SocialHeroArt animated={animated} className="w-full max-w-lg mx-auto drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)]" />
-        </section>
+        <header className="-mb-10 max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || t.seoHeroTitle}
+          </h1>
+          <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{t.description}</p>
+        </header>
 
         {/* ================================================================ */}
-        {/* Entrada                                                          */}
+        {/* Workspace                                                        */}
         {/* ================================================================ */}
         <section className="space-y-4">
           <form onSubmit={handleAnalyze} className="glass-card rounded-3xl p-4 sm:p-5 space-y-4 border border-white/10">
@@ -658,6 +646,9 @@ export const SocialBolt: React.FC<SocialBoltProps> = ({ lang, dictionary }) => {
             ))}
           </div>
         </section>
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-socialbolt-top" />
 
         {/* ================================================================ */}
         {/* Cómo funciona                                                    */}
