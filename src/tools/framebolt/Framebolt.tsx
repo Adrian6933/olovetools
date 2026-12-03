@@ -304,7 +304,7 @@ export default function Framebolt({ lang, dictionary }: FrameboltProps) {
   const range = info ? rangeOf(pick, info.duration) : { from: 0, to: 0 };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#020813] text-slate-200 font-sans relative overflow-x-hidden pt-24">
+    <div className="min-h-screen flex flex-col bg-[#020813] text-slate-200 font-sans relative overflow-x-hidden pt-16 md:pt-20">
       <div className="absolute top-[-10%] left-[20%] w-[600px] h-[600px] rounded-full bg-sky-600/10 blur-[150px] pointer-events-none z-0" />
       <div className="absolute bottom-[10%] right-[10%] w-[400px] h-[400px] rounded-full bg-sky-600/10 blur-[120px] pointer-events-none z-0" />
 
@@ -317,18 +317,11 @@ export default function Framebolt({ lang, dictionary }: FrameboltProps) {
 
       <main className="flex-grow max-w-6xl w-full mx-auto px-4 md:px-8 py-8 relative z-10 flex flex-col gap-10">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-sky-500/10 text-sky-400 text-[11px] font-black uppercase tracking-[0.2em] border border-sky-500/20">
-            <Zap className="w-3.5 h-3.5" />
-            {t.heroBadge || 'Every frame, no limit'}
-          </div>
-          <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white flex items-center gap-3">
-            <Images className="w-8 h-8 text-sky-400 shrink-0" />
-            <span>{t.title || 'FrameBolt'}</span>
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || t.title || 'FrameBolt'}
           </h1>
           <p className="text-slate-400 text-sm md:text-base max-w-3xl leading-relaxed">{t.tagline || t.seoHeroText}</p>
         </div>
-
-        <AdBanner id="adsense-framebolt-top" />
 
         {/* ================================================================ */}
         {/* Entrada                                                          */}
@@ -788,6 +781,9 @@ export default function Framebolt({ lang, dictionary }: FrameboltProps) {
             )}
           </>
         )}
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-framebolt-top" />
 
         {/* ================================================================ */}
         {/* SEO                                                              */}
