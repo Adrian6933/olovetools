@@ -10,7 +10,7 @@ import ControlPanel from './components/ControlPanel';
 import PreviewStage from './components/PreviewStage';
 import NextStepBar from './components/NextStepBar';
 import {
-  HeroArt, IconBatch, IconBudget, IconCores, IconLocal, IconProbe, IconQuality, STEP_ART,
+  IconBatch, IconBudget, IconCores, IconLocal, IconProbe, IconQuality, STEP_ART,
 } from './components/Illustrations';
 import { AdBanner } from '../../components/shared/AdBanner';
 import { legalTranslations } from '../../locales/legal';
@@ -218,7 +218,6 @@ const Formatflow: React.FC<FormatflowProps> = ({ lang, dictionary: propDictionar
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-10">
-        <AdBanner id="adsense-formatflow-top" className="order-last mt-16" />
 
         {notice && (
           <div role="status" className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3">
@@ -232,26 +231,12 @@ const Formatflow: React.FC<FormatflowProps> = ({ lang, dictionary: propDictionar
         {items.length === 0 ? (
           /* ------------------------------- Portada ------------------------------- */
           <>
-            <section className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center pt-4">
-              <div className="space-y-6 text-center lg:text-left">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-[0.2em]">
-                  {tHero.badge}
-                </span>
-                <h1 className="text-4xl sm:text-5xl xl:text-6xl font-display font-black text-white tracking-tight leading-[1.05] break-words">
-                  {tHero.title}{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-love to-secondary">{tHero.titleHighlight}</span>
-                </h1>
-                <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">{tHero.subtitle}</p>
-                <ul className="flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2">
-                  {[tHero.trust1, tHero.trust2, tHero.trust3].filter(Boolean).map((line, index) => (
-                    <li key={index} className="flex items-center gap-2 text-xs font-bold text-slate-400">
-                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> {line}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <HeroArt className="w-full max-w-md mx-auto h-auto" />
-            </section>
+            <header className="max-w-3xl space-y-2 -mb-4">
+              <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+                {dictionary?.seoH1 || <>{tHero.title} {tHero.titleHighlight}</>}
+              </h1>
+              <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{tHero.subtitle}</p>
+            </header>
 
             <DropZone onFiles={addFiles} t={tDrop} />
 
@@ -260,6 +245,9 @@ const Formatflow: React.FC<FormatflowProps> = ({ lang, dictionary: propDictionar
                 {tEditor.reading} {progress.current}/{progress.total}
               </p>
             )}
+
+            {/* One manual ad, after the tool and never above it. */}
+            <AdBanner id="adsense-formatflow-top" />
 
             {/* Cómo funciona */}
             {steps.length > 0 && (

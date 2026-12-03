@@ -268,6 +268,7 @@ export default {
   "footer_seo_title": "自分が何をしたか教えてくれる変換ツール",
   "footer_seo_paragraph1": "FormatFlowは、JPG・PNG・WEBP・AVIF・ICO・PDF・TIFF・SVGのあいだで画像を変換します。すべてブラウザーの中で完結します。iPhoneのHEICとTIFFを入力として読み、倍率・長辺・実寸で大きさを変え、回転・反転し、透過のないフォーマットには背景色を指定でき、適切な品質を探して上限容量に収めることもできます。",
   "footer_seo_paragraph2": "しないのは、嘘をつくことです。ブラウザーがエンコードできないフォーマットは、拡張子だけ違うPNGを返す代わりに無効として表示されます。EPSとカメラのRAWは最初から断ります。そして結果には必ず容量・寸法・品質の代償を示すSSIMが付きます。アップロードは一切なく、処理はすべて手元の機械で走ります。",
-  "seo_title": "FormatFlow | 品質を実測する画像変換ツール",
+  "seo_title": "画像変換（JPG・PNG・WebP・AVIF・HEIC）オンライン無料 | FormatFlow",
+  "seoH1": "画像形式の変換（JPG・PNG・WebP・AVIF）",
   "seo_description": "ブラウザーの中で画像をWEBP・AVIF・JPG・PNG・ICO・PDF・TIFF・SVGへ変換。50枚の一括処理、目標容量、本物のマルチサイズICO、HEICとTIFFの入力、SSIMによる品質評価。アップロードは一切ありません。"
 };

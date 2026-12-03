@@ -1,6 +1,7 @@
 
 
 import React, { useState, useRef, useEffect } from 'react';
+import { ToolSearchButton } from '../../../components/chrome/ToolSearchButton';
 import { Heart, ChevronDown } from 'lucide-react';
 import type { Language } from '../../../locales/meta';
 import { propsAbrirEnOtraPestana, withScrollToTop } from '../../../lib/softReset';
@@ -49,11 +50,11 @@ const Header: React.FC<HeaderProps> = ({ language, dictionary: propDictionary, o
   const dictionary = propDictionary || {};
 
   return (
-    <header className="w-full h-auto sm:h-24 py-4 sm:py-0 border-b border-slate-800 bg-[#0B0F17] sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-0">
+    <header className="w-full h-16 sm:h-24 border-b border-slate-800 bg-[#0B0F17] sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
         
         {/* Left Side: Logos & Branding */}
-        <div className="flex items-center justify-center sm:justify-between w-full sm:w-auto space-x-2 sm:space-x-6">
+        <div className="flex min-w-0 items-center">
           <div className="flex items-center gap-1.5 sm:gap-4">
             {/* oLoveTools Link */}
             <a 
@@ -63,14 +64,14 @@ const Header: React.FC<HeaderProps> = ({ language, dictionary: propDictionary, o
               <div className="bg-primary rounded-md sm:rounded-lg p-1 sm:p-2 shadow-[0_0_15px_-3px_rgba(99,102,241,0.6)] group-hover:shadow-[0_0_20px_-3px_rgba(99,102,241,0.8)] transition-all">
                  <Heart className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-white fill-white" />
               </div>
-              <span className="text-xl sm:text-2xl font-display font-extrabold tracking-tight">
+              <span className="hidden sm:inline text-xl sm:text-2xl font-display font-extrabold tracking-tight">
                 <span className="text-white">oLove</span>
                 <span className="text-love">Tools</span>
               </span>
             </a>
 
             {/* Separator */}
-            <div className="h-6 sm:h-10 w-px bg-slate-800 mx-1 sm:mx-4 flex-shrink-0"></div>
+            <div className="hidden sm:block h-6 sm:h-10 w-px bg-slate-800 mx-1 sm:mx-4 flex-shrink-0"></div>
 
             {/* FormatFlow Branding */}
             <button
@@ -104,14 +105,14 @@ const Header: React.FC<HeaderProps> = ({ language, dictionary: propDictionary, o
         </div>
         
         {/* Right Side - Language Selector */}
-        <div className="relative w-full sm:w-auto flex justify-center" ref={menuRef}>
+        <div className="relative flex items-center gap-2 shrink-0" ref={menuRef}>
+          <ToolSearchButton lang={language} />
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="w-[70%] sm:w-12 h-10 sm:h-12 sm:p-0 px-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-between sm:justify-center text-xs sm:text-base font-black text-slate-300 hover:text-white hover:border-slate-500 hover:bg-slate-700 transition-all focus:outline-none cursor-pointer shadow-lg outline-none"
+            className="w-auto sm:w-12 h-10 sm:h-12 sm:p-0 px-3 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-between sm:justify-center text-xs sm:text-base font-black text-slate-300 hover:text-white hover:border-slate-500 hover:bg-slate-700 transition-all focus:outline-none cursor-pointer shadow-lg outline-none"
           >
-            <span className="sm:hidden uppercase">{currentLang.name}</span>
-            <span className="hidden sm:block uppercase">{language}</span>
-            <ChevronDown className={`w-4 h-4 ml-2 transition-transform sm:hidden ${isMenuOpen ? 'rotate-180' : ''}`} />
+                        <span className="uppercase">{language}</span>
+            <ChevronDown className={`hidden w-4 h-4 ml-2 transition-transform ${isMenuOpen ? 'rotate-180' : ''}`} />
           </button>
 
           {isMenuOpen && (

@@ -268,6 +268,7 @@ export default {
   "footer_seo_title": "一个会告诉你它做了什么的转换器",
   "footer_seo_paragraph1": "FormatFlow 在你的浏览器里完成 JPG、PNG、WEBP、AVIF、ICO、PDF、TIFF 和 SVG 之间的图片转换。它能读取 iPhone 的 HEIC 和 TIFF 作为输入，按比例、按长边或按精确尺寸缩放，可旋转、翻转，为不支持透明的格式指定背景色，还能通过寻找合适的画质把文件控制在指定体积以内。",
   "footer_seo_paragraph2": "它不做的，是骗你。你的浏览器编码不了的格式会显示为禁用，而不是还你一个后缀不符的 PNG；EPS 和相机 RAW 直接拒收；每一个结果都附带它的体积、尺寸，以及一个说明画质代价的 SSIM 分数。什么都不上传：整条流水线都跑在你自己的机器上。",
-  "seo_title": "FormatFlow | 画质可量化的图片转换器",
+  "seo_title": "在线图片格式转换 – JPG、PNG、WebP、AVIF、HEIC 免费 | FormatFlow",
+  "seoH1": "图片格式转换：JPG、PNG、WebP、AVIF",
   "seo_description": "在浏览器里把图片转成 WEBP、AVIF、JPG、PNG、ICO、PDF、TIFF 或 SVG。一批 50 张、目标体积、真正的多尺寸 ICO、支持 HEIC 与 TIFF 输入，还有 SSIM 画质评分。什么都不上传。"
 };

@@ -268,6 +268,7 @@ export default {
   "footer_seo_title": "Um conversor que te conta o que fez",
   "footer_seo_paragraph1": "O FormatFlow converte imagens entre JPG, PNG, WEBP, AVIF, ICO, PDF, TIFF e SVG inteiramente dentro do teu navegador. Lê HEIC de iPhone e TIFF como entrada, redimensiona por escala, por lado maior ou para dimensões exatas, roda, espelha, escolhe a cor de fundo para os formatos sem transparência e consegue acertar num peso máximo procurando a qualidade certa.",
   "footer_seo_paragraph2": "O que não faz é mentir-te. Os formatos que o teu navegador não sabe codificar aparecem desativados em vez de devolverem um PNG com a extensão trocada, EPS e RAW de câmara são recusados de imediato, e cada resultado vem com o seu peso, as suas dimensões e uma nota SSIM da qualidade que custou. Não é enviado nada: todo o processo corre na tua máquina.",
-  "seo_title": "FormatFlow | Conversor de imagens com qualidade medida",
+  "seo_title": "Converter imagens online – JPG, PNG, WebP, AVIF e HEIC grátis | FormatFlow",
+  "seoH1": "Converter imagens: JPG, PNG, WebP, AVIF",
   "seo_description": "Converte imagens para WEBP, AVIF, JPG, PNG, ICO, PDF, TIFF ou SVG no teu navegador. Lotes de 50, peso alvo, ICO multitamanho a sério, entrada HEIC e TIFF, e nota de qualidade SSIM. Não é enviado nada."
 };
