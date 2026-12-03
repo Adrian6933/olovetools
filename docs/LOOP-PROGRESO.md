@@ -62,6 +62,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **morse-flow** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras la herramienta. H1 → búsqueda en 9 idiomas ("Traductor de código morse online", "モールス信号の変換・解読"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de 2 filas → 1. En 375 px: H1, texto "SOS HELP" ya traducido a morse y la línea de tiempo. Probado es, consola limpia. Script nuevo `scripts/loop/compact_family_c.py` (familia jwt/xml/morse).
 - **unitflow** ✅ 3 dic. H1 "El conversor que no redondea a tus espaldas" → búsqueda en 9 idiomas ("Conversor de unidades online", "単位変換ツール（オンライン）"…) y `<title>` que empieza por ella. Fuera la ilustración y chapas; cabecera de una fila; anuncio tras tabla y lotes, antes de "Cómo funciona". En 375 px: H1 y las 18 categorías; el conversor queda justo debajo (mejorable en Fase D: compactar categorías en móvil). Probado ja, consola limpia.
 - **entropy-bolt** ✅ 3 dic. H1 era "EntropyBolt" en los 9 idiomas → búsqueda real ("Generador de contraseñas seguras", "強力なパスワード生成ツール"…) y `<title>` que empieza por ella. Fuera la ilustración y la chapa; cabecera de una fila; anuncio tras el medidor, antes de "Cómo funciona". En 375 px: H1, modos y una contraseña ya generada con Copiar/Regenerar. Probado es, consola limpia.
+- **key-doctor** ✅ 3 dic. H1 "Inspector de teclas" → búsqueda en 9 idiomas ("Probar teclado online: comprueba cada tecla", "キーボードテスター（全キー確認）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la herramienta. En 375 px: H1, zona de captura, modificadores y distribución ANSI/ISO/JIS. Probado ja, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -120,7 +121,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] morse-flow
 - [x] unitflow
 - [x] entropy-bolt
-- [ ] key-doctor
+- [x] key-doctor
 - [ ] diffsnap
 - [ ] markdown-live
 - [ ] formatflow

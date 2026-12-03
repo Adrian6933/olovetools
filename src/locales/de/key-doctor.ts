@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Neu anfangen",
   "title": "Key Inspector",
-  "seo_title": "Tastatur-Test: jede Taste online prüfen",
+  "seo_title": "Tastatur testen online – alle Tasten, Keycodes und Ghosting | Key Doctor",
+  "seoH1": "Tastatur online testen",
   "seo_description": "Kostenloser Online-Tastaturtest. Drücke Tasten und sieh sie auf einem gezeichneten ANSI-, ISO- oder JIS-Board aufleuchten: finde tote und klemmende Tasten, lies event.key, event.code und keyCode, miss Rollover und Wiederholrate und speichere das Ergebnis als Bild, Text oder JSON. Läuft komplett im Browser.",
   "seoHeroTitle": "Tasteninspektor",
   "seoHeroText": "Drück eine Taste und sieh sie auf einem gezeichneten Board mit deinen eigenen Beschriftungen aufleuchten. Tote Tasten bleiben dunkel, klemmende werden rot, und du kannst den ganzen Durchlauf als Bild, Text oder JSON speichern — ohne dass etwas die Seite verlässt.",

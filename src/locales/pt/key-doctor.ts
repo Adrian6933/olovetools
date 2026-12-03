@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Começar de novo",
   "title": "Key Inspector",
-  "seo_title": "Testador de teclado: verifica cada tecla online",
+  "seo_title": "Testar teclado online – teclas, códigos e ghosting | Key Doctor",
+  "seoH1": "Testar teclado online",
   "seo_description": "Testador de teclado online e gratuito. Carrega nas teclas e vê-as acender num teclado ANSI, ISO ou JIS desenhado: encontra teclas mortas e encravadas, lê event.key, event.code e keyCode, mede o rollover e a repetição, e guarda o resultado como imagem, texto ou JSON. Tudo no teu navegador.",
   "seoHeroTitle": "Inspetor de teclas",
   "seoHeroText": "Carrega numa tecla e vê-a acender num teclado desenhado com os símbolos da tua própria disposição. As teclas mortas ficam apagadas, as encravadas ficam vermelhas, e podes guardar todo o teste como imagem, texto ou JSON — sem que nada saia da página.",

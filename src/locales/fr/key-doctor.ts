@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Recommencer",
   "title": "Key Inspector",
-  "seo_title": "Testeur de clavier : vérifiez chaque touche en ligne",
+  "seo_title": "Tester son clavier en ligne – touches, codes et ghosting | Key Doctor",
+  "seoH1": "Tester son clavier en ligne",
   "seo_description": "Testeur de clavier en ligne et gratuit. Appuyez sur les touches et voyez-les s'allumer sur un clavier ANSI, ISO ou JIS dessiné : repérez les touches mortes et bloquées, lisez event.key, event.code et keyCode, mesurez le rollover et la répétition, puis enregistrez le résultat en image, texte ou JSON. Tout dans votre navigateur.",
   "seoHeroTitle": "Inspecteur de touches",
   "seoHeroText": "Appuyez sur une touche et voyez-la s'allumer sur un clavier dessiné avec vos propres légendes. Les touches mortes restent éteintes, les touches bloquées passent au rouge, et vous pouvez enregistrer tout le test en image, texte ou JSON — sans que rien ne quitte la page.",

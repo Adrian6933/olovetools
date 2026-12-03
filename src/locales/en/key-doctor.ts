@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Start over",
   "title": "Key Inspector",
-  "seo_title": "Keyboard tester: check every key online",
+  "seo_title": "Keyboard Tester Online – Check Every Key, Key Codes and Ghosting | Key Doctor",
+  "seoH1": "Keyboard Tester: Check Every Key Online",
   "seo_description": "Free online keyboard tester. Press keys and watch them light up on a drawn ANSI, ISO or JIS board: find dead and stuck keys, read event.key, event.code and keyCode, measure rollover and repeat rate, then save the result as an image, text or JSON. Runs entirely in your browser.",
   "seoHeroTitle": "Key Inspector",
   "seoHeroText": "Press a key and watch it light up on a drawn board that uses your own key legends. Dead keys stay dark, stuck keys turn red, and you can save the whole run as a picture, text or JSON — without anything leaving the page.",

@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Empezar de nuevo",
   "title": "Key Inspector",
-  "seo_title": "Probador de teclado: comprueba cada tecla online",
+  "seo_title": "Probar teclado online – test de teclas, códigos y ghosting | Key Doctor",
+  "seoH1": "Probar teclado online: comprueba cada tecla",
   "seo_description": "Probador de teclado online y gratis. Pulsa teclas y míralas encenderse en un teclado ANSI, ISO o JIS dibujado: encuentra teclas muertas y atascadas, consulta event.key, event.code y keyCode, mide el rollover y la repetición, y guarda el resultado como imagen, texto o JSON. Todo en tu navegador.",
   "seoHeroTitle": "Inspector de teclas",
   "seoHeroText": "Pulsa una tecla y verás cómo se enciende en un teclado dibujado con los símbolos de tu propia distribución. Las teclas muertas siguen apagadas, las atascadas se ponen rojas, y puedes guardar toda la prueba como imagen, texto o JSON, sin que nada salga de la página.",
