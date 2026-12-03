@@ -11,7 +11,7 @@ import ScreenTest from './components/ScreenTest';
 import NextStepBar from './components/NextStepBar';
 import { KeyboardTest, PointerTest } from './components/InputTests';
 import {
-  HeroArt, IconKeyboard, IconLocal, IconMeter, IconProbe, IconScreen, IconSpeakers, STEP_ART,
+  IconKeyboard, IconLocal, IconMeter, IconProbe, IconScreen, IconSpeakers, STEP_ART,
 } from './components/Illustrations';
 import { AdBanner } from '../../components/shared/AdBanner';
 import { legalTranslations } from '../../locales/legal';
@@ -129,7 +129,7 @@ export default function DeviceTest({ lang, dictionary }: DeviceTestProps) {
   const card = 'glass-card rounded-3xl p-6 space-y-5';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#04080a] text-slate-200 font-sans relative overflow-x-hidden pt-24">
+    <div className="min-h-screen flex flex-col bg-[#04080a] text-slate-200 font-sans relative overflow-x-hidden pt-16 md:pt-20">
       <Header
         currentLang={lang}
         onLanguageChange={l => (window.location.href = `/${l.toLowerCase()}/device-test`)}
@@ -139,27 +139,13 @@ export default function DeviceTest({ lang, dictionary }: DeviceTestProps) {
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-grow w-full max-w-5xl mx-auto min-[1400px]:max-w-[min(64rem,calc(100vw-440px))] px-4 md:px-8 py-8 relative z-10 flex flex-col gap-8">
-        <AdBanner id="adsense-device-test-top" className="order-last mt-16" />
 
-        <section className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <div className="space-y-6 text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[10px] font-black uppercase tracking-[0.2em]">
-              {t.hero?.badge}
-            </span>
-            <h1 className="text-3xl sm:text-4xl xl:text-5xl font-black tracking-tight text-white leading-[1.1] break-words">
-              {t.hero?.title} <span className="text-cyan-400">{t.hero?.titleHighlight}</span>
-            </h1>
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">{t.hero?.subtitle}</p>
-            <ul className="flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2">
-              {[t.hero?.trust1, t.hero?.trust2, t.hero?.trust3].filter(Boolean).map((line, i) => (
-                <li key={i} className="flex items-center gap-2 text-xs font-bold text-slate-400">
-                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> {line}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <HeroArt className="w-full max-w-md mx-auto h-auto" />
-        </section>
+        <header className="max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || <>{t.hero?.title} {t.hero?.titleHighlight}</>}
+          </h1>
+          <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{t.hero?.subtitle}</p>
+        </header>
 
         {/* --- Pestañas de pruebas ------------------------------------------ */}
         <div className="flex flex-wrap gap-2">
@@ -395,6 +381,9 @@ export default function DeviceTest({ lang, dictionary }: DeviceTestProps) {
           </div>
           <p className="text-[11px] text-slate-500 leading-relaxed">{ui.sysNote}</p>
         </section>
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-device-test-top" />
 
         {steps.length > 0 && (
           <section className="space-y-7">

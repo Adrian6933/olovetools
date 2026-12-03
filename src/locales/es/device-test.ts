@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Empezar de nuevo",
   "title": "Device Test",
-  "seo_title": "Device Test | Prueba tu cámara, micro, altavoces y pantalla",
+  "seo_title": "Probar cámara y micrófono online – test de webcam, micro y altavoces | Device Test",
+  "seoH1": "Probar cámara, micrófono y altavoces online",
   "seo_description": "Comprueba que tu webcam, micrófono, altavoces, pantalla, teclado y puntero funcionan de verdad, con los números reales: resolución de captura, fotogramas por segundo, nivel de entrada en dBFS y las resoluciones que tu cámara admite. No se sube nada.",
   "seoHeroTitle": "Device Test",
   "seoHeroText": "Prueba tu cámara, micrófono, altavoces, pantalla, teclado y puntero, y mira los números de cada uno en vez de una marca verde.",

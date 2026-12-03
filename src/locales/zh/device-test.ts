@@ -1,7 +1,8 @@
 export default {
   "resetHint": "重新开始",
   "title": "Device Test",
-  "seo_title": "Device Test | 检测摄像头、麦克风、扬声器和屏幕",
+  "seo_title": "在线摄像头和麦克风测试 – 检查相机、麦克风、扬声器 | Device Test",
+  "seoH1": "摄像头、麦克风与扬声器测试",
   "seo_description": "用真实的数字确认你的摄像头、麦克风、扬声器、屏幕、键盘和指针是否真的能用：采集分辨率、帧率、以 dBFS 计的输入电平，以及摄像头实际支持的分辨率。什么都不上传。",
   "seoHeroTitle": "Device Test",
   "seoHeroText": "检测摄像头、麦克风、扬声器、屏幕、键盘和指针，看到的是每一项背后的数字，而不是一个绿勾。",

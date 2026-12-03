@@ -72,6 +72,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **css-designer** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras la herramienta. H1 "Genera efectos CSS de forma visual y rápida." → búsqueda en 9 idiomas ("Generador CSS: sombras, degradados y glassmorphism"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de 2 filas → 1. En 375 px: H1, pestañas de efectos y los controles. Probado es, consola limpia. Script `scripts/loop/compact_family_e.py` (familia json/diffsnap/css).
 - **graph-flow** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras el gráfico, antes de "Funciones". H1 "Creador de gráficos 100 % local…" → búsqueda en 9 idiomas ("Crear gráficos online gratis", "グラフをオンラインで無料作成"…) y `<title>` que empieza por ella. Fuera la ilustración (se quedan los botones CSV / tabla vacía); cabecera de una fila. En 375 px: H1, botones, ejemplos y zona de soltar. Probado ja, consola limpia. **Ya no quedan herramientas con el anuncio encima del H1.**
 - **whiteboard-flow** ✅ 3 dic. H1 era "WhiteboardFlow" en los 9 idiomas → búsqueda real ("Pizarra online y tablero Kanban gratis", "オンラインホワイトボードとカンバン"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras el lienzo, antes de "Cómo funciona". En 375 px: H1, barra (Añadir nota, colores, zoom) y el tablero Kanban. Probado es, consola limpia.
+- **device-test** ✅ 3 dic. H1 era "Device Test" en los 9 idiomas → búsqueda real ("Probar cámara, micrófono y altavoces online", "カメラ・マイク・スピーカーのテスト"…) y `<title>` que empieza por ella. Fuera la ilustración, chapa y garantías; cabecera de una fila; anuncio tras las pruebas, antes de "Cómo funciona". En 375 px: H1, pestañas de pruebas y el botón Iniciar de la cámara. Probado ja, consola limpia. No probado: abrir la cámara de verdad (pide permiso).
 
 ## Cola (orden de trabajo)
 
@@ -140,7 +141,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] css-designer
 - [x] graph-flow
 - [x] whiteboard-flow
-- [ ] device-test
+- [x] device-test
 - [ ] whois-bolt
 - [ ] tts-bolt
 - [ ] subtitles-bolt

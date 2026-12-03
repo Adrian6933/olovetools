@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Recommencer",
   "title": "Device Test",
-  "seo_title": "Device Test | Testez caméra, micro, haut-parleurs et écran",
+  "seo_title": "Tester webcam et micro en ligne – caméra, microphone, haut-parleurs | Device Test",
+  "seoH1": "Tester webcam, micro et haut-parleurs en ligne",
   "seo_description": "Vérifiez que votre webcam, votre micro, vos haut-parleurs, votre écran, votre clavier et votre pointeur fonctionnent vraiment, avec les vrais chiffres : résolution de capture, images par seconde, niveau d'entrée en dBFS et résolutions réellement gérées. Rien n'est envoyé.",
   "seoHeroTitle": "Device Test",
   "seoHeroText": "Testez caméra, micro, haut-parleurs, écran, clavier et pointeur, et voyez les chiffres de chacun au lieu d'une coche verte.",
