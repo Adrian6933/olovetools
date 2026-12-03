@@ -391,7 +391,7 @@ export const Backgroundremover: React.FC<BackgroundremoverProps> = ({ lang, dict
           {/* ================================================================ */}
           {/* Workspace                                                        */}
           {/* ================================================================ */}
-          <section className="space-y-4">
+          <section className="flex flex-col gap-4">
             {/* Engine controls */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-white/5 bg-black/30 px-4 py-3">
               <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500">
@@ -445,6 +445,7 @@ export const Backgroundremover: React.FC<BackgroundremoverProps> = ({ lang, dict
 
             <HeavyTaskNote lang={lang} kind="ai" />
 
+            {/* On phones the drop zone goes first and the quality options below it. */}
             {items.length === 0 ? (
               /* ---- Dropzone ---- */
               <div
@@ -455,7 +456,7 @@ export const Backgroundremover: React.FC<BackgroundremoverProps> = ({ lang, dict
                 }}
                 onDragLeave={() => setDragging(false)}
                 onClick={() => fileInputRef.current?.click()}
-                className={`group relative border-2 border-dashed rounded-3xl p-12 md:p-20 flex flex-col items-center justify-center space-y-6 cursor-pointer transition-all shadow-xl shadow-black/20 ${
+                className={`order-first sm:order-none group relative border-2 border-dashed rounded-3xl p-12 md:p-20 flex flex-col items-center justify-center space-y-6 cursor-pointer transition-all shadow-xl shadow-black/20 ${
                   dragging
                     ? 'border-fuchsia-400 bg-fuchsia-500/10 scale-[1.01]'
                     : 'border-fuchsia-950 hover:border-fuchsia-500/40 bg-[#0f0a17]/30 hover:bg-[#150d22]/40'
