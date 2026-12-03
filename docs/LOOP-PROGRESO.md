@@ -79,6 +79,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **socialbolt** ✅ 3 dic. H1 "Un descargador que te dice lo que puede y lo que no" → búsqueda en 9 idiomas ("Descargar TikTok sin marca de agua y vídeos de X", "TikTok（透かしなし）とXの動画を保存"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la cola de resultados y "qué funciona", antes de "Cómo funciona" (no entre la entrada y los resultados). En 375 px: H1, cuadro de enlaces, Analizar y Pegar. Probado ja, consola limpia. No probado: descargar un enlace real (red).
 - **framebolt** ✅ 3 dic. Anuncio estaba entre el H1 y la herramienta → ahora tras la herramienta, antes del bloque SEO. H1 era "FrameBolt" en los 9 idiomas → búsqueda real ("Extraer todos los fotogramas de un vídeo (ZIP)", "動画の全フレームを画像で書き出し（ZIP）"…) y `<title>` que empieza por ella. Cabecera de 2 filas → 1 (nombre recortado con … para no pisar el botón de búsqueda). En 375 px: H1 y la zona de soltar entera. Probado es y ja, consola limpia. No probado: extraer de un vídeo real.
 - **clip-flow** ✅ 3 dic. H1 y title con la búsqueda real en 9 idiomas, cabecera de una fila, menos padding arriba; anuncio ya iba tras la herramienta. Probado 375 px ja, consola limpia. **Fase C completa.**
+- **Fase D1 (repaso de las 6 de referencia)** ✅ 3 dic. qr-reader, aspect-ratio, lottie-viewer, html-sanitizer, drawsnap y uuid-generator ya cumplían el listón (H1 y title con la búsqueda en 9 idiomas, herramienta en la primera pantalla a 375 px, anuncio después de la herramienta, cabecera de una fila con buscador). Revisadas en el build de producción; sin cambios de código.
 
 ## Cola (orden de trabajo)
 
@@ -156,7 +157,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] clip-flow (solo si no forma parte del flujo de Clipy/TwitchBolt; si lo es, sáltala)
 
 ### Fase D: repaso de las ya rehechas y cierre
-- [ ] Pasar el nuevo sistema de diseño y el listón de la sección 3 a qr-reader, aspect-ratio,
+- [x] Pasar el nuevo sistema de diseño y el listón de la sección 3 a qr-reader, aspect-ratio,
       lottie-viewer, html-sanitizer, drawsnap y uuid-generator.
 - [ ] Pasada final: coherencia visual entre todas, enlaces internos rotos, traducciones que falten
       (`scripts/check-translations.mjs`), Lighthouse final comparado con la línea base de A1.
