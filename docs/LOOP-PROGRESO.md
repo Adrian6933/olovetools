@@ -70,6 +70,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **list-mixer** ✅ 3 dic. H1 → búsqueda en 9 idiomas ("Ordenar listas y quitar duplicados online", "リストの並べ替えと重複削除"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio justo tras la herramienta (antes al final). En 375 px: H1, la lista A con separadores y el área para pegar. Probado ja, consola limpia.
 - **codecard** ✅ 3 dic. H1 "Crea hermosas imágenes de tus capturas de código" → búsqueda en 9 idiomas ("Convertir código en imagen bonita", "コードをきれいな画像に変換"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras el editor, antes de "Cómo funciona". En 375 px: H1, pestañas y el código de ejemplo. Probado ja, consola limpia. Visto de paso: el código de ejemplo tiene un comentario en español en todos los idiomas ("Pega aquí…"), para la Fase D.
 - **css-designer** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras la herramienta. H1 "Genera efectos CSS de forma visual y rápida." → búsqueda en 9 idiomas ("Generador CSS: sombras, degradados y glassmorphism"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de 2 filas → 1. En 375 px: H1, pestañas de efectos y los controles. Probado es, consola limpia. Script `scripts/loop/compact_family_e.py` (familia json/diffsnap/css).
+- **graph-flow** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras el gráfico, antes de "Funciones". H1 "Creador de gráficos 100 % local…" → búsqueda en 9 idiomas ("Crear gráficos online gratis", "グラフをオンラインで無料作成"…) y `<title>` que empieza por ella. Fuera la ilustración (se quedan los botones CSV / tabla vacía); cabecera de una fila. En 375 px: H1, botones, ejemplos y zona de soltar. Probado ja, consola limpia. **Ya no quedan herramientas con el anuncio encima del H1.**
 
 ## Cola (orden de trabajo)
 
@@ -136,7 +137,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] list-mixer
 - [x] codecard
 - [x] css-designer
-- [ ] graph-flow
+- [x] graph-flow
 - [ ] whiteboard-flow
 - [ ] device-test
 - [ ] whois-bolt

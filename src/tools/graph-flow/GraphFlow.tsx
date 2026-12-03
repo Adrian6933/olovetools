@@ -12,7 +12,7 @@ import { ChartCanvas } from './components/ChartCanvas';
 import { DataTable } from './components/DataTable';
 import { NextStepBar } from './components/NextStepBar';
 import {
-  ChartHeroArt, EmptyChartArt, IconCombo, IconHistory, IconLocalChart,
+  EmptyChartArt, IconCombo, IconHistory, IconLocalChart,
   IconPalette, IconTableEdit, IconVector, StepData, StepExport, StepShape,
 } from './components/Illustrations';
 
@@ -379,25 +379,17 @@ const GraphFlow: React.FC<GraphFlowProps> = ({ lang, dictionary }) => {
       <Header currentLang={lang} onLanguageChange={handleLanguageChange} onReset={handleReset} t={t} />
 
       {/* Keep the workspace centered within its own maximum width. */}
-      <main className="flex-1 pt-28 md:pt-32 pb-8 px-4 md:px-8 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))]">
-        <AdBanner id="adsense-graph-flow-top" />
+      <main className="flex-1 pt-24 md:pt-28 pb-8 px-4 md:px-8 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))]">
 
         <div className="space-y-8">
 
           {/* ── Hero ──────────────────────────────────────────────────── */}
-          <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center pt-2">
-            <div className="space-y-5 text-center lg:text-left">
-              <div className="inline-flex max-w-full items-center gap-2 px-4 py-2 rounded-full bg-amber-950/40 border border-amber-800/30 text-amber-400 text-[11px] font-black tracking-[0.2em] uppercase">
-                <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">{t.heroBadge}</span>
-              </div>
-              <h1 className="text-3xl md:text-5xl font-black text-white tracking-tighter leading-[1.05]">
-                {t.heroTitle}
-              </h1>
-              <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-                {t.heroSubtitle}
-              </p>
-              <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
+          <header className="max-w-3xl space-y-3">
+            <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+              {t.seoH1 || t.heroTitle}
+            </h1>
+            <p className="text-pretty text-sm leading-relaxed text-gray-400 md:text-base">{t.heroSubtitle}</p>
+              <div className="flex flex-wrap gap-3 ">
                 <button
                   onClick={() => fileInputRef.current?.click()}
                   className="flex items-center gap-2 px-5 py-3 bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm rounded-xl transition-all cursor-pointer hover:shadow-[0_0_25px_-5px_rgba(245,158,11,0.5)] active:scale-95"
@@ -411,12 +403,7 @@ const GraphFlow: React.FC<GraphFlowProps> = ({ lang, dictionary }) => {
                   <Table2 className="w-4 h-4" /> {t.btn_start_manual}
                 </button>
               </div>
-            </div>
-            <ChartHeroArt
-              className="w-full max-w-lg mx-auto drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)]"
-              animated={!reducedMotion}
-            />
-          </section>
+          </header>
 
           {/* ── Data source ───────────────────────────────────────────── */}
           <section
@@ -894,6 +881,9 @@ const GraphFlow: React.FC<GraphFlowProps> = ({ lang, dictionary }) => {
               </div>
             </>
           )}
+
+          {/* One manual ad, after the tool and never above it. */}
+          <AdBanner id="adsense-graph-flow-top" />
 
           {/* ── Features ──────────────────────────────────────────────── */}
           <section className="space-y-6 pt-4">
