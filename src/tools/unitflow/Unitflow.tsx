@@ -519,9 +519,9 @@ export default function Unitflow({ lang, dictionary }: UnitflowProps) {
         </header>
 
         {/* ---------------------------------------------------------------- */}
-        {/* Categorías                                                        */}
+        {/* Categories: one scrollable row on phones so the converter stays on screen. */}
         {/* ---------------------------------------------------------------- */}
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label={t.label_categories || 'Categories'}>
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="tablist" aria-label={t.label_categories || 'Categories'}>
           {CATEGORIES.map(c => {
             const Icon = CATEGORY_ICONS[c.id];
             const active = c.id === category.id;
@@ -531,7 +531,7 @@ export default function Unitflow({ lang, dictionary }: UnitflowProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => changeCategory(c.id)}
-                className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-bold tracking-wide transition-all cursor-pointer outline-none ${
+                className={`flex shrink-0 items-center gap-2 whitespace-nowrap px-3 py-2.5 rounded-xl border text-xs font-bold tracking-wide transition-all cursor-pointer outline-none ${
                   active
                     ? 'bg-blue-500/20 border-blue-500/50 text-blue-200 shadow-[0_0_20px_-5px_rgba(59,130,246,0.5)]'
                     : 'bg-white/5 border-white/5 text-slate-400 hover:bg-blue-500/10 hover:border-blue-500/30 hover:text-blue-300'
@@ -544,7 +544,7 @@ export default function Unitflow({ lang, dictionary }: UnitflowProps) {
           })}
           <button
             onClick={() => setPaletteOpen(true)}
-            className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-dashed border-white/10 text-xs font-bold text-slate-500 hover:text-blue-300 hover:border-blue-500/30 transition-all cursor-pointer outline-none"
+            className="flex shrink-0 items-center gap-2 whitespace-nowrap px-3 py-2.5 rounded-xl border border-dashed border-white/10 text-xs font-bold text-slate-500 hover:text-blue-300 hover:border-blue-500/30 transition-all cursor-pointer outline-none"
           >
             <Search className="w-4 h-4 shrink-0" />
             <span>{t.search_title || 'Find a unit'}</span>
