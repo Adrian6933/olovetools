@@ -443,18 +443,18 @@ export default function ClipFlow({ lang, dictionary }: ClipFlowProps) {
   }, [phase]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0a0408] text-slate-200 font-sans relative overflow-x-hidden pt-36 md:pt-24">
+    <div className="min-h-screen flex flex-col bg-[#0a0408] text-slate-200 font-sans relative overflow-x-hidden pt-16 md:pt-20">
       <div className="absolute top-[-10%] left-[20%] w-[600px] h-[600px] rounded-full bg-violet-600/10 blur-[150px] pointer-events-none z-0" />
       <div className="absolute bottom-[10%] right-[10%] w-[400px] h-[400px] rounded-full bg-violet-600/10 blur-[120px] pointer-events-none z-0" />
       <Header
         onReset={resetWorkspace} currentLang={lang} onLanguageChange={(l) => window.location.href = `/${l.toLowerCase()}/clip-flow`} t={t} />
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-grow w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 py-8 relative z-10 flex flex-col space-y-6">
-        <div className="text-center md:text-left space-y-2">
-          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white flex items-center justify-center md:justify-start gap-3">
-            <span>{t.seoHeroTitle || 'ClipFlow'}</span>
+        <div className="max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || t.seoHeroTitle || 'ClipFlow'}
           </h1>
-          <p className="text-slate-400 text-sm md:text-base max-w-3xl leading-relaxed mx-auto md:mx-0">{t.seoHeroText}</p>
+          <p className="text-pretty text-slate-400 text-sm md:text-base leading-relaxed">{t.seoHeroText}</p>
         </div>
 
         {(phase === 'input' || phase === 'loading') && (

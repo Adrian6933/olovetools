@@ -78,6 +78,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **subtitles-bolt** ✅ 3 dic. H1 "La herramienta de subtítulos que además te dice qué falla…" → búsqueda en 9 idiomas ("Convertir y sincronizar subtítulos (SRT, VTT)", "字幕の変換とタイミング修正（SRT・VTT）"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la herramienta. En 375 px: H1, chapas y el cuadro para pegar/soltar subtítulos. Probado es, consola limpia.
 - **socialbolt** ✅ 3 dic. H1 "Un descargador que te dice lo que puede y lo que no" → búsqueda en 9 idiomas ("Descargar TikTok sin marca de agua y vídeos de X", "TikTok（透かしなし）とXの動画を保存"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras la cola de resultados y "qué funciona", antes de "Cómo funciona" (no entre la entrada y los resultados). En 375 px: H1, cuadro de enlaces, Analizar y Pegar. Probado ja, consola limpia. No probado: descargar un enlace real (red).
 - **framebolt** ✅ 3 dic. Anuncio estaba entre el H1 y la herramienta → ahora tras la herramienta, antes del bloque SEO. H1 era "FrameBolt" en los 9 idiomas → búsqueda real ("Extraer todos los fotogramas de un vídeo (ZIP)", "動画の全フレームを画像で書き出し（ZIP）"…) y `<title>` que empieza por ella. Cabecera de 2 filas → 1 (nombre recortado con … para no pisar el botón de búsqueda). En 375 px: H1 y la zona de soltar entera. Probado es y ja, consola limpia. No probado: extraer de un vídeo real.
+- **clip-flow** ✅ 3 dic. H1 y title con la búsqueda real en 9 idiomas, cabecera de una fila, menos padding arriba; anuncio ya iba tras la herramienta. Probado 375 px ja, consola limpia. **Fase C completa.**
 
 ## Cola (orden de trabajo)
 
@@ -152,7 +153,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] subtitles-bolt
 - [x] socialbolt
 - [x] framebolt
-- [ ] clip-flow (solo si no forma parte del flujo de Clipy/TwitchBolt; si lo es, sáltala)
+- [x] clip-flow (solo si no forma parte del flujo de Clipy/TwitchBolt; si lo es, sáltala)
 
 ### Fase D: repaso de las ya rehechas y cierre
 - [ ] Pasar el nuevo sistema de diseño y el listón de la sección 3 a qr-reader, aspect-ratio,
