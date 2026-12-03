@@ -10,7 +10,20 @@
 
 import type { CardSettings, ExportSettings, HistoryEntry } from '../types';
 
-export const DEFAULT_CODE = `// Pega aquí tu fragmento de código
+const SAMPLE_COMMENT: Record<string, string> = {
+  en: 'Paste your code snippet here',
+  es: 'Pega aquí tu fragmento de código',
+  fr: 'Collez votre extrait de code ici',
+  de: 'Füge hier deinen Code-Schnipsel ein',
+  pt: 'Cole aqui o seu trecho de código',
+  ru: 'Вставьте сюда свой фрагмент кода',
+  hi: 'अपना कोड स्निपेट यहाँ पेस्ट करें',
+  ja: 'ここにコードを貼り付けてください',
+  zh: '在这里粘贴你的代码片段',
+};
+
+/** Sample snippet shown on first load; the comment follows the page language. */
+export const defaultCode = (lang: string) => `// ${SAMPLE_COMMENT[lang] ?? SAMPLE_COMMENT.en}
 export async function fetchUser(id: string) {
   const res = await fetch(\`/api/users/\${id}\`);
   if (!res.ok) throw new Error(\`HTTP \${res.status}\`);

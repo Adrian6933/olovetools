@@ -50,7 +50,7 @@ import {
   canRedo,
   canUndo,
   cloneSettings,
-  DEFAULT_CODE,
+  defaultCode,
   DEFAULT_EXPORT,
   DEFAULT_SETTINGS,
   emptyHistory,
@@ -78,7 +78,7 @@ export const Codecard: React.FC<CodecardProps> = ({ lang, dictionary }) => {
   const t = dictionary || {};
   const tr = (key: string, fallback: string): string => (typeof t[key] === 'string' ? t[key] : fallback);
 
-  const [code, setCode] = useState<string>(DEFAULT_CODE);
+  const [code, setCode] = useState<string>(defaultCode(lang));
   const [settings, setSettings] = useState<CardSettings>(DEFAULT_SETTINGS);
   const [exportSettings, setExportSettings] = useState<ExportSettings>(DEFAULT_EXPORT);
   const [activeTab, setActiveTab] = useState<'code' | 'style' | 'window' | 'export'>('code');
@@ -87,7 +87,7 @@ export const Codecard: React.FC<CodecardProps> = ({ lang, dictionary }) => {
   const [statusDetail, setStatusDetail] = useState<string>('');
   const [pending, setPending] = useState<PendingFile | null>(null);
   const [presets, setPresets] = useState<Preset[]>([]);
-  const [history, setHistory] = useState<History>(() => emptyHistory(DEFAULT_CODE, DEFAULT_SETTINGS));
+  const [history, setHistory] = useState<History>(() => emptyHistory(defaultCode(lang), DEFAULT_SETTINGS));
 
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -115,7 +115,7 @@ export const Codecard: React.FC<CodecardProps> = ({ lang, dictionary }) => {
     const saved = loadLastSettings();
     if (saved) {
       setSettings(saved);
-      setHistory(emptyHistory(DEFAULT_CODE, saved));
+      setHistory(emptyHistory(defaultCode(lang), saved));
     }
     setPresets(loadPresets());
   }, []);
@@ -488,7 +488,7 @@ export const Codecard: React.FC<CodecardProps> = ({ lang, dictionary }) => {
   };
 
   const resetAll = () => {
-    setCode(DEFAULT_CODE);
+    setCode(defaultCode(lang));
     setSettings(DEFAULT_SETTINGS);
     setExportSettings(DEFAULT_EXPORT);
     setHighlightText('');
@@ -496,7 +496,7 @@ export const Codecard: React.FC<CodecardProps> = ({ lang, dictionary }) => {
     setStatus('idle');
     setStatusDetail('');
     resetView();
-    setHistory(emptyHistory(DEFAULT_CODE, DEFAULT_SETTINGS));
+    setHistory(emptyHistory(defaultCode(lang), DEFAULT_SETTINGS));
   };
 
   // -------------------------------------------------------------------------
