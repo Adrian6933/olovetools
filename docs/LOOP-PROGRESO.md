@@ -66,6 +66,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **diffsnap** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras el resultado, antes de "Cómo funciona". H1 "Ve exactamente qué cambió…" → búsqueda en 9 idiomas ("Comparar dos textos o códigos online", "テキスト・コードの差分を比較"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila. En 375 px: H1, ejemplos y el editor original. Probado es, consola limpia.
 - **markdown-live** ✅ 3 dic. H1 ya era búsqueda; ahora `seoH1` más directo en 9 idiomas ("Editor de Markdown online con vista previa", "Markdownエディター（ライブプレビュー付き）"…) y `<title>` que empieza por ella. Fuera la ilustración y lista de puntos; cabecera de una fila; anuncio justo tras el editor (antes al final). En 375 px: H1, barra del editor y el documento de ejemplo. Probado ja, consola limpia.
 - **formatflow** ✅ 3 dic. H1 del héroe → `seoH1` con la búsqueda en 9 idiomas ("Convertir imágenes: JPG, PNG, WebP, AVIF", "画像形式の変換（JPG・PNG・WebP・AVIF）"…) y `<title>` que empieza por ella. Fuera la ilustración y chapas. Cabecera rehecha a una fila: ahora con botón de búsqueda (era la única sin él, pendiente de A3) y selector de idioma compacto. Anuncio tras la zona de soltar, antes de "Cómo funciona". En 375 px: H1 y la zona de soltar entera. Probado ja, consola limpia.
+- **wordflow** ✅ 3 dic. H1 "Análisis de texto avanzado y contador de palabras" → búsqueda en 9 idiomas ("Contador de palabras y caracteres online", "文字数・単語数カウンター"…) y `<title>` que empieza por ella. Fuera la ilustración y puntos; cabecera de una fila; anuncio justo tras la herramienta (antes al final). En 375 px: H1 y el editor listo para escribir. Probado es, consola limpia. Script `scripts/loop/compact_family_d.py` (familia regex/markdown/wordflow).
 
 ## Cola (orden de trabajo)
 
@@ -128,7 +129,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] diffsnap
 - [x] markdown-live
 - [x] formatflow
-- [ ] wordflow
+- [x] wordflow
 - [ ] list-mixer
 - [ ] codecard
 - [ ] css-designer

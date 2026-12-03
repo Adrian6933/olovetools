@@ -314,6 +314,7 @@ export default {
 
   "footerTagline": "A free, private, local workspace for reading what you wrote.",
   "footerCredit": "Part of the oLoveTools suite",
-  "seo_title": "WordFlow | Free Word Counter, Readability & Style Checker",
+  "seo_title": "Word Counter Online – Characters, Readability and Style Check, Free | WordFlow",
+  "seoH1": "Word and Character Counter Online",
   "seo_description": "Free online word counter, character counter and readability analyser. Grades text with seven formulas, flags passive voice and adverbs, reads .docx — 100% in your browser."
 };

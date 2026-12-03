@@ -55,7 +55,6 @@ import {
   StepShip,
   StepTune,
   StepWrite,
-  WordFlowHeroArt,
 } from './components/Illustrations';
 
 import { useTextDoc } from './lib/history';
@@ -579,43 +578,17 @@ export const WordFlow: React.FC<WordFlowProps> = ({ lang, dictionary }) => {
         t={t}
       />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 sm:px-6 pt-28 md:pt-36 pb-20 flex flex-col gap-16 relative z-10">
-        <AdBanner id="adsense-wordflow-top" className="order-last mt-16" />
+      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 sm:px-6 pt-24 md:pt-28 pb-20 flex flex-col gap-16 relative z-10">
 
         {/* ================================================================= */}
         {/* Hero                                                              */}
         {/* ================================================================= */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div className="space-y-6 text-center lg:text-left">
-            <div className="inline-flex max-w-full items-center gap-2 px-4 py-2 rounded-full bg-teal-950/40 border border-teal-800/40 text-teal-400 text-[11px] font-black tracking-[0.2em] uppercase">
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{t.badge || 'Local text analytics'}</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-[1.05] text-balance">
-              {t.seoHeroTitle}
-            </h1>
-            <p className="text-slate-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-              {t.description}
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl mx-auto lg:mx-0">
-              {(Array.isArray(t.heroPoints) ? t.heroPoints : []).map((point: string, index: number) => (
-                <div key={index} className="flex items-center gap-2.5 p-3 rounded-xl bg-white/5 border border-white/5 text-left">
-                  <span className="w-6 h-6 shrink-0 bg-teal-500/20 text-teal-300 rounded-lg flex items-center justify-center">
-                    <Check className="w-3.5 h-3.5 stroke-[3]" />
-                  </span>
-                  <span className="text-slate-300 font-bold text-[13px] leading-snug">{point}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="relative">
-            <div className="absolute -top-10 -right-10 w-56 h-56 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-            <WordFlowHeroArt
-              className="relative w-full max-w-lg mx-auto drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)]"
-              animated={!prefersReduced}
-            />
-          </div>
-        </section>
+        <header className="-mb-10 max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || t.seoHeroTitle}
+          </h1>
+          <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{t.description}</p>
+        </header>
 
         {/* ================================================================= */}
         {/* Workspace                                                         */}
@@ -1402,6 +1375,9 @@ export const WordFlow: React.FC<WordFlowProps> = ({ lang, dictionary }) => {
             event.target.value = '';
           }}
         />
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-wordflow-top" />
 
         {/* ================================================================= */}
         {/* How it works                                                      */}

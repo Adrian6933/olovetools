@@ -314,6 +314,7 @@ export default {
 
   "footerTagline": "一个免费、私密、本地的工作台，用来读你自己写下的东西。",
   "footerCredit": "oLoveTools 套件的一部分",
-  "seo_title": "WordFlow | 免费字数统计、可读性与文体检查",
+  "seo_title": "在线字数统计 – 字符数、可读性与文风检查 | WordFlow",
+  "seoH1": "在线字数与字符统计",
   "seo_description": "免费在线字数与字符统计及可读性分析。七种公式评分，检测被动语态和副词，支持读取 .docx——100% 在浏览器内完成。"
 };

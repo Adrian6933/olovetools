@@ -314,6 +314,7 @@ export default {
 
   "footerTagline": "自分が書いたものを読み返すための、無料で私的なローカル作業台。",
   "footerCredit": "oLoveTools スイートの一部",
-  "seo_title": "WordFlow | 無料の文字数カウント・可読性・文体チェック",
+  "seo_title": "文字数カウント（オンライン無料）– 単語数・読みやすさ・文体チェック | WordFlow",
+  "seoH1": "文字数・単語数カウンター",
   "seo_description": "無料の語数・文字数カウンターと可読性アナライザー。7つの指標で採点し、受動態と副詞を検出、.docx も読み取り。100% ブラウザー内で動作します。"
 };

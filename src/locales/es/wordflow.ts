@@ -314,6 +314,7 @@ export default {
 
   "footerTagline": "Un espacio de trabajo libre, privado y local para leer lo que has escrito.",
   "footerCredit": "Parte de la suite oLoveTools",
-  "seo_title": "WordFlow | Contador de palabras, legibilidad y estilo gratis",
+  "seo_title": "Contador de palabras y caracteres online – legibilidad y estilo gratis | WordFlow",
+  "seoH1": "Contador de palabras y caracteres online",
   "seo_description": "Contador de palabras y caracteres y analizador de legibilidad online. Puntúa el texto con siete fórmulas, detecta voz pasiva y adverbios y lee .docx, 100% en tu navegador."
 };

@@ -314,6 +314,7 @@ export default {
 
   "footerTagline": "Ein freier, privater, lokaler Arbeitsplatz, um zu lesen, was du geschrieben hast.",
   "footerCredit": "Teil der oLoveTools-Suite",
-  "seo_title": "WordFlow | Wortzähler, Lesbarkeit und Stilprüfung, kostenlos",
+  "seo_title": "Wörter zählen online – Zeichenzähler, Lesbarkeit und Stil | WordFlow",
+  "seoH1": "Wörter und Zeichen online zählen",
   "seo_description": "Kostenloser Wort- und Zeichenzähler mit Lesbarkeitsanalyse. Sieben Formeln, Passiv- und Adverbienerkennung, liest .docx — 100% im Browser."
 };
