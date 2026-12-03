@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Start over",
   "title": "WhiteboardFlow",
-  "seo_title": "WhiteboardFlow — sticky-note canvas and Kanban board",
+  "seo_title": "Online Whiteboard and Kanban Board – Sticky Notes, Free | WhiteboardFlow",
+  "seoH1": "Online Whiteboard and Kanban Board",
   "seo_description": "A whiteboard that works with a finger: drag sticky notes anywhere or snap them into lanes, connect them, undo 200 steps, and export to PNG, SVG, JSON or Markdown. Runs entirely in your browser.",
   "seoHeroTitle": "WhiteboardFlow",
   "seoHeroText": "Drag sticky notes anywhere on an infinite canvas, or snap them back into Kanban lanes. Connect them, undo anything, and export to PNG, SVG, JSON or Markdown — all inside your browser.",

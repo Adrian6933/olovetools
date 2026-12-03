@@ -1,7 +1,8 @@
 export default {
   "resetHint": "最初からやり直す",
   "title": "WhiteboardFlow",
-  "seo_title": "WhiteboardFlow — 付箋キャンバスとカンバンボード",
+  "seo_title": "オンラインホワイトボード・カンバンボード（付箋・無料）| WhiteboardFlow",
+  "seoH1": "オンラインホワイトボードとカンバン",
   "seo_description": "指で動かせるホワイトボード。付箋を好きな場所へドラッグしても、レーンに収めてもかまいません。付箋どうしをつなぎ、200手まで取り消し、PNG・SVG・JSON・Markdown に書き出せます。すべてブラウザの中で完結します。",
   "seoHeroTitle": "WhiteboardFlow",
   "seoHeroText": "無限のキャンバス上で付箋を自由に動かし、必要ならカンバンのレーンに戻せます。つなぎ、いつでも取り消し、PNG・SVG・JSON・Markdown に書き出す。すべてブラウザの中で行われます。",

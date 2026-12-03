@@ -10,7 +10,6 @@ import { ExportPanel } from './components/ExportPanel';
 import { StartPanel } from './components/StartPanel';
 import { NextStepBar } from './components/NextStepBar';
 import {
-  HeroArt,
   IconCanvas,
   IconExport,
   IconHandoff,
@@ -511,45 +510,20 @@ export default function WhiteboardFlow({ lang, dictionary }: WhiteboardFlowProps
     // se apila en dos filas (logo + selector de idioma) y mide 133px, no los
     // 96px de la barra de escritorio: con pt-28 (112px) tapaba 21px del
     // contenido.
-    <div className="min-h-screen flex flex-col bg-[#04080a] text-slate-200 font-sans relative overflow-x-hidden pt-36 md:pt-28">
+    <div className="min-h-screen flex flex-col bg-[#04080a] text-slate-200 font-sans relative overflow-x-hidden pt-16 md:pt-20">
       <Header
         onReset={handleSoftReset} currentLang={lang} onLanguageChange={l => (window.location.href = `/${l.toLowerCase()}/whiteboard-flow`)} t={t} />
 
       {/* Keep the workspace centered within its own maximum width. */}
       <main className="flex-grow w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 py-8 relative z-10 flex flex-col gap-12 md:gap-20">
-        <AdBanner id="adsense-whiteboard-flow-top" className="order-last mt-16" />
 
         {/* Hero ------------------------------------------------------------ */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <div className="space-y-5">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-cyan-500/25 bg-cyan-500/10 text-[11px] font-black uppercase tracking-[0.2em] text-cyan-300">
-              <StickyNote className="w-3.5 h-3.5" />
-              {t.heroBadge || 'Board, not upload'}
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
-              {t.seoHeroTitle || 'WhiteboardFlow'}
-            </h1>
-            <p className="text-slate-400 text-sm md:text-base leading-relaxed max-w-xl">{t.seoHeroText}</p>
-            <div className="flex flex-wrap gap-3">
-              <button
-                onClick={() => {
-                  boardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                  addNote();
-                }}
-                className="px-5 py-3 rounded-xl bg-cyan-500 text-[#04080a] font-black text-sm hover:bg-cyan-400 active:scale-95 transition-all shadow-lg shadow-cyan-500/25 cursor-pointer"
-              >
-                {t.heroCta || 'Write your first note'}
-              </button>
-              <a
-                href="#how-it-works"
-                className="px-5 py-3 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:border-cyan-500/30 font-bold text-sm transition-all"
-              >
-                {t.heroSecondary || 'See how it works'}
-              </a>
-            </div>
-          </div>
-          <HeroArt className="w-full h-auto max-w-lg mx-auto" />
-        </section>
+        <header className="-mb-6 md:-mb-12 max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || t.seoHeroTitle || 'Online Whiteboard and Kanban Board'}
+          </h1>
+          <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{t.seoHeroText}</p>
+        </header>
 
         {/* Studio ---------------------------------------------------------- */}
         <section className="space-y-4">
@@ -645,6 +619,9 @@ export default function WhiteboardFlow({ lang, dictionary }: WhiteboardFlowProps
             </div>
           </div>
         </section>
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-whiteboard-flow-top" />
 
         {/* How it works ---------------------------------------------------- */}
         <section id="how-it-works" className="space-y-8 scroll-mt-28">

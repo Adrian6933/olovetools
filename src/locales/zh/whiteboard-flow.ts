@@ -1,7 +1,8 @@
 export default {
   "resetHint": "重新开始",
   "title": "WhiteboardFlow",
-  "seo_title": "WhiteboardFlow — 便利贴画布与看板",
+  "seo_title": "在线白板与看板 – 免费便利贴 | WhiteboardFlow",
+  "seoH1": "在线白板与看板",
   "seo_description": "一块能用手指操作的白板：把便利贴拖到任意位置，或让它们归入泳道；相互连线，可回退 200 步，并导出为 PNG、SVG、JSON 或 Markdown。全部在浏览器中完成。",
   "seoHeroTitle": "WhiteboardFlow",
   "seoHeroText": "在无限画布上随意拖动便利贴，也可以让它们回到看板泳道里。连线、随时撤销，并导出为 PNG、SVG、JSON 或 Markdown —— 全都在你的浏览器中完成。",

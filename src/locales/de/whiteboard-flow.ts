@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Neu anfangen",
   "title": "WhiteboardFlow",
-  "seo_title": "WhiteboardFlow — Haftnotiz-Leinwand und Kanban-Board",
+  "seo_title": "Online Whiteboard und Kanban-Board kostenlos – Haftnotizen | WhiteboardFlow",
+  "seoH1": "Online-Whiteboard und Kanban-Board",
   "seo_description": "Ein Whiteboard, das mit dem Finger funktioniert: Haftnotizen frei verschieben oder in Spalten einrasten, verbinden, 200 Schritte rückgängig machen und als PNG, SVG, JSON oder Markdown exportieren. Alles im Browser.",
   "seoHeroTitle": "WhiteboardFlow",
   "seoHeroText": "Verschiebe Haftnotizen frei auf einer unendlichen Leinwand oder lass sie in Kanban-Spalten einrasten. Verbinde sie, mach alles rückgängig und exportiere als PNG, SVG, JSON oder Markdown — alles im Browser.",

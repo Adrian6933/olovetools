@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Empezar de nuevo",
   "title": "WhiteboardFlow",
-  "seo_title": "WhiteboardFlow — lienzo de notas adhesivas y tablero Kanban",
+  "seo_title": "Pizarra online y tablero Kanban gratis – notas adhesivas | WhiteboardFlow",
+  "seoH1": "Pizarra online y tablero Kanban gratis",
   "seo_description": "Una pizarra que funciona con el dedo: arrastra notas adhesivas donde quieras o encájalas en carriles, conéctalas, deshaz 200 pasos y exporta a PNG, SVG, JSON o Markdown. Todo dentro de tu navegador.",
   "seoHeroTitle": "WhiteboardFlow",
   "seoHeroText": "Arrastra notas adhesivas por un lienzo infinito, o encájalas de vuelta en carriles Kanban. Conéctalas, deshaz lo que sea y exporta a PNG, SVG, JSON o Markdown — todo dentro de tu navegador.",

@@ -19,7 +19,7 @@ assert ad in s
 s = s.replace(ad, '', 1)
 k = s.index('        {/* How it works ---')
 s = s[:k] + f'        {{/* One manual ad, after the tool and never above it. */}}\n        <AdBanner id="adsense-{slug}-top" />\n\n' + s[k:]
-s = s.replace('relative overflow-x-hidden pt-36 md:pt-24', 'relative overflow-x-hidden pt-16 md:pt-20', 1)
+s = s.replace('relative overflow-x-hidden pt-36 md:pt-24', 'relative overflow-x-hidden pt-16 md:pt-20', 1).replace('relative overflow-x-hidden pt-36 md:pt-28', 'relative overflow-x-hidden pt-16 md:pt-20', 1)
 s = s.replace('  HeroArt,\n', '', 1)
 open(p, 'w', encoding='utf-8').write(s)
 print('ok')

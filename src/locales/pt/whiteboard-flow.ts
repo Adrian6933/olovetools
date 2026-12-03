@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Começar de novo",
   "title": "WhiteboardFlow",
-  "seo_title": "WhiteboardFlow — tela de notas adesivas e quadro Kanban",
+  "seo_title": "Quadro branco online e quadro Kanban grátis – notas adesivas | WhiteboardFlow",
+  "seoH1": "Quadro branco online e Kanban grátis",
   "seo_description": "Um quadro branco que funciona com o dedo: arraste notas adesivas para onde quiser ou encaixe-as em colunas, ligue-as, desfaça 200 passos e exporte para PNG, SVG, JSON ou Markdown. Tudo no seu navegador.",
   "seoHeroTitle": "WhiteboardFlow",
   "seoHeroText": "Arraste notas adesivas por uma tela infinita, ou encaixe-as de volta em colunas Kanban. Ligue-as, desfaça o que for e exporte para PNG, SVG, JSON ou Markdown — tudo dentro do seu navegador.",
