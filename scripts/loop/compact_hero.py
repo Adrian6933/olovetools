@@ -42,7 +42,8 @@ s = s.replace(m.group(0), '', 1)
 
 w = s.index(MARK + '          {/* Workspace')
 n = s.index(MARK, w + 2 * len(MARK) + 10)  # next block marker after the Workspace header
-close_tag = '          </section>\n'
+SEC = '          </section>\n'
+close_tag = SEC if SEC in s[w:n] else '          </div>\n'
 close = s.rindex(close_tag, w, n) + len(close_tag)
 s = (s[:close] + '          </div>\n\n          {/* One manual ad, after the tool and never above it. */}\n'
      f'          <AdBanner id="{adid}" />\n\n' + s[close:])

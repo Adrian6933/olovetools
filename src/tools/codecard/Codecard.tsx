@@ -31,7 +31,7 @@ import { Header } from './components/Header';
 import { CardCanvas } from './components/CardCanvas';
 import { NextStepBar } from './components/NextStepBar';
 import {
-  CodeCardHeroArt,
+
   FocusLinesIcon,
   LocalOnlyIcon,
   ResolutionIcon,
@@ -549,46 +549,21 @@ export const Codecard: React.FC<CodecardProps> = ({ lang, dictionary }) => {
       <Header
         onReset={resetAll} currentLang={lang} onLanguageChange={newLang => (window.location.href = `/${newLang.toLowerCase()}/codecard`)} t={t} />
 
-      <main className="flex-1 flex flex-col items-center pt-36 pb-24 px-4 md:px-12 relative z-10 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))]">
-        <AdBanner id="adsense-codecard-top" className="order-last mt-16" />
+      <main className="flex-1 flex flex-col items-center pt-24 md:pt-28 pb-24 px-4 md:px-12 relative z-10 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))]">
 
         <div className="w-full space-y-16 md:space-y-24">
-          {/* ---------------------------------------------------------------- */}
-          {/* Héroe                                                            */}
-          {/* ---------------------------------------------------------------- */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 items-center pt-2">
-            <div className="space-y-5 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-950/40 border border-indigo-800/30 text-indigo-300 text-[10px] font-black tracking-[0.2em] uppercase">
-                <Code className="w-3.5 h-3.5" />
-                <span>{tr('heroBadge', 'Code screenshot studio')}</span>
-              </div>
-              <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[1.02] text-white">
-                {t.title}
-              </h1>
-              <p className="text-slate-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-                {t.description}
-              </p>
-              <div className="flex flex-wrap gap-2 justify-center lg:justify-start pt-1">
-                {[
-                  tr('heroChipLanguages', `${LANGUAGES.length} languages`),
-                  tr('heroChipLocal', 'Runs in your browser'),
-                  tr('heroChipNoAccount', 'No account, no upload'),
-                ].map(chip => (
-                  <span
-                    key={chip}
-                    className="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-white/[0.04] border border-white/10 rounded-full px-3 py-1.5"
-                  >
-                    {chip}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <CodeCardHeroArt className="codecard-hero-art w-full max-w-[420px] mx-auto h-auto" />
-          </div>
+          {/* Heading + workspace: compact so the tool is on screen at 375 px. */}
+          <div className="space-y-5">
+          <header className="space-y-2 max-w-3xl">
+            <h1 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white text-balance">
+              {t.seoH1 || t.title}
+            </h1>
+            <p className="text-slate-400 text-sm md:text-base leading-relaxed text-pretty">{t.description}</p>
+          </header>
 
-          {/* ---------------------------------------------------------------- */}
-          {/* Editor                                                           */}
-          {/* ---------------------------------------------------------------- */}
+          {/* ================================================================ */}
+          {/* Workspace                                                        */}
+          {/* ================================================================ */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Panel de controles */}
             <div className="lg:col-span-5 space-y-4">
@@ -1300,10 +1275,15 @@ export const Codecard: React.FC<CodecardProps> = ({ lang, dictionary }) => {
               <NextStepBar lang={lang} t={t} getResult={getResultForHandoff} />
             </div>
           </div>
+          </div>
 
-          {/* ---------------------------------------------------------------- */}
+          {/* One manual ad, after the tool and never above it. */}
+          <AdBanner id="adsense-codecard-top" />
+
+
+          {/* ================================================================ */}
           {/* Cómo funciona                                                    */}
-          {/* ---------------------------------------------------------------- */}
+          {/* ================================================================ */}
           <section className="space-y-8">
             <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight text-center">
               {tr('howTitle', 'How it works')}
@@ -1325,9 +1305,9 @@ export const Codecard: React.FC<CodecardProps> = ({ lang, dictionary }) => {
             </div>
           </section>
 
-          {/* ---------------------------------------------------------------- */}
+          {/* ================================================================ */}
           {/* Características                                                   */}
-          {/* ---------------------------------------------------------------- */}
+          {/* ================================================================ */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {featuresList.map((feature: any, index: number) => {
               const Icon = featureIcons[index % featureIcons.length];
@@ -1346,9 +1326,9 @@ export const Codecard: React.FC<CodecardProps> = ({ lang, dictionary }) => {
             })}
           </div>
 
-          {/* ---------------------------------------------------------------- */}
+          {/* ================================================================ */}
           {/* FAQ en <details>                                                  */}
-          {/* ---------------------------------------------------------------- */}
+          {/* ================================================================ */}
           {faqs.length > 0 && (
             <section className="space-y-4 max-w-4xl mx-auto w-full text-left">
               <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight pb-2">{t.faqTitle}</h2>
@@ -1366,9 +1346,9 @@ export const Codecard: React.FC<CodecardProps> = ({ lang, dictionary }) => {
             </section>
           )}
 
-          {/* ---------------------------------------------------------------- */}
+          {/* ================================================================ */}
           {/* SEO                                                              */}
-          {/* ---------------------------------------------------------------- */}
+          {/* ================================================================ */}
           <div className="border-t border-white/5 pt-12 text-left max-w-4xl mx-auto space-y-10">
             <div className="space-y-4">
               <h2 className="text-2xl font-black text-white tracking-tight">{t.seoHeroTitle}</h2>
