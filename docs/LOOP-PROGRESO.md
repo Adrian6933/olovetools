@@ -69,6 +69,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **wordflow** ✅ 3 dic. H1 "Análisis de texto avanzado y contador de palabras" → búsqueda en 9 idiomas ("Contador de palabras y caracteres online", "文字数・単語数カウンター"…) y `<title>` que empieza por ella. Fuera la ilustración y puntos; cabecera de una fila; anuncio justo tras la herramienta (antes al final). En 375 px: H1 y el editor listo para escribir. Probado es, consola limpia. Script `scripts/loop/compact_family_d.py` (familia regex/markdown/wordflow).
 - **list-mixer** ✅ 3 dic. H1 → búsqueda en 9 idiomas ("Ordenar listas y quitar duplicados online", "リストの並べ替えと重複削除"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio justo tras la herramienta (antes al final). En 375 px: H1, la lista A con separadores y el área para pegar. Probado ja, consola limpia.
 - **codecard** ✅ 3 dic. H1 "Crea hermosas imágenes de tus capturas de código" → búsqueda en 9 idiomas ("Convertir código en imagen bonita", "コードをきれいな画像に変換"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio tras el editor, antes de "Cómo funciona". En 375 px: H1, pestañas y el código de ejemplo. Probado ja, consola limpia. Visto de paso: el código de ejemplo tiene un comentario en español en todos los idiomas ("Pega aquí…"), para la Fase D.
+- **css-designer** ✅ 3 dic. Anuncio estaba encima del H1 (de las 12 sin flex) → ahora tras la herramienta. H1 "Genera efectos CSS de forma visual y rápida." → búsqueda en 9 idiomas ("Generador CSS: sombras, degradados y glassmorphism"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de 2 filas → 1. En 375 px: H1, pestañas de efectos y los controles. Probado es, consola limpia. Script `scripts/loop/compact_family_e.py` (familia json/diffsnap/css).
 
 ## Cola (orden de trabajo)
 
@@ -134,7 +135,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] wordflow
 - [x] list-mixer
 - [x] codecard
-- [ ] css-designer
+- [x] css-designer
 - [ ] graph-flow
 - [ ] whiteboard-flow
 - [ ] device-test
