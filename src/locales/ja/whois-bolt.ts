@@ -1,7 +1,8 @@
 export default {
   "resetHint": "最初からやり直す",
   "title": "WhoisBolt",
-  "seo_title": "反映チェックつき DNS 参照",
+  "seo_title": "DNSルックアップ・浸透確認（A・MX・TXT・NS）オンライン | WhoisBolt",
+  "seoH1": "DNSルックアップと浸透確認",
   "seo_description": "HTTPS 経由の無料 DNS 参照ツール。CAA や HTTPS/SVCB を含む 10 種類のレコードを TTL つきで表示し、DNSSEC の検証フラグ、IPv4 の逆引き、そして Google・Cloudflare・DNS.SB に同じ問い合わせを行って変更が行き渡ったかを確かめる反映チェックにも対応します。問い合わせはブラウザーから選んだリゾルバーへ直接送られます。",
   "seoHeroTitle": "WhoisBolt",
   "seoHeroText": "暗号化された DNS で、ドメインのすべてのレコードを調べたり、IP の逆引きをしたりできます。存在しない名前と、単にその種別のレコードがないだけの名前を区別し、DNSSEC のフラグを表示し、3 つの独立したリゾルバーに同じ問い合わせをして変更が行き渡ったかを確かめられます。問い合わせはブラウザーから選んだリゾルバーへ直接送られ、当サイトのサーバーは経由しません。",

@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Começar de novo",
   "title": "WhoisBolt",
-  "seo_title": "Consulta DNS com verificação de propagação",
+  "seo_title": "Consulta DNS online e verificar propagação – registros A, MX, TXT, NS | WhoisBolt",
+  "seoH1": "Consulta DNS e verificar propagação",
   "seo_description": "Consulta DNS gratuita sobre HTTPS. Dez tipos de registo, incluindo CAA e HTTPS/SVCB, com os seus TTL, a flag de validação DNSSEC, consulta inversa para IPv4, e uma verificação de propagação que faz a mesma pergunta ao Google, à Cloudflare e ao DNS.SB para veres se uma alteração já chegou. A consulta vai diretamente do teu navegador para o resolvedor que escolheres.",
   "seoHeroTitle": "WhoisBolt",
   "seoHeroText": "Consulta todos os registos DNS de um domínio — ou faz a consulta inversa de um IP — sobre DNS cifrado. Distingue um nome que não existe de um que simplesmente não tem registos desse tipo, mostra a flag DNSSEC, e pode fazer a mesma pergunta a três resolvedores independentes para saberes se uma alteração se propagou. A consulta vai do teu navegador diretamente para o resolvedor que escolheres; nada passa pelos nossos servidores.",

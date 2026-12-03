@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Start over",
   "title": "WhoisBolt",
-  "seo_title": "DNS lookup with propagation check",
+  "seo_title": "DNS Lookup and Propagation Checker Online – A, MX, TXT, NS Records | WhoisBolt",
+  "seoH1": "DNS Lookup and Propagation Checker",
   "seo_description": "Free DNS lookup over HTTPS. Ten record types including CAA and HTTPS/SVCB, TTLs, the DNSSEC validation flag, reverse lookup for IPv4, and a propagation check that asks Google, Cloudflare and DNS.SB the same question so you can see whether a change has landed. The query goes straight from your browser to the resolver you choose.",
   "seoHeroTitle": "WhoisBolt",
   "seoHeroText": "Look up every DNS record for a domain — or reverse-look-up an IP — over encrypted DNS. It tells a name that does not exist apart from one that simply has no records of that type, shows the DNSSEC flag, and can ask three independent resolvers the same question so you can tell whether a change has propagated. The query goes from your browser straight to the resolver you pick; nothing passes through our servers.",

@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Neu anfangen",
   "title": "WhoisBolt",
-  "seo_title": "DNS-Abfrage mit Propagations-Check",
+  "seo_title": "DNS Lookup online und Propagation prüfen – A, MX, TXT, NS | WhoisBolt",
+  "seoH1": "DNS-Abfrage und Propagation prüfen",
   "seo_description": "Kostenlose DNS-Abfrage über HTTPS. Zehn Eintragstypen inklusive CAA und HTTPS/SVCB, mit TTLs, dem DNSSEC-Validierungsflag, Reverse-Lookup für IPv4 und einem Propagations-Check, der Google, Cloudflare und DNS.SB dieselbe Frage stellt, damit du siehst, ob eine Änderung angekommen ist. Die Anfrage geht direkt von deinem Browser an den gewählten Resolver.",
   "seoHeroTitle": "WhoisBolt",
   "seoHeroText": "Frag alle DNS-Einträge einer Domain ab — oder mach den Reverse-Lookup einer IP — über verschlüsseltes DNS. Es unterscheidet einen nicht existierenden Namen von einem ohne Einträge dieses Typs, zeigt das DNSSEC-Flag und kann dieselbe Frage an drei unabhängige Resolver stellen, damit du siehst, ob eine Änderung angekommen ist. Die Anfrage geht von deinem Browser direkt an den gewählten Resolver; nichts läuft über unsere Server.",

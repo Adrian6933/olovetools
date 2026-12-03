@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Recommencer",
   "title": "WhoisBolt",
-  "seo_title": "Requête DNS avec contrôle de propagation",
+  "seo_title": "Recherche DNS en ligne et vérification de propagation – A, MX, TXT, NS | WhoisBolt",
+  "seoH1": "Recherche DNS et vérification de propagation",
   "seo_description": "Requête DNS gratuite via HTTPS. Dix types d'enregistrement, dont CAA et HTTPS/SVCB, leurs TTL, le drapeau de validation DNSSEC, la requête inverse pour IPv4, et un contrôle de propagation qui pose la même question à Google, Cloudflare et DNS.SB pour voir si un changement est arrivé. La requête part directement de votre navigateur vers le résolveur choisi.",
   "seoHeroTitle": "WhoisBolt",
   "seoHeroText": "Consultez tous les enregistrements DNS d'un domaine — ou faites la requête inverse d'une IP — via un DNS chiffré. L'outil distingue un nom inexistant d'un nom sans enregistrement de ce type, affiche le drapeau DNSSEC, et peut poser la même question à trois résolveurs indépendants pour savoir si un changement s'est propagé. La requête va de votre navigateur directement au résolveur choisi ; rien ne transite par nos serveurs.",

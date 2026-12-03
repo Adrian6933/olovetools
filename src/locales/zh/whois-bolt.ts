@@ -1,7 +1,8 @@
 export default {
   "resetHint": "重新开始",
   "title": "WhoisBolt",
-  "seo_title": "带传播检查的 DNS 查询",
+  "seo_title": "在线 DNS 查询与生效检测 – A、MX、TXT、NS 记录 | WhoisBolt",
+  "seoH1": "DNS 查询与生效检测",
   "seo_description": "基于 HTTPS 的免费 DNS 查询。十种记录类型（含 CAA 与 HTTPS/SVCB）及其 TTL、DNSSEC 验证标志、IPv4 反向查询，还有向 Google、Cloudflare 和 DNS.SB 问同一个问题的传播检查，好让你知道变更有没有生效。查询直接从你的浏览器发往你选定的解析服务器。",
   "seoHeroTitle": "WhoisBolt",
   "seoHeroText": "通过加密 DNS 查询一个域名的全部记录，或对某个 IP 做反向查询。它会把“名称不存在”和“只是没有这种记录”分开告诉你，显示 DNSSEC 标志，还能向三个独立的解析服务器问同一个问题，判断变更是否已经传播。查询从你的浏览器直接发往你选的解析服务器，不经过我们的任何服务器。",
