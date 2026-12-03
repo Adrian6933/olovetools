@@ -55,7 +55,6 @@ import {
   IconSets,
   IconShapes,
   IconWorker,
-  ListMixerHeroArt,
   StepPaste,
   StepShip,
   StepStack,
@@ -413,46 +412,20 @@ export default function ListMixer({ lang, dictionary }: ListMixerProps) {
       )}
 
       {/* Keep the workspace centered within its own maximum width. */}
-      {/* pt-36 and not pt-28 on mobile: the header stacks into two rows below
+      {/* Header is one row now (h-16 / md:h-20), so pt-24 / md:pt-28 clears it. Old note:
           md (brand + language switcher) and measures 125 px, so 112 px of
           padding left the top ad banner sitting behind it. */}
-      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 sm:px-6 pt-36 pb-20 flex flex-col gap-16 relative z-10">
-        <AdBanner id="adsense-list-mixer-top" className="order-last mt-16" />
+      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 sm:px-6 pt-24 md:pt-28 pb-20 flex flex-col gap-16 relative z-10">
 
         {/* ================================================================= */}
         {/* Hero                                                              */}
         {/* ================================================================= */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div className="space-y-6 text-center lg:text-left">
-            <div className="inline-flex max-w-full items-center gap-2 px-4 py-2 rounded-full bg-orange-950/40 border border-orange-800/40 text-orange-400 text-[11px] font-black tracking-[0.2em] uppercase">
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{t.badge || 'Local list workbench'}</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-[1.05] text-balance">
-              {t.seoHeroTitle || 'List Sorter, Shuffler & Cleaner'}
-            </h1>
-            <p className="text-slate-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-              {t.description || t.seoHeroText}
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl mx-auto lg:mx-0">
-              {(Array.isArray(t.heroPoints) ? t.heroPoints : []).map((point: string, index: number) => (
-                <div key={index} className="flex items-center gap-2.5 p-3 rounded-xl bg-white/5 border border-white/5 text-left">
-                  <span className="w-6 h-6 shrink-0 bg-orange-500/20 text-orange-300 rounded-lg flex items-center justify-center">
-                    <Check className="w-3.5 h-3.5 stroke-[3]" />
-                  </span>
-                  <span className="text-slate-300 font-bold text-[13px] leading-snug">{point}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="relative">
-            <div className="absolute -top-10 -right-10 w-56 h-56 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
-            <ListMixerHeroArt
-              className="relative w-full max-w-lg mx-auto drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)]"
-              animated={!prefersReduced}
-            />
-          </div>
-        </section>
+        <header className="-mb-10 max-w-3xl space-y-2">
+          <h1 className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            {t.seoH1 || t.seoHeroTitle}
+          </h1>
+          <p className="text-pretty text-sm leading-relaxed text-slate-400 md:text-base">{t.description || t.seoHeroText}</p>
+        </header>
 
         {/* ================================================================= */}
         {/* Workspace                                                         */}
@@ -1021,6 +994,9 @@ export default function ListMixer({ lang, dictionary }: ListMixerProps) {
             event.target.value = '';
           }}
         />
+
+        {/* One manual ad, after the tool and never above it. */}
+        <AdBanner id="adsense-list-mixer-top" />
 
         {/* ================================================================= */}
         {/* How it works                                                      */}

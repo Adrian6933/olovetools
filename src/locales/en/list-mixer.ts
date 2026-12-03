@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Start over",
   "title": "List Mixer",
-  "seo_title": "List Mixer | Free Online List Sorter, Deduplicator & Shuffler",
+  "seo_title": "Sort List Online – Remove Duplicates, Shuffle and Compare Lists | List Mixer",
+  "seoH1": "Sort, Deduplicate and Shuffle a List Online",
   "seo_description": "Sort, deduplicate, shuffle, filter and reshape lists in your browser. Nineteen stackable operations, set operations between two lists, CSV/JSON/SQL output. Free, no upload.",
   "badge": "Local list workbench",
   "seoHeroTitle": "List Sorter, Deduplicator & Mixer",

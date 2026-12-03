@@ -67,6 +67,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **markdown-live** ✅ 3 dic. H1 ya era búsqueda; ahora `seoH1` más directo en 9 idiomas ("Editor de Markdown online con vista previa", "Markdownエディター（ライブプレビュー付き）"…) y `<title>` que empieza por ella. Fuera la ilustración y lista de puntos; cabecera de una fila; anuncio justo tras el editor (antes al final). En 375 px: H1, barra del editor y el documento de ejemplo. Probado ja, consola limpia.
 - **formatflow** ✅ 3 dic. H1 del héroe → `seoH1` con la búsqueda en 9 idiomas ("Convertir imágenes: JPG, PNG, WebP, AVIF", "画像形式の変換（JPG・PNG・WebP・AVIF）"…) y `<title>` que empieza por ella. Fuera la ilustración y chapas. Cabecera rehecha a una fila: ahora con botón de búsqueda (era la única sin él, pendiente de A3) y selector de idioma compacto. Anuncio tras la zona de soltar, antes de "Cómo funciona". En 375 px: H1 y la zona de soltar entera. Probado ja, consola limpia.
 - **wordflow** ✅ 3 dic. H1 "Análisis de texto avanzado y contador de palabras" → búsqueda en 9 idiomas ("Contador de palabras y caracteres online", "文字数・単語数カウンター"…) y `<title>` que empieza por ella. Fuera la ilustración y puntos; cabecera de una fila; anuncio justo tras la herramienta (antes al final). En 375 px: H1 y el editor listo para escribir. Probado es, consola limpia. Script `scripts/loop/compact_family_d.py` (familia regex/markdown/wordflow).
+- **list-mixer** ✅ 3 dic. H1 → búsqueda en 9 idiomas ("Ordenar listas y quitar duplicados online", "リストの並べ替えと重複削除"…) y `<title>` que empieza por ella. Fuera la ilustración; cabecera de una fila; anuncio justo tras la herramienta (antes al final). En 375 px: H1, la lista A con separadores y el área para pegar. Probado ja, consola limpia.
 
 ## Cola (orden de trabajo)
 
@@ -130,7 +131,7 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - [x] markdown-live
 - [x] formatflow
 - [x] wordflow
-- [ ] list-mixer
+- [x] list-mixer
 - [ ] codecard
 - [ ] css-designer
 - [ ] graph-flow

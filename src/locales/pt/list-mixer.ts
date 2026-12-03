@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Começar de novo",
   "title": "List Mixer",
-  "seo_title": "List Mixer | Ordenar listas, remover duplicados e baralhar online grátis",
+  "seo_title": "Ordenar lista online – remover duplicados, embaralhar e comparar | List Mixer",
+  "seoH1": "Ordenar listas e remover duplicados online",
   "seo_description": "Ordene, remova duplicados, baralhe, filtre e transforme listas no seu navegador. Dezanove operações empilháveis, operações de conjuntos entre duas listas e saída CSV/JSON/SQL. Grátis e sem envios.",
   "badge": "Bancada de listas local",
   "seoHeroTitle": "Ordenador, removedor de duplicados e misturador de listas",

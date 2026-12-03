@@ -1,7 +1,8 @@
 export default {
   "resetHint": "Neu anfangen",
   "title": "List Mixer",
-  "seo_title": "List Mixer | Listen sortieren, Duplikate entfernen und mischen — kostenlos",
+  "seo_title": "Liste sortieren online – Duplikate entfernen, mischen, vergleichen | List Mixer",
+  "seoH1": "Listen sortieren und Duplikate entfernen",
   "seo_description": "Listen im Browser sortieren, entdoppeln, mischen, filtern und umformen. Neunzehn stapelbare Operationen, Mengenoperationen zwischen zwei Listen, Ausgabe als CSV/JSON/SQL. Kostenlos, ohne Upload.",
   "badge": "Lokale Listen-Werkbank",
   "seoHeroTitle": "Listen sortieren, entdoppeln und mischen",

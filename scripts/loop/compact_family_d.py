@@ -23,7 +23,7 @@ s = s.replace(ad, '', 1)
 w = s.index(MARK + '        {/* Workspace')
 n = s.index(MARK, w + 2 * len(MARK) + 40)
 s = s[:n] + f'        {{/* One manual ad, after the tool and never above it. */}}\n        <AdBanner id="adsense-{slug}-top" />\n\n' + s[n:]
-s = s.replace('pt-28 md:pt-36 pb-20', 'pt-24 md:pt-28 pb-20', 1)
+s = s.replace('pt-28 md:pt-36 pb-20', 'pt-24 md:pt-28 pb-20', 1).replace('px-4 sm:px-6 pt-36 pb-20', 'px-4 sm:px-6 pt-24 md:pt-28 pb-20', 1)
 s = re.sub(r'\n  [A-Z][A-Za-z]*HeroArt,', '', s, count=1)
 open(p, 'w', encoding='utf-8').write(s)
 print('ok', desc)
