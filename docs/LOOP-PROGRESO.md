@@ -81,6 +81,41 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 - **clip-flow** ✅ 3 dic. H1 y title con la búsqueda real en 9 idiomas, cabecera de una fila, menos padding arriba; anuncio ya iba tras la herramienta. Probado 375 px ja, consola limpia. **Fase C completa.**
 - **Fase D1 (repaso de las 6 de referencia)** ✅ 3 dic. qr-reader, aspect-ratio, lottie-viewer, html-sanitizer, drawsnap y uuid-generator ya cumplían el listón (H1 y title con la búsqueda en 9 idiomas, herramienta en la primera pantalla a 375 px, anuncio después de la herramienta, cabecera de una fila con buscador). Revisadas en el build de producción; sin cambios de código.
 
+- **Fase D2 (pasada final)** ✅ 3 dic. Enlaces internos: 0 rotos en las 703 páginas del build. Traducciones (`scripts/check-translations.mjs`): 0 archivos o claves que falten salvo `visitsGlobalForms.one` en ja/zh (correcto: esos idiomas no tienen singular); lo que sale "sin traducir" son cognados o nombres ("Total", "WEBP", "720p"). Arreglos apuntados: codecard (comentario del código de ejemplo en el idioma de la página), tts-bolt (cuadro de texto primero en móvil), backgroundremover (zona de soltar antes de las opciones de calidad en móvil), unitflow (categorías en una fila deslizable en móvil). Probado en ja a 375 px, consola limpia. Lighthouse final en la tabla del resumen.
+- **Fase D3 (resumen)** ✅ 3 dic. Ver "Resumen final" abajo.
+
+## Resumen final (3 dic 2026)
+
+**Qué se hizo** (rama `mejora-total`, 60+ commits, sin mergear a `main`):
+- Base común: sistema de diseño (`src/components/ui`, `docs/DESIGN-SYSTEM.md`), buscador de herramientas Ctrl+K / `/` con botón en todas las cabeceras, home visible antes de hidratar, fuentes autoalojadas, AdSense y gtag diferidos, anuncio manual siempre después de la herramienta, páginas de categoría `/{lang}/tools/{cat}/`, `llms.txt` honesto.
+- 51 herramientas al listón: H1 y `<title>` con la búsqueda real en los 9 idiomas, herramienta en la primera pantalla de 375 px, cabecera de una fila, anuncio debajo.
+- Clipy, TwitchBolt, KickBolt y Klipy sin tocar (solo lo común: fuentes con alias, anuncios diferidos).
+
+**Lighthouse móvil, A1 (producción) → final (build de producción en local, workerd)**. No es comparable del todo: medir en producción tras publicar.
+
+| Página | Perf | A11y | LCP | CLS | TBT | Peso |
+|---|---|---|---|---|---|---|
+| home | 46 → 71 | 91 → 100 | 6,4 → 5,0 s | 0,141 → 0,104 | 490 → 30 ms | 811 → 385 KiB |
+| lorem-flow | 52 → 83 | 91 → 100 | 4,2 → 3,2 s | 0,196 → 0 | 650 → 340 ms | 662 → 527 KiB |
+| qr-reader | 50 → 74 | 91 → 96 | 9,5 → 4,4 s | 0,021 → 0 | 470 → 260 ms | 758 → 612 KiB |
+| aspect-ratio | 51 → 85 | 88 → 93 | 8,8 → 3,4 s | 0,021 → 0 | 690 → 230 ms | 677 → 538 KiB |
+| lottie-viewer | 51 → 69 | 87 → 92 | 10,1 → 4,1 s | 0,021 → 0 | 450 → 510 ms | 813 → 665 KiB |
+| base64-bolt | 43 → 82 | 91 → 92 | 7,8 → 3,7 s | 0,259 → 0 | 340 → 210 ms | 696 → 554 KiB |
+
+SEO 100 y buenas prácticas 100 en todas.
+
+**Qué revisar antes de mergear a `main`** (un push a `main` publica):
+1. Mirar en el móvil 5-6 herramientas al azar y la home (`npm run build` + preview), sobre todo pdf-flow (no se miró en navegador) y las de vídeo (recordsnap, framesnap, gif-bolt).
+2. Clipy y TwitchBolt: abrirlas y bajar un clip (cambiaron las fuentes y la carga de anuncios, no su código).
+3. AdSense en la UE: Google pide un CMP certificado (TCF); se activa en el panel de AdSense ("Privacidad y mensajes"), no en el código.
+4. Tras publicar: Lighthouse/PageSpeed en producción y Search Console a las 2-4 semanas (títulos nuevos en 9 idiomas).
+
+**Queda fuera (decisión o trabajo grande):**
+- CSS común de 443 KB (52 KB comprimido) que bloquea el pintado ~0,9 s: partirlo por página.
+- CLS 0,1 de la home (rejilla de tarjetas) y texto + FAQ propios en la home.
+- Tema claro (los tokens ya lo permiten).
+- `public/sw.js` sin commit: decidir si sobra.
+
 ## Cola (orden de trabajo)
 
 ### Fase A: base común (primero, afecta a todo)
@@ -159,9 +194,9 @@ Lighthouse 12 local, móvil, sobre producción (olovetools.com). La API de PageS
 ### Fase D: repaso de las ya rehechas y cierre
 - [x] Pasar el nuevo sistema de diseño y el listón de la sección 3 a qr-reader, aspect-ratio,
       lottie-viewer, html-sanitizer, drawsnap y uuid-generator.
-- [ ] Pasada final: coherencia visual entre todas, enlaces internos rotos, traducciones que falten
+- [x] Pasada final: coherencia visual entre todas, enlaces internos rotos, traducciones que falten
       (`scripts/check-translations.mjs`), Lighthouse final comparado con la línea base de A1.
-- [ ] Resumen final en `docs/LOOP-PROGRESO.md`: qué se hizo, métricas, qué revisar yo antes de
+- [x] Resumen final en `docs/LOOP-PROGRESO.md`: qué se hizo, métricas, qué revisar yo antes de
       mergear a `main`.
 
 > Si al llegar aparece una herramienta nueva en `src/tools/` que no está en la cola, añádela al
