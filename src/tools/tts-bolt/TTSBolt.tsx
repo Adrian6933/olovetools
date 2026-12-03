@@ -1010,8 +1010,8 @@ export const TTSBolt: React.FC<TTSBoltProps> = ({ lang, dictionary }) => {
                 </div>
               </div>
 
-              {/* Script */}
-              <div className="lg:col-span-7 rounded-2xl border border-white/5 bg-white/[0.015] p-4 space-y-3">
+              {/* Script: first on phones so the text box is on screen; right column on desktop. */}
+              <div className="order-first lg:order-last lg:col-span-7 rounded-2xl border border-white/5 bg-white/[0.015] p-4 space-y-3">
                 <div className="flex items-center flex-wrap gap-2">
                   <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 mr-auto">
                     <FileText className="w-3.5 h-3.5 text-amber-500" />
