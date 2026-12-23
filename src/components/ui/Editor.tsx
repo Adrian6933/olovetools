@@ -35,7 +35,7 @@ export const Editor = React.forwardRef<EditorHandle, EditorProps>(function Edito
   const type = cx('font-mono text-[13px] leading-[21px] py-4 pe-5 m-0 border-0', wrap ? 'whitespace-pre-wrap [overflow-wrap:anywhere]' : 'whitespace-pre', numbers && !wrap ? 'ps-3' : 'ps-5');
   if (heavy) return <textarea {...props} className={cx(type, 'block w-full h-full bg-transparent text-ui-text resize-none outline-none overflow-auto', className)} />;
   return (
-    <div ref={box} dir="ltr" className={cx('h-full overflow-auto overscroll-contain text-start', over && 'shadow-[inset_0_0_0_2px_var(--acc)]', className)}>
+    <div ref={box} dir="ltr" className={cx('h-full overflow-auto overscroll-contain text-start', over && 'shadow-[inset_0_0_0_2px_var(--ui-accent)]', className)}>
       <div className={cx('relative min-h-full', !wrap && 'grid grid-cols-[auto_minmax(max-content,1fr)] w-max min-w-full')}>
         {bad?.map(l => <span key={l} aria-hidden="true" className="absolute inset-x-0 bg-red-500/15 pointer-events-none" style={{ top: PAD + (l - 1) * LINE, height: LINE }} />)}
         {!wrap && (numbers ? <span aria-hidden="true" className="sticky start-0 z-1 bg-ui-surface select-none font-mono text-[13px] leading-[21px] py-4 ps-4 pe-2 text-end text-ui-subtle/70 whitespace-pre pointer-events-none">{lines}</span> : <span />)}

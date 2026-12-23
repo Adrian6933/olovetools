@@ -15,13 +15,13 @@ export function WordsPanel({ meme, selected, t, box, onSelect, onPatch, onAdd, o
   return (
     <div className="space-y-3">
       {texts.map((q, i) => (
-        <div key={q.id} className={cx('rounded-2xl bg-ui-fill transition-shadow', q.id === selected && 'shadow-[inset_0_0_0_2px_var(--acc)]')}>
+        <div key={q.id} className={cx('rounded-2xl bg-ui-fill transition-shadow', q.id === selected && 'shadow-[inset_0_0_0_2px_var(--ui-accent)]')}>
           <div className="flex items-start"><textarea ref={q.id === selected ? box : undefined} aria-label={`${t.text} ${i + 1}`} placeholder={t.writeHere} rows={Math.min(5, Math.max(1, Math.ceil(q.text.length / 30), q.text.split('\n').length))} value={q.text} onFocus={() => onSelect(q.id)} onChange={e => onPatch(q.id, { text: e.target.value })} className="flex-1 min-w-0 resize-none bg-transparent outline-none px-4 py-3 text-[16px] leading-snug" /><Button size="icon-sm" variant="ghost" className="m-1.5" aria-label={t.ui.remove} title={t.ui.remove} icon={<X />} onClick={() => onRemove(q.id)} /></div>
         </div>
       ))}
       <Button fill icon={<Plus />} onClick={onAdd}>{t.addText}</Button>
       {l && <div className="space-y-3 pt-1">
-        <div className="grid grid-cols-5 gap-2">{LOOKS.map(({ id, set: p }) => <button key={id} type="button" aria-label={t[`look_${id}`]} title={t[`look_${id}`]} aria-pressed={l.font === p.font && l.color === p.color && l.back === p.back} onClick={() => set(p)} className="ui-focus h-14 rounded-xl grid place-items-center bg-[#8d93a3] aria-pressed:shadow-[0_0_0_2px_var(--ui-surface),0_0_0_4px_var(--acc)]"><span className="text-[22px] leading-none px-1.5 py-1 rounded-md" style={{ fontFamily: fontStack(p.font!), fontWeight: 700, color: p.color, background: p.back || undefined, WebkitTextStroke: p.lineWidth ? `${p.lineWidth / 2}px ${p.line}` : undefined, paintOrder: 'stroke fill' }}>{p.caps ? 'AB' : 'Ab'}</span></button>)}</div>
+        <div className="grid grid-cols-5 gap-2">{LOOKS.map(({ id, set: p }) => <button key={id} type="button" aria-label={t[`look_${id}`]} title={t[`look_${id}`]} aria-pressed={l.font === p.font && l.color === p.color && l.back === p.back} onClick={() => set(p)} className="ui-focus h-14 rounded-xl grid place-items-center bg-[#8d93a3] aria-pressed:shadow-[0_0_0_2px_var(--ui-surface),0_0_0_4px_var(--ui-accent)]"><span className="text-[22px] leading-none px-1.5 py-1 rounded-md" style={{ fontFamily: fontStack(p.font!), fontWeight: 700, color: p.color, background: p.back || undefined, WebkitTextStroke: p.lineWidth ? `${p.lineWidth / 2}px ${p.line}` : undefined, paintOrder: 'stroke fill' }}>{p.caps ? 'AB' : 'Ab'}</span></button>)}</div>
         <Row label={t.font}><Select label={t.font} value={l.font} onChange={font => set({ font })} options={FONTS.map(f => ({ value: f.family, label: f.label }))} /></Row>
         <Row label={t.color}><ColorInput label={t.color} value={l.color} onChange={color => set({ color })} /></Row>
         <Row stack label={t.size}><Slider label={t.size} min={2} max={30} step={0.5} value={Math.min(30, l.size)} onChange={size => set({ size, h: Math.max(l.h, size * 2.6) })} /></Row>

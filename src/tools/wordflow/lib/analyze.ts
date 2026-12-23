@@ -1,24 +1,5 @@
-// ============================================================================
-// The analyser.
-// ----------------------------------------------------------------------------
-// What changed against the old build, in order of how much it mattered:
-//
-//  * Words and sentences come from `Intl.Segmenter`, the ICU segmenter every
-//    browser already ships and nobody uses. `split(/\s+/)` cannot tell that
-//    "don't" is one word, and `split(/[.!?]+/)` turns "$3.50" into two
-//    sentences; for Japanese and Chinese the old code counted one word per
-//    glyph, which is not what a word is in either language.
-//  * Every lookup is done on whole, accent-folded tokens (see lexicon.ts).
-//  * Seven readability formulas instead of one, and the one that is reported
-//    first depends on the language — US school grades are meaningless for
-//    Japanese, so those get LIX.
-//  * Sentence-level grading and a prose-issue pass (passive voice, adverbs,
-//    hedges, long-winded words, repetition) so the result can be pointed at
-//    instead of being one number in a box.
-//
-// Everything here is pure: same string in, same object out, no DOM. That is
-// what lets it run in a worker without a second code path.
-// ============================================================================
+// Counts, readability and writing hints. Pure: same text in, same object out, so it can run in a worker.
+// Words and sentences come from Intl.Segmenter, which knows "don't", "$3.50" and Japanese.
 
 import {
   DETECTOR_MARKERS,
@@ -45,8 +26,6 @@ import type {
 
 /** Past this the deep pass is skipped and only the counters are reported. */
 export const DEEP_LIMIT = 400_000;
-/** Above this the tool stops analysing as you type and waits for the button. */
-export const AUTO_LIMIT = 60_000;
 /** Highlighting mirrors the whole document in a second DOM tree; cap it. */
 export const HIGHLIGHT_LIMIT = 120_000;
 
@@ -653,7 +632,7 @@ function collectIssues(
       continue;
     }
     // The same content word twice inside a short window reads as a stutter.
-    if (word.length > 4 && !pack.stopwords.has(word)) {
+    if (word.length > 3 && !pack.stopwords.has(word)) {
       const previous = recent.get(word);
       if (previous !== undefined && i - previous <= 12) {
         issues.push({ kind: 'repeatedWord', start: token.start, end: token.end });
@@ -826,11 +805,7 @@ export function analyze(text: string, forcedLang: LangId | null = null): Analysi
 // ---------------------------------------------------------------------------
 // Reading and speaking time
 // ---------------------------------------------------------------------------
-/**
- * Silent reading speeds in words per minute, from Brysbaert's 2019 meta-analysis
- * of 190 studies. The old build used a flat 200 wpm for all nine languages,
- * which is 25 % out for English alone.
- */
+/** Silent reading, in words per minute (Brysbaert, 2019: 190 studies). */
 export const READING_WPM: Record<LangId, number> = {
   en: 238, es: 278, fr: 214, de: 260, pt: 181, ru: 184, hi: 188, ja: 193, zh: 260, other: 220,
 };

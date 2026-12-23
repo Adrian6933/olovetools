@@ -2,13 +2,6 @@ import type { LangId, ToneKey } from './lib/lexicon';
 
 export type { LangId, ToneKey };
 
-/** One reversible edit, stored as the changed slice only. */
-export interface TextPatch {
-  at: number;
-  removed: string;
-  inserted: string;
-}
-
 export interface Token {
   /** As written, so the keyword table can show the real casing back. */
   text: string;

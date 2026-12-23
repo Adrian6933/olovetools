@@ -169,7 +169,7 @@ const ES: LangPack = {
     facilitar: 'ayudar', adquirir: 'comprar', demostrar: 'mostrar', componente: 'parte',
   },
   adverb: /mente$/u,
-  passive: /\b(?:es|son|era|eran|fue|fueron|sera|seran|sido|siendo|esta|estan)\s+(?:\w+\s+){0,2}?\w+(?:ado|ada|ados|adas|ido|ida|idos|idas)\b/giu,
+  passive: /\b(?:es|son|era|eran|fue|fueron|sera|seran|sido|siendo)\s+(?:\w+\s+){0,1}?(?:\w+(?:ad|id)[oa]s?|abiert[oa]s?|escrit[oa]s?|hech[oa]s?|dich[oa]s?|vist[oa]s?|puest[oa]s?|rot[oa]s?|cubiert[oa]s?|descubiert[oa]s?|resuelt[oa]s?|devuelt[oa]s?|muert[oa]s?|impres[oa]s?)\b/giu,
   secondPerson: list(`tu ti tuyo tuya usted ustedes vosotros vuestro`),
   firstPerson: list(`yo mi mio nosotros nuestro nuestra`),
 };
@@ -283,7 +283,7 @@ const PT: LangPack = {
     realizar: 'fazer', modificacao: 'mudanca', atualmente: 'agora', facilitar: 'ajudar',
   },
   adverb: /mente$/u,
-  passive: /\b(?:e|sao|era|eram|foi|foram|sera|serao|sido|estao)\s+(?:\w+\s+){0,2}?\w+(?:ado|ada|ados|adas|ido|ida|idos|idas)\b/giu,
+  passive: /\b(?:sao|era|eram|foi|foram|sera|serao|sido|sendo)\s+(?:\w+\s+){0,1}?(?:\w+(?:ad|id)[oa]s?|abert[oa]s?|escrit[oa]s?|feit[oa]s?|dit[oa]s?|vist[oa]s?|post[oa]s?|cobert[oa]s?|descobert[oa]s?|pag[oa]s?|entregues?)\b/giu,
   secondPerson: list(`tu ti teu tua voce voces seu sua`),
   firstPerson: list(`eu mim meu minha nos nosso nossa`),
 };

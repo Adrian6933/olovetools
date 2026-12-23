@@ -14,7 +14,7 @@ export function Row({ city, base, diff, time, date, note, night, cells, day, at,
       <div className="relative">
         <div className="flex h-11 rounded-ui-sm overflow-hidden" aria-hidden="true">{cells.map((c, i) => <span key={i} className={cx('flex-1 min-w-0 grid place-items-center text-xs tabular-nums', FILL[c.part], c.hour === 0 && i > 0 && 'border-s-2 border-ui-bg')}><span className={cx('relative z-10 whitespace-nowrap', c.hour % 3 && 'max-md:hidden')}>{h12 ? c.hour % 12 || 12 : c.hour}</span></span>)}</div>
         <span aria-hidden="true" className="absolute -inset-y-1.5 w-[3px] -translate-x-1/2 rounded-full bg-ui-text shadow-[0_0_0_2px_var(--color-ui-bg)] pointer-events-none" style={{ insetInlineStart: `${spot}%` }} />
-        <input type="range" min={0} max={day.hours * 60 - 15} step={live ? 1 : 15} value={Math.round((at - day.start) / 6e4)} onChange={e => onAt(day.start + Math.round(Number(e.target.value) / 15) * 9e5)} aria-label={city.name} aria-valuetext={`${date}, ${time}`} className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize touch-pan-y focus-visible:opacity-100 focus-visible:bg-transparent accent-[var(--acc)]" />
+        <input type="range" min={0} max={day.hours * 60 - 15} step={live ? 1 : 15} value={Math.round((at - day.start) / 6e4)} onChange={e => onAt(day.start + Math.round(Number(e.target.value) / 15) * 9e5)} aria-label={city.name} aria-valuetext={`${date}, ${time}`} className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize touch-pan-y focus-visible:opacity-100 focus-visible:bg-transparent accent-[var(--ui-accent)]" />
       </div>
       {note && <p className="lg:col-start-2 text-[13px] text-ui-warning">{note}</p>}
     </li>

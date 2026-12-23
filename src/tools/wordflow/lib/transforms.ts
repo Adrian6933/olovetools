@@ -1,42 +1,11 @@
-// ============================================================================
-// The text tools.
-// ----------------------------------------------------------------------------
-// Three things they all do that the old eight buttons did not:
-//
-//  * They respect a selection. Uppercasing one paragraph of a draft used to
-//    mean uppercasing the whole draft.
-//  * Every one of them is undoable, because they go through the patch history
-//    rather than calling setText with a brand new string.
-//  * Each carries a second reading, reached by holding Alt (or right-clicking
-//    for "apply to the whole document anyway"). Sort ascending and descending
-//    are the same button; so are smart quotes and straight quotes.
-// ============================================================================
+// What the buttons do to the text. Each one takes a stretch and gives it back changed.
 
 export interface Range {
   start: number;
   end: number;
 }
 
-export interface TransformResult {
-  text: string;
-  selection: Range;
-}
-
-export type TransformGroup = 'case' | 'clean' | 'lines';
-
-export interface TransformVariant {
-  key: string;
-  fallback: string;
-  run: (chunk: string) => string;
-}
-
-export interface Transform extends TransformVariant {
-  id: string;
-  group: TransformGroup;
-  /** Expands a partial selection out to whole lines before running. */
-  lineBased?: boolean;
-  alt?: TransformVariant;
-}
+type Change = (text: string) => string;
 
 // ---------------------------------------------------------------------------
 // Primitives
@@ -52,21 +21,11 @@ const sentenceCase = (chunk: string) =>
     .toLocaleLowerCase()
     .replace(/(^|[.!?。！？]\s*|\n\s*)(\p{L})/gu, (_, lead: string, letter: string) => lead + letter.toLocaleUpperCase());
 
-const toggleCase = (chunk: string) =>
-  [...chunk]
-    .map(ch => (ch === ch.toLowerCase() ? ch.toUpperCase() : ch.toLowerCase()))
-    .join('');
-
 const deaccent = (chunk: string) => chunk.normalize('NFD').replace(COMBINING, '').normalize('NFC');
 
 const words = (chunk: string): string[] => (deaccent(chunk).toLowerCase().match(/[\p{L}\p{Nd}]+/gu) || []);
 
 const slugify = (chunk: string) => words(chunk).join('-');
-
-const camelCase = (chunk: string) =>
-  words(chunk)
-    .map((word, index) => (index === 0 ? word : word.charAt(0).toUpperCase() + word.slice(1)))
-    .join('');
 
 const collapseSpaces = (chunk: string) =>
   chunk
@@ -74,8 +33,6 @@ const collapseSpaces = (chunk: string) =>
     .replace(/ +\n/g, '\n')
     .replace(/\n +/g, '\n')
     .trim();
-
-const stripWhitespace = (chunk: string) => chunk.replace(/\s+/gu, '');
 
 const tidyLines = (chunk: string) =>
   chunk
@@ -97,27 +54,6 @@ const unwrap = (chunk: string) =>
     .map(block => block.replace(/\s*\n\s*/gu, ' ').trim())
     .join('\n\n');
 
-const WRAP_AT = 80;
-const wrapLines = (chunk: string) =>
-  chunk
-    .split('\n')
-    .map(line => {
-      if (line.length <= WRAP_AT) return line;
-      const out: string[] = [];
-      let current = '';
-      for (const word of line.split(/ +/)) {
-        if (current === '') current = word;
-        else if (current.length + 1 + word.length <= WRAP_AT) current += ` ${word}`;
-        else {
-          out.push(current);
-          current = word;
-        }
-      }
-      if (current) out.push(current);
-      return out.join('\n');
-    })
-    .join('\n');
-
 const stripHtml = (chunk: string) => {
   const withoutBlocks = chunk
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
@@ -129,11 +65,6 @@ const stripHtml = (chunk: string) => {
   holder.innerHTML = withoutBlocks;
   return (holder.value || withoutBlocks).replace(/\n{3,}/g, '\n\n').trim();
 };
-
-const escapeHtml = (chunk: string) =>
-  chunk.replace(/[&<>"']/g, ch =>
-    ch === '&' ? '&amp;' : ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch === '"' ? '&quot;' : '&#39;'
-  );
 
 const stripMarkdown = (chunk: string) =>
   chunk
@@ -151,10 +82,6 @@ const stripMarkdown = (chunk: string) =>
     .replace(/^\s*[-*_]{3,}\s*$/gm, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-
-const stripPunctuation = (chunk: string) => chunk.replace(/[\p{P}\p{S}]/gu, '');
-
-const stripDigits = (chunk: string) => chunk.replace(/\p{Nd}/gu, '');
 
 const EMOJI = /[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u{FE0F}\u{200D}\u{20E3}]/gu;
 const stripEmoji = (chunk: string) => chunk.replace(EMOJI, '').replace(/ {2,}/g, ' ');
@@ -175,160 +102,16 @@ const smartQuotes = (chunk: string) =>
     .replace(/\.\.\./g, '…')
     .replace(/(\w)\s?--\s?(\w)/g, '$1—$2');
 
-const lineList = (chunk: string) => chunk.split('\n');
-
-const dedupeLines = (chunk: string) => {
-  const seen = new Set<string>();
-  return lineList(chunk)
-    .filter(line => {
-      const key = line.trim();
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
-    .join('\n');
-};
-
-const onlyDuplicates = (chunk: string) => {
-  const counts = new Map<string, number>();
-  const lines = lineList(chunk);
-  for (const line of lines) counts.set(line.trim(), (counts.get(line.trim()) || 0) + 1);
-  const seen = new Set<string>();
-  return lines
-    .filter(line => {
-      const key = line.trim();
-      if ((counts.get(key) || 0) < 2 || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
-    .join('\n');
-};
-
-const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
-const sortAsc = (chunk: string) => lineList(chunk).sort((a, b) => collator.compare(a, b)).join('\n');
-const sortDesc = (chunk: string) => lineList(chunk).sort((a, b) => collator.compare(b, a)).join('\n');
-const reverseLines = (chunk: string) => lineList(chunk).reverse().join('\n');
-
-/** getRandomValues refuses more than 65 536 bytes in one call. */
-const RANDOM_CHUNK = 16384;
-
-const shuffleLines = (chunk: string) => {
-  const lines = lineList(chunk);
-  // Fisher–Yates over crypto values, filled in 16k blocks: asking for one
-  // Uint32Array per line throws QuotaExceededError on any list longer than
-  // 16 384 entries, which a pasted export hits immediately.
-  const random = new Uint32Array(lines.length);
-  for (let offset = 0; offset < random.length; offset += RANDOM_CHUNK) {
-    crypto.getRandomValues(random.subarray(offset, Math.min(offset + RANDOM_CHUNK, random.length)));
-  }
-  for (let i = lines.length - 1; i > 0; i--) {
-    const j = random[i] % (i + 1);
-    [lines[i], lines[j]] = [lines[j], lines[i]];
-  }
-  return lines.join('\n');
-};
-
-const numberLines = (chunk: string) => {
-  const lines = lineList(chunk);
-  const width = String(lines.length).length;
-  return lines.map((line, index) => `${String(index + 1).padStart(width, ' ')}. ${line}`).join('\n');
-};
-
-const unnumberLines = (chunk: string) =>
-  lineList(chunk)
-    .map(line => line.replace(/^\s*\d+\s*[.)\]:-]\s*/u, ''))
-    .join('\n');
-
 // ---------------------------------------------------------------------------
 // The catalogue
 // ---------------------------------------------------------------------------
-export const TRANSFORMS: Transform[] = [
-  {
-    id: 'upper', group: 'case', key: 'trUpper', fallback: 'UPPERCASE', run: chunk => chunk.toLocaleUpperCase(),
-    alt: { key: 'trLower', fallback: 'lowercase', run: chunk => chunk.toLocaleLowerCase() },
-  },
-  {
-    id: 'title', group: 'case', key: 'trTitle', fallback: 'Title Case', run: titleCase,
-    alt: { key: 'trSentence', fallback: 'Sentence case', run: sentenceCase },
-  },
-  {
-    id: 'toggle', group: 'case', key: 'trToggle', fallback: 'tOGGLE cASE', run: toggleCase,
-    alt: { key: 'trDeaccent', fallback: 'Remove accents', run: deaccent },
-  },
-  {
-    id: 'slug', group: 'case', key: 'trSlug', fallback: 'slug-case', run: slugify,
-    alt: { key: 'trCamel', fallback: 'camelCase', run: camelCase },
-  },
-  {
-    id: 'spaces', group: 'clean', key: 'trSpaces', fallback: 'Collapse spaces', run: collapseSpaces,
-    alt: { key: 'trNoSpaces', fallback: 'Remove all spaces', run: stripWhitespace },
-  },
-  {
-    id: 'tidy', group: 'clean', key: 'trTidy', fallback: 'Tidy line breaks', run: tidyLines,
-    alt: { key: 'trNoBlank', fallback: 'Drop blank lines', run: dropBlankLines },
-  },
-  {
-    id: 'unwrap', group: 'clean', key: 'trUnwrap', fallback: 'Join into paragraphs', run: unwrap,
-    alt: { key: 'trWrap', fallback: 'Wrap at 80 columns', run: wrapLines },
-  },
-  {
-    id: 'html', group: 'clean', key: 'trStripHtml', fallback: 'Strip HTML', run: stripHtml,
-    alt: { key: 'trEscapeHtml', fallback: 'Escape HTML', run: escapeHtml },
-  },
-  {
-    id: 'markdown', group: 'clean', key: 'trStripMd', fallback: 'Strip Markdown', run: stripMarkdown,
-    alt: { key: 'trStripPunct', fallback: 'Remove punctuation', run: stripPunctuation },
-  },
-  {
-    id: 'quotes', group: 'clean', key: 'trStraight', fallback: 'Straight quotes', run: straightQuotes,
-    alt: { key: 'trSmart', fallback: 'Smart quotes', run: smartQuotes },
-  },
-  {
-    id: 'emoji', group: 'clean', key: 'trStripEmoji', fallback: 'Remove emoji', run: stripEmoji,
-    alt: { key: 'trStripDigits', fallback: 'Remove numbers', run: stripDigits },
-  },
-  {
-    id: 'dedupe', group: 'lines', key: 'trDedupe', fallback: 'Remove duplicate lines', lineBased: true, run: dedupeLines,
-    alt: { key: 'trOnlyDupes', fallback: 'Keep only duplicates', run: onlyDuplicates },
-  },
-  {
-    id: 'sort', group: 'lines', key: 'trSortAsc', fallback: 'Sort A → Z', lineBased: true, run: sortAsc,
-    alt: { key: 'trSortDesc', fallback: 'Sort Z → A', run: sortDesc },
-  },
-  {
-    id: 'reverse', group: 'lines', key: 'trReverse', fallback: 'Reverse lines', lineBased: true, run: reverseLines,
-    alt: { key: 'trShuffle', fallback: 'Shuffle lines', run: shuffleLines },
-  },
-  {
-    id: 'number', group: 'lines', key: 'trNumber', fallback: 'Number lines', lineBased: true, run: numberLines,
-    alt: { key: 'trUnnumber', fallback: 'Remove numbering', run: unnumberLines },
-  },
-];
+export const CASES = { upper: x => x.toLocaleUpperCase(), lower: x => x.toLocaleLowerCase(), sentence: sentenceCase, title: titleCase } satisfies Record<string, Change>;
+export const CLEAN = { spaces: collapseSpaces, breaks: tidyLines, unwrap, noblank: dropBlankLines, html: stripHtml, markdown: stripMarkdown, emoji: stripEmoji, accents: deaccent, smart: smartQuotes, straight: straightQuotes, slug: slugify } satisfies Record<string, Change>;
 
-export function applyTransform(
-  text: string,
-  selection: Range,
-  transform: Transform,
-  useAlt: boolean,
-  ignoreSelection = false
-): TransformResult {
-  const variant = useAlt && transform.alt ? transform.alt : transform;
-  const hasSelection = !ignoreSelection && selection.end > selection.start;
-
-  let start = hasSelection ? selection.start : 0;
-  let end = hasSelection ? selection.end : text.length;
-
-  if (transform.lineBased && hasSelection) {
-    start = text.lastIndexOf('\n', Math.max(0, start - 1)) + 1;
-    const nextBreak = text.indexOf('\n', end);
-    end = nextBreak === -1 ? text.length : nextBreak;
-  }
-
-  const replaced = variant.run(text.slice(start, end));
-  return {
-    text: text.slice(0, start) + replaced + text.slice(end),
-    selection: { start, end: start + replaced.length },
-  };
+/** Changes the selection, or everything when nothing is selected. */
+export function applyChange(text: string, at: Range, change: Change): { text: string; at: Range } {
+  const [start, end] = at.end > at.start ? [at.start, at.end] : [0, text.length], chosen = text.slice(start, end), head = /^\s*/.exec(chosen)![0], tail = chosen.length > head.length ? /\s*$/.exec(chosen)![0] : '', put = at.end > at.start ? head + change(chosen.slice(head.length, chosen.length - tail.length)) + tail : change(chosen);
+  return { text: text.slice(0, start) + put + text.slice(end), at: at.end > at.start ? { start, end: start + put.length } : at };
 }
 
 // ---------------------------------------------------------------------------
