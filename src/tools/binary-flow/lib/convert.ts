@@ -37,10 +37,7 @@ export function parseInBase(input: string, base: number): ParseResult {
   if ((base === 16 && v.startsWith('0x')) || (base === 2 && v.startsWith('0b')) || (base === 8 && v.startsWith('0o'))) {
     v = v.slice(2);
   }
-  // Punto y coma valen como separador de miles ("1.000.000", "1,048,576"),
-  // pero solo si lo parecen: grupos de 3 cifras en decimal, de 4 u 8 en las
-  // demas bases. Antes se borraban siempre, y "12.5" pasaba a ser 125 sin
-  // avisar; ahora eso se señala como decimal, que un entero no admite.
+  // Dots and commas count as thousands separators only where they look like it; "12.5" is not 125.
   if (/[.,]/.test(v)) {
     const groups = v.replace(/[\s_]/g, '').split(/[.,]/);
     const size = base === 10 ? [3] : [4, 8];
@@ -123,14 +120,6 @@ export function toBits(raw: bigint, width: Width): string {
   return bits.padStart(width, '0').slice(-width);
 }
 
-/** Splits a padded bit string into bytes for display. */
-export function toByteRows(bits: string): string[] {
-  const padded = bits.padStart(Math.ceil(bits.length / 8) * 8, '0');
-  const out: string[] = [];
-  for (let i = 0; i < padded.length; i += 8) out.push(padded.slice(i, i + 8));
-  return out;
-}
-
 /** Flips one bit of a stored value, counting from the most significant bit. */
 export function toggleBit(raw: bigint, width: Width, indexFromMsb: number, totalBits: number): bigint {
   const fromLsb = BigInt(totalBits - 1 - indexFromMsb);
@@ -171,15 +160,6 @@ export function applyOp(a: bigint, b: bigint, op: BitOp, width: Width): bigint {
       return a;
   }
 }
-
-export const OP_SYMBOL: Record<BitOp, string> = {
-  and: '&',
-  or: '|',
-  xor: '^',
-  not: '~',
-  shl: '<<',
-  shr: '>>',
-};
 
 // ---------------------------------------------------------------------------
 // Bases

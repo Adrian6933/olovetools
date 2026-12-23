@@ -12,7 +12,6 @@ import TTSBolt from '../tools/tts-bolt/TTSBolt';
 import MarkdownLive from '../tools/markdown-live/MarkdownLive';
 import ZipFlow from '../tools/zip-flow/ZipFlow';
 import GraphFlow from '../tools/graph-flow/GraphFlow';
-import BinaryFlow from '../tools/binary-flow/BinaryFlow';
 import DeviceTest from '../tools/device-test/DeviceTest';
 import WhiteboardFlow from '../tools/whiteboard-flow/WhiteboardFlow';
 import SubtitlesBolt from '../tools/subtitles-bolt/SubtitlesBolt';
@@ -2110,7 +2109,6 @@ const appSchema = {
         {tool === 'markdown-live' && <MarkdownLive lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'zip-flow' && <ZipFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'graph-flow' && <GraphFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'binary-flow' && <BinaryFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'device-test' && <DeviceTest lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'whiteboard-flow' && <WhiteboardFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'subtitles-bolt' && <SubtitlesBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}

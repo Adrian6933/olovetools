@@ -47,6 +47,7 @@ import MorseFlow from '../tools/morse-flow/MorseFlow';
 import ListMixer from '../tools/list-mixer/ListMixer';
 import WhoisBolt from '../tools/whois-bolt/WhoisBolt';
 import WordFlow from '../tools/wordflow/WordFlow';
+import BinaryFlow from '../tools/binary-flow/BinaryFlow';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -96,3 +97,4 @@ const p = { lang, t } as any;
 {tool === 'list-mixer' && <ListMixer {...p} client:load />}
 {tool === 'whois-bolt' && <WhoisBolt {...p} client:load />}
 {tool === 'wordflow' && <WordFlow {...p} client:load />}
+{tool === 'binary-flow' && <BinaryFlow {...p} client:load />}

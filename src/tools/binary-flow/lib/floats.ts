@@ -98,8 +98,6 @@ export function ulp(value: number, precision: Precision): number {
   return 2 ** ((parts.kind === 'zero' || parts.kind === 'subnormal' ? 1 - SPEC[precision].bias : parts.exponent) - parts.mantissaBits);
 }
 
-export const FIELD_LABELS = ['sign', 'exponent', 'mantissa'] as const;
-
 /** Which field a bit belongs to, counting from the most significant bit. */
 export function fieldOfBit(indexFromMsb: number, precision: Precision): 'sign' | 'exponent' | 'mantissa' {
   const { exponentBits } = SPEC[precision];

@@ -76,22 +76,3 @@ export function hexDump(bytes: Uint8Array, perRow = 16): DumpRow[] {
   }
   return rows;
 }
-
-/** Bytes of a value at a given width, in the requested byte order. */
-export function valueToBytes(raw: bigint, widthBits: number, little: boolean): Uint8Array {
-  const count = Math.max(1, Math.ceil(widthBits / 8));
-  const out = new Uint8Array(count);
-  let v = raw < 0n ? -raw : raw;
-  for (let i = count - 1; i >= 0; i--) {
-    out[i] = Number(v & 0xffn);
-    v >>= 8n;
-  }
-  return little ? out.reverse() : out;
-}
-
-export const ENCODING_LABEL: Record<Encoding, string> = {
-  'utf-8': 'UTF-8',
-  'utf-16le': 'UTF-16 LE',
-  'utf-16be': 'UTF-16 BE',
-  'latin-1': 'Latin-1',
-};
