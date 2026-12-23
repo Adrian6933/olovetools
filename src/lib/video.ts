@@ -31,7 +31,7 @@ export async function convertVideo(blob: Blob, o: ConvertOptions): Promise<Blob>
   }
 }
 
-interface ConvertOptions { format: VideoFormat; cut?: Cut; width?: number; fps?: number; mute?: boolean; bitrate?: number; /** Draws over every frame, already at its final size. */ paint?: (ctx: OffscreenCanvasRenderingContext2D, w: number, h: number, seconds: number) => void; onProgress?: (fraction: number) => void; signal?: AbortSignal }
+interface ConvertOptions { format: VideoFormat; cut?: Cut; width?: number; fps?: number; mute?: boolean; bitrate?: number; /** Draws over every frame, already at its final size. */ paint?: (ctx: OffscreenCanvasRenderingContext2D, w: number, h: number, seconds: number) => void; /** Puts every frame on a sheet of another size, for borders and captions around the picture. */ sheet?: { width: number; height: number; draw: (ctx: OffscreenCanvasRenderingContext2D, frame: OffscreenCanvas) => void }; onProgress?: (fraction: number) => void; signal?: AbortSignal }
 
 async function convertOnce(blob: Blob, o: ConvertOptions): Promise<Blob> {
   const { Output, BufferTarget, Mp4OutputFormat, WebMOutputFormat, WavOutputFormat, Conversion } = await lib();
@@ -40,12 +40,15 @@ async function convertOnce(blob: Blob, o: ConvertOptions): Promise<Blob> {
   const soundOnly = o.format === 'm4a' || o.format === 'wav';
   const format = o.format === 'webm' ? new WebMOutputFormat() : o.format === 'wav' ? new WavOutputFormat() : new Mp4OutputFormat({ fastStart: 'in-memory' });
   let sheet: OffscreenCanvas | null = null;
-  const process = o.paint && ((sample: VideoSample) => {
+  let page: OffscreenCanvas | null = null;
+  const process = (o.paint || o.sheet) && ((sample: VideoSample) => {
     const w = sample.displayWidth, h = sample.displayHeight;
     if (sheet?.width !== w || sheet.height !== h) sheet = new OffscreenCanvas(w, h);
     const ctx = sheet.getContext('2d')!;
-    sample.draw(ctx, 0, 0, w, h); ctx.save(); o.paint!(ctx, w, h, sample.timestamp); ctx.restore();
-    return sheet;
+    sample.draw(ctx, 0, 0, w, h); ctx.save(); o.paint?.(ctx, w, h, sample.timestamp); ctx.restore();
+    if (!o.sheet) return sheet;
+    page ??= new OffscreenCanvas(o.sheet.width, o.sheet.height); o.sheet.draw(page.getContext('2d')!, sheet);
+    return page;
   });
   const job = await Conversion.init({
     input,
@@ -53,7 +56,7 @@ async function convertOnce(blob: Blob, o: ConvertOptions): Promise<Blob> {
     tracks: 'primary',
     trim: o.cut,
     showWarnings: false,
-    video: soundOnly ? { discard: true } : { width: o.width ? Math.round(o.width / 2) * 2 : undefined, frameRate: o.fps, bitrate: o.bitrate, ...(process ? { process, forceTranscode: true } : {}) },
+    video: soundOnly ? { discard: true } : { width: o.width ? Math.round(o.width / 2) * 2 : undefined, frameRate: o.fps, bitrate: o.bitrate, ...(process ? { process, forceTranscode: true, ...(o.sheet ? { processedWidth: o.sheet.width, processedHeight: o.sheet.height } : {}) } : {}) },
     audio: o.mute ? { discard: true } : {},
   });
   if (!job.isValid) throw new Error(job.discardedTracks.map((d) => d.reason).join(', ') || 'unsupported');

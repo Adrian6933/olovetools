@@ -156,7 +156,7 @@ await test('framesnap + framebolt: real video decode and exact seeking', async (
 await test('meme-bolt: captions render into export canvas', async () => {
   const doc = blankDoc(320, 240, '#ffffff'); doc.layers.push(makeText('Hola España', 50, 50));
   const rendered = document.createElement('canvas');
-  renderToCanvas(rendered, doc, {image: null, width: 1, height: 1}, 1);
+  renderToCanvas(rendered, doc, null, 1);
   check(rendered.width === 320 && rendered.height === 240, 'Meme output dimensions');
   const blob = await crop.encode(rendered, 'image/png', 1); check(blob.size > 500, 'Caption output empty');
 });

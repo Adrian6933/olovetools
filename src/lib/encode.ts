@@ -13,9 +13,9 @@ export interface FrameJob {
 
 const breathe = () => new Promise<void>((r) => setTimeout(r, 0));
 
-export async function encodeGif(job: FrameJob & { colors?: number; transparent?: boolean; loop?: boolean }): Promise<Blob> {
+export async function encodeGif(job: FrameJob & { colors?: number; transparent?: boolean; loop?: boolean; /** Milliseconds each frame stays, instead of a steady `fps`. */ delays?: number[] }): Promise<Blob> {
   const { GIFEncoder, quantize, applyPalette } = await import('gifenc');
-  const { canvas, frames, fps, draw, onProgress, signal, colors = 256, transparent = false, loop = true } = job;
+  const { canvas, frames, fps, draw, onProgress, signal, colors = 256, transparent = false, loop = true, delays } = job;
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
   const gif = GIFEncoder();
   const format = transparent ? 'rgba4444' : 'rgb565';
@@ -29,7 +29,7 @@ export async function encodeGif(job: FrameJob & { colors?: number; transparent?:
     const palette = quantize(data, colors, { format, oneBitAlpha: transparent });
     const index = applyPalette(data, palette, format);
     const clear = transparent ? palette.findIndex((c) => c[3] === 0) : -1;
-    const next = Math.round(((i + 1) * 100) / fps);
+    const next = delays ? clock + Math.round(delays[i] / 10) : Math.round(((i + 1) * 100) / fps);
     gif.writeFrame(index, canvas.width, canvas.height, { palette, delay: Math.max(2, next - clock) * 10, repeat: loop ? 0 : -1, ...(clear >= 0 ? { transparent: true, transparentIndex: clear, dispose: 2 } : {}) });
     clock = next;
     onProgress?.((i + 1) / frames);

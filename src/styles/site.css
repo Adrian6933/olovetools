@@ -117,6 +117,9 @@ html[data-theme="light"] :is(.site-ambient--halo, .site-ambient--duo, .site-ambi
   .site-feat--bento > li { grid-column: span 2; padding: 1.75rem; }
   .site-feat--bento > li:is(:nth-child(5n+1), :nth-child(5n+2)) { grid-column: span 3; padding-bottom: 2.5rem; }
   .site-feat--bento > li:is(:nth-child(5n+1), :nth-child(5n+2)) .site-t { font-size: 1.375rem; font-family: var(--ff-display); }
+  /* A last row of two, or of one, fills its width. */
+  .site-feat--bento > li:nth-child(5n+4):last-child, .site-feat--bento > li:nth-child(5n+3):nth-last-child(2) { grid-column: span 3; }
+  .site-feat--bento > li:is(:nth-child(5n+1), :nth-child(5n+3)):last-child { grid-column: span 6; }
   .site-split { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }
   .site-split > h2 { position: sticky; top: 104px; }
 }

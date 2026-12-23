@@ -26,6 +26,7 @@ import WatermarkSnap from '../tools/watermark-snap/WatermarkSnap';
 import FaviconBolt from '../tools/favicon-bolt/FaviconBolt';
 import ColorSnap from '../tools/colorsnap/ColorSnap';
 import CleanSnap from '../tools/cleansnap/CleanSnap';
+import MemeBolt from '../tools/meme-bolt/MemeBolt';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -54,3 +55,4 @@ const p = { lang, t } as any;
 {tool === 'favicon-bolt' && <FaviconBolt {...p} client:load />}
 {tool === 'colorsnap' && <ColorSnap {...p} client:load />}
 {tool === 'cleansnap' && <CleanSnap {...p} client:load />}
+{tool === 'meme-bolt' && <MemeBolt {...p} client:load />}

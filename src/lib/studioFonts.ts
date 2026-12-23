@@ -8,10 +8,10 @@ export const STUDIO_FONTS: Array<{ family: string; css?: string; weights: [numbe
   { family: 'Fredoka', css: '--ff-fredoka', weights: [300, 700] },
   { family: 'Unbounded', css: '--ff-unbounded', weights: [300, 900] },
   { family: 'JetBrains Mono', css: '--ff-jetbrains', weights: [300, 800] },
-  { family: 'Impact', weights: [400, 400] },
+  { family: 'Anton', css: '--ff-anton', weights: [400, 400] },
   { family: 'Georgia', weights: [400, 700] },
 ];
-export const fontStack = (family: string): string => `"${family}", ${family === 'Impact' ? 'Oswald, "Arial Narrow", ' : ''}sans-serif`;
+export const fontStack = (family: string): string => family === 'Anton' ? 'Impact, Anton, sans-serif' : `"${family}", sans-serif`;
 /** A canvas does not wait for a webfont, so it has to be fetched before drawing with it. */
 export async function loadFont(family: string, weight = 700, sample = 'Aa'): Promise<void> {
   try { await document.fonts.load(`${weight} 48px ${fontStack(family)}`, sample || 'Aa'); } catch { /* the stack falls back on its own */ }

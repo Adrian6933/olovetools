@@ -1,127 +1,20 @@
-// ============================================================================
-// Document factories
-// ============================================================================
+import type { Meme, Sticker, Words } from '../types';
+import type { Slot, Template } from './templates';
+import { INK } from './cast';
 
-import type { BackdropSource, MemeDoc, StickerLayer, TextLayer } from '../types';
-import { STICKERS } from './stickers';
-import { getTemplate, type MemeTemplate } from './templates';
+let n = 0;
+export const newId = (): string => `l${Date.now().toString(36)}${(n++).toString(36)}`;
+const LOUD = { color: '#ffffff', line: INK, lineWidth: 9, font: 'Anton', caps: true } as const, QUIET = { color: INK, line: INK, lineWidth: 0, font: 'Bricolage Grotesque', caps: false } as const;
 
-let counter = 0;
-export const nextId = (prefix: string) => `${prefix}_${Date.now().toString(36)}_${(counter++).toString(36)}`;
-
-export const DEFAULT_TEXT: Omit<TextLayer, 'id' | 'text' | 'x' | 'y'> = {
-  kind: 'text',
-  fontSize: 8,
-  boxWidth: 88,
-  lineHeight: 1.1,
-  align: 'center',
-  color: '#ffffff',
-  strokeColor: '#000000',
-  strokeWidth: 8,
-  shadow: 0,
-  fontFamily: 'impact',
-  uppercase: true,
-  letterSpacing: 0,
-  rotation: 0,
-  opacity: 1,
-  locked: false,
-};
-
-export function makeText(text: string, x = 50, y = 12, overrides: Partial<TextLayer> = {}): TextLayer {
-  return { ...DEFAULT_TEXT, id: nextId('t'), text, x, y, ...overrides } as TextLayer;
+export function makeText(text: string, x = 50, y = 11, more: Partial<Words> = {}): Words {
+  return { id: newId(), kind: 'text', text, x, y, w: 92, h: 22, size: 10, turn: 0, opacity: 1, align: 'center', back: '', ...LOUD, ...more };
 }
-
-export function makeSticker(sticker: string, x = 50, y = 50): StickerLayer {
-  const def = STICKERS[sticker];
-  return {
-    kind: 'sticker',
-    id: nextId('s'),
-    sticker,
-    x,
-    y,
-    size: def?.size ?? 24,
-    color: '#f0abfc',
-    flipX: false,
-    rotation: 0,
-    opacity: 1,
-    locked: false,
-  };
+export const quietText = (text: string, x: number, y: number, more: Partial<Words> = {}): Words => makeText(text, x, y, { ...QUIET, ...more });
+export const makeSticker = (art: string, size = 24): Sticker => ({ id: newId(), kind: 'sticker', art, x: 50, y: 50, size, color: '#ff3b4e', flip: false, turn: 0, opacity: 1 });
+const slotText = (s: Slot, text: string) => (s.on === 'paper' ? quietText : makeText)(text, s.x, s.y, { w: s.w, h: s.h, size: s.size, ...(s.color ? { color: s.color, lineWidth: 0, font: 'Bricolage Grotesque', caps: false } : {}) });
+export const fromTemplate = (q: Template, texts: string[]): Meme => ({ width: q.width, height: q.height, top: 0, bottom: 0, paper: '#ffffff', whole: false, layers: q.slots.map((s, i) => slotText(s, texts[i] ?? '')) });
+export function fromPicture(width: number, height: number, texts: [string, string]): Meme {
+  const k = Math.min(1, 2400 / Math.max(width, height));
+  return { width: Math.round(width * k), height: Math.round(height * k), top: 0, bottom: 0, paper: '#ffffff', whole: false, layers: [makeText(texts[0], 50, 11), makeText(texts[1], 50, 89)] };
 }
-
-/** Where a new caption should land so it does not cover the previous one. */
-export function nextCaptionY(doc: MemeDoc): number {
-  const used = doc.layers.filter(l => l.kind === 'text').length;
-  return [12, 88, 50, 30, 70][used % 5];
-}
-
-export function docFromTemplate(template: MemeTemplate): MemeDoc {
-  return {
-    width: template.width,
-    height: Math.round(template.width / template.ratio),
-    captionBar: 0,
-    padColor: '#ffffff',
-    fit: 'cover',
-    layers: template.captions.map(c =>
-      makeText(c.text, c.x, c.y, {
-        fontSize: c.fontSize,
-        boxWidth: c.boxWidth,
-        align: c.align ?? 'center',
-        color: c.color ?? '#ffffff',
-        strokeWidth: c.strokeWidth ?? 8,
-      })
-    ),
-  };
-}
-
-export interface ImageDocOptions {
-  /** White meme bar on top, as a percentage of the picture height. */
-  captionBar: number;
-  /** Seeds the classic top/bottom captions. */
-  withCaptions: boolean;
-}
-
-export function docFromImage(width: number, height: number, options: ImageDocOptions): MemeDoc {
-  const capped = Math.min(width, 2400);
-  const scale = capped / width;
-  const doc: MemeDoc = {
-    width: Math.round(capped),
-    height: Math.round(height * scale),
-    captionBar: options.captionBar,
-    padColor: '#ffffff',
-    fit: 'cover',
-    layers: [],
-  };
-
-  if (options.captionBar > 0) {
-    const barCentre = (options.captionBar / (100 + options.captionBar)) * 100 * 0.5;
-    doc.layers.push(
-      makeText('When it just works', 50, barCentre, {
-        color: '#0b0b0f',
-        strokeWidth: 0,
-        fontSize: Math.max(3, options.captionBar * 0.34),
-        fontFamily: 'sans',
-        uppercase: false,
-      })
-    );
-  } else if (options.withCaptions) {
-    doc.layers.push(makeText('Top text', 50, 11), makeText('Bottom text', 50, 89));
-  }
-
-  return doc;
-}
-
-export function blankDoc(width: number, height: number, color: string): MemeDoc {
-  return {
-    width,
-    height,
-    captionBar: 0,
-    padColor: color,
-    fit: 'cover',
-    layers: [makeText('Your text here', 50, 50, { fontSize: 9 })],
-  };
-}
-
-export const templateSource = (id: string): BackdropSource => {
-  const template = getTemplate(id);
-  return { kind: 'template', id: template.id, name: template.name, svg: template.svg, ratio: template.ratio };
-};
+export const blankDoc = (width: number, height: number, paper: string): Meme => ({ width, height, top: 0, bottom: 0, paper, whole: false, layers: [] });

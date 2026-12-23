@@ -1,322 +1,64 @@
-// ============================================================================
-// Meme templates
-// ----------------------------------------------------------------------------
-// Original flat-vector re-drawings, not photographs: they are SVG strings, so
-// the exporter can rasterise them at whatever size the user asks for instead of
-// upscaling a 500 px bitmap (which is what the old version did).
-//
-// Every template declares where its captions go, in the same 0-100 canvas
-// coordinates the layers use.
-// ============================================================================
+import { INK, blob, drawing, drop, line } from './cast';
 
-import type { TextAlign } from '../types';
+/** Where a caption goes: centre and box, in % of the picture. */
+export interface Slot { x: number; y: number; w: number; h: number; size: number; on?: 'paper' | 'picture'; color?: string }
+export interface Template { id: string; width: number; height: number; svg: string; slots: Slot[] }
+const box = (x: number, y: number, w: number, h: number, fill: string) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+const card = (x: number, y: number, w: number, h: number, fill = '#fff', r = 18, turn = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="10" transform="rotate(${turn} ${x + w / 2} ${y + h / 2})"/>`;
+const rays = (cx: number, cy: number, a: string, b: string, w: number, h: number) => `${box(0, 0, w, h, a)}<g fill="${b}">${Array.from({ length: 12 }, (_, i) => { const p = (d: number) => `${cx + Math.cos((d * Math.PI) / 180) * 1600} ${cy + Math.sin((d * Math.PI) / 180) * 1600}`; return `<path d="M${cx} ${cy} L${p(i * 30)} L${p(i * 30 + 15)} Z"/>`; }).join('')}</g>`;
+const make = (id: string, width: number, height: number, slots: Slot[], ...body: string[]): Template => ({ id, width, height, slots, svg: drawing(width, height, body.join('')) });
+const PAPER = 'paper' as const, YELLOW = '#ffd23f', PINK = '#ff8fb1', BLUE = '#7cc6ff', GREEN = '#8fe388', LILAC = '#c3a6ff';
+const flame = (x: number, y: number, s: number) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C-70 -10 -78 -80 -44 -124 C-42 -96 -26 -92 -22 -106 C-14 -140 -20 -170 6 -206 C10 -160 62 -130 66 -72 C70 -28 44 0 0 0 Z" fill="#ff7a1a" stroke="${INK}" stroke-width="${9 / s}" stroke-linejoin="round"/><path d="M4 -8 C-34 -12 -36 -52 -14 -78 C-6 -62 4 -70 4 -94 C22 -74 40 -58 36 -36 C34 -18 22 -8 4 -8 Z" fill="#ffd23f"/></g>`;
 
-export interface TemplateCaption {
-  text: string;
-  x: number;
-  y: number;
-  fontSize: number;
-  boxWidth: number;
-  align?: TextAlign;
-  color?: string;
-  strokeWidth?: number;
-}
-
-export interface MemeTemplate {
-  id: string;
-  /** Fallback label; the dictionary key `tpl_<id>` wins when present. */
-  name: string;
-  /** width / height */
-  ratio: number;
-  /** Base pixel width used for the document. */
-  width: number;
-  svg: string;
-  captions: TemplateCaption[];
-}
-
-const wrap = (w: number, h: number, body: string) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
-
-// ---------------------------------------------------------------------------
-// Shared figure pieces, so the people across templates look like one cast.
-// ---------------------------------------------------------------------------
-const skin = '#a4693f';
-const skinDark = '#8a5330';
-
-/** Head + shoulders, facing the viewer. `dx`/`dy` place the chin. */
-const bust = (dx: number, dy: number, s: number, jacket: string, jacket2: string) => `
-  <g transform="translate(${dx} ${dy}) scale(${s})">
-    <path d="M-92 190 C-92 96 -50 56 0 56 C50 56 92 96 92 190 Z" fill="${jacket}"/>
-    <path d="M-30 60 C-18 84 18 84 30 60 L46 70 C24 104 -24 104 -46 70 Z" fill="${jacket2}"/>
-    <rect x="-13" y="18" width="26" height="46" rx="12" fill="${skinDark}"/>
-    <ellipse cx="0" cy="-22" rx="46" ry="52" fill="${skin}"/>
-    <path d="M-46 -26 C-44 -78 44 -78 46 -26 C46 -54 30 -66 0 -66 C-30 -66 -46 -54 -46 -26 Z" fill="#17131a"/>
-    <path d="M-40 4 C-30 40 30 40 40 4 C36 34 22 46 0 46 C-22 46 -36 34 -40 4 Z" fill="#2a2028"/>
-    <ellipse cx="-17" cy="-24" rx="6" ry="4.4" fill="#1c1418"/>
-    <ellipse cx="17" cy="-24" rx="6" ry="4.4" fill="#1c1418"/>
-  </g>`;
-
-// ---------------------------------------------------------------------------
-// 1 · Two-panel approve / reject
-// ---------------------------------------------------------------------------
-const twoPanel = wrap(
-  900,
-  900,
-  `<defs>
-    <linearGradient id="tpA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
-    <linearGradient id="tpB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#facc15"/><stop offset="1" stop-color="#eab308"/></linearGradient>
-  </defs>
-  <rect width="900" height="900" fill="#0b0710"/>
-  <rect x="0" y="0" width="450" height="450" fill="url(#tpA)"/>
-  <rect x="0" y="450" width="450" height="450" fill="url(#tpB)"/>
-  <rect x="450" y="0" width="450" height="450" fill="#f4f1ea"/>
-  <rect x="450" y="450" width="450" height="450" fill="#e9e4d9"/>
-  ${bust(215, 300, 1.05, '#e11d48', '#fb7185')}
-  <g transform="translate(300 270) rotate(14)">
-    <rect x="-26" y="-64" width="52" height="118" rx="26" fill="${skin}"/>
-    <rect x="-30" y="-84" width="60" height="40" rx="20" fill="${skin}"/>
-    <path d="M-30 -74 L30 -74" stroke="${skinDark}" stroke-width="5" stroke-linecap="round"/>
-  </g>
-  ${bust(215, 750, 1.05, '#0ea5e9', '#7dd3fc')}
-  <g transform="translate(318 690) rotate(-18)">
-    <rect x="-24" y="-30" width="48" height="86" rx="22" fill="${skin}"/>
-    <rect x="-10" y="-86" width="30" height="72" rx="15" fill="${skin}"/>
-  </g>
-  <path d="M0 450 H900" stroke="#0b0710" stroke-width="9"/>
-  <path d="M450 0 V900" stroke="#0b0710" stroke-width="9"/>`
-);
-
-// ---------------------------------------------------------------------------
-// 2 · Two buttons
-// ---------------------------------------------------------------------------
-const twoButtons = wrap(
-  900,
-  1150,
-  `<defs>
-    <linearGradient id="tbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
-    <radialGradient id="tbBtn" cx="35%" cy="30%"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></radialGradient>
-  </defs>
-  <rect width="900" height="1150" fill="url(#tbSky)"/>
-  <rect x="40" y="40" width="820" height="500" rx="26" fill="#111827" stroke="#334155" stroke-width="6"/>
-  <rect x="70" y="70" width="760" height="440" rx="16" fill="#1f2937"/>
-  <circle cx="270" cy="300" r="132" fill="#7f1d1d"/>
-  <circle cx="270" cy="288" r="120" fill="url(#tbBtn)"/>
-  <ellipse cx="238" cy="248" rx="44" ry="26" fill="#fecaca" opacity="0.45"/>
-  <circle cx="630" cy="300" r="132" fill="#7f1d1d"/>
-  <circle cx="630" cy="288" r="120" fill="url(#tbBtn)"/>
-  <ellipse cx="598" cy="248" rx="44" ry="26" fill="#fecaca" opacity="0.45"/>
-  <rect x="0" y="560" width="900" height="590" fill="#e2e8f0"/>
-  <path d="M0 560 H900" stroke="#0f172a" stroke-width="8"/>
-  ${bust(450, 1000, 1.9, '#f8fafc', '#cbd5e1')}
-  <g transform="translate(300 780) rotate(-42)">
-    <rect x="-30" y="-150" width="60" height="230" rx="30" fill="${skin}"/>
-  </g>
-  <ellipse cx="392" cy="836" rx="14" ry="22" fill="#38bdf8" opacity="0.85"/>
-  <ellipse cx="512" cy="852" rx="12" ry="19" fill="#38bdf8" opacity="0.85"/>`
-);
-
-// ---------------------------------------------------------------------------
-// 3 · Change my mind
-// ---------------------------------------------------------------------------
-const changeMyMind = wrap(
-  1200,
-  900,
-  `<defs>
-    <linearGradient id="cmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
-    <linearGradient id="cmGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient>
-  </defs>
-  <rect width="1200" height="900" fill="url(#cmSky)"/>
-  <circle cx="1010" cy="150" r="76" fill="#fde68a" opacity="0.9"/>
-  <path d="M0 470 H1200 V900 H0 Z" fill="url(#cmGround)"/>
-  <path d="M60 470 L180 300 L300 470 Z" fill="#166534" opacity="0.6"/>
-  <path d="M980 470 L1090 320 L1200 470 Z" fill="#166534" opacity="0.5"/>
-  ${bust(300, 700, 1.5, '#1f2937', '#374151')}
-  <rect x="330" y="600" width="740" height="300" rx="10" fill="#f8fafc"/>
-  <rect x="330" y="600" width="740" height="300" rx="10" fill="none" stroke="#0f172a" stroke-width="10"/>
-  <rect x="300" y="576" width="800" height="34" rx="14" fill="#94a3b8"/>
-  <rect x="360" y="640" width="680" height="220" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
-  <rect x="470" y="880" width="460" height="20" fill="#1e293b"/>`
-);
-
-// ---------------------------------------------------------------------------
-// 4 · Small victory
-// ---------------------------------------------------------------------------
-const smallVictory = wrap(
-  900,
-  900,
-  `<defs>
-    <radialGradient id="svBg" cx="50%" cy="35%"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient>
-    <linearGradient id="svSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#d97706"/></linearGradient>
-  </defs>
-  <rect width="900" height="900" fill="url(#svBg)"/>
-  <path d="M0 620 C220 574 420 640 620 606 C740 586 830 606 900 592 L900 900 L0 900 Z" fill="url(#svSand)"/>
-  <circle cx="140" cy="140" r="66" fill="#fef9c3" opacity="0.85"/>
-  ${bust(450, 700, 2.1, '#f1f5f9', '#cbd5e1')}
-  <g transform="translate(268 604) rotate(24)">
-    <rect x="-40" y="-40" width="80" height="150" rx="38" fill="${skin}"/>
-    <circle cx="0" cy="-52" r="52" fill="${skin}"/>
-    <path d="M-34 -66 L34 -66" stroke="${skinDark}" stroke-width="7" stroke-linecap="round"/>
-    <path d="M-30 -44 L30 -44" stroke="${skinDark}" stroke-width="7" stroke-linecap="round"/>
-  </g>
-  <g fill="#fef08a" opacity="0.9">
-    <circle cx="700" cy="250" r="9"/><circle cx="760" cy="330" r="6"/><circle cx="660" cy="360" r="5"/>
-    <circle cx="200" cy="300" r="7"/><circle cx="150" cy="380" r="5"/>
-  </g>`
-);
-
-// ---------------------------------------------------------------------------
-// 5 · Expanding brain (4 tiers)
-// ---------------------------------------------------------------------------
-const brainTier = (cy: number, r: number, glow: number, color: string) => `
-  <g transform="translate(225 ${cy})">
-    ${glow > 0 ? `<circle r="${r * (1.35 + glow * 0.35)}" fill="${color}" opacity="${0.1 + glow * 0.13}"/>` : ''}
-    <path d="M${-r} 0 C${-r} ${-r * 0.95} ${-r * 0.42} ${-r * 1.28} 0 ${-r * 1.02} C${r * 0.42} ${-r * 1.28} ${r} ${-r * 0.95} ${r} 0 C${r} ${r * 0.92} ${r * 0.4} ${r * 1.2} 0 ${r * 1.02} C${-r * 0.4} ${r * 1.2} ${-r} ${r * 0.92} ${-r} 0 Z" fill="${color}"/>
-    <path d="M0 ${-r * 1.02} L0 ${r * 1.02}" stroke="#4c0519" stroke-width="${r * 0.07}" opacity="0.45"/>
-    <path d="M${-r * 0.62} ${-r * 0.34} C${-r * 0.28} ${-r * 0.06} ${-r * 0.58} ${r * 0.3} ${-r * 0.24} ${r * 0.54}" stroke="#4c0519" stroke-width="${r * 0.06}" fill="none" opacity="0.45"/>
-    <path d="M${r * 0.62} ${-r * 0.34} C${r * 0.28} ${-r * 0.06} ${r * 0.58} ${r * 0.3} ${r * 0.24} ${r * 0.54}" stroke="#4c0519" stroke-width="${r * 0.06}" fill="none" opacity="0.45"/>
-  </g>`;
-
-const expandingBrain = wrap(
-  900,
-  1200,
-  `<rect width="900" height="1200" fill="#f8fafc"/>
-  <rect x="0" y="0" width="450" height="300" fill="#111827"/>
-  <rect x="0" y="300" width="450" height="300" fill="#1f2937"/>
-  <rect x="0" y="600" width="450" height="300" fill="#312e81"/>
-  <rect x="0" y="900" width="450" height="300" fill="#4c1d95"/>
-  <rect x="450" y="0" width="450" height="1200" fill="#f1f5f9"/>
-  ${brainTier(150, 52, 0, '#f9a8d4')}
-  ${brainTier(450, 74, 0.4, '#f472b6')}
-  ${brainTier(750, 92, 0.9, '#e879f9')}
-  ${brainTier(1050, 108, 1.5, '#fde68a')}
-  <g stroke="#0b0710" stroke-width="7"><path d="M0 300 H900"/><path d="M0 600 H900"/><path d="M0 900 H900"/><path d="M450 0 V1200"/></g>`
-);
-
-// ---------------------------------------------------------------------------
-// 6 · Everything is fine
-// ---------------------------------------------------------------------------
-const everythingFine = wrap(
-  1200,
-  900,
-  `<defs>
-    <linearGradient id="efRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c2d12"/><stop offset="1" stop-color="#431407"/></linearGradient>
-    <linearGradient id="efFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f59e0b"/><stop offset="0.6" stop-color="#f97316"/><stop offset="1" stop-color="#fca5a5"/></linearGradient>
-  </defs>
-  <rect width="1200" height="900" fill="url(#efRoom)"/>
-  <rect x="0" y="640" width="1200" height="260" fill="#292524"/>
-  <g fill="url(#efFlame)" opacity="0.95">
-    <path d="M120 640 C90 560 160 540 140 470 C210 520 232 590 214 640 Z"/>
-    <path d="M300 640 C268 546 348 520 322 448 C400 506 424 586 400 640 Z"/>
-    <path d="M900 640 C868 552 946 528 920 456 C998 512 1022 588 998 640 Z"/>
-    <path d="M1080 640 C1052 570 1114 548 1096 486 C1160 532 1180 596 1160 640 Z"/>
-  </g>
-  <g fill="#fbbf24" opacity="0.55">
-    <circle cx="230" cy="380" r="10"/><circle cx="420" cy="300" r="7"/><circle cx="960" cy="330" r="9"/><circle cx="1120" cy="400" r="6"/>
-  </g>
-  <rect x="470" y="620" width="270" height="26" rx="8" fill="#78350f"/>
-  <rect x="500" y="646" width="26" height="80" fill="#78350f"/>
-  <rect x="684" y="646" width="26" height="80" fill="#78350f"/>
-  ${bust(604, 620, 1.35, '#facc15', '#fde047')}
-  <g transform="translate(700 596)">
-    <rect x="-26" y="-14" width="52" height="46" rx="8" fill="#f8fafc"/>
-    <path d="M26 -2 a16 16 0 0 1 0 24" stroke="#f8fafc" stroke-width="9" fill="none"/>
-  </g>`
-);
-
-// ---------------------------------------------------------------------------
-// 7 · Blank meme card — a clean stage for a caption-bar meme.
-// ---------------------------------------------------------------------------
-const blankStage = wrap(
-  1000,
-  1000,
-  `<defs>
-    <linearGradient id="bsBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset="0.55" stop-color="#6d28d9"/><stop offset="1" stop-color="#db2777"/></linearGradient>
-    <pattern id="bsGrid" width="50" height="50" patternUnits="userSpaceOnUse">
-      <path d="M50 0 H0 V50" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
-    </pattern>
-  </defs>
-  <rect width="1000" height="1000" fill="url(#bsBg)"/>
-  <rect width="1000" height="1000" fill="url(#bsGrid)"/>
-  <circle cx="820" cy="180" r="120" fill="#f0abfc" opacity="0.28"/>
-  <circle cx="180" cy="840" r="160" fill="#38bdf8" opacity="0.22"/>`
-);
-
-export const TEMPLATES: MemeTemplate[] = [
-  {
-    id: 'two-panel',
-    name: 'Two Panel',
-    ratio: 1,
-    width: 900,
-    svg: twoPanel,
-    captions: [
-      { text: 'The old way', x: 75, y: 25, fontSize: 5.2, boxWidth: 44, color: '#111827', strokeWidth: 0 },
-      { text: 'The better way', x: 75, y: 75, fontSize: 5.2, boxWidth: 44, color: '#111827', strokeWidth: 0 },
-    ],
-  },
-  {
-    id: 'two-buttons',
-    name: 'Two Buttons',
-    ratio: 900 / 1150,
-    width: 900,
-    svg: twoButtons,
-    captions: [
-      { text: 'Option A', x: 30, y: 17, fontSize: 4, boxWidth: 26 },
-      { text: 'Option B', x: 70, y: 17, fontSize: 4, boxWidth: 26 },
-      { text: 'Me, every single time', x: 50, y: 93, fontSize: 4.6, boxWidth: 82, color: '#0f172a', strokeWidth: 0 },
-    ],
-  },
-  {
-    id: 'change-my-mind',
-    name: 'Change My Mind',
-    ratio: 1200 / 900,
-    width: 1200,
-    svg: changeMyMind,
-    captions: [{ text: 'Local beats cloud', x: 58, y: 82, fontSize: 6.5, boxWidth: 52, color: '#0f172a', strokeWidth: 0 }],
-  },
-  {
-    id: 'small-victory',
-    name: 'Small Victory',
-    ratio: 1,
-    width: 900,
-    svg: smallVictory,
-    captions: [
-      { text: 'Uploaded nothing', x: 50, y: 10, fontSize: 7.5, boxWidth: 88 },
-      { text: 'Still got the meme', x: 50, y: 90, fontSize: 7.5, boxWidth: 88 },
-    ],
-  },
-  {
-    id: 'expanding-brain',
-    name: 'Expanding Brain',
-    ratio: 900 / 1200,
-    width: 900,
-    svg: expandingBrain,
-    captions: [
-      { text: 'Upload it to a server', x: 75, y: 12.5, fontSize: 3.4, boxWidth: 44, color: '#0f172a', strokeWidth: 0 },
-      { text: 'Install an app', x: 75, y: 37.5, fontSize: 3.4, boxWidth: 44, color: '#0f172a', strokeWidth: 0 },
-      { text: 'Use a browser tool', x: 75, y: 62.5, fontSize: 3.4, boxWidth: 44, color: '#0f172a', strokeWidth: 0 },
-      { text: 'Never leave the tab', x: 75, y: 87.5, fontSize: 3.4, boxWidth: 44, color: '#0f172a', strokeWidth: 0 },
-    ],
-  },
-  {
-    id: 'everything-fine',
-    name: 'Everything Is Fine',
-    ratio: 1200 / 900,
-    width: 1200,
-    svg: everythingFine,
-    captions: [
-      { text: 'Deploy on Friday', x: 50, y: 12, fontSize: 6.4, boxWidth: 86 },
-      { text: 'This is fine', x: 50, y: 90, fontSize: 6.4, boxWidth: 86 },
-    ],
-  },
-  {
-    id: 'blank-stage',
-    name: 'Blank Stage',
-    ratio: 1,
-    width: 1000,
-    svg: blankStage,
-    captions: [{ text: 'Your text here', x: 50, y: 50, fontSize: 8, boxWidth: 84 }],
-  },
+export const TEMPLATES: Template[] = [
+  make('yesno', 1000, 1000, [{ x: 74.5, y: 25, w: 43, h: 40, size: 7, on: PAPER }, { x: 74.5, y: 75, w: 43, h: 40, size: 7, on: PAPER }],
+    box(0, 0, 1000, 1000, '#fff'), box(0, 0, 490, 500, '#ff9f5a'), box(0, 500, 490, 500, '#7ad3a8'),
+    `<clipPath id="ya"><rect width="490" height="500"/></clipPath><g clip-path="url(#ya)">${blob({ x: 205, y: 332, s: 1.2, mood: 'meh', tilt: -6, front: ['M88 70 C130 70 148 30 150 -26'] })}</g>`,
+    `<clipPath id="yb"><rect y="500" width="490" height="500"/></clipPath><g clip-path="url(#yb)">${blob({ x: 215, y: 832, s: 1.2, mood: 'smug', tilt: 5, front: ['M88 80 C120 84 146 60 146 20 L146 -60'] })}</g>`,
+    line('M0 500 H1000 M490 0 V1000', 12)),
+  make('buttons', 900, 1100, [{ x: 28, y: 13, w: 40, h: 15, size: 5.2, on: PAPER }, { x: 72, y: 13, w: 40, h: 15, size: 5.2, on: PAPER }],
+    box(0, 0, 900, 1100, '#8ec5ff'), card(40, 40, 820, 480, '#dfe5ee', 34), card(66, 66, 372, 162), card(462, 66, 372, 162),
+    ...[252, 648].map(x => `<ellipse cx="${x}" cy="410" rx="112" ry="62" fill="#a51229" stroke="${INK}" stroke-width="10"/><ellipse cx="${x}" cy="372" rx="112" ry="62" fill="#ff3b4e" stroke="${INK}" stroke-width="10"/><path d="M${x - 70} 354 Q${x - 40} 330 ${x} 330" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none" opacity=".6"/>`),
+    blob({ x: 450, y: 870, s: 1.45, mood: 'worried', front: ['M-84 60 C-150 40 -170 -40 -136 -136', 'M84 80 C130 60 126 10 96 -24'] })),
+  make('sign', 1200, 900, [{ x: 61, y: 69, w: 56, h: 32, size: 8, on: PAPER }],
+    box(0, 0, 1200, 900, '#a7e3ff'), `<path d="M0 560 Q300 470 620 540 T1200 510 V900 H0 Z" fill="#7ccf6b"/><circle cx="1040" cy="150" r="74" fill="#ffd23f"/><path d="M900 300 q30 -50 80 -30 q50 -40 90 10 q50 0 50 40 h-250 q-10 -20 30 -20 Z" fill="#fff"/>`,
+    blob({ x: 250, y: 470, s: 1.35, c: PINK, mood: 'smug', back: ['M80 80 C130 90 150 60 190 50'] }),
+card(360, 440, 740, 370, '#fff', 14, -1.5), `<path d="M372 560 C420 556 430 600 392 606" fill="none" stroke="${INK}" stroke-width="50" stroke-linecap="round"/><path d="M340 566 L372 560 C420 556 430 600 392 606" fill="none" stroke="${PINK}" stroke-width="32" stroke-linecap="round"/>`),
+  make('fine', 1200, 800, [{ x: 50, y: 11, w: 90, h: 18, size: 9 }],
+    box(0, 0, 1200, 800, '#ffb259'), box(0, 600, 1200, 200, '#b4532a'), `<rect x="120" y="180" width="200" height="170" rx="8" fill="#ffe2a8" stroke="${INK}" stroke-width="10"/>${line('M220 180 V350 M120 265 H320', 8)}`,
+    flame(80, 610, 1.5), flame(1110, 620, 1.7), flame(900, 600, 1), flame(330, 602, 0.85), blob({ x: 560, y: 470, s: 1.15, mood: 'calm' }),
+    `<rect x="350" y="590" width="480" height="34" rx="12" fill="#e08b45" stroke="${INK}" stroke-width="10"/><path d="M400 624 V760 M780 624 V760" stroke="${INK}" stroke-width="24"/>`, `<path d="M690 520 h74 v44 a26 26 0 0 1 -26 26 h-22 a26 26 0 0 1 -26 -26 Z" fill="#fff" stroke="${INK}" stroke-width="9"/><path d="M764 532 q30 0 26 22 q-4 18 -28 16" fill="none" stroke="${INK}" stroke-width="9"/>${line('M714 500 q-10 -16 2 -30 M740 500 q-10 -16 2 -30', 7)}`,
+    `<path d="M0 0 H1200 V70 Q1080 130 960 86 T700 92 T420 84 T160 100 T0 90 Z" fill="#6b6472" opacity=".55"/>`, flame(210, 800, 0.9), flame(990, 800, 1.1)),
+  make('glow', 900, 1200, [12.5, 37.5, 62.5, 87.5].map(y => ({ x: 73, y, w: 48, h: 20, size: 5.4, on: PAPER })),
+    box(0, 0, 900, 1200, '#fff'), ...([['#dfe5ee', 'sleepy'], ['#ffe08a', 'glad'], ['#ff9f5a', 'shock'], ['#7b4dff', 'love']] as const).map(([c, mood], i) => `<clipPath id="g${i}"><rect y="${i * 300}" width="410" height="300"/></clipPath><g clip-path="url(#g${i})"><g transform="translate(0 ${i * 300})">${i === 3 ? rays(205, 160, c, '#a98bff', 410, 300) : box(0, 0, 410, 300, c)}${i > 0 ? `<circle cx="205" cy="160" r="${70 + i * 34}" fill="#fff" opacity="${0.2 + i * 0.15}"/>` : ''}${blob({ x: 205, y: 190, s: 0.86, c: [BLUE, GREEN, YELLOW, PINK][i], mood: mood as 'glad', front: i === 3 ? ['M-86 60 C-150 40 -160 -20 -150 -70', 'M86 60 C150 40 160 -20 150 -70'] : [] })}</g></g>`),
+    line('M0 300 H900 M0 600 H900 M0 900 H900 M410 0 V1200', 12)),
+  make('look', 1300, 800, [{ x: 19, y: 84, w: 34, h: 22, size: 7.5 }, { x: 49, y: 84, w: 28, h: 22, size: 7.5 }, { x: 82, y: 84, w: 32, h: 22, size: 7.5 }],
+    box(0, 0, 1300, 800, '#ffe1c4'), `<path d="M0 0 H380 V560 H0 Z" fill="#ffb98a"/><path d="M60 80 H170 V300 H60 Z M230 80 H340 V300 H230 Z" fill="#fff3e4" stroke="${INK}" stroke-width="8"/><path d="M820 60 H1300 V560 H820 Z" fill="#a7d8c9"/><path d="M880 130 H1010 V380 H880 Z M1090 130 H1220 V380 H1090 Z" fill="#eafff8" stroke="${INK}" stroke-width="8"/>`, box(0, 560, 1300, 240, '#c9b7a6'),
+    blob({ x: 235, y: 460, s: 1.3, c: PINK, mood: 'glad', tilt: -5 }), blob({ x: 640, y: 440, s: 1.4, c: YELLOW, mood: 'love', tilt: -12, flip: true }), blob({ x: 1050, y: 470, s: 1.3, c: BLUE, mood: 'angry', tilt: 4, front: ['M-86 80 C-150 70 -190 40 -220 60'] })),
+  make('expect', 1200, 800, [{ x: 25, y: 89, w: 46, h: 17, size: 7, on: PAPER }, { x: 75, y: 89, w: 46, h: 17, size: 7, on: PAPER }],
+    box(0, 0, 1200, 800, '#fff'), `<clipPath id="ea"><rect width="600" height="620"/></clipPath><g clip-path="url(#ea)">${rays(300, 330, '#ffe76b', '#fff3b0', 600, 620)}${blob({ x: 300, y: 360, s: 1.45, mood: 'cool', front: ['M-86 70 C-150 60 -150 100 -84 116', 'M86 70 C150 60 150 100 84 116'], hat: `<path d="M-52 -122 L-60 -186 L-28 -154 L0 -196 L28 -154 L60 -186 L52 -122 Z" fill="#ffb300" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>` })}</g>`,
+    `<clipPath id="eb"><rect x="600" width="600" height="620"/></clipPath><g clip-path="url(#eb)">${box(600, 0, 600, 620, '#aeb9c9')}<path d="M680 90 q40 -60 100 -30 q60 -50 120 10 q80 -10 80 50 q0 40 -60 40 h-220 q-60 -10 -20 -70 Z" fill="#6f7c90" stroke="${INK}" stroke-width="9"/>${line('M740 190 l-14 40 M820 196 l-14 40 M900 190 l-14 40', 8)}${blob({ x: 910, y: 440, s: 1.25, mood: 'cry', tilt: 7 })}</g>`, line('M600 0 V800 M0 620 H1200', 12)),
+  make('exit', 1200, 900, [{ x: 24, y: 17, w: 34, h: 20, size: 6, color: '#ffffff' }, { x: 75, y: 17, w: 36, h: 20, size: 6, color: '#ffffff' }, { x: 73, y: 89, w: 40, h: 14, size: 7 }],
+    box(0, 0, 1200, 900, '#a7e3ff'), box(0, 380, 1200, 520, '#7ccf6b'), `<path d="M250 900 L470 380 H600 L700 900 Z" fill="#5b6070"/><path d="M430 900 C520 640 760 560 1200 520 V760 C960 760 820 800 760 900 Z" fill="#5b6070"/>${line('M486 860 L510 720 M522 640 L532 560 M538 500 L542 440', 12).replace(INK, '#fff')}`,
+    `<path d="M288 230 V480 M900 230 V480" stroke="${INK}" stroke-width="26"/>`, card(60, 40, 460, 220, '#1c8a4c', 22), card(660, 40, 480, 220, '#1c8a4c', 22),
+    `<g transform="translate(880 640) rotate(-9)"><path d="M-190 60 C-196 -10 -150 -26 -120 -30 C-90 -100 80 -104 116 -30 C170 -24 196 0 190 60 Z" fill="#ff4d5e" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/><path d="M-92 -32 C-70 -80 -12 -80 -10 -78 V-32 Z M12 -78 C60 -78 80 -50 90 -32 H12 Z" fill="#dff4ff" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><circle cx="-108" cy="62" r="40" fill="${INK}"/><circle cx="108" cy="62" r="40" fill="${INK}"/><circle cx="-108" cy="62" r="17" fill="#cfd6e2"/><circle cx="108" cy="62" r="17" fill="#cfd6e2"/>${line('M-230 40 h-70 M-226 76 h-100 M-232 4 h-50', 9)}</g>`),
+  make('board', 1200, 900, [{ x: 66, y: 34, w: 52, h: 46, size: 8, on: PAPER }],
+    box(0, 0, 1200, 900, '#c9b8ff'), box(0, 720, 1200, 180, '#8b6bd6'), `<path d="M560 640 L500 830 M1020 640 L1080 830" stroke="${INK}" stroke-width="22" stroke-linecap="round"/>`, card(420, 60, 740, 580, '#fff', 20), blob({ x: 230, y: 560, s: 1.3, mood: 'glad', front: ['M88 70 C140 60 160 0 190 -60'] }), `<path d="M474 482 L560 420" stroke="${INK}" stroke-width="20" stroke-linecap="round"/>`),
+  make('strong', 1200, 820, [{ x: 26, y: 89, w: 48, h: 18, size: 6.6, on: PAPER }, { x: 76, y: 89, w: 44, h: 18, size: 6.6, on: PAPER }],
+    box(0, 0, 1200, 820, '#fff'), `<circle cx="310" cy="350" r="290" fill="#ffe76b"/>`,
+    `<g transform="translate(310 390)"><path d="M-150 60 C-280 60 -290 -90 -210 -150 C-190 -100 -180 -40 -130 -40 Z M150 60 C280 60 290 -90 210 -150 C190 -100 180 -40 130 -40 Z" fill="${YELLOW}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/><path d="M-170 -40 C-120 -80 120 -80 170 -40 C150 80 110 130 90 230 H-90 C-110 130 -150 80 -170 -40 Z" fill="${YELLOW}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>${line('M0 -20 V190 M-90 40 Q-40 84 0 50 Q40 84 90 40 M-56 110 H56 M-50 160 H50', 9)}</g>`, blob({ x: 310, y: 210, s: 0.92, mood: 'smug' }).replace(/V-28 A98 98 0 0 1 98 -28 V150 C98 172 70 172 62 154 C54 172 14 172 0 154 C-14 172 -54 172 -62 154 C-70 172 -98 172 -98 150/, 'V-28 A98 98 0 0 1 98 -28 V60 C98 120 -98 120 -98 60').replace('M-98 150', 'M-98 60'),
+    blob({ x: 910, y: 480, s: 0.95, mood: 'worried', wide: 0.86, tilt: 4 }), line('M620 40 V780', 10, 'stroke-dasharray="2 34"')),
+  make('night', 1200, 900, [{ x: 66, y: 24, w: 46, h: 28, size: 7, on: PAPER }],
+    box(0, 0, 1200, 900, '#2b2f63'), `<circle cx="170" cy="150" r="80" fill="#ffeeb0"/><circle cx="206" cy="128" r="70" fill="#2b2f63"/>${[[90, 330], [330, 90], [60, 520], [400, 300]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#fff"/>`).join('')}`,
+    `<path d="M480 90 q60 -70 170 -40 q120 -60 250 0 q140 -30 190 70 q90 60 20 170 q-20 90 -160 80 q-100 60 -220 10 q-130 40 -200 -40 q-120 -10 -110 -120 q-20 -90 60 -130 Z" fill="#fff" stroke="${INK}" stroke-width="10"/><circle cx="500" cy="430" r="26" fill="#fff" stroke="${INK}" stroke-width="9"/><circle cx="462" cy="490" r="15" fill="#fff" stroke="${INK}" stroke-width="8"/>`,
+    box(0, 780, 1200, 120, '#1c1f47'), `<rect x="90" y="480" width="60" height="360" rx="20" fill="#a8693c" stroke="${INK}" stroke-width="10"/><rect x="140" y="560" width="350" height="180" rx="60" fill="#fff" stroke="${INK}" stroke-width="10"/>`, blob({ x: 350, y: 600, s: 0.95, mood: 'shock', tilt: -8 }), `<path d="M180 690 C380 630 700 650 1110 670 V840 H150 Z" fill="#ff6f91" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/><path d="M178 716 C380 660 700 680 1110 704" stroke="#ffd0dc" stroke-width="22" fill="none"/>`),
+  make('shock', 1000, 1000, [{ x: 50, y: 11, w: 92, h: 18, size: 9 }, { x: 50, y: 89, w: 92, h: 18, size: 9 }], rays(500, 520, '#ff5d73', '#ff8294', 1000, 1000), blob({ x: 500, y: 560, s: 2, mood: 'shock', front: ['M-90 90 C-130 60 -120 20 -84 6', 'M90 90 C130 60 120 20 84 6'] })),
+  make('win', 1000, 1000, [{ x: 50, y: 11, w: 92, h: 18, size: 9 }, { x: 50, y: 89, w: 92, h: 18, size: 9 }], rays(500, 560, '#3fb7ff', '#73ccff', 1000, 1000), `<path d="M0 860 Q500 740 1000 860 V1000 H0 Z" fill="#ffe08a"/>`, blob({ x: 500, y: 570, s: 1.75, mood: 'cool', front: ['M-86 70 C-160 60 -170 -10 -150 -90', 'M86 80 C130 90 130 120 86 126'] }), `<g fill="${YELLOW}" stroke="${INK}" stroke-width="8">${[[150, 330, 1], [860, 300, 1.2], [820, 560, 0.8]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -46 L12 -12 L46 0 L12 12 L0 46 L-12 12 L-46 0 L-12 -12 Z"/>`).join('')}</g>`),
+  make('week', 1200, 800, [{ x: 25, y: 12, w: 44, h: 18, size: 8 }, { x: 75, y: 12, w: 44, h: 18, size: 8 }],
+    box(0, 0, 600, 800, '#7f8ba3'), rays(900, 460, '#ffd23f', '#ffe481', 1200, 800).replace('<rect x="0" y="0" width="1200"', '<rect x="600" y="0" width="600"').replace('<g fill', '<clipPath id="wk"><rect x="600" width="600" height="800"/></clipPath><g clip-path="url(#wk)" fill'),
+    blob({ x: 300, y: 520, s: 1.4, c: BLUE, mood: 'sleepy', tilt: -7 }), blob({ x: 900, y: 490, s: 1.4, c: PINK, mood: 'laugh', tilt: 6, front: ['M-86 60 C-150 40 -160 -40 -150 -100', 'M86 60 C150 40 160 -40 150 -100'] }), line('M600 0 V800', 12), drop(110, 330, 1.4)),
+  make('five', 1200, 900, [{ x: 20, y: 90, w: 38, h: 16, size: 7.5 }, { x: 80, y: 90, w: 38, h: 16, size: 7.5 }, { x: 50, y: 14, w: 60, h: 22, size: 7.5 }],
+    rays(600, 380, '#8fe388', '#b3efac', 1200, 900), `<path d="M600 250 L632 330 L716 300 L676 376 L760 420 L672 436 L690 520 L622 466 L570 536 L560 450 L470 460 L534 396 L470 330 L560 342 Z" fill="#fff" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>`, blob({ x: 240, y: 560, s: 1.35, c: LILAC, mood: 'glad', front: ['M88 60 C150 40 200 -40 236 -108'] }), blob({ x: 960, y: 560, s: 1.35, c: YELLOW, mood: 'glad', front: ['M-88 60 C-150 40 -200 -40 -236 -108'] })),
+  make('note', 1000, 1000, [{ x: 50, y: 50, w: 84, h: 78, size: 11, color: '#ffffff' }], `<defs><linearGradient id="nt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b4dff"/><stop offset=".55" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffb259"/></linearGradient></defs>${box(0, 0, 1000, 1000, 'url(#nt)')}`),
 ];
-
-export const getTemplate = (id: string): MemeTemplate =>
-  TEMPLATES.find(t => t.id === id) || TEMPLATES[0];
+export const getTemplate = (id: string): Template => TEMPLATES.find(t => t.id === id) ?? TEMPLATES[0];

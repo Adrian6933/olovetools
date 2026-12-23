@@ -62,6 +62,8 @@ export default defineConfig({
     localFont('Plus Jakarta Sans', '--ff-jakarta', 'plus-jakarta-sans', ['latin']),
     localFont('Outfit', '--ff-outfit', 'outfit', ['latin']),
     // Solo para escribir sobre imágenes (marca de agua, memes, redes): se descargan al elegirlas.
+    // La letra de los memes cuando el dispositivo no trae Impact.
+    { ...localFont('Anton', '--ff-anton', 'anton', []), options: { variants: ['latin', 'latin-ext'].map((s) => ({ src: [`@fontsource/anton/files/anton-${s}-400-normal.woff2`], weight: '400', style: 'normal', unicodeRange: RANGES[s] })) } },
     localFont('Caveat', '--ff-caveat', 'caveat', ['latin', 'latin-ext', 'cyrillic']),
     localFont('Oswald', '--ff-oswald', 'oswald', ['latin', 'latin-ext', 'cyrillic']),
     localFont('Playfair Display', '--ff-playfair', 'playfair-display', ['latin', 'latin-ext', 'cyrillic'], ['serif']),
