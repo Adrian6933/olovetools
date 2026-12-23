@@ -5,7 +5,6 @@ import { Clipy as ClipyApp } from '../tools/clipy/Clipy';
 import Twitchbolt from '../tools/twitchbolt/Twitchbolt';
 import Kickbolt from '../tools/kickbolt/Kickbolt';
 import Formatflow from '../tools/formatflow/Formatflow';
-import Pastesnap from '../tools/pastesnap/Pastesnap';
 import Compresssnap from '../tools/compresssnap/Compresssnap';
 import Backgroundremover from '../tools/backgroundremover/Backgroundremover';
 import Pdfflow from '../tools/pdf-flow/Pdfflow';
@@ -56,7 +55,6 @@ import { Footer as BgRemoverFooter } from '../tools/backgroundremover/components
 import { Footer as WatermarkFooter } from '../tools/watermark-snap/components/Footer';
 import { Footer as PdfFlowFooter } from '../tools/pdf-flow/components/Footer';
 import { Footer as CodecardFooter } from '../tools/codecard/components/Footer';
-import { Footer as PastesnapFooter } from '../tools/pastesnap/components/Footer';
 import { CookieBanner } from '../components/CookieBanner';
 import { ToolNavigator } from '../components/shared/ToolNavigator';
 import { ToolPlaceholder } from '../components/ToolPlaceholder';
@@ -2138,7 +2136,6 @@ const appSchema = {
         {tool === 'twitchbolt' && <Twitchbolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'kickbolt' && <Kickbolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'formatflow' && <Formatflow lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'pastesnap' && <Pastesnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'compresssnap' && <Compresssnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'backgroundremover' && <Backgroundremover lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'pdf-flow' && <Pdfflow lang={castLang} dictionary={dictionary} client:load transition:persist />}
@@ -2267,8 +2264,6 @@ const appSchema = {
     {tool === 'watermark-snap' && <WatermarkFooter lang={castLang} t={dictionary} client:load />}
     {tool === 'pdf-flow' && <PdfFlowFooter lang={castLang} t={dictionary} client:load />}
     {tool === 'codecard' && <CodecardFooter lang={castLang} t={dictionary} client:load />}
-    {tool === 'pastesnap' && <PastesnapFooter lang={castLang} t={dictionary} client:load />}
-
     <CookieBanner lang={castLang} client:load />
     {!['clipy', 'kickbolt', 'twitchbolt'].includes(tool as string) && <ToolNavigator lang={castLang} tools={navigatorTools} categories={navigatorCategories} current={tool as string} client:idle />}
   </body>

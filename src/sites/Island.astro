@@ -16,6 +16,7 @@ import RecordSnap from '../tools/recordsnap/RecordSnap';
 import HexToRgb from '../tools/hex-to-rgb/HexToRgb';
 import FrameSnap from '../tools/framesnap/FrameSnap';
 import AudioSnap from '../tools/audiosnap/AudioSnap';
+import PasteSnap from '../tools/pastesnap/PasteSnap';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -34,3 +35,4 @@ const p = { lang, t } as any;
 {tool === 'hex-to-rgb' && <HexToRgb {...p} client:load />}
 {tool === 'framesnap' && <FrameSnap {...p} client:load />}
 {tool === 'audiosnap' && <AudioSnap {...p} client:load />}
+{tool === 'pastesnap' && <PasteSnap {...p} client:load />}

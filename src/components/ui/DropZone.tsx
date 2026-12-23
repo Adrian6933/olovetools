@@ -101,7 +101,7 @@ export function DropZone({
     if (disabled) return;
     const onPaste = (e: ClipboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && (target.closest('input, textarea, [contenteditable="true"]'))) return;
+      if (target && (target?.closest?.('input, textarea, [contenteditable="true"]'))) return;
       const files = Array.from(e.clipboardData?.files || []);
       if (files.length) {
         e.preventDefault();
