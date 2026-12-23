@@ -34,12 +34,14 @@ export function parse(source: string): ParsedDoc {
     slugs: new Map(),
     footnoteOrder: [],
     footnoteBodies: new Map(),
+    refs: new Map(),
   };
 
   // Footnote definitions are pulled out first: they can sit anywhere in the
   // document but always render last, and their bodies must not be mistaken for
   // ordinary paragraphs where they were written.
-  const lines = stripFootnoteDefinitions(body.split('\n'), ctx);
+  const written = stripLinkDefinitions(body.split('\n'), ctx);
+  const lines = stripFootnoteDefinitions(written, ctx);
   const blocks = parseBlocks(lines, ctx);
 
   if (ctx.footnoteOrder.length > 0) {
@@ -54,7 +56,7 @@ export function parse(source: string): ParsedDoc {
   return {
     blocks,
     toc: collectToc(blocks),
-    stats: measure(body, blocks),
+    stats: measure(written.join('\n'), blocks),
     frontMatter,
   };
 }
@@ -64,6 +66,8 @@ interface Context {
   slugs: Map<string, number>;
   footnoteOrder: string[];
   footnoteBodies: Map<string, string>;
+  /** `[name]: address "title"` lines, by lower-cased name. */
+  refs: Map<string, { href: string; title: string }>;
 }
 
 // ---------------------------------------------------------------------------
@@ -79,6 +83,25 @@ function splitFrontMatter(text: string): { body: string; frontMatter: string } {
     frontMatter: text.slice(4, end),
     body: after === -1 ? '' : text.slice(after + 1),
   };
+}
+
+// ---------------------------------------------------------------------------
+// Link definitions:  [name]: address "title"
+// ---------------------------------------------------------------------------
+
+const refKey = (name: string): string => name.trim().replace(/\s+/g, ' ').toLowerCase();
+
+function stripLinkDefinitions(lines: string[], ctx: Context): string[] {
+  let fence = '';
+  return lines.filter(line => {
+    const mark = /^\s{0,3}(`{3,}|~{3,})/.exec(line);
+    if (mark) { if (!fence) fence = mark[1]; else if (mark[1].startsWith(fence)) fence = ''; return true; }
+    if (fence) return true;
+    const found = /^\s{0,3}\[(?!\^)([^\]]+)\]:\s*<?([^\s>]+)>?(?:\s+["'(](.*)["')])?\s*$/.exec(line);
+    if (!found) return true;
+    if (!ctx.refs.has(refKey(found[1]))) ctx.refs.set(refKey(found[1]), { href: found[2], title: found[3] ?? '' });
+    return false;
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -485,7 +508,7 @@ export function parseInline(source: string, ctx: Context): Inline[] {
 
     // --- image -------------------------------------------------------------
     if (char === '!' && source[i + 1] === '[') {
-      const link = readLink(source, i + 1);
+      const link = readLink(source, i + 1) ?? readReference(source, i + 1, ctx);
       if (link) {
         flush();
         out.push({ type: 'image', src: link.href, alt: link.label, title: link.title });
@@ -508,7 +531,7 @@ export function parseInline(source: string, ctx: Context): Inline[] {
 
     // --- link ---------------------------------------------------------------
     if (char === '[') {
-      const link = readLink(source, i);
+      const link = readLink(source, i) ?? readReference(source, i, ctx);
       if (link) {
         flush();
         out.push({
@@ -615,6 +638,13 @@ function findCloser(source: string, from: number, char: string, run: number): nu
     i++;
   }
   return -1;
+}
+
+/** `[text][name]`, `[text][]` and plain `[name]`, when the name has a definition. */
+function readReference(source: string, start: number, ctx: Context): { label: string; href: string; title: string; end: number } | null {
+  if (!ctx.refs.size) return null;
+  const found = /^\[([^\[\]]+)\](?:\[([^\[\]]*)\])?/.exec(source.slice(start, start + 600)), ref = found && ctx.refs.get(refKey(found[2] || found[1]));
+  return found && ref ? { label: found[1], ...ref, end: start + found[0].length } : null;
 }
 
 /**
@@ -732,7 +762,7 @@ function collectToc(blocks: Block[]): TocEntry[] {
 export function countWords(text: string): number {
   const trimmed = text.trim();
   if (!trimmed) return 0;
-  const Segmenter = (Intl as any).Segmenter;
+  const Segmenter = Intl.Segmenter;
   if (typeof Segmenter === 'function') {
     try {
       const segmenter = new Segmenter(undefined, { granularity: 'word' });

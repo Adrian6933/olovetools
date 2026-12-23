@@ -1,12 +1,4 @@
-// ============================================================================
-// Text edits, as pure functions
-// ----------------------------------------------------------------------------
-// Every toolbar button and every keyboard shortcut is a `(text, selection) =>
-// (text, selection)` transform. Keeping them out of the component is what makes
-// them toggles rather than one-way inserts: pressing Bold twice takes the
-// asterisks back off, and pressing "quote" over five selected lines quotes the
-// five, not just the first.
-// ============================================================================
+// Every toolbar button and shortcut as a pure change of text and selection.
 
 export interface Selection {
   start: number;
@@ -47,7 +39,8 @@ export function wrap(
   }
   const before = text.slice(Math.max(0, sel.start - marker.length), sel.start);
   const after = text.slice(sel.end, sel.end + closing.length);
-  if (before === marker && after === closing) {
+  const partOfLonger = marker.length === 1 && text[sel.start - 2] === marker && text[sel.start - 3] !== marker;
+  if (before === marker && after === closing && !partOfLonger) {
     return {
       text: text.slice(0, sel.start - marker.length) + selected + text.slice(sel.end + closing.length),
       start: sel.start - marker.length,

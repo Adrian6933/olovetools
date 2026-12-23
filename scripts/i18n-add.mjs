@@ -3,6 +3,7 @@
 //   node scripts/i18n-add.mjs <herramienta> <archivo>
 // La clave admite rutas: faq.2.a, steps.0.title
 // Cada línea: clave|en|es|fr|de|pt|ru|hi|ja|zh   (# comenta, `-clave` la borra)
+// Dentro de un texto: \\n es un salto de línea y ¦ una barra vertical
 import fs from 'node:fs';
 const [slug, file] = process.argv.slice(2);
 const LANGS = ['en', 'es', 'fr', 'de', 'pt', 'ru', 'hi', 'ja', 'zh'];
@@ -17,7 +18,7 @@ LANGS.forEach((lang, i) => {
   for (const r of rows) {
     const path = r[0] in d ? [r[0]] : r[0].split('.'), key = path.pop();
     const at = path.reduce((o, k, n) => (o[k] ??= /^\d+$/.test(path[n + 1] ?? key) ? [] : {}), d);
-    if (r.length > 1) at[key] = r[i + 1].replace(/\\n/g, '\n');
+    if (r.length > 1) at[key] = r[i + 1].replace(/\\n/g, '\n').replace(/¦/g, '|');
     else if (Array.isArray(at)) at.splice(Number(key), 1);
     else delete at[key];
   }

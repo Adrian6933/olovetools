@@ -98,7 +98,6 @@ export interface RenderOptions {
 export interface WorkerRequest {
   id: number;
   text: string;
-  anchorLabel?: string;
 }
 
 export interface WorkerResponse {
@@ -109,28 +108,4 @@ export interface WorkerResponse {
   frontMatter: string;
 }
 
-// ---------------------------------------------------------------------------
-// Editor
-// ---------------------------------------------------------------------------
-export interface TextPatch {
-  at: number;
-  removed: string;
-  inserted: string;
-}
-
-export type ThemeId = 'slate' | 'journal' | 'retro' | 'cyberpunk' | 'github';
-
-/** Which panes are on screen. On phones only one fits at a time. */
-export type PaneMode = 'split' | 'editor' | 'preview';
-
-/** What the right-hand pane is showing. */
-export type PreviewMode = 'preview' | 'html' | 'toc';
-
-/** A document waiting for the user to say what to do with it. */
-export interface StagedDoc {
-  name: string;
-  size: number;
-  body: string;
-  /** Slug of the tool that handed it over, when it came from the suite. */
-  from: string | null;
-}
+export type ThemeId = 'github' | 'journal' | 'retro' | 'slate';

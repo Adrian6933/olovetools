@@ -1,33 +1,13 @@
-// ============================================================================
-// Preview themes
-// ----------------------------------------------------------------------------
-// One stylesheet, driven by custom properties, shared by three destinations:
-// the on-screen preview, the exported .html file and the print sheet. The old
-// version had a separate hand-written block per theme using Tailwind's slash
-// syntax (`background: #ff0055/10`) inside plain CSS, which the parser drops on
-// the floor — five declarations in cyberpunk and retro were simply never
-// applied. Custom properties keep every theme to a list of colours that a
-// browser can actually parse.
-// ============================================================================
-
+// One stylesheet, driven by custom properties, for the preview, the exported page and the printed one.
 import type { ThemeId } from '../types';
 
-export interface ThemeMeta {
-  id: ThemeId;
-  labelKey: string;
-  fallback: string;
-  /** Swatch shown in the picker: [page, ink, accent]. */
-  swatch: [string, string, string];
-  /** Prism needs to know whether it is painting on a dark or a light page. */
-  dark: boolean;
-}
+export interface ThemeMeta { id: ThemeId; /** Page, ink, accent. */ swatch: [string, string, string]; dark: boolean }
 
 export const THEMES: ThemeMeta[] = [
-  { id: 'slate', labelKey: 'style_default', fallback: 'Default Slate', swatch: ['#0b1020', '#cbd5e1', '#a78bfa'], dark: true },
-  { id: 'github', labelKey: 'style_github', fallback: 'GitHub Light', swatch: ['#ffffff', '#1f2328', '#0969da'], dark: false },
-  { id: 'journal', labelKey: 'style_clean', fallback: 'Clean Journal', swatch: ['#fcfbf9', '#2d3748', '#8b5cf6'], dark: false },
-  { id: 'retro', labelKey: 'style_retro', fallback: 'Retro Typewriter', swatch: ['#f5f2eb', '#3b3a36', '#b91c1c'], dark: false },
-  { id: 'cyberpunk', labelKey: 'style_cyberpunk', fallback: 'Cyberpunk Neon', swatch: ['#05050d', '#00ffcc', '#ff0055'], dark: true },
+  { id: 'github', swatch: ['#ffffff', '#1f2328', '#0969da'], dark: false },
+  { id: 'journal', swatch: ['#fcfbf9', '#2d3748', '#8b5cf6'], dark: false },
+  { id: 'retro', swatch: ['#f5f2eb', '#3b3a36', '#b91c1c'], dark: false },
+  { id: 'slate', swatch: ['#1c1c1e', '#d6d6db', '#a78bfa'], dark: true },
 ];
 
 export const themeMeta = (id: ThemeId): ThemeMeta => THEMES.find(theme => theme.id === id) || THEMES[0];
@@ -38,8 +18,8 @@ export const themeMeta = (id: ThemeId): ThemeMeta => THEMES.find(theme => theme.
 
 const VARIABLES: Record<ThemeId, string> = {
   slate: `
-    --md-page: transparent;
-    --md-ink: #cbd5e1;
+    --md-page: #1c1c1e;
+    --md-ink: #d6d6db;
     --md-strong: #ffffff;
     --md-muted: #94a3b8;
     --md-accent: #a78bfa;
@@ -47,13 +27,13 @@ const VARIABLES: Record<ThemeId, string> = {
     --md-surface: rgba(255, 255, 255, 0.04);
     --md-code-ink: #c4b5fd;
     --md-code-bg: rgba(139, 92, 246, 0.10);
-    --md-pre-bg: #0a0713;
+    --md-pre-bg: #111113;
     --md-pre-ink: #e2e8f0;
     --md-quote-bg: rgba(139, 92, 246, 0.08);
     --md-mark-bg: rgba(250, 204, 21, 0.28);
     --md-mark-ink: #fef9c3;
-    --md-body-font: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --md-head-font: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    --md-body-font: Inter, ui-sans-serif, system-ui, sans-serif;
+    --md-head-font: Inter, ui-sans-serif, system-ui, sans-serif;
     --md-mono-font: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, monospace;
     --md-pad: 0rem;
     --md-radius: 0rem;
@@ -129,29 +109,6 @@ const VARIABLES: Record<ThemeId, string> = {
     --md-shadow: inset 0 0 40px rgba(0, 0, 0, 0.05);
     --md-border: none;
   `,
-  cyberpunk: `
-    --md-page: #05050d;
-    --md-ink: #00ffcc;
-    --md-strong: #7dffe6;
-    --md-muted: #0d9488;
-    --md-accent: #ff0055;
-    --md-rule: rgba(255, 0, 85, 0.45);
-    --md-surface: rgba(255, 0, 85, 0.08);
-    --md-code-ink: #ff4d85;
-    --md-code-bg: rgba(255, 0, 85, 0.12);
-    --md-pre-bg: #090915;
-    --md-pre-ink: #00ffcc;
-    --md-quote-bg: rgba(255, 0, 85, 0.10);
-    --md-mark-bg: rgba(255, 0, 85, 0.35);
-    --md-mark-ink: #ffe4ec;
-    --md-body-font: 'Courier New', Courier, monospace;
-    --md-head-font: 'Courier New', Courier, monospace;
-    --md-mono-font: 'Courier New', Courier, monospace;
-    --md-pad: 2.5rem;
-    --md-radius: 1rem;
-    --md-shadow: 0 0 24px rgba(255, 0, 85, 0.18);
-    --md-border: 1px solid #ff0055;
-  `,
 };
 
 // ---------------------------------------------------------------------------
@@ -172,6 +129,12 @@ const BASE = `
   overflow-wrap: break-word;
   word-break: break-word;
 }
+.md-body.md-sheet { max-width: 48rem; margin: 1.25rem auto; padding: 2.25rem clamp(1.25rem, 5%, 3rem) 3.5rem; border-radius: 0.6rem; border: 0; min-height: calc(100% - 2.5rem); box-shadow: 0 0 0 1px var(--md-rule), 0 12px 32px -18px rgba(0, 0, 0, 0.35); }
+.md-body.md-sheet input[type=checkbox] { width: 1.05em; height: 1.05em; cursor: pointer; }
+.md-body.md-cheat { --md-ink: var(--color-ui-text); --md-strong: var(--color-ui-text); --md-muted: var(--color-ui-muted); --md-accent: var(--ui-accent-text); --md-rule: var(--color-ui-border); --md-surface: var(--color-ui-fill); --md-code-ink: var(--color-ui-text); --md-code-bg: var(--color-ui-fill); --md-pre-bg: var(--color-ui-fill); --md-pre-ink: var(--color-ui-text); --md-quote-bg: transparent; --md-mark-bg: #fde68a; --md-mark-ink: #1f2328; --md-body-font: inherit; --md-head-font: inherit; --md-mono-font: ui-monospace, Menlo, monospace; background: none; padding: 0; line-height: 1.55; }
+.md-body.md-cheat :is(h1, h2, h3) { margin: 0 0 0.25em; border: 0; padding: 0; }
+.md-body.md-cheat :is(p, ul, ol, pre, blockquote, hr) { margin-bottom: 0; }
+.md-body .md-picture { display: grid; place-items: center; min-height: 4.5rem; border-radius: 0.6rem; background: linear-gradient(160deg, #8b7cf6, #c4b5fd 60%, #fde68a); color: #1f1b3a; font-size: 0.85em; }
 .md-body > *:first-child { margin-top: 0; }
 .md-body > *:last-child { margin-bottom: 0; }
 
@@ -203,6 +166,9 @@ const BASE = `
 .md-body .md-broken-link { color: var(--md-muted); text-decoration: line-through wavy; cursor: not-allowed; }
 
 .md-body ul, .md-body ol { margin: 0 0 1.1em; padding-left: 1.6em; }
+.md-body ul { list-style: disc; }
+.md-body ul ul { list-style: circle; }
+.md-body ol { list-style: decimal; }
 .md-body li { margin: 0.3em 0; }
 .md-body li > ul, .md-body li > ol { margin-bottom: 0.2em; }
 .md-body ul.md-tasklist, .md-body ol.md-tasklist { list-style: none; padding-left: 0.2em; }
@@ -252,9 +218,7 @@ const BASE = `
   top: 0.55em;
   right: 0.8em;
   font-family: var(--md-mono-font);
-  font-size: 0.62em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.7em;
   color: var(--md-muted);
   pointer-events: none;
 }
@@ -339,15 +303,7 @@ export function allThemesCss(): string {
   return `${variables}\n${BASE}\n${syntax}`;
 }
 
-/**
- * Print rules. `window.print()` on its own used to send the whole page — header,
- * ad slots, toolbar and footer — to the printer, because the `no-print` classes
- * the component was using had no stylesheet backing them anywhere in the repo.
- *
- * The document to print is copied into a `.md-print-root` appended directly to
- * `<body>`, so "everything except this one element" is a rule the browser can
- * apply without knowing anything about the tool's layout.
- */
+/** Prints the copy of the document appended to the body and hides everything else. */
 export const PRINT_CSS = `
 .md-print-root { display: none; }
 @media print {

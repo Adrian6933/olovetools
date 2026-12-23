@@ -48,6 +48,7 @@ import ListMixer from '../tools/list-mixer/ListMixer';
 import WhoisBolt from '../tools/whois-bolt/WhoisBolt';
 import WordFlow from '../tools/wordflow/WordFlow';
 import BinaryFlow from '../tools/binary-flow/BinaryFlow';
+import MarkdownLive from '../tools/markdown-live/MarkdownLive';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -98,3 +99,4 @@ const p = { lang, t } as any;
 {tool === 'whois-bolt' && <WhoisBolt {...p} client:load />}
 {tool === 'wordflow' && <WordFlow {...p} client:load />}
 {tool === 'binary-flow' && <BinaryFlow {...p} client:load />}
+{tool === 'markdown-live' && <MarkdownLive {...p} client:load />}
