@@ -13,13 +13,13 @@ export interface EditorHandle {
 export interface EditorProps {
   value: string; onChange?: (v: string) => void; lang?: CodeLang; label: string; placeholder?: string;
   /** Line numbers (from 1) to mark as wrong. */
-  bad?: number[]; className?: string; wrap?: boolean; numbers?: boolean; onFile?: (f: File) => void; onSelect?: (from: number, to: number) => void;
+  bad?: number[]; /** Own colouring, as safe HTML, in place of a grammar. */ paint?: (text: string) => string; className?: string; wrap?: boolean; numbers?: boolean; onFile?: (f: File) => void; onSelect?: (from: number, to: number) => void;
 }
 
 /** A code editor made of a real textarea over coloured text: native undo, spelling off, works with any keyboard. */
-export const Editor = React.forwardRef<EditorHandle, EditorProps>(function Editor({ value, onChange, lang, label, placeholder, bad, className, wrap = false, numbers = true, onFile, onSelect }, ref) {
+export const Editor = React.forwardRef<EditorHandle, EditorProps>(function Editor({ value, onChange, lang, label, placeholder, bad, paint, className, wrap = false, numbers = true, onFile, onSelect }, ref) {
   const box = useRef<HTMLDivElement>(null), area = useRef<HTMLTextAreaElement>(null), heavy = value.length > HEAVY, [over, setOver] = useState(false);
-  const html = useHighlight(heavy ? '' : value, lang), lines = useMemo(() => { if (heavy || wrap || !numbers) return ''; let n = 1; for (let i = value.indexOf('\n'); i >= 0; i = value.indexOf('\n', i + 1)) n++; return Array.from({ length: n }, (_, i) => i + 1).join('\n'); }, [value, heavy, wrap, numbers]);
+  const coloured = useHighlight(heavy ? '' : value, paint ? undefined : lang), html = paint && value ? paint(value) : coloured, lines = useMemo(() => { if (heavy || wrap || !numbers) return ''; let n = 1; for (let i = value.indexOf('\n'); i >= 0; i = value.indexOf('\n', i + 1)) n++; return Array.from({ length: n }, (_, i) => i + 1).join('\n'); }, [value, heavy, wrap, numbers]);
   useImperativeHandle(ref, () => ({
     focus: () => area.current?.focus(),
     go: (from, to = from) => { const a = area.current!, w = heavy ? a : box.current!, line = a.value.slice(0, from).split('\n').length - 1; a.focus({ preventScroll: true }); a.setSelectionRange(from, to); if (!wrap) w.scrollTo({ top: line * LINE - w.clientHeight / 2, left: 0 }); },
@@ -32,7 +32,7 @@ export const Editor = React.forwardRef<EditorHandle, EditorProps>(function Edito
     onDragOver: onFile && ((e: React.DragEvent) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); setOver(true); } }), onDragLeave: () => setOver(false),
     onDrop: onFile && ((e: React.DragEvent) => { setOver(false); const f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); onFile(f); } }),
   };
-  const type = cx('font-mono text-[13px] leading-[21px] py-4 pe-5 m-0 border-0', wrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre', numbers && !wrap ? 'ps-3' : 'ps-5');
+  const type = cx('font-mono text-[13px] leading-[21px] py-4 pe-5 m-0 border-0', wrap ? 'whitespace-pre-wrap [overflow-wrap:anywhere]' : 'whitespace-pre', numbers && !wrap ? 'ps-3' : 'ps-5');
   if (heavy) return <textarea {...props} className={cx(type, 'block w-full h-full bg-transparent text-ui-text resize-none outline-none overflow-auto', className)} />;
   return (
     <div ref={box} dir="ltr" className={cx('h-full overflow-auto overscroll-contain text-start', over && 'shadow-[inset_0_0_0_2px_var(--acc)]', className)}>

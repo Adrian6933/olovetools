@@ -16,7 +16,8 @@ for (const slug of args.length ? args : ready) {
   const used = new Set([...code.matchAll(/\bt\.(\w{3,})/g)].map((m) => m[1]));
   const usedUi = new Set([...code.matchAll(/\bui\.(\w+)/g)].map((m) => m[1]));
   ['ui', 'toLowerCase', 'toUpperCase', 'length', 'trim', 'replace', 'split', 'slice', 'includes', 'startsWith', 'endsWith', 'type', 'content', 'name', 'value', 'text', 'join', 'map', 'filter', 'push', 'stop', 'currentTarget', 'closest', 'tagName', 'get', 'set', 'has', 'match', 'test', 'indexOf'].forEach((k) => used.delete(k));
-  const nav = [...(sites.match(new RegExp(`'${slug}': \\{[\\s\\S]*?nav: \\[(.*?)\\],\\n`))?.[1] ?? '').matchAll(/, '(\w+)'\]/g)].map((m) => m[1]);
+  const at = sites.indexOf(`  '${slug}': {`);
+  const nav = [...(sites.slice(at, sites.indexOf('\n  },', at)).match(/nav: \[(.*)\],/)?.[1] ?? '').matchAll(/, ?'(\w+)'\]/g)].map((m) => m[1]);
   nav.forEach((k) => used.add(k));
   for (const lang of Object.keys(ui)) {
     const d = read(`src/locales/${lang}/${slug}.ts`);
