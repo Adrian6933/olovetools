@@ -270,7 +270,7 @@ export const SITES: Record<string, Site> = {
   'unitflow': {
     name: 'UnitFlow', palette: 'teal', font: 'geist', header: 'bar', hero: 'center', width: 'lg',
     glyph: '<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v5M14 7v4M18 7v5"/>',
-    nav: [HOW, WHAT, FAQ],
+    nav: [['#convert','navConvert'], ['#kitchen','navKitchen'], ['#sizes','navSizes'], FAQ],
     story: { how: 'row', features: 'columns' },
   },
   'entropy-bolt': {
@@ -389,7 +389,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt', 'regex-flow', 'diffsnap', 'sql-flow', 'hash-bolt', 'entropy-bolt', 'key-doctor', 'time-bolt', 'epoch-flow', 'cron-flow']);
+  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt', 'regex-flow', 'diffsnap', 'sql-flow', 'hash-bolt', 'entropy-bolt', 'key-doctor', 'time-bolt', 'epoch-flow', 'cron-flow', 'unitflow']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {

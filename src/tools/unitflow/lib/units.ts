@@ -43,7 +43,7 @@ export interface Unit {
   id: string;
   /** Símbolo internacional; no se traduce. */
   symbol: string;
-  /** Nombre en inglés. La interfaz usa `t.u_<id>` y cae aquí si falta. */
+  /** Nombre en inglés. La interfaz usa la clave u_<id> y cae aquí si falta. */
   name: string;
   /** base = v · factor (+ offset), o base = factor / v cuando `inverse`. */
   factor: Rational;
@@ -57,7 +57,7 @@ export interface Unit {
 
 export interface Category {
   id: CategoryId;
-  /** Nombre en inglés; la interfaz usa `t.cat_<id>`. */
+  /** Nombre en inglés; la interfaz usa la clave cat_<id>. */
   label: string;
   /** Unidad base de la categoría (para la cabecera de la tabla). */
   baseSymbol: string;
@@ -632,37 +632,4 @@ function parseDecimalOrFraction(s: string): Rational | null {
     return rat(BigInt(simple[1]), BigInt(simple[2]));
   }
   return parseDecimal(s);
-}
-
-/** Busca unidades por nombre traducido, nombre inglés, símbolo o alias. */
-export function searchUnits(
-  query: string,
-  translate: (unit: Unit) => string
-): { category: Category; unit: Unit }[] {
-  const q = query.trim().toLowerCase();
-  const out: { category: Category; unit: Unit; score: number }[] = [];
-  for (const category of CATEGORIES) {
-    for (const unit of category.units) {
-      const haystack = [
-        translate(unit).toLowerCase(),
-        unit.name.toLowerCase(),
-        unit.symbol.toLowerCase(),
-        ...(unit.aliases || []).map(a => a.toLowerCase()),
-      ];
-      if (!q) {
-        out.push({ category, unit, score: 0 });
-        continue;
-      }
-      let score = -1;
-      haystack.forEach((h, i) => {
-        if (h === q) score = Math.max(score, 100 - i);
-        else if (h.startsWith(q)) score = Math.max(score, 60 - i);
-        else if (h.includes(q)) score = Math.max(score, 20 - i);
-      });
-      if (score >= 0) out.push({ category, unit, score });
-    }
-  }
-  return out
-    .sort((a, b) => b.score - a.score)
-    .map(({ category, unit }) => ({ category, unit }));
 }
