@@ -2,10 +2,9 @@
 // Quita de los 9 idiomas las claves que ya no usa ni la interfaz ni la página de una herramienta rehecha.
 //   node scripts/i18n-prune.mjs <herramienta>
 import fs from 'node:fs';
-import path from 'node:path';
+import { toolCode } from './tool-code.mjs';
 const slug = process.argv[2];
-const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.tsx?$/.test(e.name) ? [path.join(d, e.name)] : []));
-const code = walk(`src/tools/${slug}`).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+const code = toolCode(slug);
 const PAGE = /^(title|name|h1|seoH1|siteLead|seo_title|seo_description|seoKeywords|faq|faqTitle|howTitle|featuresTitle|whatTitle|sections|(step|feat)\d+(Title|Text)|nextStepTitle)$/;
 const prefixes = [...code.matchAll(/t\[`([^`$]+)\$/g)].map((m) => m[1]);
 // Bloques de la página antigua: su sitio lo ocupan stepN y featN.

@@ -37,7 +37,7 @@ export interface GifEncodeOptions {
   tolerance: number;
   /** Carry 1-bit transparency over from the source alpha channel. */
   keepAlpha: boolean;
-  /** 0 = loop forever, otherwise the number of extra passes. */
+  /** 0 loops forever, -1 plays once, otherwise the number of extra passes. */
   loop: number;
 }
 

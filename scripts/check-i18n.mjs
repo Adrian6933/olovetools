@@ -2,7 +2,7 @@
 // Textos que usa cada herramienta rehecha y que faltan en su diccionario (o en los comunes).
 //   node scripts/check-i18n.mjs [herramienta…] [--unused]
 import fs from 'node:fs';
-import path from 'node:path';
+import { toolCode } from './tool-code.mjs';
 const read = (p) => new Function('return (' + fs.readFileSync(p, 'utf8').replace(/^\uFEFF?\s*export\s+default\s*/, '').trim().replace(/;\s*$/, '') + ')')();
 const strings = fs.readFileSync('src/sites/strings.ts', 'utf8');
 const ui = new Function('return ' + strings.slice(strings.indexOf('= {', strings.indexOf('export const UI')) + 2).replace(/;\s*$/, ''))();
@@ -10,10 +10,9 @@ const sites = fs.readFileSync('src/sites/sites.ts', 'utf8');
 const ready = [...sites.slice(sites.indexOf('READY')).match(/\[([^\]]*)\]/)[1].matchAll(/'([\w-]+)'/g)].map((m) => m[1]);
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const unused = process.argv.includes('--unused');
-const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.tsx?$/.test(e.name) ? [path.join(d, e.name)] : []));
 let bad = 0;
 for (const slug of args.length ? args : ready) {
-  const code = walk(`src/tools/${slug}`).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+  const code = toolCode(slug);
   const used = new Set([...code.matchAll(/\bt\.(\w{3,})/g)].map((m) => m[1]));
   const usedUi = new Set([...code.matchAll(/\bui\.(\w+)/g)].map((m) => m[1]));
   ['ui', 'toLowerCase', 'toUpperCase', 'length', 'trim', 'replace', 'split', 'slice', 'includes', 'startsWith', 'endsWith', 'type', 'content', 'name', 'value', 'text', 'join', 'map', 'filter', 'push', 'stop', 'currentTarget', 'closest', 'tagName', 'get', 'set', 'has', 'match', 'test', 'indexOf'].forEach((k) => used.delete(k));

@@ -720,16 +720,17 @@ export function assembleGif(
   table.set(palette.rgb.subarray(0, Math.min(palette.rgb.length, table.length)));
   writer.bytes(table);
 
-  // The Netscape looping extension. Written even for a single pass so viewers
-  // that default to infinite looping honour a finite count.
-  writer.byte(0x21);
-  writer.byte(0xff);
-  writer.byte(11);
-  writer.ascii('NETSCAPE2.0');
-  writer.byte(3);
-  writer.byte(1);
-  writer.short(loop);
-  writer.byte(0);
+  // The looping extension. Without it (loop < 0) the animation plays once.
+  if (loop >= 0) {
+    writer.byte(0x21);
+    writer.byte(0xff);
+    writer.byte(11);
+    writer.ascii('NETSCAPE2.0');
+    writer.byte(3);
+    writer.byte(1);
+    writer.short(loop);
+    writer.byte(0);
+  }
 
   for (const frame of frames) {
     const hasTransparency = frame.transparentIndex >= 0;
