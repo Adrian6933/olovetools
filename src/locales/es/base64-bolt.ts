@@ -29,11 +29,9 @@ export default {
     "Alfabeto seguro para URL",
     "Inspector hexadecimal"
   ],
-
   "tab_text": "Texto",
   "tab_file": "Archivo a Base64",
   "tab_decode": "Base64 a archivo",
-
   "optionsTitle": "Salida",
   "alphabetStandard": "A-Z a-z 0-9 + /",
   "alphabetUrl": "Seguro para URL - _",
@@ -49,7 +47,6 @@ export default {
   "engineFallback": "Motor de compatibilidad",
   "engineNativeHint": "Tu navegador convierte los bytes él mismo, en una sola llamada a nivel de motor.",
   "engineFallbackHint": "Tu navegador no tiene conversión Base64 nativa, así que el payload se procesa en bloques de 32 KB. El resultado es el mismo, algo más lento.",
-
   "mode_encode": "Codificar",
   "mode_decode": "Decodificar",
   "altHint": "Mantén Alt para ver la operación inversa",
@@ -68,7 +65,6 @@ export default {
   "copyFailed": "Tu navegador ha bloqueado el acceso al portapapeles",
   "tooltip_copy": "Copiar al portapapeles",
   "chars": "car.",
-
   "label_input": "Texto plano",
   "label_base64_input": "Cadena Base64",
   "label_base64_output": "Base64",
@@ -85,13 +81,11 @@ export default {
   "placeholder_decoded": "Pega un payload para ver qué es en realidad.",
   "previewTruncated": "Se muestran los primeros {0} caracteres. Copiar y descargar usan el resultado completo.",
   "bigInputHint": "Esta entrada es grande, así que no se recodifica en cada tecla. Pulsa Ejecutar cuando quieras.",
-
   "file_drag": "Suelta aquí cualquier archivo, o haz clic para elegirlo",
   "file_formats": "Cualquier tipo de archivo: imágenes, tipografías, PDF, WASM. Hasta {0}.",
   "willProduce": "producirá ~{0} caracteres",
   "nothingAutomatic": "Todavía no se ha leído nada. Elige tus opciones y pulsa Codificar.",
   "optionsChanged": "Las opciones han cambiado desde esta ejecución. Vuelve a pulsar Codificar.",
-
   "statBytes": "Payload",
   "statChars": "Base64",
   "statOverhead": "Tamaño vs origen",
@@ -102,7 +96,6 @@ export default {
   "statTime": "Tardó",
   "roundTripOk": "Reversible",
   "roundTripFail": "No reversible",
-
   "sha256Title": "SHA-256 de los bytes originales",
   "sha256TitleDecoded": "SHA-256 de los bytes decodificados",
   "sha256Hint": "Compáralo después de decodificar en otro sitio para demostrar que no se perdió nada en el camino.",
@@ -112,7 +105,6 @@ export default {
   "mimeOverrideTitle": "Tratarlo como",
   "mimeMismatch": "La URL data: dice {0}, pero los bytes dicen {1}.",
   "noPreview": "Este formato no tiene vista previa en el navegador. Descárgalo o mándalo a otra herramienta.",
-
   "issuesTitle": "Lo que hemos detectado",
   "issue_invalid-char": "El carácter {0} en la posición {1} no forma parte del alfabeto Base64; se ha omitido.",
   "issue_whitespace-stripped": "Se han quitado {0} saltos de línea o espacios antes de decodificar.",
@@ -121,7 +113,6 @@ export default {
   "issue_mixed-alphabet": "La entrada mezcla los dos alfabetos (+ / y - _). Se ha decodificado como Base64 estándar.",
   "issue_data-url": "Se ha quitado un prefijo de URL data: que declaraba {0} antes de decodificar.",
   "issue_lost_surrogate": "{0} surrogate(s) sin pareja no se podían representar en UTF-8 y se han sustituido.",
-
   "error_bad-length": "A este payload le sobra un carácter respecto a un grupo completo de cuatro. Seis bits sueltos no son un byte, así que la cola no se puede recuperar: la cadena está truncada.",
   "error_undecodable": "Estos caracteres no forman un Base64 válido.",
   "error_not-base64-data-url": "Esa URL data: está codificada con porcentajes, no en Base64, así que aquí no hay nada que decodificar.",
@@ -130,7 +121,6 @@ export default {
   "error_crashed": "El codificador ha fallado con este archivo.",
   "error_no-input": "No hay nada preparado para codificar.",
   "errorTooBig": "Ese archivo pesa {0}; el límite es {1}.",
-
   "nextStepTitle": "Sigue trabajando",
   "nextStepHint": "El resultado viaja contigo: sin descargar ni volver a subir",
   "nextCompress": "Comprímelo",
@@ -141,7 +131,6 @@ export default {
   "nextUrl": "Codificar para URL",
   "nextDiff": "Comparar dos versiones",
   "nextCodecard": "Convertirlo en imagen",
-
   "howItWorksTitle": "Cómo funciona",
   "step1Title": "Trae el payload",
   "step1Text": "Escríbelo, pégalo, suelta un archivo de cualquier tipo o deja que otra herramienta de la suite te lo pase. Soltar un archivo todavía no lee nada.",
@@ -151,7 +140,6 @@ export default {
   "step3Text": "El formato se lee de los números mágicos, no se adivina por el nombre. Tienes el volcado hexadecimal, el tamaño con gzip, el SHA-256 y una comprobación de reversibilidad.",
   "step4Title": "Llévatelo",
   "step4Text": "Copia la cadena en bruto, una URL data:, una regla CSS, una etiqueta img, un cuerpo JSON o un bloque PEM, o manda el archivo decodificado directo a otra herramienta.",
-
   "features": [
     {
       "title": "Tres bytes, cuatro caracteres",
@@ -186,7 +174,6 @@ export default {
       "text": "Cada codificación de texto se vuelve a decodificar al momento y se compara byte a byte, así que una combinación de alfabeto y padding que tu consumidor rechazaría se avisa antes de que la pegues."
     }
   ],
-
   "seoSecondaryTitle": "El payload, no solo la cadena",
   "seoHeroText": "La mayoría de las herramientas Base64 te dan una cadena y ahí se quedan. Esta conserva los bytes: identifica el formato por su firma, vuelca el primer kilobyte en hexadecimal, mide lo que cuesta de verdad el payload después de gzip, lo hashea para que puedas demostrar la ida y vuelta, y te dice exactamente qué carácter y en qué posición ha roto un payload en vez de culpar al conjunto. Al codificar acepta cualquier archivo —una tipografía, un PDF, un módulo WebAssembly— porque Base64 nunca fue solo cosa de imágenes.",
   "seoHeroList": [
@@ -214,7 +201,6 @@ export default {
     "decodificar base64 online",
     "visor hexadecimal base64"
   ],
-
   "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
@@ -246,10 +232,17 @@ export default {
       "answer": "No. Cada paso es una API nativa del navegador ejecutándose en tu pestaña, así que la herramienta sigue funcionando sin conexión una vez cargada la página. Nada se sube, ni se guarda en remoto, ni se registra."
     }
   ],
-
   "footerTagline": "Codifica cualquier archivo a Base64 y decodifica cualquier payload de vuelta: alfabeto seguro para URL, padding opcional, inspector hexadecimal y detección de formato por bytes mágicos, todo en tu navegador.",
   "footerCredit": "Parte de la suite oLoveTools",
   "emailAddress": "adrian.contact.me.69@gmail.com",
   "emailCopied": "¡Copiado!",
-  "contactForIdeas": "Contacta para ideas y comentarios:"
+  "contactForIdeas": "Contacta para ideas y comentarios:",
+  "placeholderSmart": "Escribe o pega texto, o suelta aquí cualquier archivo.",
+  "openAny": "Abrir archivo",
+  "looksB64": "Esto parece Base64. Decodificarlo",
+  "urlSafe": "Para URL",
+  "noPadding": "Sin =",
+  "oneLine": "Una línea",
+  "linesOf": "Líneas de {0}",
+  "siteLead": "Escribe en cualquiera de los dos lados y el otro cambia al momento. Sirve para texto, imágenes y cualquier archivo, sin subir nada."
 };

@@ -29,11 +29,9 @@ export default {
     "Alphabet compatible URL",
     "Inspecteur hexadécimal"
   ],
-
   "tab_text": "Texte",
   "tab_file": "Fichier vers Base64",
   "tab_decode": "Base64 vers fichier",
-
   "optionsTitle": "Sortie",
   "alphabetStandard": "A-Z a-z 0-9 + /",
   "alphabetUrl": "Compatible URL - _",
@@ -49,7 +47,6 @@ export default {
   "engineFallback": "Moteur de compatibilité",
   "engineNativeHint": "Votre navigateur convertit les octets lui-même, en un seul appel au niveau du moteur.",
   "engineFallbackHint": "Votre navigateur n'a pas de conversion Base64 native, la charge utile est donc traitée par blocs de 32 Ko. Même résultat, un peu plus lent.",
-
   "mode_encode": "Encoder",
   "mode_decode": "Décoder",
   "altHint": "Maintenez Alt pour voir l'opération inverse",
@@ -68,7 +65,6 @@ export default {
   "copyFailed": "Votre navigateur a bloqué l'accès au presse-papiers",
   "tooltip_copy": "Copier dans le presse-papiers",
   "chars": "car.",
-
   "label_input": "Texte brut",
   "label_base64_input": "Chaîne Base64",
   "label_base64_output": "Base64",
@@ -85,13 +81,11 @@ export default {
   "placeholder_decoded": "Collez une charge utile pour voir ce qu'elle est vraiment.",
   "previewTruncated": "Les {0} premiers caractères sont affichés. Copier et télécharger utilisent le résultat complet.",
   "bigInputHint": "Cette entrée est volumineuse, elle n'est donc pas réencodée à chaque frappe. Appuyez sur Exécuter quand vous voulez.",
-
   "file_drag": "Déposez ici n'importe quel fichier, ou cliquez pour le choisir",
   "file_formats": "Tout type de fichier : images, polices, PDF, WASM. Jusqu'à {0}.",
   "willProduce": "produira environ {0} caractères",
   "nothingAutomatic": "Rien n'a encore été lu. Choisissez vos options, puis appuyez sur Encoder.",
   "optionsChanged": "Les options ont changé depuis cette exécution. Appuyez de nouveau sur Encoder.",
-
   "statBytes": "Charge utile",
   "statChars": "Base64",
   "statOverhead": "Taille vs source",
@@ -102,7 +96,6 @@ export default {
   "statTime": "Durée",
   "roundTripOk": "Réversible",
   "roundTripFail": "Non réversible",
-
   "sha256Title": "SHA-256 des octets d'origine",
   "sha256TitleDecoded": "SHA-256 des octets décodés",
   "sha256Hint": "Comparez-le après un décodage ailleurs pour prouver que rien n'a été perdu en route.",
@@ -112,7 +105,6 @@ export default {
   "mimeOverrideTitle": "Traiter comme",
   "mimeMismatch": "L'URL data: annonce {0}, les octets disent {1}.",
   "noPreview": "Ce format n'a pas d'aperçu dans le navigateur. Téléchargez-le ou envoyez-le vers un autre outil.",
-
   "issuesTitle": "Ce que nous avons remarqué",
   "issue_invalid-char": "Le caractère {0} à la position {1} ne fait pas partie de l'alphabet Base64 ; il a été ignoré.",
   "issue_whitespace-stripped": "{0} sauts de ligne ou espaces ont été retirés avant le décodage.",
@@ -121,7 +113,6 @@ export default {
   "issue_mixed-alphabet": "L'entrée mélange les deux alphabets (+ / et - _). Elle a été décodée comme du Base64 standard.",
   "issue_data-url": "Un préfixe d'URL data: déclarant {0} a été retiré avant le décodage.",
   "issue_lost_surrogate": "{0} demi-codet(s) isolé(s) ne pouvaient pas être représentés en UTF-8 et ont été remplacés.",
-
   "error_bad-length": "Cette charge utile dépasse d'un caractère un groupe complet de quatre. Six bits isolés ne font pas un octet, la fin est donc irrécupérable : la chaîne est tronquée.",
   "error_undecodable": "Ces caractères ne forment pas un Base64 valide.",
   "error_not-base64-data-url": "Cette URL data: est encodée en pourcentages, pas en Base64 : il n'y a rien à décoder ici.",
@@ -130,7 +121,6 @@ export default {
   "error_crashed": "L'encodeur a échoué sur ce fichier.",
   "error_no-input": "Il n'y a rien de préparé à encoder.",
   "errorTooBig": "Ce fichier pèse {0} ; la limite est de {1}.",
-
   "nextStepTitle": "Continuez",
   "nextStepHint": "Le résultat voyage avec vous — aucun téléchargement, aucun renvoi",
   "nextCompress": "Le compresser",
@@ -141,7 +131,6 @@ export default {
   "nextUrl": "L'encoder pour une URL",
   "nextDiff": "Comparer deux versions",
   "nextCodecard": "En faire une image",
-
   "howItWorksTitle": "Comment ça marche",
   "step1Title": "Amenez la charge utile",
   "step1Text": "Tapez-la, collez-la, déposez un fichier de n'importe quel type, ou laissez un autre outil de la suite vous la transmettre. Déposer un fichier ne lit encore rien.",
@@ -151,7 +140,6 @@ export default {
   "step3Text": "Le format est lu dans les nombres magiques, pas deviné d'après le nom. Vous obtenez le vidage hexadécimal, la taille après gzip, le SHA-256 et une vérification de réversibilité.",
   "step4Title": "Emportez-le",
   "step4Text": "Copiez la chaîne brute, une URL data:, une règle CSS, une balise img, un corps JSON ou un bloc PEM — ou envoyez le fichier décodé directement vers un autre outil.",
-
   "features": [
     {
       "title": "Trois octets, quatre caractères",
@@ -186,7 +174,6 @@ export default {
       "text": "Chaque encodage de texte est immédiatement redécodé et comparé octet par octet, donc une combinaison d'alphabet et de remplissage que votre destinataire refuserait est signalée avant que vous ne la collez."
     }
   ],
-
   "seoSecondaryTitle": "La charge utile, pas seulement la chaîne",
   "seoHeroText": "La plupart des outils Base64 vous donnent une chaîne et s'arrêtent là. Celui-ci garde les octets : il identifie le format par sa signature, vide le premier kilo-octet en hexadécimal, mesure ce que la charge utile coûte réellement après gzip, la hache pour que vous puissiez prouver l'aller-retour, et vous dit précisément quel caractère à quelle position a cassé une charge au lieu d'accuser l'ensemble. À l'encodage il accepte n'importe quel fichier — une police, un PDF, un module WebAssembly — parce que Base64 n'a jamais concerné seulement les images.",
   "seoHeroList": [
@@ -214,7 +201,6 @@ export default {
     "décoder base64 en ligne",
     "visionneuse hexadécimale base64"
   ],
-
   "faqTitle": "Questions fréquentes",
   "faq": [
     {
@@ -246,10 +232,17 @@ export default {
       "answer": "Non. Chaque étape est une API native du navigateur exécutée dans votre onglet, donc l'outil continue de fonctionner hors ligne une fois la page chargée. Rien n'est envoyé, mis en cache à distance ou journalisé."
     }
   ],
-
   "footerTagline": "Encodez n'importe quel fichier en Base64 et décodez n'importe quelle charge utile : alphabet compatible URL, remplissage optionnel, inspecteur hexadécimal et détection de format par octets magiques, entièrement dans votre navigateur.",
   "footerCredit": "Fait partie de la suite oLoveTools",
   "emailAddress": "adrian.contact.me.69@gmail.com",
   "emailCopied": "Copié !",
-  "contactForIdeas": "Contactez pour des idées et des commentaires :"
+  "contactForIdeas": "Contactez pour des idées et des commentaires :",
+  "placeholderSmart": "Tapez ou collez du texte, ou déposez un fichier ici.",
+  "openAny": "Ouvrir un fichier",
+  "looksB64": "On dirait du Base64. Le décoder",
+  "urlSafe": "Pour URL",
+  "noPadding": "Sans =",
+  "oneLine": "Une ligne",
+  "linesOf": "Lignes de {0}",
+  "siteLead": "Écrivez d’un côté, l’autre suit aussitôt. Texte, images ou n’importe quel fichier, sans rien envoyer."
 };

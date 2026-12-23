@@ -29,11 +29,9 @@ export default {
     "URL 安全字母表",
     "十六进制检查器"
   ],
-
   "tab_text": "文本",
   "tab_file": "文件转 Base64",
   "tab_decode": "Base64 转文件",
-
   "optionsTitle": "输出",
   "alphabetStandard": "A-Z a-z 0-9 + /",
   "alphabetUrl": "URL 安全 - _",
@@ -49,7 +47,6 @@ export default {
   "engineFallback": "兼容引擎",
   "engineNativeHint": "浏览器自己完成字节转换，只用一次引擎层调用。",
   "engineFallbackHint": "你的浏览器没有原生 Base64 转换，因此载荷按 32 KB 分块处理。结果相同，稍慢一些。",
-
   "mode_encode": "编码",
   "mode_decode": "解码",
   "altHint": "按住 Alt 预览反向操作",
@@ -68,7 +65,6 @@ export default {
   "copyFailed": "浏览器拦截了剪贴板访问",
   "tooltip_copy": "复制到剪贴板",
   "chars": "字符",
-
   "label_input": "纯文本",
   "label_base64_input": "Base64 字符串",
   "label_base64_output": "Base64",
@@ -85,13 +81,11 @@ export default {
   "placeholder_decoded": "粘贴一段载荷，看清它究竟是什么。",
   "previewTruncated": "仅显示前 {0} 个字符。复制和下载使用完整结果。",
   "bigInputHint": "这段输入很大，因此不会在每次按键时重新编码。准备好后按“运行”。",
-
   "file_drag": "把任意文件拖到这里，或点击选择",
   "file_formats": "任意文件类型——图片、字体、PDF、WASM。最大 {0}。",
   "willProduce": "将产生约 {0} 个字符",
   "nothingAutomatic": "还没有读取任何内容。选好选项后再按“编码”。",
   "optionsChanged": "自这次运行之后选项发生了变化。请再按一次“编码”。",
-
   "statBytes": "载荷",
   "statChars": "Base64",
   "statOverhead": "相对原始体积",
@@ -102,7 +96,6 @@ export default {
   "statTime": "耗时",
   "roundTripOk": "可逆",
   "roundTripFail": "不可逆",
-
   "sha256Title": "原始字节的 SHA-256",
   "sha256TitleDecoded": "解码字节的 SHA-256",
   "sha256Hint": "在别处解码后拿它比对，就能证明传输途中什么都没丢。",
@@ -112,7 +105,6 @@ export default {
   "mimeOverrideTitle": "按此类型处理",
   "mimeMismatch": "data: URL 声称是 {0}，但字节表明是 {1}。",
   "noPreview": "这种格式无法在浏览器中预览。请下载，或发送到另一个工具。",
-
   "issuesTitle": "我们发现的问题",
   "issue_invalid-char": "位置 {1} 上的字符 {0} 不属于 Base64 字母表，已跳过。",
   "issue_whitespace-stripped": "解码前移除了 {0} 处换行或空格。",
@@ -121,7 +113,6 @@ export default {
   "issue_mixed-alphabet": "输入混用了两套字母表（+ / 与 - _）。已按标准 Base64 解码。",
   "issue_data-url": "解码前移除了声明 {0} 的 data: URL 前缀。",
   "issue_lost_surrogate": "有 {0} 个未成对的代理项无法用 UTF-8 表示，已被替换。",
-
   "error_bad-length": "这段载荷比完整的四字符组多出一个字符。剩下的六位凑不成一个字节，末尾无法还原——字符串被截断了。",
   "error_undecodable": "这些字符不构成有效的 Base64。",
   "error_not-base64-data-url": "那个 data: URL 使用百分号编码，不是 Base64，这里没有可解码的内容。",
@@ -130,7 +121,6 @@ export default {
   "error_crashed": "编码器在这个文件上失败了。",
   "error_no-input": "没有待编码的内容。",
   "errorTooBig": "该文件为 {0}；上限是 {1}。",
-
   "nextStepTitle": "继续处理",
   "nextStepHint": "结果随你走——无需下载，也无需重新上传",
   "nextCompress": "压缩它",
@@ -141,7 +131,6 @@ export default {
   "nextUrl": "做 URL 编码",
   "nextDiff": "比较两个版本",
   "nextCodecard": "变成图片",
-
   "howItWorksTitle": "工作方式",
   "step1Title": "把载荷带进来",
   "step1Text": "打字、粘贴、拖入任意类型的文件，或者让套件里的另一个工具直接交给它。拖入文件时还不会读取任何内容。",
@@ -151,7 +140,6 @@ export default {
   "step3Text": "格式是从魔数读出来的，不是靠文件名猜的。你会得到十六进制转储、gzip 之后的体积、SHA-256 和一次可逆性检查。",
   "step4Title": "带走它",
   "step4Text": "复制原始字符串、data: URL、CSS 规则、img 标签、JSON 请求体或 PEM 块——或者把解码后的文件直接送进另一个工具。",
-
   "features": [
     {
       "title": "三个字节，四个字符",
@@ -186,7 +174,6 @@ export default {
       "text": "每次文本编码都会立即再解码一次并逐字节比对，所以一旦字母表和填充的组合会被对方拒绝，在你粘贴之前就会收到提示。"
     }
   ],
-
   "seoSecondaryTitle": "关注载荷，而不只是字符串",
   "seoHeroText": "多数 Base64 工具给你一段字符串就结束了。这一个保留字节：按签名识别格式，把开头一千字节以十六进制列出，测量载荷经过 gzip 后的真实成本，为它计算哈希以便你证明往返无损，并且精确指出是第几位的哪个字符毁了这段载荷，而不是笼统地怪整体。编码时它接受任何文件——字体、PDF、WebAssembly 模块——因为 Base64 从来就不只是图片的事。",
   "seoHeroList": [
@@ -214,7 +201,6 @@ export default {
     "在线解码 base64",
     "base64 十六进制查看器"
   ],
-
   "faqTitle": "常见问题",
   "faq": [
     {
@@ -246,10 +232,17 @@ export default {
       "answer": "不会。每一步都是运行在你标签页里的原生浏览器 API，所以页面加载之后即使离线也照样能用。没有任何上传、远程缓存或日志。"
     }
   ],
-
   "footerTagline": "把任意文件编码为 Base64，也把任意载荷解码回来：URL 安全字母表、可选填充、十六进制检查器和按魔数识别格式，全部在你的浏览器里完成。",
   "footerCredit": "oLoveTools 套件的一部分",
   "emailAddress": "adrian.contact.me.69@gmail.com",
   "emailCopied": "已复制！",
-  "contactForIdeas": "有想法或意见请联系："
+  "contactForIdeas": "有想法或意见请联系：",
+  "placeholderSmart": "输入或粘贴文字，或把任意文件拖到这里。",
+  "openAny": "打开文件",
+  "looksB64": "看起来是 Base64，点击解码",
+  "urlSafe": "URL 安全",
+  "noPadding": "不带 =",
+  "oneLine": "单行",
+  "linesOf": "每行 {0} 字符",
+  "siteLead": "在任意一侧输入，另一侧即时更新。支持文字、图片和任意文件，无需上传。"
 };

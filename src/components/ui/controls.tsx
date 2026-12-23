@@ -76,7 +76,7 @@ export function Slider({ value, min, max, step = 1, onChange, onCommit, label, c
 
 const FIELD = 'ui-focus bg-ui-fill text-ui-text placeholder:text-ui-subtle rounded-ui-sm text-[15px] transition-colors hover:bg-ui-fill-strong focus:bg-ui-fill disabled:opacity-40';
 
-export function Select<T extends string>({ value, onChange, options, label, className, id, disabled }: { value: T; onChange: (v: T) => void; options: Array<{ value: T; label: string; disabled?: boolean } | { group: string; options: Array<{ value: T; label: string }> }>; label: string; className?: string; id?: string; disabled?: boolean }) {
+export function Select<T extends string>({ value, onChange, options, label, className, id, disabled }: { value: T; onChange: (v: NoInfer<T>) => void; options: Array<{ value: NoInfer<T>; label: string; disabled?: boolean } | { group: string; options: Array<{ value: NoInfer<T>; label: string }> }>; label: string; className?: string; id?: string; disabled?: boolean }) {
   return (
     <span className={cx('relative inline-flex min-w-0', className)}>
       <select id={id} aria-label={label} value={value} disabled={disabled} onChange={e => onChange(e.target.value as T)} className={cx(FIELD, 'appearance-none min-h-9 w-full ps-3 pe-8 cursor-pointer truncate [&_option]:bg-ui-surface [&_optgroup]:bg-ui-surface')}>

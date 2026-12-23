@@ -29,11 +29,9 @@ export default {
     "URL-safe alphabet",
     "Hex inspector"
   ],
-
   "tab_text": "Text",
   "tab_file": "File to Base64",
   "tab_decode": "Base64 to file",
-
   "optionsTitle": "Output",
   "alphabetStandard": "A-Z a-z 0-9 + /",
   "alphabetUrl": "URL-safe - _",
@@ -49,7 +47,6 @@ export default {
   "engineFallback": "Compatibility engine",
   "engineNativeHint": "Your browser converts the bytes itself, in one engine-level call.",
   "engineFallbackHint": "Your browser has no native Base64 conversion, so the payload is processed in 32 KB blocks instead. Same result, a little slower.",
-
   "mode_encode": "Encode",
   "mode_decode": "Decode",
   "altHint": "Hold Alt to preview the reverse",
@@ -68,7 +65,6 @@ export default {
   "copyFailed": "Your browser blocked clipboard access",
   "tooltip_copy": "Copy to clipboard",
   "chars": "chars",
-
   "label_input": "Plain text",
   "label_base64_input": "Base64 string",
   "label_base64_output": "Base64",
@@ -85,13 +81,11 @@ export default {
   "placeholder_decoded": "Paste a payload to see what it really is.",
   "previewTruncated": "Showing the first {0} characters. Copy and download use the whole result.",
   "bigInputHint": "This input is large, so it is not re-encoded on every keystroke. Press Run when you are ready.",
-
   "file_drag": "Drop any file here, or click to browse",
   "file_formats": "Any file type — images, fonts, PDFs, WASM. Up to {0}.",
   "willProduce": "will produce ~{0} characters",
   "nothingAutomatic": "Nothing has been read yet. Pick your options, then press Encode.",
   "optionsChanged": "The options changed since this ran. Press Encode again.",
-
   "statBytes": "Payload",
   "statChars": "Base64",
   "statOverhead": "Size vs source",
@@ -102,7 +96,6 @@ export default {
   "statTime": "Took",
   "roundTripOk": "Reversible",
   "roundTripFail": "Not reversible",
-
   "sha256Title": "SHA-256 of the original bytes",
   "sha256TitleDecoded": "SHA-256 of the decoded bytes",
   "sha256Hint": "Compare it after decoding elsewhere to prove nothing was lost in transit.",
@@ -112,7 +105,6 @@ export default {
   "mimeOverrideTitle": "Treat it as",
   "mimeMismatch": "The data URL claims {0}, the bytes say {1}.",
   "noPreview": "This format has no browser preview. Download it or send it to another tool.",
-
   "issuesTitle": "What we noticed",
   "issue_invalid-char": "Character {0} at offset {1} is not part of the Base64 alphabet; it was skipped.",
   "issue_whitespace-stripped": "{0} line breaks or spaces were removed before decoding.",
@@ -121,7 +113,6 @@ export default {
   "issue_mixed-alphabet": "The input mixes both alphabets (+ / and - _). It was decoded as standard Base64.",
   "issue_data-url": "A data: URL prefix declaring {0} was stripped before decoding.",
   "issue_lost_surrogate": "{0} unpaired surrogate(s) could not be represented in UTF-8 and were replaced.",
-
   "error_bad-length": "This payload is one character past a whole group of four. Six leftover bits are not a byte, so the tail cannot be recovered — the string is truncated.",
   "error_undecodable": "These characters do not form valid Base64.",
   "error_not-base64-data-url": "That data: URL is percent-encoded, not Base64, so there is nothing here to decode.",
@@ -130,7 +121,6 @@ export default {
   "error_crashed": "The encoder failed on this file.",
   "error_no-input": "There is nothing staged to encode.",
   "errorTooBig": "That file is {0}; the limit is {1}.",
-
   "nextStepTitle": "Keep going",
   "nextStepHint": "The result travels with you — no download, no re-upload",
   "nextCompress": "Compress it",
@@ -141,7 +131,6 @@ export default {
   "nextUrl": "URL-encode it",
   "nextDiff": "Compare two versions",
   "nextCodecard": "Turn it into an image",
-
   "howItWorksTitle": "How it works",
   "step1Title": "Bring the payload in",
   "step1Text": "Type it, paste it, drop a file of any type, or let another tool in the suite hand it over. Dropping a file reads nothing yet.",
@@ -151,7 +140,6 @@ export default {
   "step3Text": "The format is read from the magic numbers, not guessed from the name. You get the hex dump, the gzipped size, the SHA-256 and a reversibility check.",
   "step4Title": "Take it away",
   "step4Text": "Copy the raw string, a data URL, a CSS rule, an img tag, a JSON body or a PEM block — or send the decoded file straight to another tool.",
-
   "features": [
     {
       "title": "Three bytes, four characters",
@@ -186,7 +174,6 @@ export default {
       "text": "Every text encode is immediately decoded again and compared byte for byte, so an alphabet and padding combination that your consumer would reject is flagged before you paste it."
     }
   ],
-
   "seoSecondaryTitle": "The payload, not just the string",
   "seoHeroText": "Most Base64 tools hand you a string and stop. This one keeps the bytes: it identifies the format from its signature, dumps the first kilobyte in hex, measures what the payload really costs after gzip, hashes it so you can prove the round trip, and tells you precisely which character at which offset broke a payload instead of blaming the whole thing. Encoding accepts any file — a font, a PDF, a WebAssembly module — because Base64 was never only about images.",
   "seoHeroList": [
@@ -214,7 +201,6 @@ export default {
     "decode base64 online",
     "base64 hex viewer"
   ],
-
   "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
@@ -246,10 +232,17 @@ export default {
       "answer": "No. Every step is a native browser API running in your tab, so the tool keeps working offline once the page has loaded. Nothing is uploaded, cached remotely or logged."
     }
   ],
-
   "footerTagline": "Encode any file to Base64 and decode any payload back — URL-safe alphabet, optional padding, hex inspector and magic-byte format detection, entirely in your browser.",
   "footerCredit": "Part of the oLoveTools suite",
   "emailAddress": "adrian.contact.me.69@gmail.com",
   "emailCopied": "Copied!",
-  "contactForIdeas": "Contact for ideas and comments:"
+  "contactForIdeas": "Contact for ideas and comments:",
+  "placeholderSmart": "Type or paste text, or drop any file here.",
+  "openAny": "Open a file",
+  "looksB64": "This looks like Base64. Decode it",
+  "urlSafe": "URL-safe",
+  "noPadding": "Without =",
+  "oneLine": "One line",
+  "linesOf": "Lines of {0}",
+  "siteLead": "Type on either side and the other one updates as you go. Works with text, images and any file, and nothing is uploaded."
 };

@@ -11,6 +11,7 @@ import HtmlSanitizer from '../tools/html-sanitizer/HtmlSanitizer';
 import DrawSnap from '../tools/drawsnap/DrawSnap';
 import UuidGenerator from '../tools/uuid-generator/UuidGenerator';
 import LoremFlow from '../tools/lorem-flow/LoremFlow';
+import Base64Bolt from '../tools/base64-bolt/Base64Bolt';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -24,3 +25,4 @@ const p = { lang, t } as any;
 {tool === 'drawsnap' && <DrawSnap {...p} client:load />}
 {tool === 'uuid-generator' && <UuidGenerator {...p} client:load />}
 {tool === 'lorem-flow' && <LoremFlow {...p} client:load />}
+{tool === 'base64-bolt' && <Base64Bolt {...p} client:load />}

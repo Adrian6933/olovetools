@@ -29,11 +29,9 @@ export default {
     "URL セーフな英数字",
     "16進検査ビュー"
   ],
-
   "tab_text": "テキスト",
   "tab_file": "ファイル → Base64",
   "tab_decode": "Base64 → ファイル",
-
   "optionsTitle": "出力",
   "alphabetStandard": "A-Z a-z 0-9 + /",
   "alphabetUrl": "URL セーフ - _",
@@ -49,7 +47,6 @@ export default {
   "engineFallback": "互換エンジン",
   "engineNativeHint": "ブラウザーがエンジン内部の1回の呼び出しでバイトを変換します。",
   "engineFallbackHint": "このブラウザーにはネイティブの Base64 変換がないため、32 KB ずつ処理します。結果は同じで、少し遅くなります。",
-
   "mode_encode": "エンコード",
   "mode_decode": "デコード",
   "altHint": "Alt を押している間は逆方向をプレビュー",
@@ -68,7 +65,6 @@ export default {
   "copyFailed": "ブラウザーがクリップボードへのアクセスを拒否しました",
   "tooltip_copy": "クリップボードにコピー",
   "chars": "文字",
-
   "label_input": "プレーンテキスト",
   "label_base64_input": "Base64 文字列",
   "label_base64_output": "Base64",
@@ -85,13 +81,11 @@ export default {
   "placeholder_decoded": "ペイロードを貼り付けると、その正体が分かります。",
   "previewTruncated": "先頭 {0} 文字を表示しています。コピーとダウンロードは結果全体を使います。",
   "bigInputHint": "入力が大きいため、キー入力ごとの再エンコードは行いません。準備ができたら「実行」を押してください。",
-
   "file_drag": "ここに任意のファイルをドロップ、またはクリックして選択",
   "file_formats": "あらゆる形式 — 画像、フォント、PDF、WASM。{0} まで。",
   "willProduce": "約 {0} 文字になります",
   "nothingAutomatic": "まだ何も読み込んでいません。オプションを選んでから「エンコード」を押してください。",
   "optionsChanged": "この実行後にオプションが変わりました。もう一度「エンコード」を押してください。",
-
   "statBytes": "ペイロード",
   "statChars": "Base64",
   "statOverhead": "元との比率",
@@ -102,7 +96,6 @@ export default {
   "statTime": "所要時間",
   "roundTripOk": "可逆",
   "roundTripFail": "非可逆",
-
   "sha256Title": "元のバイトの SHA-256",
   "sha256TitleDecoded": "デコードしたバイトの SHA-256",
   "sha256Hint": "別の場所でデコードしたあとに照合すれば、途中で何も失われていないことを証明できます。",
@@ -112,7 +105,6 @@ export default {
   "mimeOverrideTitle": "この形式として扱う",
   "mimeMismatch": "data: URL は {0} と称していますが、バイトは {1} です。",
   "noPreview": "この形式はブラウザーでプレビューできません。ダウンロードするか、別のツールへ送ってください。",
-
   "issuesTitle": "気づいた点",
   "issue_invalid-char": "位置 {1} の文字 {0} は Base64 の英数字セットに含まれないため、読み飛ばしました。",
   "issue_whitespace-stripped": "デコード前に改行や空白を {0} 個取り除きました。",
@@ -121,7 +113,6 @@ export default {
   "issue_mixed-alphabet": "入力に両方のセット（+ / と - _）が混ざっています。標準 Base64 としてデコードしました。",
   "issue_data-url": "{0} を宣言していた data: URL の接頭辞をデコード前に取り除きました。",
   "issue_lost_surrogate": "対になっていないサロゲートが {0} 個あり、UTF-8 で表現できないため置き換えました。",
-
   "error_bad-length": "このペイロードは4文字グループより1文字多いです。余った6ビットは1バイトにならないため末尾は復元できません。文字列が切り詰められています。",
   "error_undecodable": "この文字列は有効な Base64 ではありません。",
   "error_not-base64-data-url": "その data: URL はパーセントエンコードで、Base64 ではありません。ここでデコードするものはありません。",
@@ -130,7 +121,6 @@ export default {
   "error_crashed": "このファイルのエンコードに失敗しました。",
   "error_no-input": "エンコードする対象が用意されていません。",
   "errorTooBig": "そのファイルは {0} です。上限は {1} です。",
-
   "nextStepTitle": "続けて作業",
   "nextStepHint": "結果はそのまま持ち運べます — ダウンロードも再アップロードも不要",
   "nextCompress": "圧縮する",
@@ -141,7 +131,6 @@ export default {
   "nextUrl": "URL 用にエンコード",
   "nextDiff": "2つのバージョンを比較",
   "nextCodecard": "画像にする",
-
   "howItWorksTitle": "使い方",
   "step1Title": "ペイロードを持ち込む",
   "step1Text": "入力する、貼り付ける、任意の形式のファイルをドロップする、あるいはスイート内の別のツールから受け取る。ファイルをドロップした時点ではまだ何も読み込みません。",
@@ -151,7 +140,6 @@ export default {
   "step3Text": "形式はファイル名からの推測ではなくマジックナンバーから読み取ります。16進ダンプ、gzip 後のサイズ、SHA-256、そして可逆性チェックが得られます。",
   "step4Title": "持ち出す",
   "step4Text": "生の文字列、data: URL、CSS ルール、img タグ、JSON ボディ、PEM ブロックをコピー。あるいはデコードしたファイルを別のツールへ直接送れます。",
-
   "features": [
     {
       "title": "3バイトが4文字に",
@@ -186,7 +174,6 @@ export default {
       "text": "テキストのエンコードは直後に再デコードしてバイト単位で照合します。受け取る側が拒否するような英数字セットとパディングの組み合わせは、貼り付ける前に警告されます。"
     }
   ],
-
   "seoSecondaryTitle": "文字列ではなく、ペイロードを扱う",
   "seoHeroText": "多くの Base64 ツールは文字列を返して終わりです。このツールはバイトを保持します。署名から形式を判定し、先頭1キロバイトを16進で示し、gzip 後の実コストを測り、往復を証明できるようハッシュを取り、全体のせいにする代わりに「何文字目のどの文字が壊しているか」を正確に伝えます。エンコードはあらゆるファイルを受け付けます。フォントでも PDF でも WebAssembly モジュールでも構いません。Base64 は画像だけのものではなかったからです。",
   "seoHeroList": [
@@ -214,7 +201,6 @@ export default {
     "base64 オンライン デコード",
     "base64 16進ビューア"
   ],
-
   "faqTitle": "よくある質問",
   "faq": [
     {
@@ -246,10 +232,17 @@ export default {
       "answer": "いいえ。すべての処理はあなたのタブで動くネイティブのブラウザー API なので、ページを読み込んだあとはオフラインでも動きます。アップロードも遠隔キャッシュもログも一切ありません。"
     }
   ],
-
   "footerTagline": "あらゆるファイルを Base64 にエンコードし、あらゆるペイロードを元に戻せます。URL セーフな英数字、任意のパディング、16進検査ビュー、マジックバイトによる形式判定。すべてブラウザー内で。",
   "footerCredit": "oLoveTools スイートの一部",
   "emailAddress": "adrian.contact.me.69@gmail.com",
   "emailCopied": "コピーしました",
-  "contactForIdeas": "アイデアやご意見はこちらへ:"
+  "contactForIdeas": "アイデアやご意見はこちらへ:",
+  "placeholderSmart": "テキストを入力・貼り付け、またはファイルをドロップ。",
+  "openAny": "ファイルを開く",
+  "looksB64": "Base64のようです。デコードする",
+  "urlSafe": "URL用",
+  "noPadding": "= なし",
+  "oneLine": "1行",
+  "linesOf": "{0}文字ごと",
+  "siteLead": "どちらか片方に入力すると、もう片方がすぐに変わります。テキスト、画像、あらゆるファイルに対応し、アップロードは不要です。"
 };
