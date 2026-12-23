@@ -1,0 +1,35 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Check, Heart, Loader2, Play, Search, Square, X } from 'lucide-react';
+import type { ToolProps } from '../../../sites/props';
+import { Button, Segmented, Select, TextInput, cx, toast, usePersisted } from '../../../components/ui';
+import type { Voice } from '../types';
+import { say } from '../lib/speak';
+import { hello } from '../lib/voices';
+import Face from './Face';
+
+/** The catalogue of voices: choose a language, listen, take one. */
+export default function Voices({ t, lang, all, value, text, onPick, onClose, inherit }: { t: ToolProps['t']; lang: string; all: Voice[] | null; value: string; /** Something of the script to try the voices with. */ text: { lang: string; text: string } | null; onPick: (id: string | null) => void; onClose: () => void; /** Lets a paragraph go back to the voice of the script. */ inherit?: boolean }) {
+  const box = useRef<HTMLDialogElement>(null), now = all?.find(v => v.id === value), [speech, setSpeech] = useState(value.split('-')[0]), [who, setWho] = useState<'any' | 'woman' | 'man'>('any'), [q, setQ] = useState(''), [fav, setFav] = usePersisted<string[]>('tts-bolt-fav', [], (v): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string')), [trying, setTrying] = useState<{ id: string; on: boolean } | null>(null), audio = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => { box.current?.showModal(); return () => audio.current?.pause(); }, []);
+  const names = useMemo(() => ({ l: new Intl.DisplayNames([lang], { type: 'language' }), r: new Intl.DisplayNames([lang], { type: 'region' }) }), [lang]), langs = useMemo(() => [...new Set(all?.map(v => v.lang))].map(value => ({ value, label: name(names.l.of(value) ?? value) })).sort((a, b) => a.label.localeCompare(b.label, lang)), [all, names, lang]);
+  const place = (v: Voice) => { const region = v.locale.split('-').find((x, i) => i && /^[A-Z]{2}$/.test(x)); return region ? names.r.of(region) ?? region : v.locale; }, fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), find = fold(q.trim());
+  const home = value.split('-').slice(0, -1).join('-'), list = useMemo(() => (all ?? []).filter(v => (find ? fold(`${v.name} ${place(v)} ${names.l.of(v.lang)}`).includes(find) : speech === 'fav' ? fav.includes(v.id) : v.lang === speech || v.poly) && (who === 'any' || v.woman === (who === 'woman'))).sort((a, b) => +(a.lang !== speech) - +(b.lang !== speech) || +fav.includes(b.id) - +fav.includes(a.id) || +(b.locale === home) - +(a.locale === home) || a.locale.localeCompare(b.locale)), [all, find, speech, who, fav, names]); // eslint-disable-line react-hooks/exhaustive-deps
+  const listen = async (v: Voice) => { audio.current?.pause(); if (trying?.id === v.id) return setTrying(null); setTrying({ id: v.id, on: false }); const el = audio.current ??= new Audio(), words = text && (text.lang === v.lang || v.poly) ? text.text : hello(v); try { const s = await say({ key: `try\u0001${v.id}\u0001${words}`, text: words, voice: v.id, rate: 1, pitch: 1 }); el.src = s.url; el.onended = () => setTrying(null); await el.play(); setTrying(x => x?.id === v.id ? { id: v.id, on: true } : x); } catch { setTrying(null); toast(t.noService, 'error'); } };
+  return (
+    <dialog ref={box} aria-label={t.voices} onClose={onClose} onClick={e => { if (e.target === box.current) box.current?.close(); }} className="m-auto max-sm:mb-0 w-[min(40rem,100vw)] sm:w-[min(40rem,calc(100vw-2rem))] max-w-none h-[min(44rem,88dvh)] rounded-ui-xl max-sm:rounded-b-none bg-ui-raised text-ui-text p-0 shadow-ui-pop backdrop:bg-black/50 open:flex flex-col overflow-hidden">
+      <div className="p-5 pb-3 space-y-3 border-b border-ui-border"><div className="flex items-center justify-between"><h2 className="font-display text-[20px] font-semibold">{t.voices}</h2><Button size="icon" variant="ghost" icon={<X />} aria-label={t.ui.close} onClick={() => box.current?.close()} /></div>
+        <div className="flex flex-wrap gap-2"><Select label={t.language} value={find ? '' : speech} onChange={v => { setSpeech(v); setQ(''); }} options={[...(find ? [{ value: '', label: t.allLanguages }] : []), ...(fav.length ? [{ value: 'fav', label: t.favourites }] : []), ...langs]} /><Segmented label={t.kindOfVoice} value={who} onChange={setWho} options={[{ value: 'any', label: t.any }, { value: 'woman', label: t.woman }, { value: 'man', label: t.man }]} /><label className="relative flex-1 min-w-40"><Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ui-subtle" aria-hidden="true" /><TextInput type="search" aria-label={t.search} placeholder={t.search} value={q} onChange={e => setQ(e.target.value)} className="ps-9" /></label></div></div>
+      <div className="flex-1 overflow-y-auto p-2">
+        {!all && <p className="p-8 text-center text-ui-muted"><Loader2 className="w-5 h-5 animate-spin inline" aria-label={t.ui.working} /></p>}
+        {inherit && <button type="button" onClick={() => { onPick(null); box.current?.close(); }} className="ui-focus w-full text-start px-3 h-12 rounded-ui text-[15px] text-acc-text hover:bg-ui-fill cursor-pointer">{t.sameAsAll}</button>}
+        {all && !list.length && <p className="p-8 text-center text-ui-muted">{t.noVoices}</p>}
+        {list.map(v => { const on = trying?.id === v.id; return <div key={v.id} className={cx('group flex items-center gap-1 rounded-ui pe-1', v.id === now?.id ? 'bg-acc/12' : 'hover:bg-ui-fill')}>
+          <button type="button" aria-label={`${t.listen}: ${v.name}`} aria-pressed={on} onClick={() => void listen(v)} className="ui-focus relative m-2 rounded-full cursor-pointer"><Face id={v.id} className="w-11 h-11 text-[17px]" /><span className={cx('absolute inset-0 grid place-items-center rounded-full bg-black/45 text-white transition-opacity', on ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 max-lg:opacity-100 max-lg:bg-black/20')}>{on ? trying.on ? <Square className="w-4 h-4 fill-current" /> : <Loader2 className="w-5 h-5 animate-spin" /> : <Play className="w-4 h-4 fill-current" />}</span></button>
+          <button type="button" aria-pressed={v.id === now?.id} onClick={() => { onPick(v.id); box.current?.close(); }} className="ui-focus flex-1 min-w-0 text-start py-2.5 rounded-ui cursor-pointer"><span className="flex items-center gap-2 text-[16px] font-medium">{v.name}{v.id === now?.id && <Check className="w-4 h-4 text-acc-text" aria-hidden="true" />}</span><span className="block text-[13px] text-ui-muted truncate">{v.lang !== speech && v.poly && !find ? t.poly : `${find || speech === 'fav' ? `${name(names.l.of(v.lang) ?? '')}, ` : ''}${place(v)}`}</span></button>
+          <Button size="icon" variant="ghost" icon={<Heart className={cx(fav.includes(v.id) && 'fill-acc text-acc-text')} />} aria-label={`${t.favourite}: ${v.name}`} aria-pressed={fav.includes(v.id)} onClick={() => setFav(fav.includes(v.id) ? fav.filter(x => x !== v.id) : [...fav, v.id])} />
+        </div>; })}
+      </div>
+    </dialog>
+  );
+}
+const name = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

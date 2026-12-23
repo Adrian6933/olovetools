@@ -188,6 +188,16 @@ await test('tts-bolt', async () => {
   assert.match(m.toSrt(cues), /00:00:00,500 --> 00:00:01,800/);
   assert.match(m.toVtt(cues), /^WEBVTT/);
   assert.match(m.toVtt(cues), /España y ñ/);
+  const w = await load('src/tools/tts-bolt/lib/script.ts'), v = await load('src/tools/tts-bolt/lib/voices.ts');
+  const parts = w.fromText('Hola a la NASA. [1.5s] Sigue.\n\nOtro párrafo'); assert.equal(parts.length, 2);
+  const list = w.piecesOf({ parts, voice: 'es-ES-ElviraNeural', rate: 1, pitch: 1, gap: 0.5, say: [['NASA', 'la agencia']] });
+  assert.equal(list.length, 3); assert.equal(list[0].rest, 1.5); assert.equal(list[1].rest, 0.5); assert.equal(list[2].rest, 0); assert.equal(list[0].text, 'Hola a la la agencia. ');
+  const spoken = w.wordsOf(list[0], [['Hola', 0], ['agencia', 300]].map(([x, t]) => ({ k: 'w', x, t, d: 100 }))); assert.deepEqual(spoken.map(q => parts[0].text.slice(q.from, q.to)), ['Hola', 'NASA']);
+  assert.equal(parts[0].text.slice(list[1].from(1), list[1].from(5) + 1), 'Sigue');
+  const talk = w.fromText('Ana: hola\nLuis: qué tal\nAna: bien'); assert.deepEqual(w.peopleIn(talk), ['Ana', 'Luis']); assert.deepEqual(w.share(talk, { Ana: 'a', Luis: 'b' }).map(p => [p.text, p.voice]), [['hola', 'a'], ['qué tal', 'b'], ['bien', 'a']]);
+  assert.deepEqual(w.peopleIn(w.fromText('Nota: esto es un texto normal.\n\nY sigue sin personajes.')), []);
+  assert.equal(v.guess('The cat is on the table and it was not for you'), 'en'); assert.equal(v.guess('Esto es una prueba de que el texto está en español'), 'es'); assert.equal(v.guess('これはテストの文章です。よろしくお願いします'), 'ja');
+  assert.equal(w.piecesOf({ parts: w.fromText('Una frase larga. '.repeat(400)), voice: 'x', rate: 1, pitch: 1, gap: 0, say: [] }).every(p => p.text.length <= 2800), true);
 });
 
 await test('regex-flow', async () => {

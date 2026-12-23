@@ -12,7 +12,7 @@ export function NextSteps({ steps, t, lang, from, getResult, className }: {
   t: Record<string, any>;
   lang: string;
   from: string;
-  getResult: () => Promise<{ blob: Blob; name: string } | null>;
+  getResult: (slug: string) => Promise<{ blob: Blob; name: string } | null>;
   className?: string;
 }) {
   const [pending, setPending] = useState<string | null>(null);
@@ -20,7 +20,7 @@ export function NextSteps({ steps, t, lang, from, getResult, className }: {
     if (pending) return;
     setPending(slug);
     try {
-      const r = await getResult();
+      const r = await getResult(slug);
       if (r) await sendToTool(slug, lang, r.blob, r.name, from);
       else setPending(null);
     } catch {

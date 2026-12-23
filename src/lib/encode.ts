@@ -43,16 +43,20 @@ export async function encodeGif(job: FrameJob & { colors?: number; transparent?:
 export const canEncodeMp4 = (): boolean => typeof window !== 'undefined' && 'VideoEncoder' in window;
 
 /** The canvas must have even sides (H.264 refuses odd ones). */
-export async function encodeMp4(job: FrameJob & { bitrate?: number }): Promise<Blob> {
-  const { Output, Mp4OutputFormat, BufferTarget, CanvasSource, QUALITY_HIGH, canEncodeVideo } = await import('mediabunny');
-  const { canvas, frames, fps, draw, onProgress, signal, bitrate } = job;
+export async function encodeMp4(job: FrameJob & { bitrate?: number; audio?: AudioBuffer }): Promise<Blob> {
+  const { Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource, QUALITY_HIGH, canEncodeVideo, canEncodeAudio } = await import('mediabunny');
+  const { canvas, frames, fps, draw, onProgress, signal, bitrate, audio } = job;
   const size = { width: canvas.width, height: canvas.height };
   const codec = (await canEncodeVideo('avc', size)) ? 'avc' : (await canEncodeVideo('vp9', size)) ? 'vp9' : 'av1';
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: new BufferTarget() });
   const source = new CanvasSource(canvas, { codec, bitrate: bitrate ?? QUALITY_HIGH });
   output.addVideoTrack(source, { frameRate: fps });
+  // Every phone plays AAC; Opus is there for the browsers that cannot write it.
+  const sound = audio && new AudioBufferSource({ codec: (await canEncodeAudio('aac', { numberOfChannels: audio.numberOfChannels, sampleRate: audio.sampleRate, bitrate: 160_000 })) ? 'aac' : 'opus', bitrate: 160_000 });
+  if (sound) output.addAudioTrack(sound);
   await output.start();
   try {
+    if (sound) await sound.add(audio);
     for (let i = 0; i < frames; i++) {
       signal?.throwIfAborted();
       await draw(i);

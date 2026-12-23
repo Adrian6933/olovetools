@@ -185,25 +185,3 @@ export function toVtt(cues: Cue[]): string {
     '\n'
   );
 }
-
-/**
- * Index of the word playing at `timeMs`, or -1. Binary search: this runs on
- * every animation frame against scripts that can hold thousands of words.
- */
-export function activeWordIndex(words: TimelineMark[], timeMs: number): number {
-  let lo = 0;
-  let hi = words.length - 1;
-  let found = -1;
-  while (lo <= hi) {
-    const mid = (lo + hi) >> 1;
-    if (words[mid].t <= timeMs) {
-      found = mid;
-      lo = mid + 1;
-    } else {
-      hi = mid - 1;
-    }
-  }
-  if (found < 0) return -1;
-  // Past the end of the last word's duration means nothing is highlighted.
-  return timeMs <= words[found].t + words[found].d + 120 ? found : -1;
-}

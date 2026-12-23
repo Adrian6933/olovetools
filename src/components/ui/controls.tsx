@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cx } from './cx';
 
@@ -204,10 +204,22 @@ export function Kbd({ children }: { children: React.ReactNode }) {
   return <kbd className="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-md bg-ui-fill text-ui-muted text-xs font-medium font-sans">{children}</kbd>;
 }
 
+/** Moves a floating panel sideways when it would leave the screen. */
+function useKeepIn(open: boolean) {
+  const panel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const e = panel.current; if (!open || !e) return;
+    const r = e.getBoundingClientRect(), w = document.documentElement.clientWidth, by = r.left < 8 ? 8 - r.left : r.right > w - 8 ? w - 8 - r.right : 0;
+    if (by) e.style.transform = `translateX(${Math.round(by)}px)`;
+  }, [open]);
+  return panel;
+}
+
 /** Small popover menu anchored to its button. Closes on Escape, outside click and choice. */
 export function Menu({ trigger, children, align = 'end', side = 'bottom', className }: { trigger: (p: { onClick: () => void; 'aria-expanded': boolean; 'aria-haspopup': 'menu'; 'aria-controls': string }) => React.ReactNode; children: React.ReactNode; align?: 'start' | 'end'; side?: 'top' | 'bottom'; className?: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const panel = useKeepIn(open);
   const id = useId();
   useEffect(() => {
     if (!open) return;
@@ -221,7 +233,7 @@ export function Menu({ trigger, children, align = 'end', side = 'bottom', classN
     <div ref={ref} className="relative inline-flex">
       {trigger({ onClick: () => setOpen(o => !o), 'aria-expanded': open, 'aria-haspopup': 'menu', 'aria-controls': id })}
       {open && (
-        <div id={id} role="menu" onClick={() => setOpen(false)} className={cx('absolute z-50 min-w-52 max-h-80 overflow-auto rounded-ui-lg bg-ui-raised shadow-ui-pop p-1.5 animate-ui-pop', side === 'top' ? 'bottom-full mb-2' : 'top-full mt-2', align === 'end' ? 'end-0' : 'start-0', className)}>
+        <div ref={panel} id={id} role="menu" onClick={() => setOpen(false)} className={cx('absolute z-50 min-w-52 max-h-80 overflow-auto rounded-ui-lg bg-ui-raised shadow-ui-pop p-1.5 animate-ui-pop', side === 'top' ? 'bottom-full mb-2' : 'top-full mt-2', align === 'end' ? 'end-0' : 'start-0', className)}>
           {children}
         </div>
       )}
@@ -233,6 +245,7 @@ export function Menu({ trigger, children, align = 'end', side = 'bottom', classN
 export function Popover({ trigger, children, align = 'end', side = 'bottom', label, className }: { trigger: (p: { onClick: () => void; 'aria-expanded': boolean; 'aria-haspopup': 'dialog' }) => React.ReactNode; children: React.ReactNode | ((close: () => void) => React.ReactNode); align?: 'start' | 'end' | 'center'; side?: 'top' | 'bottom'; label: string; className?: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const panel = useKeepIn(open);
   useEffect(() => {
     if (!open) return;
     const away = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
@@ -245,7 +258,7 @@ export function Popover({ trigger, children, align = 'end', side = 'bottom', lab
     <div ref={ref} className="relative inline-flex">
       {trigger({ onClick: () => setOpen(o => !o), 'aria-expanded': open, 'aria-haspopup': 'dialog' })}
       {open && (
-        <div role="dialog" aria-label={label} className={cx('absolute z-50 w-72 max-w-[calc(100vw-2rem)] max-h-[70vh] overflow-auto rounded-ui-lg bg-ui-raised shadow-ui-pop p-4', side === 'bottom' ? 'top-full mt-2' : 'bottom-full mb-2', align === 'end' ? 'end-0' : align === 'start' ? 'start-0' : 'left-1/2 -translate-x-1/2', className)}>
+        <div ref={panel} role="dialog" aria-label={label} className={cx('absolute z-50 w-72 max-w-[calc(100vw-2rem)] max-h-[70vh] overflow-auto rounded-ui-lg bg-ui-raised shadow-ui-pop p-4', side === 'bottom' ? 'top-full mt-2' : 'bottom-full mb-2', align === 'end' ? 'end-0' : align === 'start' ? 'start-0' : 'left-1/2 -translate-x-1/2', className)}>
           {typeof children === 'function' ? children(() => setOpen(false)) : children}
         </div>
       )}
