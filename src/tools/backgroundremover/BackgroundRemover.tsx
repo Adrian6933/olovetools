@@ -100,7 +100,7 @@ export default function BackgroundRemover({ lang, t }: ToolProps) {
                 onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); drag.current = { x: e.clientX, y: e.clientY, dx: scene.dx, dy: scene.dy }; }}
                 onPointerMove={e => { const d = drag.current; if (!d) return; const r = e.currentTarget.getBoundingClientRect(); put({ dx: d.dx + ((e.clientX - d.x) / r.width) * 100, dy: d.dy + ((e.clientY - d.y) / r.height) * 100 }); }}
                 onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} /> : <>
-                <img src={photo.url} alt="" className={cx('max-w-full max-h-[66vh] rounded-ui-md', photo.state !== 'error' && 'animate-pulse')} />
+                <img src={photo.url} alt="" className={cx('max-w-full max-h-[66vh] rounded-ui-sm', photo.state !== 'error' && 'animate-pulse')} />
                 <div role="status" className="absolute inset-x-6 bottom-6 mx-auto max-w-sm rounded-ui-lg bg-ui-raised/90 backdrop-blur-xl shadow-ui-pop p-4 space-y-3 text-center">
                   {photo.state === 'error' ? <><p className="text-[15px]">{t.statusError}</p><Button size="sm" variant="primary" onClick={() => patch(photo.id, { state: 'wait' })}>{t.retryBtn}</Button></> : <><p className="text-[15px] font-medium">{step?.step === 'downloading' ? t.gettingModel.replace('{n}', String(MODEL_SIZE_MB[quality])) : step?.step === 'refining' ? t.statusRefining : t.statusProcessing}</p><Progress label={ui.working} value={step?.pct || undefined} /></>}
                 </div></>}

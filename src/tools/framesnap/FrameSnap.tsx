@@ -179,7 +179,7 @@ export default function FrameSnap({ lang, t }: ToolProps) {
           <div className="flex gap-3 overflow-x-auto pb-3 snap-x">
             {frames.map(f => (
               <figure key={f.id} className="shrink-0 w-48 snap-start space-y-1.5 group">
-                <div className="relative"><button type="button" onClick={() => setOpen(f)} className="ui-focus block w-full rounded-ui-md overflow-hidden cursor-zoom-in bg-black"><img src={f.thumb} alt={formatTimecode(f.time, fps)} className="w-full aspect-video object-contain" /></button>
+                <div className="relative"><button type="button" onClick={() => setOpen(f)} className="ui-focus block w-full rounded-ui-sm overflow-hidden cursor-zoom-in bg-black"><img src={f.thumb} alt={formatTimecode(f.time, fps)} className="w-full aspect-video object-contain" /></button>
                   <button type="button" aria-label={t.actionRemove} title={t.actionRemove} onClick={() => { releaseFrames([f]); setFrames(l => l.filter(x => x !== f)); }} className="ui-focus absolute top-1.5 end-1.5 grid place-items-center w-7 h-7 rounded-full bg-black/60 text-white cursor-pointer sm:opacity-0 group-hover:opacity-100 focus-visible:opacity-100"><X className="w-3.5 h-3.5" /></button></div>
                 <figcaption className="flex items-center justify-between text-xs text-ui-muted"><button type="button" onClick={() => seek(f.time)} className="ui-focus tabular-nums cursor-pointer hover:text-ui-text">{formatTimecode(f.time, fps)}</button><button type="button" onClick={() => download(f)} className="ui-focus cursor-pointer text-acc-text font-medium">{ui.download}</button></figcaption>
               </figure>

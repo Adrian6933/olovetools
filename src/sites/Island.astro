@@ -38,6 +38,7 @@ import SqlFlow from '../tools/sql-flow/SqlFlow';
 import HashBolt from '../tools/hash-bolt/HashBolt';
 import EntropyBolt from '../tools/entropy-bolt/EntropyBolt';
 import KeyDoctor from '../tools/key-doctor/KeyDoctor';
+import TimeBolt from '../tools/time-bolt/TimeBolt';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -78,3 +79,4 @@ const p = { lang, t } as any;
 {tool === 'hash-bolt' && <HashBolt {...p} client:load />}
 {tool === 'entropy-bolt' && <EntropyBolt {...p} client:load />}
 {tool === 'key-doctor' && <KeyDoctor {...p} client:load />}
+{tool === 'time-bolt' && <TimeBolt {...p} client:load />}

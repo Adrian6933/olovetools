@@ -117,8 +117,8 @@ export default function Base64Bolt({ lang, t }: ToolProps) {
             <Button size="icon-sm" variant="ghost" aria-label={ui.clear} title={ui.clear} icon={<X />} onClick={() => setSrc({ side: 'text', value: '' })} />
           </>}>
             {isFile && !src.base64 ? <Progress label={ui.working} value={src.progress} className="w-48" />
-              : canShow ? <img src={blobUrl} alt={stem} className="max-w-full max-h-full object-contain rounded-ui-md ui-checker" />
-                : mime.startsWith('audio/') && blobUrl ? <audio controls src={blobUrl} /> : mime.startsWith('video/') && blobUrl ? <video controls src={blobUrl} className="max-h-full" /> : mime === 'application/pdf' && blobUrl ? <iframe src={blobUrl} title="PDF" className="w-full h-full rounded-ui-md" />
+              : canShow ? <img src={blobUrl} alt={stem} className="max-w-full max-h-full object-contain rounded-ui-sm ui-checker" />
+                : mime.startsWith('audio/') && blobUrl ? <audio controls src={blobUrl} /> : mime.startsWith('video/') && blobUrl ? <video controls src={blobUrl} className="max-h-full" /> : mime === 'application/pdf' && blobUrl ? <iframe src={blobUrl} title="PDF" className="w-full h-full rounded-ui-sm" />
                   : <div className="w-full overflow-auto self-start"><Hex bytes={isFile ? src.head : bytes ?? new Uint8Array()} /></div>}
           </Pane>
         ) : (

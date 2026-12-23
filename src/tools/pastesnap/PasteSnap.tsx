@@ -148,7 +148,7 @@ export default function PasteSnap({ lang, t }: ToolProps) {
         <aside className="space-y-4">
           <Group>
             <div className="p-4 space-y-3">
-              <input value={shot.name} onChange={e => patch({ name: e.target.value.replace(/[\\/:*?"<>|]/g, '') })} aria-label={ui.fileName} className="ui-focus w-full h-11 rounded-ui-md bg-ui-fill px-3.5 text-[15px] outline-none" />
+              <input value={shot.name} onChange={e => patch({ name: e.target.value.replace(/[\\/:*?"<>|]/g, '') })} aria-label={ui.fileName} className="ui-focus w-full h-11 rounded-ui-sm bg-ui-fill px-3.5 text-[15px] outline-none" />
               <Button fill variant="primary" icon={<Download />} onClick={() => void save()}>{ui.download}</Button>
               <Button fill icon={<Copy />} onClick={() => void copy()}>{t.copyImage}</Button>
               {shots.length > 1 && <Menu align="end" trigger={p => <Button {...p} fill variant="ghost">{t.allTogether.replace('{n}', String(shots.length))}</Button>}><MenuItem onClick={() => void together('zip')}>ZIP</MenuItem><MenuItem onClick={() => void together('pdf')}>PDF</MenuItem><MenuItem onClick={() => void together('v')}>{t.stackV}</MenuItem><MenuItem onClick={() => void together('h')}>{t.stackH}</MenuItem></Menu>}

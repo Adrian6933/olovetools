@@ -1,6 +1,3 @@
-import type { ZoneEntry } from '../types';
-import { offsetLabel, offsetMinutes, zoneParts } from './time';
-
 // ============================================================================
 // Calendar export
 // ----------------------------------------------------------------------------
@@ -23,9 +20,10 @@ function stamp(ms: number): string {
 function fold(line: string): string {
   const out: string[] = [];
   let rest = line;
-  while (rest.length > 75) {
-    out.push(rest.slice(0, 75));
-    rest = ' ' + rest.slice(75);
+  while (new TextEncoder().encode(rest).length > 74 && rest.length > 30) {
+    let n = Math.min(rest.length, 74); while (new TextEncoder().encode(rest.slice(0, n)).length > 74 || /[\uD800-\uDBFF]/.test(rest[n - 1])) n--;
+    out.push(rest.slice(0, n));
+    rest = ' ' + rest.slice(n);
   }
   out.push(rest);
   return out.join('\r\n');
@@ -37,7 +35,6 @@ export interface MeetingIcs {
   startMs: number;
   durationMinutes: number;
   title: string;
-  zones: ZoneEntry[];
   /** Line describing each zone's local time, for the description. */
   lines: string[];
 }
@@ -63,25 +60,4 @@ export function buildIcs(meeting: MeetingIcs): string {
   return body.join('\r\n') + '\r\n';
 }
 
-/** Plain-text summary of the same meeting, for pasting into a chat. */
-export function buildSummary(startMs: number, zones: ZoneEntry[], locale: string): string {
-  const at = new Date(startMs);
-  return zones
-    .map(z => {
-      const p = zoneParts(z.tz, at);
-      const off = offsetMinutes(z.tz, at);
-      let day = '';
-      try {
-        day = new Intl.DateTimeFormat(locale, {
-          timeZone: z.tz,
-          weekday: 'short',
-          day: 'numeric',
-          month: 'short',
-        }).format(at);
-      } catch {
-        day = `${p.year}-${pad(p.month)}-${pad(p.day)}`;
-      }
-      return `${z.city}: ${pad(p.hour)}:${pad(p.minute)} ${day} (${offsetLabel(off)})`;
-    })
-    .join('\n');
-}
+export const googleUrl = (m: MeetingIcs): string => `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: m.title, dates: `${stamp(m.startMs)}/${stamp(m.startMs + m.durationMinutes * 60000)}`, details: m.lines.join('\n') })}`;

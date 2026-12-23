@@ -141,7 +141,7 @@ export default function UuidGenerator({ lang, t }: ToolProps) {
                     <TextInput value={ns} invalid={!nsOk} onChange={e => setNs(e.target.value)} className="font-mono text-[13px]!" aria-label={t.label_namespace} />
                   </div>
                 </Field>
-                <Field label={t.label_names} hint={t.hint_deterministic}><TextArea code rows={3} value={names} onChange={e => setNames(e.target.value)} className="rounded-ui-md bg-ui-surface p-3!" /></Field>
+                <Field label={t.label_names} hint={t.hint_deterministic}><TextArea code rows={3} value={names} onChange={e => setNames(e.target.value)} className="rounded-ui-sm bg-ui-surface p-3!" /></Field>
               </div>
             )}
           </section>

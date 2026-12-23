@@ -48,7 +48,7 @@ export function ImagePick({ file, onFile, onPick, onPalette, t }: { file: File |
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_17rem] items-start">
       <div className="relative rounded-ui-xl bg-ui-surface shadow-ui-card p-3 grid place-items-center">
         <div className="relative max-w-full">
-          <canvas ref={canvas} className="block max-w-full max-h-[62vh] rounded-ui-md cursor-crosshair touch-none" onPointerMove={e => setHover(read(e))} onPointerDown={e => setHover(read(e))} onPointerLeave={() => setHover(null)} onPointerUp={e => onPick(read(e).rgb)} />
+          <canvas ref={canvas} className="block max-w-full max-h-[62vh] rounded-ui-sm cursor-crosshair touch-none" onPointerMove={e => setHover(read(e))} onPointerDown={e => setHover(read(e))} onPointerLeave={() => setHover(null)} onPointerUp={e => onPick(read(e).rgb)} />
           {hover && (
             <div className="absolute z-10 pointer-events-none flex flex-col items-center gap-1.5 -translate-x-1/2 -translate-y-[calc(100%+1.25rem)]" style={{ left: hover.x, top: hover.y }}>
               <canvas ref={loupe} width={110} height={110} className="rounded-full shadow-ui-pop ring-4" style={{ '--tw-ring-color': formatRgb(hover.rgb) } as React.CSSProperties} />
@@ -60,7 +60,7 @@ export function ImagePick({ file, onFile, onPick, onPalette, t }: { file: File |
       <div className="space-y-4">
         <p className="text-[15px] text-ui-muted">{t.image_hint_short}</p>
         <Segmented fill label={t.image_count.replace('{n}', '')} value={n} onChange={setN} options={['4', '6', '8'].map(v => ({ value: v, label: v }))} />
-        <div className="grid grid-cols-2 gap-2">{found.map((c, i) => <button key={i} type="button" onClick={() => onPick(c)} className="ui-focus h-16 rounded-ui-md cursor-pointer grid place-items-end p-2 font-mono text-xs shadow-[inset_0_0_0_1px_rgba(128,128,128,.25)]" style={{ background: formatRgb(c), color: c.r * 0.3 + c.g * 0.59 + c.b * 0.11 > 140 ? '#000' : '#fff' }}>{formatHex(c)}</button>)}</div>
+        <div className="grid grid-cols-2 gap-2">{found.map((c, i) => <button key={i} type="button" onClick={() => onPick(c)} className="ui-focus h-16 rounded-ui-sm cursor-pointer grid place-items-end p-2 font-mono text-xs shadow-[inset_0_0_0_1px_rgba(128,128,128,.25)]" style={{ background: formatRgb(c), color: c.r * 0.3 + c.g * 0.59 + c.b * 0.11 > 140 ? '#000' : '#fff' }}>{formatHex(c)}</button>)}</div>
         <Button fill variant="primary" onClick={() => onPalette(found)}>{t.usePalette}</Button>
         <Button fill onClick={async () => { const f = (await pick())[0]; if (f) onFile(f); }}>{t.otherImage}</Button>
       </div>

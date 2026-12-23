@@ -1329,7 +1329,7 @@ export default function DrawSnap({ lang, t }: ToolProps) {
               {replay !== null ? <><p className="text-[15px] font-medium">{ui.working}</p><Progress label={ui.working} value={replay} /></>
                 : pending ? (
                   <>
-                    <img src={pending.url} alt="" className="w-full max-h-44 object-contain rounded-ui-md bg-ui-fill" />
+                    <img src={pending.url} alt="" className="w-full max-h-44 object-contain rounded-ui-sm bg-ui-fill" />
                     <p className="text-[13px] text-ui-muted truncate">{pending.name}</p>
                     <Button fill icon={<ImagePlus />} onClick={handlePlace} disabled={busy}>{t.placeBtn}</Button>
                     <div className="space-y-3 pt-4 border-t border-ui-border">
