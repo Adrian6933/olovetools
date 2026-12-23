@@ -352,9 +352,9 @@ export const SITES: Record<string, Site> = {
     story: { how: 'row', features: 'list' },
   },
   'whois-bolt': {
-    name: 'WhoisBolt', palette: 'teal', font: 'geist', header: 'corner', hero: 'center', width: 'md',
+    name: 'WhoisBolt', palette: 'teal', font: 'sora', header: 'island', hero: 'center', width: 'md',
     glyph: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5.5 5.500M10.5 7v4M10.5 14h.01"/>',
-    nav: [HOW, WHAT, FAQ],
+    nav: [['#domain','navDomain'], ['#free','navFree'], ['#mail','navMail'], ['#spread','navSpread'], FAQ],
     story: { how: 'split', features: 'columns' },
   },
   'socialbolt': {
@@ -389,7 +389,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt', 'regex-flow', 'diffsnap', 'sql-flow', 'hash-bolt', 'entropy-bolt', 'key-doctor', 'time-bolt', 'epoch-flow', 'cron-flow', 'unitflow', 'url-bolt', 'morse-flow', 'list-mixer']);
+  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt', 'regex-flow', 'diffsnap', 'sql-flow', 'hash-bolt', 'entropy-bolt', 'key-doctor', 'time-bolt', 'epoch-flow', 'cron-flow', 'unitflow', 'url-bolt', 'morse-flow', 'list-mixer', 'whois-bolt']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {

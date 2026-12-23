@@ -1,10 +1,4 @@
-// ============================================================================
-// WhoisBolt - DNS lookup model
-// ----------------------------------------------------------------------------
-// Despite the name this is a DNS tool, not a WHOIS one: it asks public
-// DNS-over-HTTPS resolvers for records. That means it does leave the browser,
-// and the UI says so plainly rather than claiming to be fully local.
-// ============================================================================
+// What public DNS-over-HTTPS resolvers answer.
 
 export type RecordType =
   | 'A'
@@ -51,13 +45,7 @@ export interface Answer {
   data: string;
 }
 
-/**
- * DNS response codes worth telling apart.
- *
- * The old version folded NXDOMAIN into "nothing found", so a typo in the domain
- * looked exactly like a domain with no MX record. They mean very different
- * things to whoever is debugging.
- */
+/** "No such name" and "the name exists but has none of these" are different answers. */
 export type Status = 'ok' | 'nxdomain' | 'servfail' | 'refused' | 'error' | 'empty';
 
 export interface TypeResult {
@@ -91,9 +79,7 @@ export const RESOLVERS: Resolver[] = [
     url: (n, t) => `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(n)}&type=${t}`,
   },
   {
-    // Quad9 was the obvious third choice and had to be dropped: its JSON
-    // endpoint sends no Access-Control-Allow-Origin, so a browser fetch to it
-    // fails every time. Verified before shipping it.
+    // Quad9 cannot be here: its JSON endpoint sends no CORS header.
     id: 'dnssb',
     label: 'DNS.SB',
     operator: 'xTom GmbH',

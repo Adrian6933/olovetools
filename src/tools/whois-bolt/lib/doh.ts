@@ -84,12 +84,7 @@ export async function lookup(
   return out;
 }
 
-/**
- * The same record type asked of every resolver at once.
- *
- * After changing a record, "has it propagated?" is really "do the big resolvers
- * agree yet?", and that question needs more than one answer to be meaningful.
- */
+/** The same record type asked of every resolver at once: "has it propagated?" means "do they agree yet?". */
 export async function compareResolvers(
   domain: string,
   type: RecordType,
@@ -116,13 +111,7 @@ export function resolversAgree(views: ResolverView[]): boolean {
   return answered.every(v => v.values.join('|') === first);
 }
 
-/**
- * Turns "https://user@www.example.com:8080/path?x=1" into "www.example.com".
- *
- * El `www.` ya no se quita: esto es una consulta DNS y `www.example.com` es
- * otro nombre, a menudo un CNAME hacia una CDN con registros distintos de los
- * del dominio desnudo. Quitarlo respondia sobre algo que no se habia preguntado.
- */
+/** "https://user@www.example.com:8080/path?x=1" gives "www.example.com". The www stays: in DNS it is another name. */
 export function sanitizeDomain(input: string): string {
   let v = input.trim().toLowerCase();
   v = v.replace(/^[a-z]+:\/\//, '');
@@ -130,7 +119,10 @@ export function sanitizeDomain(input: string): string {
   v = v.replace(/^[^@]*@/, '');
   v = v.replace(/:\d+$/, '');
   // A trailing dot is legal in DNS but confuses the display.
-  return v.replace(/\.$/, '');
+  v = v.replace(/\.$/, '');
+  // ñandú.es is xn--and-6ma2c.es for DNS.
+  if (/[^\x00-\x7f]/.test(v)) { try { v = new URL(`http://${v}`).hostname; } catch { return v; } }
+  return v;
 }
 
 /** Rough check that this could be a hostname at all. */
@@ -140,10 +132,15 @@ export function looksLikeDomain(v: string): boolean {
 
 const IPV4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
 
-/** Reverse-lookup name for an IPv4 address, or null when it is not one. */
+/** Reverse-lookup name for an IP address, or null when it is not one. */
 export function reverseName(input: string): string | null {
-  const m = input.trim().match(IPV4);
-  if (!m) return null;
+  const v = input.trim(), m = v.match(IPV4);
+  if (!m) {
+    if (!/^[\da-f:]+$/i.test(v) || (v.match(/:/g)?.length ?? 0) < 2) return null;
+    const [a, b] = v.split('::'), left = a ? a.split(':') : [], right = b ? b.split(':') : [], gap = 8 - left.length - right.length;
+    if (b === undefined ? left.length !== 8 : gap < 1) return null;
+    return `${[...left, ...Array<string>(b === undefined ? 0 : gap).fill('0'), ...right].map(x => x.padStart(4, '0')).join('').split('').reverse().join('.')}.ip6.arpa`;
+  }
   const parts = m.slice(1).map(Number);
   if (parts.some(p => p > 255)) return null;
   return `${parts[3]}.${parts[2]}.${parts[1]}.${parts[0]}.in-addr.arpa`;
