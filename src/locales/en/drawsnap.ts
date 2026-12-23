@@ -242,5 +242,10 @@ export default {
   "footerCredit": "Part of the oLoveTools suite",
   "h1": "Draw online: free drawing board",
   "subtitle": "Draw with your mouse, finger or stylus, trace a photo and download it as PNG or SVG. Free, no sign-up, on phone, tablet or PC.",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "symmetry": "Symmetry",
+  "symmetryHint": "Every stroke is repeated as you draw. Great for mandalas, logos and faces.",
+  "replayHint": "drawing itself",
+  "vector": "vector",
+  "sendBack": "Send to back"
 };

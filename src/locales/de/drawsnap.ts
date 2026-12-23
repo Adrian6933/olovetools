@@ -242,5 +242,10 @@ export default {
   "footerCredit": "Teil der oLoveTools-Suite",
   "h1": "Online zeichnen: kostenloses Zeichenbrett",
   "subtitle": "Zeichne mit Maus, Finger oder Stift, zeichne ein Foto nach und lade es als PNG oder SVG herunter. Kostenlos, ohne Anmeldung, auf Handy, Tablet oder PC.",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "symmetry": "Symmetrie",
+  "symmetryHint": "Jeder Strich wird beim Zeichnen wiederholt. Ideal für Mandalas, Logos und Gesichter.",
+  "replayHint": "zeichnet sich selbst",
+  "vector": "Vektor",
+  "sendBack": "Nach hinten"
 };

@@ -242,5 +242,10 @@ export default {
   "footerCredit": "oLoveTools 工具套件的一部分",
   "h1": "在线画画：免费画板",
   "subtitle": "用鼠标、手指或触控笔画画，描摹照片，并下载为 PNG 或 SVG。免费、无需注册，手机、平板和电脑都能用。",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "symmetry": "对称",
+  "symmetryHint": "绘制时每一笔都会重复，适合曼陀罗、徽标和人脸。",
+  "replayHint": "绘制过程",
+  "vector": "矢量",
+  "sendBack": "置于底层"
 };

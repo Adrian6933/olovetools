@@ -242,5 +242,10 @@ export default {
   "footerCredit": "Fait partie de la suite oLoveTools",
   "h1": "Dessiner en ligne : tableau gratuit",
   "subtitle": "Dessinez à la souris, au doigt ou au stylet, décalquez une photo et téléchargez-la en PNG ou SVG. Gratuit, sans inscription, sur téléphone, tablette ou ordinateur.",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "symmetry": "Symétrie",
+  "symmetryHint": "Chaque trait est répété pendant que vous dessinez. Idéal pour mandalas, logos et visages.",
+  "replayHint": "en train de se dessiner",
+  "vector": "vectoriel",
+  "sendBack": "Mettre à l’arrière-plan"
 };

@@ -242,5 +242,10 @@ export default {
   "footerCredit": "Parte de la suite oLoveTools",
   "h1": "Dibujar online: pizarra gratis",
   "subtitle": "Dibuja con el ratón, el dedo o un lápiz, calca una foto y descárgala en PNG o SVG. Gratis, sin registro, en móvil, tablet u ordenador.",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "symmetry": "Simetría",
+  "symmetryHint": "Cada trazo se repite mientras dibujas. Ideal para mandalas, logos y caras.",
+  "replayHint": "dibujándose solo",
+  "vector": "vectorial",
+  "sendBack": "Enviar al fondo"
 };

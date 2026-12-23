@@ -242,5 +242,10 @@ export default {
   "footerCredit": "oLoveTools スイートの一部",
   "h1": "オンラインでお絵かき：無料のお絵かきボード",
   "subtitle": "マウス、指、ペンで描いて、写真をなぞり、PNGやSVGでダウンロード。無料・登録不要で、スマホ、タブレット、パソコンで使えます。",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "symmetry": "対称描画",
+  "symmetryHint": "描いた線がその場で繰り返されます。曼荼羅、ロゴ、顔に最適です。",
+  "replayHint": "描画の様子",
+  "vector": "ベクター",
+  "sendBack": "最背面へ移動"
 };

@@ -242,5 +242,10 @@ export default {
   "footerCredit": "Faz parte da suíte oLoveTools",
   "h1": "Desenhar online: quadro grátis",
   "subtitle": "Desenhe com o mouse, o dedo ou uma caneta, decalque uma foto e baixe em PNG ou SVG. Grátis, sem cadastro, no celular, tablet ou computador.",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "symmetry": "Simetria",
+  "symmetryHint": "Cada traço repete-se enquanto desenha. Ideal para mandalas, logótipos e rostos.",
+  "replayHint": "a desenhar-se",
+  "vector": "vetorial",
+  "sendBack": "Enviar para trás"
 };

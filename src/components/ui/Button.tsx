@@ -34,14 +34,16 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   size?: ButtonSize;
   /** Leading icon (a lucide icon or own SVG), sized by the button. */
   icon?: React.ReactNode;
+  /** Full width of its container. */
+  fill?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'secondary', size = 'md', icon, className, children, type = 'button', ...rest },
+  { variant = 'secondary', size = 'md', icon, fill, className, children, type = 'button', ...rest },
   ref,
 ) {
   return (
-    <button ref={ref} type={type} className={buttonClass(variant, size, className)} {...rest}>
+    <button ref={ref} type={type} className={buttonClass(variant, size, cx(fill && 'w-full', className))} {...rest}>
       {icon && <span className="shrink-0 [&>svg]:w-4 [&>svg]:h-4" aria-hidden="true">{icon}</span>}
       {children}
     </button>

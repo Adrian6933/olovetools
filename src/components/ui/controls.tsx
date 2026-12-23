@@ -223,6 +223,30 @@ export function Menu({ trigger, children, align = 'end', className }: { trigger:
   );
 }
 
+/** Like Menu, but for controls: stays open while you use what is inside. */
+export function Popover({ trigger, children, align = 'end', side = 'bottom', label, className }: { trigger: (p: { onClick: () => void; 'aria-expanded': boolean; 'aria-haspopup': 'dialog' }) => React.ReactNode; children: React.ReactNode | ((close: () => void) => React.ReactNode); align?: 'start' | 'end' | 'center'; side?: 'top' | 'bottom'; label: string; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('pointerdown', away);
+    window.addEventListener('keydown', esc);
+    return () => { window.removeEventListener('pointerdown', away); window.removeEventListener('keydown', esc); };
+  }, [open]);
+  return (
+    <div ref={ref} className="relative inline-flex">
+      {trigger({ onClick: () => setOpen(o => !o), 'aria-expanded': open, 'aria-haspopup': 'dialog' })}
+      {open && (
+        <div role="dialog" aria-label={label} className={cx('absolute z-50 w-72 max-w-[calc(100vw-2rem)] max-h-[70vh] overflow-auto rounded-ui-lg bg-ui-raised shadow-ui-pop p-4', side === 'bottom' ? 'top-full mt-2' : 'bottom-full mb-2', align === 'end' ? 'end-0' : align === 'start' ? 'start-0' : 'left-1/2 -translate-x-1/2', className)}>
+          {typeof children === 'function' ? children(() => setOpen(false)) : children}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function MenuItem({ children, hint, onClick, active }: { children: React.ReactNode; hint?: React.ReactNode; onClick: () => void; active?: boolean }) {
   return (
     <button type="button" role="menuitem" onClick={onClick} className={cx('ui-focus w-full flex items-center justify-between gap-4 px-3 min-h-10 rounded-ui-sm text-start text-[15px] text-ui-text hover:bg-ui-fill cursor-pointer', active && 'bg-ui-fill')}>

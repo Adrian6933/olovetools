@@ -15,7 +15,7 @@ import { outlinePath, strokeOutline } from './stroke';
 // ============================================================================
 
 export const SURFACE_COLORS: Record<Exclude<Surface, 'transparent'>, string> = {
-  dark: '#0c0a12',
+  dark: '#121214',
   light: '#f8fafc',
 };
 

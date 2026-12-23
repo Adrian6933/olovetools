@@ -8,6 +8,7 @@ import QrReader from '../tools/qr-reader/QrReader';
 import AspectRatio from '../tools/aspect-ratio/AspectRatio';
 import LottieViewer from '../tools/lottie-viewer/LottieViewer';
 import HtmlSanitizer from '../tools/html-sanitizer/HtmlSanitizer';
+import DrawSnap from '../tools/drawsnap/DrawSnap';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -18,3 +19,4 @@ const p = { lang, t } as any;
 {tool === 'aspect-ratio' && <AspectRatio {...p} client:load />}
 {tool === 'lottie-viewer' && <LottieViewer {...p} client:load />}
 {tool === 'html-sanitizer' && <HtmlSanitizer {...p} client:load />}
+{tool === 'drawsnap' && <DrawSnap {...p} client:load />}
