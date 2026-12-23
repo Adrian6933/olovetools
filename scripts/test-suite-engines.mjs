@@ -239,10 +239,25 @@ await test('hash-bolt', async () => {
   assert.equal(m.toHex(hash.toUpperCase()), hash);
 });
 await test('codecard', async () => {
-  const m = await load('src/tools/codecard/lib/lines.ts');
-  assert.deepEqual([...m.textToRanges('1,3-5,999', 6)], [1,3,4,5]);
-  assert.equal(m.rangesToText(new Set([1,3,4,5])), '1, 3-5');
-  assert.equal(m.plainLines('a\nb\n').length, 3);
+  const e = await load('src/tools/codecard/lib/edit.ts'), g = await load('src/tools/codecard/lib/langs.ts'), l = await load('src/tools/codecard/lib/layout.ts'), f = await load('src/tools/codecard/lib/film.ts'), y = await load('src/tools/codecard/types.ts'), k = await load('src/tools/codecard/lib/keep.ts');
+  const st = { code: 'one\ntwo\nthree', marks: { 1: 'add' }, veils: [[4, 7]] };
+  assert.deepEqual(e.rewrite(st, 'zero\none\ntwo\nthree'), { code: 'zero\none\ntwo\nthree', marks: { 2: 'add' }, veils: [[9, 12]] });
+  assert.deepEqual(e.rewrite(st, 'one\ntwo\nthree!').marks, { 1: 'add' });
+  assert.deepEqual(e.rewrite(st, 'one\nthree').veils, []);
+  assert.deepEqual(e.key('if (a) {}', 8, 8, 'enter'), { code: 'if (a) {\n  \n}', a: 11, b: 11 });
+  assert.deepEqual(e.key('a\nb', 0, 3, 'tab'), { code: '  a\n  b', a: 2, b: 7 });
+  assert.equal(e.tidy('\n\t\tif a:\n\t\t\tb  \n\n'), 'if a:\n  b');
+  const leaky = 'const k = "sk-proj-abcdefghijklmnop1234";\npassword = "hunter22"\nmongodb://me:s3cret@host'; assert.deepEqual(e.secrets({ code: leaky, marks: {}, veils: [] }).map(([a, b]) => leaky.slice(a, b)), ['sk-proj-abcdefghijklmnop1234', 'hunter22', 's3cret']);
+  const parts = e.split({ code: Array.from({ length: 60 }, (_, i) => `l${i}`).join('\n'), marks: { 30: 'focus' }, veils: [] }, 24); assert.equal(parts.length, 3); assert.deepEqual(parts[1].marks, { 6: 'focus' });
+  const samples = { python: 'def a(x):\n    return None', typescript: 'export async function a(id: string): Promise<User> {\n  const b = 1;\n}', javascript: 'const a = () => {\n  console.log(1);\n};', tsx: 'export const A = ({ a }: { a: string }) => {\n  const [b] = useState<number>(0);\n  return <div className="x">{b}</div>;\n}', json: '{"a": [1, 2]}', sql: 'SELECT a FROM b WHERE c = 1', go: 'package main\n\nfunc main() {\n  x := 1\n}', rust: 'fn main() {\n  let mut a = 1;\n  println!("{}", a);\n}', java: 'public class A {\n  public static void main(String[] a) { System.out.println(1); }\n}', cpp: '#include <iostream>\nint main() { std::cout << 1; }', css: '.a {\n  color: red;\n}', markup: '<!doctype html>\n<html></html>', 'shell-session': '$ npm install\nadded 3 packages', yaml: 'a:\n  b: 1\n  - c', php: '<?php echo 1;', ruby: 'def a\n  puts 1\nend', csharp: 'using System;\nnamespace A { class B { static void Main() { Console.WriteLine(1); } } }', docker: 'FROM node:20\nRUN npm ci\nCMD ["node"]', '': 'hello there' };
+  for (const [id, code] of Object.entries(samples)) assert.equal(g.guess(code), id);
+  assert.equal(g.byName('Dockerfile'), 'docker'); assert.equal(g.byName('a.min.ts'), 'typescript');
+  const o = { style: y.STYLE, wrap: 0, first: 1 }, lines = s => s.split('\n').map(x => x ? x.split(/(?<=\s)|(?=\s)/).map(s => ({ s, names: [] })) : []), set = (code, more) => l.setCode(y.step(code), lines(code), { ...o, ...more }), a = set('let a = 1\nold line'), b = set('let a = 2\nlet b = a');
+  assert.equal(a.h, 2 * l.lineOf(y.STYLE)); assert.equal(set('abcdefghij', { wrap: 4 }).nums[0].h, 3 * l.lineOf(y.STYLE));
+  const m = f.plan(a, b); assert.deepEqual(m.kept.slice(0, 3), [[0, 0], [1, 1], [2, 2]]); assert.deepEqual(f.between(m, 1).bits.map(x => x.s).sort(), b.bits.map(x => x.s).sort()); assert.deepEqual(f.between(m, 0).bits.map(x => x.s).sort(), a.bits.map(x => x.s).sort());
+  assert.equal(f.typed(a, 0).bits.length, 0); assert.equal(f.typed(a, 1).bits.length, a.bits.length);
+  const hidden = { ...y.blank('key = abc123'), steps: [{ code: 'key = abc123', marks: {}, veils: [[6, 12]] }] }; assert.ok(!JSON.stringify(k.forLink(hidden)).includes('abc123')); assert.equal(k.reviveDoc({ steps: 'x' }), null); assert.equal(k.reviveDoc(JSON.parse(JSON.stringify(hidden))).steps[0].veils.length, 1);
+  for (const window of y.WINDOWS) for (const shape of Object.keys(y.SHAPES)) { const sc = l.dress({ ...y.blank('a'), title: 'T', by: '@me', name: 'a.ts', shape, style: { ...y.STYLE, window, numbers: true } }, a), r = y.SHAPES[shape]; assert.ok(!JSON.stringify(sc.items).includes('null')); if (r) assert.ok(Math.abs(sc.w / sc.h - r) < 0.02); }
 });
 await test('clip-flow', async () => {
   const m = await load('src/tools/clip-flow/services/route.ts');

@@ -22,7 +22,10 @@ import { renderComposite } from '../src/tools/watermark-snap/lib/render';
 import { createTextLayer } from '../src/tools/watermark-snap/lib/layers';
 import { renderDesign } from '../src/tools/css-designer/lib/render';
 import { DEFAULT_DESIGN } from '../src/tools/css-designer/lib/defaults';
-import { renderCard } from '../src/tools/codecard/lib/export';
+import { blank as blankCard } from '../src/tools/codecard/types';
+import { dress, setCode } from '../src/tools/codecard/lib/layout';
+import { toImage as cardImage, toVector as cardVector } from '../src/tools/codecard/lib/out';
+import { loadFont as loadCodeFont, measured as cardMeasure } from '../src/tools/codecard/lib/paint';
 import { supportedMime, capSize } from '../src/tools/recordsnap/lib/recorder';
 import { codesOf } from '../src/tools/key-doctor/lib/layouts';
 import { readSystemInfo } from '../src/tools/device-test/lib/system';
@@ -173,14 +176,10 @@ await test('css-designer: all five canvas exports', async () => {
   }
 });
 await test('codecard: actual PNG and SVG export', async () => {
-  const node = document.createElement('pre'); node.textContent = 'const saludo = "España 😀";';
-  node.style.cssText = 'background:#151526;color:white;padding:20px;width:max-content;font:16px monospace'; document.body.append(node);
-  try {
-    const svg = await renderCard(node, {format:'svg', scale:1, quality:1});
-    check((await svg.blob.text()).includes('España'), 'SVG content missing');
-    const png = await renderCard(node, {format:'png', scale:2, quality:1});
-    const bitmap = await createImageBitmap(png.blob); check(bitmap.width === png.width && png.width > svg.width, 'PNG scaling'); bitmap.close();
-  } finally { node.remove(); }
+  const doc = {...blankCard('const saludo = "España 😀";'), name: 'hola.js', title: 'Título'}; await loadCodeFont(doc.style.font);
+  const scene = dress(doc, setCode(doc.steps[0], [[{s: doc.steps[0].code, names: ['string']}]], {style: doc.style, wrap: 0, first: 1, measure: cardMeasure}), {measure: cardMeasure});
+  const svg = await (await cardVector(scene, 'hola', null)).text(); check(svg.includes('España 😀') && svg.includes('Título'), 'SVG content missing');
+  const bitmap = await createImageBitmap(await cardImage(scene, 2, 'image/png', null)); check(bitmap.width === scene.w * 2 && bitmap.height === scene.h * 2, 'PNG scaling'); bitmap.close();
 });
 await test('recordsnap: codec selection and synthetic canvas recording', async () => {
   const mime = supportedMime('webm'); check(mime, 'No recording codec');

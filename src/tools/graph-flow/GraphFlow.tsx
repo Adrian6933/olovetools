@@ -12,7 +12,7 @@ import { OldExcel, TABLE_FILES, openTable, type Page } from './lib/files';
 import { pack, revive, unpack } from './lib/link';
 import { lasts, moment, sceneOf, toPng, toVideo, type Job } from './lib/out';
 import { toSvg } from './lib/paint';
-import { usePlay } from './lib/usePlay';
+import { usePlay } from '../../lib/usePlay';
 import Kinds from './components/Kinds';
 import Options from './components/Options';
 import Sheet from './components/Sheet';

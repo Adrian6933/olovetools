@@ -200,7 +200,7 @@ export function Kbd({ children }: { children: React.ReactNode }) {
 }
 
 /** Small popover menu anchored to its button. Closes on Escape, outside click and choice. */
-export function Menu({ trigger, children, align = 'end', className }: { trigger: (p: { onClick: () => void; 'aria-expanded': boolean; 'aria-haspopup': 'menu'; 'aria-controls': string }) => React.ReactNode; children: React.ReactNode; align?: 'start' | 'end'; className?: string }) {
+export function Menu({ trigger, children, align = 'end', side = 'bottom', className }: { trigger: (p: { onClick: () => void; 'aria-expanded': boolean; 'aria-haspopup': 'menu'; 'aria-controls': string }) => React.ReactNode; children: React.ReactNode; align?: 'start' | 'end'; side?: 'top' | 'bottom'; className?: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const id = useId();
@@ -216,7 +216,7 @@ export function Menu({ trigger, children, align = 'end', className }: { trigger:
     <div ref={ref} className="relative inline-flex">
       {trigger({ onClick: () => setOpen(o => !o), 'aria-expanded': open, 'aria-haspopup': 'menu', 'aria-controls': id })}
       {open && (
-        <div id={id} role="menu" onClick={() => setOpen(false)} className={cx('absolute top-full mt-2 z-50 min-w-52 max-h-80 overflow-auto rounded-ui-lg bg-ui-raised shadow-ui-pop p-1.5 animate-ui-pop', align === 'end' ? 'end-0' : 'start-0', className)}>
+        <div id={id} role="menu" onClick={() => setOpen(false)} className={cx('absolute z-50 min-w-52 max-h-80 overflow-auto rounded-ui-lg bg-ui-raised shadow-ui-pop p-1.5 animate-ui-pop', side === 'top' ? 'bottom-full mb-2' : 'top-full mt-2', align === 'end' ? 'end-0' : 'start-0', className)}>
           {children}
         </div>
       )}
