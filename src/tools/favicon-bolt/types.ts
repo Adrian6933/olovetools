@@ -56,6 +56,8 @@ export interface IconSettings {
   appName: string;
   appShortName: string;
   themeColor: string;
+  /** favicon.svg turns white when the browser is in dark mode. Only without a plate. */
+  darkWhite: boolean;
 }
 
 export interface SourceImage {

@@ -189,21 +189,21 @@ export async function buildSvg(
   const cy = size / 2 + (s.offsetY / 100) * size;
   const rotate = s.rotation ? ` transform="rotate(${s.rotation} ${cx} ${cy})"` : '';
 
-  let art = '';
-  if (s.mode === 'image' && source) {
-    let href: string;
-    if (source.svgText) {
-      // Keeps the upload vector: an <image> with an SVG data URI is rendered
-      // as vector, and never injects the untrusted markup into our own DOM.
-      href = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(source.svgText)))}`;
-    } else {
-      const blob = await canvasToBlob(master, 'image/png');
-      href = await blobToDataUrl(blob);
-    }
+  let art = '', base = plate.body;
+  if (s.mode === 'image' && source?.svgText) {
+    // Keeps the upload vector: an <image> with an SVG data URI is rendered
+    // as vector, and never injects the untrusted markup into our own DOM.
+    const href = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(source.svgText)))}`;
     const side = box * (s.scale || 1);
-    art = `<image href="${href}" x="${(cx - side / 2).toFixed(2)}" y="${(cy - side / 2).toFixed(
-      2
-    )}" width="${side.toFixed(2)}" height="${side.toFixed(2)}" preserveAspectRatio="xMidYMid meet"${rotate}/>`;
+    art = `<image href="${href}" x="${(cx - side / 2).toFixed(2)}" y="${(cy - side / 2).toFixed(2)}" width="${side.toFixed(2)}" height="${side.toFixed(2)}" preserveAspectRatio="xMidYMid meet"${rotate}/>`;
+  } else if (s.mode === 'image' && source) {
+    // A photo or PNG cannot become vector: the finished icon goes in whole, small enough for a favicon.
+    base = '';
+    art = `<image href="${await blobToDataUrl(await canvasToBlob(frameAt(master, 192, false)))}" width="${size}" height="${size}"/>`;
+  } else if (s.mode === 'text' && !/^(system-ui|"?(Georgia|Impact))/.test(s.fontFamily)) {
+    // A web font would not load inside favicon.svg, so the letters travel already drawn.
+    const drawn = renderMaster({ settings: { ...s, shape: 'none', borderWidth: 0, padding: s.padding + s.borderWidth }, source: null });
+    art = `<image href="${await blobToDataUrl(await canvasToBlob(drawn))}" width="${size}" height="${size}"/>`;
   } else {
     const glyph = s.mode === 'emoji' ? firstGrapheme(s.emoji) || '⚡' : (s.text || 'A').slice(0, 3);
     const fontSize = box * (s.fontScale / 100) * (s.scale || 1) * 1.16;
@@ -217,8 +217,9 @@ export async function buildSvg(
       ` dominant-baseline="central"${rotate}>${esc(glyph)}</text>`;
   }
 
+  if (s.darkWhite && s.shape === 'none') art = `<style>@media (prefers-color-scheme:dark){.a{filter:brightness(0) invert(1)}}</style><g class="a">${art}</g>`;
   const defs = plate.defs ? `<defs>${plate.defs}</defs>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">${defs}${plate.body}${art}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">${base ? defs : ''}${base}${art}</svg>`;
 }
 
 function blobToDataUrl(blob: Blob): Promise<string> {

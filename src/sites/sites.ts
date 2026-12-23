@@ -173,7 +173,7 @@ export const SITES: Record<string, Site> = {
   },
   'favicon-bolt': {
     name: 'FaviconBolt', palette: 'sky', font: 'geist', header: 'bar', hero: 'left', width: 'xl',
-    glyph: '<rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M2.5 9.500h19"/><rect x="5.5" y="6" width="2" height="2" fill="currentColor" stroke="none"/>',
+    studio: true, glyph: '<rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M2.5 9.500h19"/><rect x="5.5" y="6" width="2" height="2" fill="currentColor" stroke="none"/>',
     nav: [HOW, WHAT, FAQ],
     story: { how: 'row', features: 'list' },
   },
@@ -389,7 +389,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap']);
+  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {

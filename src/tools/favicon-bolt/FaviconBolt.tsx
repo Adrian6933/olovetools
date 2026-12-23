@@ -1,752 +1,114 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import {
-  ArrowUp,
-  Check,
-  Clipboard,
-  ClipboardCheck,
-  Download,
-  FileCode2,
-  Loader2,
-  Package,
-  Sparkles,
-  Zap,
-} from 'lucide-react';
-
-import { createTranslator } from '../../locales/meta';
-import { AdBanner } from '../../components/shared/AdBanner';
-import { useReducedMotion, fadeInUp } from '../../components/shared/motion';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Anchor, Apple, Award, Bike, Bird, Book, Box, Brush, Camera, Car, Cat, Cloud, Coffee, Compass, Crown, Diamond, Dices, Dog, Download, Dumbbell, Feather, Flame, Flower2, Gamepad2, Ghost, Gift, Globe, Heart, House, Leaf, Lightbulb, Mountain, Music, PawPrint, Pizza, Plane, Rocket, Scissors, Shield, ShoppingBag, Sparkles, Star, Sun, Trees, Utensils, Wrench, Zap } from 'lucide-react';
+import type { ToolProps } from '../../sites/props';
+import { Button, Code, ColorInput, CopyButton, Disclosure, DropZone, Group, NextSteps, Row, Segmented, Select, Slider, Switch, TextInput, Toaster, cx, downloadBlob, formatBytes, toast, useFilePicker, usePersisted } from '../../components/ui';
 import { useHandoffIntake } from '../../lib/useHandoff';
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
-import { LegalModal } from './components/LegalModal';
-import { Controls } from './components/Controls';
-import { Stage } from './components/Stage';
-import { NextStepBar } from './components/NextStepBar';
-import {
-  IconHandoff,
-  IconLocalOnly,
-  IconMultiRes,
-  IconSnippet,
-  IconSquircle,
-  IconTouchIcon,
-  StepPreview,
-  StepShip,
-  StepSource,
-  StepStyle,
-} from './components/Illustrations';
-import { legalTranslations } from '../../locales/legal';
-import type { AssetId, IconSettings, SourceImage } from './types';
-import { canvasToBlob, frameAt, renderMaster, type AnyCanvas } from './lib/engine';
-import { loadSource, type LoadError } from './lib/source';
-import { ALL_ASSETS, ASSET_FILES, DEFAULT_ASSETS, buildPack, buildSnippet, type PackResult } from './lib/pack';
+import { STUDIO_FONTS, fontStack, loadFont } from '../../lib/studioFonts';
+import { BrowserTabs, HomeScreen, SearchResult, type Frames } from './components/Previews';
+import { canvasToBlob, canvasToImageData, frameAt, renderMaster } from './lib/engine';
+import { buildIco } from './lib/ico';
+import { ALL_ASSETS, ASSET_FILES, DEFAULT_ASSETS, buildPack, buildSnippet, buildSvg } from './lib/pack';
+import { ACCEPTED, loadSource } from './lib/source';
+import type { AssetId, IconSettings, ShapeKind, SourceImage } from './types';
 
-interface FaviconBoltProps {
-  lang: string;
-  dictionary: any;
-}
+type From = 'image' | 'text' | 'emoji' | 'icon';
+interface Draft { from: From; icon: string; s: IconSettings; files: AssetId[] }
+const ICONS = [Zap, Rocket, Heart, Star, Flame, Leaf, Coffee, Camera, Music, Book, Cat, Dog, PawPrint, Bird, Globe, Compass, Mountain, Trees, Flower2, Sun, Cloud, House, ShoppingBag, Gift, Pizza, Utensils, Apple, Dumbbell, Bike, Car, Plane, Anchor, Gamepad2, Ghost, Crown, Diamond, Award, Shield, Lightbulb, Sparkles, Feather, Brush, Scissors, Wrench, Box];
+const EMOJI = [...'🚀⚡🔥🌿☕🎧📷🎮🍕🍋🥑🐱🐶🦊🐝🦄🌈🌙🪴🏠💡💎🎨📚✈️🏔️🎁🧠🍀🎯'.matchAll(/\p{Extended_Pictographic}\uFE0F?/gu)].map(m => m[0]);
+/** Plate, second colour for the gradient, and what goes on top. */
+const LOOKS: Array<[string, string, string]> = [['#0a84ff', '#5e5ce6', '#ffffff'], ['#111111', '#3a3a3c', '#ffffff'], ['#ff375f', '#ff9f0a', '#ffffff'], ['#30d158', '#0fa3b1', '#ffffff'], ['#ffd60a', '#ff9f0a', '#1c1c1e'], ['#bf5af2', '#5e5ce6', '#ffffff'], ['#fff4e0', '#ffd8c2', '#c2410c'], ['#ffffff', '#e5e7eb', '#111111']];
+const SHAPES: ShapeKind[] = ['squircle', 'circle', 'rounded', 'square', 'none'];
+const ROUND: Record<ShapeKind, string> = { squircle: 'rounded-[32%]', circle: 'rounded-full', rounded: 'rounded-[20%]', square: '', none: 'rounded-md border-2 border-dashed border-current bg-transparent!' };
+const FIRST: IconSettings = { mode: 'emoji', emoji: '🚀', text: 'O', textColor: '#ffffff', fontFamily: fontStack('Inter'), fontWeight: 800, fontScale: 70, shape: 'squircle', fill: 'gradient', bgColor: '#0a84ff', bgColor2: '#5e5ce6', gradientAngle: 135, padding: 14, borderWidth: 0, borderColor: '#ffffff', offsetX: 0, offsetY: 0, scale: 1, rotation: 0, trim: true, clipToShape: true, appleBg: '#ffffff', sharpenSmall: true, appName: '', appShortName: '', themeColor: '#0a84ff', darkWhite: false };
+const isDraft = (v: unknown): v is Draft => { const d = v as Draft; return !!d?.s && ['image', 'text', 'emoji', 'icon'].includes(d.from) && typeof d.icon === 'string' && Array.isArray(d.files) && Object.keys(FIRST).every(k => typeof d.s[k as keyof IconSettings] === typeof FIRST[k as keyof IconSettings]); };
+const any = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
+/** A plate that is not see-through has to fill the whole square on iOS, so its own colour goes underneath. */
+const ready = (s: IconSettings, name: string): IconSettings => ({ ...s, appName: s.appName || name, appShortName: (s.appName || name).slice(0, 12), themeColor: s.shape === 'none' ? '#ffffff' : s.bgColor, appleBg: s.shape === 'none' ? s.appleBg : s.bgColor });
 
-const DEFAULTS: IconSettings = {
-  mode: 'emoji',
-  emoji: '⚡',
-  text: 'AB',
-  textColor: '#ffffff',
-  fontFamily: 'system-ui',
-  fontWeight: 900,
-  fontScale: 62,
-  shape: 'squircle',
-  fill: 'solid',
-  bgColor: '#3b82f6',
-  bgColor2: '#4338ca',
-  gradientAngle: 135,
-  padding: 14,
-  borderWidth: 0,
-  borderColor: '#ffffff',
-  offsetX: 0,
-  offsetY: 0,
-  scale: 1,
-  rotation: 0,
-  trim: true,
-  clipToShape: true,
-  appleBg: '#0b1220',
-  sharpenSmall: true,
-  appName: 'My Site',
-  appShortName: 'My Site',
-  themeColor: '#3b82f6',
-};
-
-/** Object URL bound to a blob's lifetime — revoked as soon as it is replaced. */
-function useBlobUrl(blob: Blob | null): string | null {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    if (!blob || blob.size === 0) {
-      setUrl(null);
-      return;
-    }
-    const next = URL.createObjectURL(blob);
-    setUrl(next);
-    return () => URL.revokeObjectURL(next);
-  }, [blob]);
-  return url;
-}
-
-export const FaviconBolt: React.FC<FaviconBoltProps> = ({ lang, dictionary }) => {
-  const t = createTranslator(dictionary);
-  const prefersReduced = useReducedMotion();
-
-  // --- Settings + undo history -------------------------------------------
-  // History entries are plain settings objects: ~40 scalars each, so 60 steps
-  // cost tens of KB instead of 60 full bitmaps.
-  const [settings, setSettings] = useState<IconSettings>(DEFAULTS);
-  const settingsRef = useRef(settings);
-  const baseline = useRef(settings);
-  const past = useRef<IconSettings[]>([]);
-  const future = useRef<IconSettings[]>([]);
-  const [historyTick, setHistoryTick] = useState(0);
-
-  const update = useCallback((patch: Partial<IconSettings>, commit = false) => {
-    const next = { ...settingsRef.current, ...patch };
-    settingsRef.current = next;
-    setSettings(next);
-    if (!commit) return;
-    if (JSON.stringify(baseline.current) === JSON.stringify(next)) return;
-    past.current = [...past.current.slice(-59), baseline.current];
-    future.current = [];
-    baseline.current = next;
-    setHistoryTick(v => v + 1);
-  }, []);
-
-  const applyHistory = useCallback((value: IconSettings) => {
-    settingsRef.current = value;
-    baseline.current = value;
-    setSettings(value);
-    setHistoryTick(v => v + 1);
-  }, []);
-
-  const undo = useCallback(() => {
-    const prev = past.current.pop();
-    if (!prev) return;
-    future.current.push(baseline.current);
-    applyHistory(prev);
-  }, [applyHistory]);
-
-  const redo = useCallback(() => {
-    const next = future.current.pop();
-    if (!next) return;
-    past.current.push(baseline.current);
-    applyHistory(next);
-  }, [applyHistory]);
-
-  // The stacks live in refs (a 60-entry array in state would re-render on every
-  // push); `historyTick` is the signal that tells these two to re-read them.
-  const canUndo = useMemo(() => past.current.length > 0, [historyTick]);
-  const canRedo = useMemo(() => future.current.length > 0, [historyTick]);
-
-  // --- Source -------------------------------------------------------------
-  const [source, setSource] = useState<SourceImage | null>(null);
-  const [loadError, setLoadError] = useState<LoadError | null>(null);
-  const sourceRef = useRef<SourceImage | null>(null);
-  sourceRef.current = source;
-
-  const replaceSource = useCallback((next: SourceImage | null) => {
-    setSource(prev => {
-      if (prev && prev.url !== next?.url) URL.revokeObjectURL(prev.url);
-      return next;
-    });
-  }, []);
-
-  useEffect(
-    () => () => {
-      if (sourceRef.current) URL.revokeObjectURL(sourceRef.current.url);
-    },
-    []
-  );
-
-  const pickFile = useCallback(
-    async (file: File) => {
-      setLoadError(null);
-      const result = await loadSource(file);
-      if ('error' in result) {
-        setLoadError(result.error);
-        return;
-      }
-      replaceSource(result.source);
-      // The upload only parks the file: nothing expensive runs until the
-      // Generate button is pressed.
-      update({ mode: 'image', offsetX: 0, offsetY: 0, scale: 1, rotation: 0 }, true);
-    },
-    [replaceSource, update]
-  );
-
-  useHandoffIntake(file => {
-    void pickFile(file);
-  });
-
-  // --- Master render ------------------------------------------------------
-  // Debounced: the artboard draws itself directly and stays instant, while the
-  // true-size chips come off the same 1024px master the export uses, so what
-  // you see at 16px is byte-for-byte what lands in the ZIP.
-  const [master, setMaster] = useState<AnyCanvas | null>(null);
-  useEffect(() => {
-    const id = setTimeout(() => setMaster(renderMaster({ settings, source })), 60);
-    return () => clearTimeout(id);
-  }, [settings, source]);
-
-  // --- Assets + pack ------------------------------------------------------
-  const [assets, setAssets] = useState<AssetId[]>(DEFAULT_ASSETS);
-  const [pack, setPack] = useState<PackResult | null>(null);
+export default function FaviconBolt({ lang, t }: ToolProps) {
+  const ui = t.ui;
+  const [d, setD] = usePersisted<Draft>('faviconbolt:draft', { from: 'emoji', icon: '', s: FIRST, files: DEFAULT_ASSETS }, isDraft);
+  const [upload, setUpload] = useState<SourceImage | null>(null), [drawn, setDrawn] = useState<SourceImage | null>(null);
+  const [frames, setFrames] = useState<Frames | null>(null);
   const [busy, setBusy] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [copied, setCopied] = useState(false);
-  const [genFailed, setGenFailed] = useState(false);
+  const [guide, setGuide] = useState('html');
+  const pick = useFilePicker(ACCEPTED), grid = useRef<HTMLDivElement>(null), drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const { from } = d, set = useCallback((p: Partial<IconSettings>) => setD(o => ({ ...o, s: { ...o.s, ...p } })), [setD]);
+  const source = from === 'image' ? upload : from === 'icon' ? drawn : null, blank = from === 'image' && !upload;
+  const s: IconSettings = { ...ready(d.s, t.sampleName), mode: from === 'image' || from === 'icon' ? 'image' : from };
 
-  // Any edit invalidates a generated pack — offering a stale ZIP would be worse
-  // than asking for one more click.
+  const open = useCallback(async (f: File) => { const r = await loadSource(f); if ('error' in r) { toast.error(t[`error_${r.error}`]); return; } setUpload(r.source); setD(o => ({ ...o, from: 'image', s: { ...o.s, scale: 1, offsetX: 0, offsetY: 0, rotation: 0, shape: 'none', padding: 0 } })); }, [t, setD]);
+  useHandoffIntake(f => void open(f));
+  useEffect(() => { if (from === 'icon' && !d.icon) { const svg = grid.current?.querySelector('svg'); if (svg) setD(o => ({ ...o, icon: svg.outerHTML })); } }, [from, d.icon, setD]);
+  useEffect(() => { if (!d.icon) return; let on = true; const svg = d.icon.replace(/ class="[^"]*"/, '').replace(/width="\d+" height="\d+"/, 'width="512" height="512"').replaceAll('currentColor', d.s.textColor); void loadSource(new File([svg], 'icon.svg', { type: 'image/svg+xml' })).then(r => { if (on && 'source' in r) setDrawn(r.source); }); return () => { on = false; }; }, [d.icon, d.s.textColor]);
+  const key = JSON.stringify(s);
   useEffect(() => {
-    setPack(null);
-  }, [settings, source, assets]);
+    if (blank || (from === 'icon' && !source)) { setFrames(null); return; } let on = true; const made: string[] = [];
+    const id = setTimeout(async () => {
+      if (from === 'text') await loadFont(d.s.fontFamily.split('"')[1] ?? 'Inter', d.s.fontWeight, d.s.text);
+      const m = renderMaster({ settings: s, source }), a = renderMaster({ settings: s, source, flattenTo: s.appleBg }), r = renderMaster({ settings: s, source, maskable: true, flattenTo: s.appleBg });
+      const [s16, s32, s48, big, apple, round] = await Promise.all([[m, 16], [m, 32], [m, 48], [m, 512], [a, 180], [r, 192]].map(async ([c, n]) => { const u = URL.createObjectURL(await canvasToBlob(frameAt(c as typeof m, n as number, true))); made.push(u); return u; }));
+      if (on) setFrames({ s16, s32, s48, big, apple, round });
+    }, 60);
+    return () => { on = false; clearTimeout(id); setTimeout(() => made.forEach(u => URL.revokeObjectURL(u)), 1500); };
+  }, [key, source, from, blank]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const zipUrl = useBlobUrl(pack?.zip ?? null);
-  const icoUrl = useBlobUrl(pack?.ico ?? null);
-  const svgBlob = useMemo(() => (pack ? new Blob([pack.svg], { type: 'image/svg+xml' }) : null), [pack]);
-  const svgUrl = useBlobUrl(svgBlob);
-
-  const livePreviewSnippet = useMemo(() => buildSnippet(settings, new Set(assets)), [settings, assets]);
-
-  const generate = useCallback(async () => {
-    if (busy) return;
-    setBusy(true);
-    setProgress(0);
-    setGenFailed(false);
+  const surprise = () => { const [bgColor, bgColor2, textColor] = any(LOOKS); const kind = any(['emoji', 'icon', 'text'] as const), icons = grid.current?.querySelectorAll('svg'); setD(o => ({ ...o, from: kind, icon: icons?.length ? any([...icons]).outerHTML : o.icon, s: { ...o.s, emoji: any(EMOJI), fontFamily: fontStack(any(STUDIO_FONTS.slice(0, 7)).family), bgColor, bgColor2, textColor, fill: any(['solid', 'gradient'] as const), shape: any(SHAPES.slice(0, 3)), rotation: 0, offsetX: 0, offsetY: 0, scale: 1, padding: 14 } })); };
+  const save = async (kind: 'zip' | 'ico' | 'svg' | 'png') => {
+    if (busy) return; setBusy(true);
     try {
-      const result = await buildPack(settingsRef.current, sourceRef.current, assets, (done, total) =>
-        setProgress(Math.round((done / total) * 100))
-      );
-      setPack(result);
-    } catch (err) {
-      console.error('FaviconBolt pack build failed', err);
-      setGenFailed(true);
-    } finally {
-      setBusy(false);
-    }
-  }, [assets, busy]);
-
-  const snippetRef = useRef<HTMLPreElement | null>(null);
-
-  const copySnippet = useCallback(async () => {
-    const text = pack?.snippet || livePreviewSnippet;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      return;
-    } catch {
-      // The async clipboard needs a focused document and a secure context;
-      // neither is guaranteed. Fall through instead of failing silently.
-    }
-    try {
-      const scratch = document.createElement('textarea');
-      scratch.value = text;
-      scratch.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
-      document.body.appendChild(scratch);
-      scratch.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(scratch);
-      if (ok) {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-        return;
-      }
-    } catch {
-      // Last resort below.
-    }
-    // Nothing worked: select the block so Ctrl+C still does the job, and do
-    // not claim it was copied.
-    const node = snippetRef.current;
-    if (node) {
-      const range = document.createRange();
-      range.selectNodeContents(node);
-      const sel = window.getSelection();
-      sel?.removeAllRanges();
-      sel?.addRange(range);
-    }
-  }, [pack, livePreviewSnippet]);
-
-  const getHandoffResult = useCallback(async () => {
-    const canvas = renderMaster({ settings: settingsRef.current, source: sourceRef.current });
-    const blob = await canvasToBlob(frameAt(canvas, 512, false));
-    return { blob, name: 'favicon-512.png' };
-  }, []);
-
-  // --- Keyboard -----------------------------------------------------------
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const el = e.target as HTMLElement | null;
-      const typing = !!el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
-      const mod = e.ctrlKey || e.metaKey;
-
-      if (mod && e.key.toLowerCase() === 'z') {
-        e.preventDefault();
-        if (e.shiftKey) redo();
-        else undo();
-        return;
-      }
-      if (mod && e.key.toLowerCase() === 'y') {
-        e.preventDefault();
-        redo();
-        return;
-      }
-      if (typing || mod) return;
-
-      const s = settingsRef.current;
-      const step = e.shiftKey ? 5 : 1;
-      if (e.key === '+' || e.key === '=') {
-        e.preventDefault();
-        update({ scale: Math.min(4, s.scale * 1.1) }, true);
-      } else if (e.key === '-' || e.key === '_') {
-        e.preventDefault();
-        update({ scale: Math.max(0.2, s.scale / 1.1) }, true);
-      } else if (e.key === '0') {
-        e.preventDefault();
-        update({ offsetX: 0, offsetY: 0, scale: 1, rotation: 0 }, true);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        update({ offsetX: Math.max(-60, s.offsetX - step) }, true);
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        update({ offsetX: Math.min(60, s.offsetX + step) }, true);
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        update({ offsetY: Math.max(-60, s.offsetY - step) }, true);
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        update({ offsetY: Math.min(60, s.offsetY + step) }, true);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [undo, redo, update]);
-
-  // --- Chrome -------------------------------------------------------------
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalType, setModalType] = useState<'privacy' | 'terms' | 'cookies'>('privacy');
-  const [showScrollTop, setShowScrollTop] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setShowScrollTop(window.scrollY > 700);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const resetAll = () => {
-    replaceSource(null);
-    past.current = [];
-    future.current = [];
-    applyHistory(DEFAULTS);
-    setAssets(DEFAULT_ASSETS);
-    setPack(null);
-    setLoadError(null);
+      if (kind === 'zip') { const p = await buildPack(s, source, d.files); downloadBlob(p.zip, 'favicon.zip'); toast.success(`favicon.zip, ${formatBytes(p.bytes, lang)}`); return; }
+      const m = renderMaster({ settings: s, source });
+      downloadBlob(kind === 'png' ? await canvasToBlob(frameAt(m, 512, false)) : kind === 'ico' ? buildIco([16, 32, 48].map(size => ({ size, pixels: canvasToImageData(frameAt(m, size, true)) }))) : new Blob([await buildSvg(s, source, m)], { type: 'image/svg+xml' }), `favicon.${kind}`);
+    } catch { toast.error(t.error_generate); } finally { setBusy(false); }
   };
-
-  const errorText = loadError
-    ? t[`error_${loadError}`] ||
-      {
-        type: 'That file is not an image we can read.',
-        size: 'That file is over 30 MB. Try a smaller export.',
-        heic: 'This HEIC could not be converted in the browser. Export it as PNG or JPG first.',
-        decode: 'The file could not be decoded. It may be corrupt.',
-        svgSize: 'This SVG has no width/height or viewBox, so browsers cannot size it.',
-      }[loadError]
-    : null;
-
-  const steps = t.steps || [
-    { title: 'Pick a source', text: 'An emoji, one to three letters, or your own logo. Nothing is uploaded.' },
-    { title: 'Style the plate', text: 'Shape, colour or gradient, border and padding, all live.' },
-    { title: 'Place it by hand', text: 'Drag, wheel-zoom at the cursor, rotate. Undo is one keystroke away.' },
-    { title: 'Ship the pack', text: 'ICO, SVG, touch icons, manifest and the <head> snippet, ready to paste.' },
-  ];
-  const stepArt = [StepSource, StepStyle, StepPreview, StepShip];
-
-  const features = t.features || [
-    { title: 'A real multi-frame ICO', text: '16, 32 and 48 pixel frames written as BMP with an AND mask, not PNG streams.' },
-    { title: 'True squircle', text: 'A superellipse, the same family of curve iOS uses — not a rounded rectangle.' },
-    { title: 'Vector favicon.svg', text: 'Emoji and letter icons export as real vector, crisp at any resolution.' },
-    { title: 'Correct iOS touch icon', text: 'Flattened onto your colour, because iOS renders alpha as black.' },
-    { title: 'Head snippet included', text: 'The exact link tags for the files you picked, ready to paste.' },
-    { title: 'Nothing leaves the tab', text: 'Canvas and JSZip in your browser. No upload, no API, no account.' },
-  ];
-  const featureIcons = [IconMultiRes, IconSquircle, IconSnippet, IconTouchIcon, IconHandoff, IconLocalOnly];
-
+  const code = buildSnippet(s, new Set(d.files)), name = s.appName;
+  const range = (label: string, value: number, min: number, max: number, on: (n: number) => void, unit = ' %') => <Row stack label={label} value={`${Math.round(value)}${unit}`}><Slider label={label} min={min} max={max} value={value} onChange={on} /></Row>;
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-200 font-sans flex flex-col overflow-x-hidden">
-      <Header
-        currentLang={lang}
-        onLanguageChange={newLang => {
-          window.location.href = `/${newLang.toLowerCase()}/favicon-bolt`;
-        }}
-        onReset={resetAll}
-        t={t}
-      />
-
-      {/* Keep the workspace centered within its own maximum width. */}
-      <main className="flex-1 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-8 pt-24 md:pt-28 pb-24 relative z-10 flex flex-col">
-
-        <div className="w-full space-y-20 md:space-y-28">
-          {/* Compact heading: the tool stays on the first phone screen. */}
-          <div className="space-y-5">
-          <header className="space-y-2 max-w-3xl">
-            <h1 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white text-balance">
-              {t.seoH1 || t.seoHeroTitle}
-            </h1>
-            <p className="text-slate-400 text-sm md:text-base leading-relaxed text-pretty">{t.seoHeroText || t.description}</p>
-          </header>
-
-          {/* ============================ Workspace =========================== */}
-          <section className="glass-card rounded-3xl p-4 md:p-6 shadow-2xl glow-indigo grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-4 bg-black/20 border border-white/5 rounded-2xl p-5 overflow-hidden">
-              <Controls
-                settings={settings}
-                source={source}
-                update={update}
-                onPickFile={pickFile}
-                onClearSource={() => replaceSource(null)}
-                onUndo={undo}
-                onRedo={redo}
-                canUndo={canUndo}
-                canRedo={canRedo}
-                error={errorText}
-                t={t}
-              />
-            </div>
-
-            <div className="lg:col-span-5 bg-black/30 border border-white/5 rounded-2xl p-5 min-w-0">
-              <Stage
-                settings={settings}
-                source={source}
-                master={master}
-                onTransform={patch => update(patch, false)}
-                onCommit={() => update({}, true)}
-                t={t}
-                lang={lang}
-              />
-            </div>
-
-            <div className="lg:col-span-3 bg-black/20 border border-white/5 rounded-2xl p-5 flex flex-col gap-4 min-w-0">
-              <h3 className="text-[11px] font-black uppercase text-slate-400 tracking-widest border-b border-white/5 pb-2">
-                {t.label_output_files || 'Files to generate'}
-              </h3>
-
-              <div className="flex-1 flex flex-col gap-1.5 max-h-[420px] overflow-y-auto pr-1">
-                {ALL_ASSETS.map(id => {
-                  const on = assets.includes(id);
-                  return (
-                    <label
-                      key={id}
-                      className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-left cursor-pointer transition-all ${
-                        on ? 'border-blue-500/30 bg-blue-500/5' : 'border-white/5 bg-black/30 hover:border-white/10'
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={on}
-                        onChange={e =>
-                          setAssets(prev => (e.target.checked ? [...prev, id] : prev.filter(a => a !== id)))
-                        }
-                        className="accent-blue-500 w-3.5 h-3.5 mt-0.5 cursor-pointer shrink-0"
-                      />
-                      <span className="min-w-0 flex flex-col gap-0.5">
-                        <span className="text-[11px] font-bold text-white font-mono break-all">
-                          {ASSET_FILES[id]}
-                        </span>
-                        <span className="text-[9px] text-slate-500 font-bold leading-snug">
-                          {t[`asset_${id}`] || ''}
-                        </span>
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-
-              <button
-                onClick={generate}
-                disabled={busy || assets.length === 0}
-                className="w-full py-4 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-black text-sm uppercase rounded-2xl transition-all cursor-pointer flex items-center justify-center gap-3 active:scale-95 duration-200 outline-none shadow-lg shadow-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Package className="w-4 h-4" />}
-                <span>{busy ? `${progress}%` : t.generateBtn || 'Generate the pack'}</span>
-              </button>
-
-              {genFailed && (
-                <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-300">
-                  {t.error_generate || 'The pack could not be built. Try fewer files or a smaller source image.'}
-                </div>
-              )}
-
-              {pack && (
-                <div className="flex flex-col gap-2 rounded-2xl border border-blue-500/20 bg-blue-500/5 p-3">
-                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-blue-400">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    {t.readyLabel || 'Ready'}
-                    <span className="ml-auto font-mono normal-case text-slate-400">
-                      {(pack.bytes / 1024).toFixed(1)} KB
-                    </span>
-                  </div>
-                  {zipUrl && (
-                    <a
-                      href={zipUrl}
-                      download="favicon-pack.zip"
-                      className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white text-black text-xs font-black uppercase hover:bg-slate-200 transition-colors"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      {t.btn_download_zip || 'Download ZIP'}
-                    </a>
-                  )}
-                  <div className="grid grid-cols-2 gap-2">
-                    {icoUrl && (
-                      <a
-                        href={icoUrl}
-                        download="favicon.ico"
-                        className="flex items-center justify-center gap-1.5 py-2 rounded-xl border border-white/10 bg-white/5 text-[10px] font-black uppercase text-slate-300 hover:bg-white/10 transition-colors"
-                      >
-                        <Download className="w-3 h-3" />
-                        .ico
-                      </a>
-                    )}
-                    {svgUrl && (
-                      <a
-                        href={svgUrl}
-                        download="favicon.svg"
-                        className="flex items-center justify-center gap-1.5 py-2 rounded-xl border border-white/10 bg-white/5 text-[10px] font-black uppercase text-slate-300 hover:bg-white/10 transition-colors"
-                      >
-                        <Download className="w-3 h-3" />
-                        .svg
-                      </a>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          </section>
-
+    <DropZone accept={ACCEPTED} acceptPaste onFiles={f => void open(f[0])} dropLabel={ui.dropNow} className="border-0! bg-transparent! p-0! rounded-none! cursor-default block! text-start">
+      <Toaster closeLabel={ui.close} />
+      <div className="grid gap-6 lg:grid-cols-[22rem_minmax(0,1fr)] items-start">
+        <aside className="space-y-4">
+          <Segmented fill label={t.source} value={from} onChange={v => setD(o => ({ ...o, from: v, s: v !== 'image' && o.s.shape === 'none' ? { ...o.s, shape: 'squircle', padding: 14 } : o.s }))} options={[{ value: 'emoji', label: t.label_mode_emoji }, { value: 'icon', label: t.iconMode }, { value: 'text', label: t.label_mode_text }, { value: 'image', label: t.label_mode_image }]} />
+          <div className="rounded-ui-xl bg-ui-surface shadow-ui-card p-4 space-y-3">
+            {from === 'emoji' && <><TextInput aria-label={t.label_emoji_input} value={d.s.emoji} onChange={e => set({ emoji: e.target.value })} className="text-center text-2xl! h-14" /><div className="grid grid-cols-6 gap-1">{EMOJI.map(e => <button key={e} type="button" onClick={() => set({ emoji: e })} className={cx('ui-focus aspect-square rounded-xl text-2xl cursor-pointer hover:bg-ui-fill', d.s.emoji === e && 'bg-acc-soft')}>{e}</button>)}</div></>}
+            <div ref={grid} hidden={from !== 'icon'} className={cx(from === 'icon' && 'grid grid-cols-7 gap-1')}>{ICONS.map((I, i) => <button key={i} type="button" aria-label={I.displayName ?? `${t.iconMode} ${i + 1}`} onClick={e => setD(o => ({ ...o, icon: e.currentTarget?.querySelector('svg')?.outerHTML ?? grid.current!.querySelectorAll('svg')[i].outerHTML }))} className="ui-focus aspect-square rounded-xl grid place-items-center cursor-pointer text-ui-muted hover:bg-ui-fill hover:text-ui-text"><I className="w-5 h-5" /></button>)}</div>
+            {from === 'text' && <><TextInput aria-label={t.label_text_input} value={d.s.text} maxLength={3} onChange={e => set({ text: e.target.value })} className="text-center text-2xl! h-14 font-semibold" />
+              <div className="grid grid-cols-5 gap-1.5">{STUDIO_FONTS.map(f => <button key={f.family} type="button" title={f.family} aria-label={f.family} aria-pressed={d.s.fontFamily === fontStack(f.family)} onClick={() => set({ fontFamily: fontStack(f.family), fontWeight: Math.min(800, f.weights[1]) })} className={cx('ui-focus h-12 rounded-xl text-lg cursor-pointer truncate', d.s.fontFamily === fontStack(f.family) ? 'bg-acc text-acc-ink' : 'bg-ui-fill')} style={{ fontFamily: fontStack(f.family), fontWeight: Math.min(800, f.weights[1]) }}>{d.s.text || 'A'}</button>)}</div></>}
+            {from === 'image' && <Button fill onClick={async () => { const f = (await pick())[0]; if (f) void open(f); }}>{upload ? upload.name : ui.chooseFile}</Button>}
+            {from === 'image' && <p className="text-sm text-ui-muted text-center">{t.imageHint}</p>}
           </div>
-
-          {/* ============================ Snippet ============================= */}
-          <section className="space-y-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <FileCode2 className="w-4 h-4 text-blue-400 shrink-0" />
-              <h2 className="text-sm font-black uppercase tracking-widest text-white">
-                {t.snippetTitle || 'Paste this in your <head>'}
-              </h2>
-              <button
-                onClick={copySnippet}
-                className="ml-auto flex items-center gap-2 px-3.5 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 text-[10px] font-black uppercase text-slate-300 hover:text-white transition-all cursor-pointer"
-              >
-                {copied ? <ClipboardCheck className="w-3.5 h-3.5 text-blue-400" /> : <Clipboard className="w-3.5 h-3.5" />}
-                {copied ? t.copiedLabel || 'Copied' : t.copyBtn || 'Copy'}
-              </button>
-            </div>
-            <p className="text-slate-500 text-xs font-medium">
-              {t.snippetHint || 'It updates with the files you ticked. Drop the pack in your site root and paste this.'}
-            </p>
-            <pre
-              ref={snippetRef}
-              className="rounded-2xl border border-white/5 bg-black/50 p-4 overflow-x-auto text-[11px] leading-relaxed text-slate-300 font-mono"
-            >
-              {livePreviewSnippet}
-            </pre>
-
-            <NextStepBar lang={lang} t={t} getResult={getHandoffResult} />
-          </section>
-
-          {/* One manual ad, after the tool and never above it. */}
-          <AdBanner id="adsense-favicon-bolt-top" />
-
-          {/* ========================== How it works ========================== */}
-          <section className="space-y-10">
-            <div className="text-center space-y-3">
-              <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight">
-                {t.howTitle || 'How it works'}
-              </h2>
-              <div className="h-1 w-16 bg-blue-500 mx-auto rounded-full" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {steps.map((step: any, i: number) => {
-                const Art = stepArt[i] || StepSource;
-                return (
-                  <div
-                    key={i}
-                    className="relative glass-card rounded-3xl p-6 space-y-4 border border-white/5 hover:border-blue-500/20 transition-all group overflow-hidden"
-                  >
-                    <span className="absolute top-5 right-6 text-5xl font-black text-white/5 group-hover:text-blue-500/10 transition-colors">
-                      {i + 1}
-                    </span>
-                    <Art className="w-24 h-auto text-blue-400 relative" />
-                    <h3 className="text-base font-bold text-white leading-snug relative">{step.title}</h3>
-                    <p className="text-slate-500 text-[13px] leading-relaxed font-medium relative">{step.text}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* ============================ Features ============================ */}
-          <motion.section
-            initial={prefersReduced ? false : 'hidden'}
-            whileInView={prefersReduced ? undefined : 'visible'}
-            viewport={{ once: true, amount: 0.15 }}
-            variants={fadeInUp}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
-          >
-            {features.map((feature: any, idx: number) => {
-              const Icon = featureIcons[idx] || IconMultiRes;
-              return (
-                <div
-                  key={idx}
-                  className="p-7 glass-card rounded-3xl text-left hover:-translate-y-1.5 transition-all duration-300 group border border-white/5"
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-5 group-hover:scale-110 group-hover:border-blue-500/40 transition-all">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-white text-lg font-bold mb-2.5 group-hover:text-blue-400 transition-colors">
-                    {feature.title}
-                  </h3>
-                  <p className="text-slate-500 text-sm leading-relaxed font-medium">{feature.text}</p>
-                </div>
-              );
-            })}
-          </motion.section>
-
-          {/* ============================== SEO ============================== */}
-          <section className="space-y-20 text-left">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              <div className="space-y-6">
-                <div className="inline-block px-4 py-1.5 rounded-lg bg-blue-500/10 text-blue-400 text-[11px] font-black uppercase tracking-[0.2em] border border-blue-500/20">
-                  {t.badge}
-                </div>
-                <h2 className="text-3xl md:text-4xl font-black text-white leading-tight tracking-tight">
-                  {t.seoBrowserSpeedTitle}
-                </h2>
-                <p className="text-slate-400 text-lg leading-relaxed font-medium">{t.seoBrowserSpeedText}</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {(t.seoHeroList || []).map((point: string, i: number) => (
-                    <div
-                      key={i}
-                      className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/5 group hover:bg-white/10 transition-all"
-                    >
-                      <span className="w-7 h-7 shrink-0 bg-blue-500/20 text-blue-400 rounded-lg flex items-center justify-center">
-                        <Check className="w-3.5 h-3.5 stroke-[3]" />
-                      </span>
-                      <span className="text-slate-300 font-bold text-sm">{point}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="relative glass-card rounded-[2.5rem] p-10 py-14 min-h-[340px] flex flex-col items-center justify-center gap-6 text-center overflow-hidden">
-                <div className="absolute -top-16 -right-16 w-56 h-56 bg-blue-500/10 rounded-full blur-3xl" />
-                <IconLocalOnly className="w-20 h-20 text-blue-400 relative" />
-                <div className="space-y-3 max-w-sm relative">
-                  <h3 className="text-2xl font-black text-white tracking-tight leading-tight">
-                    {t.seoPrivacyTitle}
-                  </h3>
-                  <p className="text-slate-400 font-medium text-sm leading-relaxed">{t.seoPrivacyText}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-8 md:p-12 rounded-3xl bg-[#080d1c] border border-white/5 space-y-8">
-              <div className="max-w-4xl space-y-4">
-                <h2 className="text-2xl md:text-3xl font-black text-white leading-tight">
-                  {t.seoSecondaryTitle}
-                </h2>
-                <div className="h-1.5 w-20 bg-blue-500 rounded-full" />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div className="space-y-3">
-                  <div className="text-white text-[11px] font-black uppercase tracking-[0.3em] opacity-40 flex items-center gap-3">
-                    <span className="w-6 h-px bg-white/20" />
-                    {t.seoUseCaseTitle}
-                  </div>
-                  <p className="text-slate-400 text-base leading-relaxed font-medium">{t.seoUseCaseText}</p>
-                </div>
-                <div className="space-y-3">
-                  <div className="text-white text-[11px] font-black uppercase tracking-[0.3em] opacity-40 flex items-center gap-3">
-                    <span className="w-6 h-px bg-white/20" />
-                    {t.seoCompatTitle}
-                  </div>
-                  <p className="text-slate-400 text-base leading-relaxed font-medium">{t.seoCompatText}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* FAQ */}
-            <div className="max-w-4xl mx-auto w-full space-y-8">
-              <div className="text-center space-y-3">
-                <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight">{t.faqTitle}</h2>
-                <div className="h-1 w-16 bg-blue-500 mx-auto rounded-full" />
-              </div>
-              <div className="grid gap-3">
-                {(t.faq || []).map((faq: any, idx: number) => (
-                  <details
-                    key={idx}
-                    className="glass-card rounded-2xl px-5 md:px-6 py-5 text-left border border-white/5 hover:border-blue-500/20 transition-colors group [&_summary::-webkit-details-marker]:hidden"
-                  >
-                    <summary className="flex items-start gap-3 cursor-pointer list-none text-base font-bold text-white group-hover:text-blue-400 transition-colors">
-                      <span className="mt-0.5 shrink-0 w-6 h-6 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 text-[11px] font-black">
-                        Q
-                      </span>
-                      <span className="flex-1 min-w-0">{faq.question}</span>
-                      <span className="shrink-0 text-blue-400 transition-transform group-open:rotate-45 text-xl leading-none">
-                        +
-                      </span>
-                    </summary>
-                    <p className="text-slate-400 leading-relaxed pl-9 pt-3 text-sm">{faq.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </section>
-        </div>
-
-      </main>
-
-      <Footer lang={lang} t={t} onOpenModal={type => {
-        setModalType(type);
-        setModalOpen(true);
-      }} />
-
-      {showScrollTop && (
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label={t.scrollTopLabel || 'Back to top'}
-          className="fixed bottom-8 right-6 md:bottom-10 md:right-10 z-[200] w-12 h-12 bg-white text-black rounded-2xl shadow-2xl flex items-center justify-center transition-all hover:scale-110 active:scale-90 cursor-pointer"
-        >
-          <ArrowUp className="w-5 h-5 stroke-[3]" />
-        </button>
-      )}
-
-      <LegalModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        title={
-          modalType === 'privacy'
-            ? legalTranslations[lang]?.privacy.title || 'Privacy Policy'
-            : modalType === 'terms'
-              ? legalTranslations[lang]?.terms.title || 'Terms of Service'
-              : legalTranslations[lang]?.cookies.title || 'Cookie Policy'
-        }
-        content={
-          modalType === 'privacy'
-            ? legalTranslations[lang]?.privacy.content || ''
-            : modalType === 'terms'
-              ? legalTranslations[lang]?.terms.content || ''
-              : legalTranslations[lang]?.cookies.content || ''
-        }
-        t={t}
-      />
-    </div>
+          <div className="grid grid-cols-5 gap-2">{SHAPES.map(v => <button key={v} type="button" aria-pressed={d.s.shape === v} onClick={() => set({ shape: v, padding: v === 'none' ? 0 : d.s.padding || 14 })} className="ui-focus rounded-xl cursor-pointer text-xs text-ui-muted"><span className={cx('grid place-items-center h-14 rounded-xl mb-1', d.s.shape === v ? 'bg-acc-soft text-acc-text' : 'bg-ui-fill text-ui-subtle')}><i className={cx('w-7 h-7 bg-current', ROUND[v])} /></span>{t[`shape_${v}`]}</button>)}</div>
+          {(d.s.shape !== 'none' || from === 'text' || from === 'icon') && <div className="flex justify-between">{LOOKS.map(([a, b, c]) => <button key={a} type="button" aria-label={a} title={a} aria-pressed={d.s.bgColor === a} onClick={() => set({ bgColor: a, bgColor2: b, textColor: d.s.shape === 'none' ? (c === '#ffffff' ? a : c) : c })} className={cx('ui-focus w-9 h-9 rounded-full cursor-pointer shadow-[inset_0_0_0_1px_rgba(128,128,128,.35)]', d.s.bgColor === a && 'ring-2 ring-acc ring-offset-2 ring-offset-ui-bg')} style={{ background: `linear-gradient(135deg,${a},${b})` }} />)}</div>}
+          <Group>
+            {d.s.shape !== 'none' && <><Row label={t.label_bg_color}><ColorInput label={t.label_bg_color} value={d.s.bgColor} onChange={bgColor => set({ bgColor })} /></Row>
+              <Row label={t.fill_gradient}><Switch label={t.fill_gradient} checked={d.s.fill === 'gradient'} onChange={on => set({ fill: on ? 'gradient' : 'solid' })} /></Row>
+              {d.s.fill === 'gradient' && <Row label={t.label_bg_color2}><ColorInput label={t.label_bg_color2} value={d.s.bgColor2} onChange={bgColor2 => set({ bgColor2 })} /></Row>}</>}
+            {(from === 'text' || from === 'icon') && <Row label={t.drawColor}><ColorInput label={t.drawColor} value={d.s.textColor} onChange={textColor => set({ textColor })} /></Row>}
+            {d.s.shape === 'none' && <Row label={t.darkWhite} hint={t.darkWhiteHint}><Switch label={t.darkWhite} checked={d.s.darkWhite} onChange={darkWhite => set({ darkWhite })} /></Row>}
+            {range(t.label_font_scale, d.s.scale * 100, 30, 200, n => set({ scale: n / 100 }))}
+          </Group>
+          <Disclosure title={t.fineTune}><div className="-mx-1">{range(t.label_padding, d.s.padding, 0, 40, padding => set({ padding }))}{range(t.label_rotation, d.s.rotation, -180, 180, rotation => set({ rotation }), '°')}{d.s.shape !== 'none' && range(t.label_border_width, d.s.borderWidth, 0, 15, borderWidth => set({ borderWidth }))}{d.s.borderWidth > 0 && <Row label={t.label_border_color}><ColorInput label={t.label_border_color} value={d.s.borderColor} onChange={borderColor => set({ borderColor })} /></Row>}{d.s.shape === 'none' && <Row label={t.label_apple_bg}><ColorInput label={t.label_apple_bg} value={d.s.appleBg} onChange={appleBg => set({ appleBg })} /></Row>}</div></Disclosure>
+        </aside>
+        <section className="min-w-0 space-y-6">
+          <div className="flex flex-wrap items-center gap-2"><TextInput aria-label={t.label_app_name} value={d.s.appName} onChange={e => set({ appName: e.target.value })} placeholder={t.sampleName} className="flex-1 min-w-40 max-w-72" /><Button icon={<Dices />} onClick={surprise}>{t.surprise}</Button><Button variant="primary" className="ms-auto" icon={<Download />} disabled={busy || !frames} onClick={() => void save('zip')}>{t.downloadPack}</Button></div>
+          {!frames ? <div className="grid place-items-center h-96 rounded-ui-xl bg-ui-surface shadow-ui-card text-ui-muted text-center p-8">{blank ? t.dropzonePrompt : ui.working}</div> : <>
+            <div className="grid sm:grid-cols-2 gap-4">{[false, true].map(k => <div key={String(k)} className={cx('rounded-[1.1rem] shadow-ui-card overflow-hidden', k ? 'bg-[#292a2d]' : 'bg-white')}><BrowserTabs icon={frames.s32} name={name} dark={k} white={d.s.darkWhite && d.s.shape === 'none'} /><div className="grid place-items-center h-52">
+              <img src={frames.big} alt={k ? '' : name} draggable={false} className="w-32 h-32 cursor-move touch-none select-none" style={{ filter: k && d.s.darkWhite && d.s.shape === 'none' ? 'brightness(0) invert(1)' : undefined }} onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); drag.current = { x: e.clientX, y: e.clientY, ox: d.s.offsetX, oy: d.s.offsetY }; }} onPointerMove={e => { const g = drag.current; if (g) set({ offsetX: Math.max(-50, Math.min(50, g.ox + ((e.clientX - g.x) / 128) * 100)), offsetY: Math.max(-50, Math.min(50, g.oy + ((e.clientY - g.y) / 128) * 100)) }); }} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} /></div></div>)}</div>
+            <div className="grid sm:grid-cols-3 gap-4 items-start"><HomeScreen icon={frames.apple} name={name} label="iPhone" /><HomeScreen round icon={frames.round} name={name} label="Android" />
+              <div className="rounded-[1.75rem] bg-ui-surface shadow-ui-card p-5"><div className="flex items-end justify-between gap-3">{([[16, frames.s16], [32, frames.s32], [48, frames.s48]] as const).map(([n, u]) => <figure key={n} className="text-center text-xs text-ui-muted"><img src={u} width={n} height={n} alt={`${n} px`} className="mx-auto mb-2" />{n} px</figure>)}</div><img src={frames.s16} alt="" className="w-full max-w-36 mx-auto mt-5 [image-rendering:pixelated]" /><p className="text-center text-sm text-ui-muted mt-3">{t.zoomed}</p></div></div>
+            <SearchResult icon={frames.s48} name={name} text={t.resultText} />
+            <section className="rounded-ui-xl bg-ui-surface shadow-ui-card p-5 space-y-4">
+              <div className="flex flex-wrap items-center gap-3"><h2 className="text-lg font-semibold me-auto">{t.putIt}</h2><Select label={t.putIt} value={guide} onChange={setGuide} options={[['html', 'HTML'], ['next', 'Next.js'], ['wp', 'WordPress'], ['shopify', 'Shopify'], ['wix', 'Wix, Squarespace']].map(([value, label]) => ({ value, label }))} />{guide === 'html' && <CopyButton text={code} label={ui.copy} />}</div>
+              <p className="text-ui-muted text-[15px]">{t[`guide_${guide}`]}</p>
+              {guide === 'html' && <Code lang="markup" code={code} />}
+              <div className="flex flex-wrap gap-2">{(['ico', 'svg', 'png'] as const).map(k => <Button key={k} size="sm" onClick={() => void save(k)}>{k === 'png' ? 'PNG 512' : k.toUpperCase()}</Button>)}</div>
+            </section>
+            <Disclosure title={t.label_output_files}><ul className="grid sm:grid-cols-2 gap-x-6">{ALL_ASSETS.map(a => <li key={a}><label className="flex gap-3 py-2 cursor-pointer text-sm"><input type="checkbox" className="ui-focus accent-[var(--acc)] w-4 h-4 mt-0.5" checked={d.files.includes(a)} onChange={() => setD(o => ({ ...o, files: o.files.includes(a) ? o.files.filter(x => x !== a) : ALL_ASSETS.filter(x => x === a || o.files.includes(x)) }))} /><span><span className="block">{ASSET_FILES[a]}</span><span className="text-ui-muted">{t[`asset_${a}`]}</span></span></label></li>)}</ul></Disclosure>
+            <NextSteps t={t} lang={lang} from="favicon-bolt" steps={[['qr-bolt', 'nextQr'], ['compresssnap', 'nextCompress'], ['formatflow', 'nextFormat']]} getResult={async () => ({ blob: await canvasToBlob(frameAt(renderMaster({ settings: s, source }), 512, false)), name: 'icon.png' })} />
+          </>}
+        </section>
+      </div>
+    </DropZone>
   );
-};
-
-export default FaviconBolt;
+}

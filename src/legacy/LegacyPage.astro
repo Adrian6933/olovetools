@@ -12,7 +12,6 @@ import { SocialBolt } from '../tools/socialbolt/SocialBolt';
 import TTSBolt from '../tools/tts-bolt/TTSBolt';
 import GIFBolt from '../tools/gif-bolt/GIFBolt';
 import DiffSnap from '../tools/diffsnap/DiffSnap';
-import FaviconBolt from '../tools/favicon-bolt/FaviconBolt';
 import MemeBolt from '../tools/meme-bolt/MemeBolt';
 import WordFlow from '../tools/wordflow/WordFlow';
 import MarkdownLive from '../tools/markdown-live/MarkdownLive';
@@ -2134,7 +2133,6 @@ const appSchema = {
         {tool === 'tts-bolt' && <TTSBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'gif-bolt' && <GIFBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'diffsnap' && <DiffSnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'favicon-bolt' && <FaviconBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'meme-bolt' && <MemeBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'wordflow' && <WordFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'markdown-live' && <MarkdownLive lang={castLang} dictionary={dictionary} client:load transition:persist />}

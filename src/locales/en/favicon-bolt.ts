@@ -8,7 +8,6 @@ export default {
   "seo_title": "Favicon Generator – Create favicon.ico and App Icons Free | FaviconBolt",
   "seoH1": "Favicon Generator: favicon.ico and App Icons",
   "seo_description": "Turn an emoji, letters or a logo into a multi-resolution favicon.ico, a vector favicon.svg, Apple touch icons, Android maskable icons and a web manifest. Runs entirely offline in your browser.",
-
   "label_mode_emoji": "Emoji",
   "label_mode_text": "Letters",
   "label_mode_image": "Image",
@@ -18,14 +17,12 @@ export default {
   "label_text_color": "Letter colour",
   "label_font_family": "Font",
   "label_font_weight": "Weight",
-  "label_font_scale": "Glyph size",
-
+  "label_font_scale": "Size",
   "dropzonePrompt": "Drop a logo or click to pick one",
   "dropzoneSubtitle": "PNG, JPG, WebP, AVIF, SVG, GIF and iPhone HEIC. Up to 30 MB.",
   "removeFileBtn": "Remove file",
   "trimLabel": "Trim transparent margin",
   "clipLabel": "Clip artwork to the shape",
-
   "label_bg_shape": "Background shape",
   "shape_none": "None",
   "shape_circle": "Circle",
@@ -41,14 +38,12 @@ export default {
   "label_border_width": "Border width",
   "label_border_color": "Border colour",
   "label_padding": "Padding",
-
   "label_transform": "Manual placement",
   "label_scale": "Zoom",
   "label_rotation": "Rotation",
   "resetTransformBtn": "Reset",
   "undoBtn": "Undo",
   "redoBtn": "Redo",
-
   "sharpenLabel": "Sharpen the small sizes",
   "sharpenHint": "Unsharp mask on the 16-48 pixel frames, applied on premultiplied alpha so it cannot leave a coloured fringe around the edge.",
   "label_app_name": "Site name (manifest)",
@@ -56,7 +51,6 @@ export default {
   "label_theme_color": "Theme colour",
   "label_apple_bg": "iOS background",
   "appleBgHint": "iOS drops transparency on the home screen, so the touch icon is flattened onto this colour instead of turning black.",
-
   "stageDragHint": "Drag to move · wheel to zoom at the cursor",
   "stageCompareHint": "Hold Alt (or right-click) to see the original",
   "previewActualSize": "Actual size, exactly as exported",
@@ -64,18 +58,15 @@ export default {
   "preview_tab": "Browser tab",
   "preview_search": "Google search result",
   "preview_mobile": "Mobile home screen",
-
   "label_output_files": "Files to generate",
   "generateBtn": "Generate the pack",
   "readyLabel": "Ready",
   "btn_download_zip": "Download ZIP",
   "progress_generating": "Writing the icon frames and the ICO directory...",
-
   "snippetTitle": "Paste this in your <head>",
   "snippetHint": "It updates with the files you ticked. Drop the pack in your site root and paste this block.",
   "copyBtn": "Copy",
   "copiedLabel": "Copied",
-
   "asset_ico": "16, 32 and 48 pixel frames in one binary",
   "asset_png16": "Classic small tab icon",
   "asset_png32": "Standard tab and bookmark icon",
@@ -89,14 +80,12 @@ export default {
   "asset_manifest": "PWA manifest with name, scope and icons",
   "asset_browserconfig": "Windows tile configuration",
   "asset_snippet": "The head tags, ready to paste",
-
   "error_type": "That file is not an image we can read.",
   "error_size": "That file is over 30 MB. Export a smaller version first.",
   "error_heic": "This HEIC could not be converted in the browser. Export it as PNG or JPG first.",
   "error_decode": "The file could not be decoded. It may be corrupt.",
   "error_svgSize": "This SVG has no width, height or viewBox, so browsers cannot size it.",
   "error_generate": "The pack could not be built. Try fewer files or a smaller source image.",
-
   "nextStepTitle": "Keep going",
   "nextStepHint": "Your icon travels with you, no re-upload",
   "nextCompress": "Compress it",
@@ -104,7 +93,6 @@ export default {
   "nextFormat": "Change format",
   "nextRemoveBg": "Remove its background",
   "nextQr": "Put it on a QR",
-
   "howTitle": "How it works",
   "steps": [
     {
@@ -124,7 +112,6 @@ export default {
       "text": "Download the ZIP, drop it in your site root and paste the head snippet."
     }
   ],
-
   "features": [
     {
       "title": "A real multi-frame ICO",
@@ -151,7 +138,6 @@ export default {
       "text": "Canvas and a ZIP writer running in your browser. No upload, no API call, no account, and it keeps working offline."
     }
   ],
-
   "seoHeroTitle": "Create favicons and web app icons instantly",
   "seoHeroText": "One source, every file a modern site needs: a multi-resolution favicon.ico, a vector favicon.svg, Apple touch icons, Android launcher and maskable icons, a web manifest and the head snippet that wires them up.",
   "seoHeroList": [
@@ -160,10 +146,8 @@ export default {
     "Android maskable icon and a valid web manifest",
     "The head snippet, generated for the files you picked"
   ],
-
   "seoBrowserSpeedTitle": "Rendered once at 1024 pixels, then downsampled properly",
   "seoBrowserSpeedText": "Drawing an emoji straight into a 16 pixel frame is what makes most generated favicons look like mush: colour emoji fonts fall back to their smallest bitmap strike. FaviconBolt renders one 1024 pixel master and derives every size from it, which measures 87% closer to an ideal downsample at 16 pixels than drawing at that size directly. An optional unsharp pass, applied on premultiplied alpha, adds back the edge contrast the averaging takes away.",
-
   "seoSecondaryTitle": "Every file a browser will actually ask for",
   "seoUseCaseTitle": "For developers and designers",
   "seoUseCaseText": "Drop the ZIP into your site root and paste the generated head block. The manifest carries your own site name, start URL and scope instead of a placeholder, so the install prompt shows the right thing.",
@@ -171,7 +155,6 @@ export default {
   "seoCompatText": "The ICO frames are BMP with an AND mask rather than embedded PNG streams, the Apple touch icon ships opaque, and the Android maskable icon is full-bleed so the system mask does not clip your artwork twice.",
   "seoPrivacyTitle": "100% local generation",
   "seoPrivacyText": "Your logo never leaves your computer. The rendering, the ICO binary and the ZIP are all built in the page, and the illustrations on this page are inline SVG, so nothing is fetched from a CDN either.",
-
   "seoKeywordsTitle": "Related searches",
   "seoKeywords": [
     "favicon generator",
@@ -183,7 +166,6 @@ export default {
     "emoji favicon",
     "png to ico"
   ],
-
   "faqTitle": "Frequently asked questions",
   "faq": [
     {
@@ -211,8 +193,26 @@ export default {
       "answer": "No. Files are decoded, rendered and zipped by your own browser. There is no server call at any point, which is also why it keeps working with the network off."
     }
   ],
-
   "footerTagline": "Free, private, offline favicon and web app icon generation.",
   "footerCredit": "Part of the oLoveTools suite",
-  "scrollTopLabel": "Back to top"
+  "scrollTopLabel": "Back to top",
+  "siteLead": "Make your site’s icon and see it in the browser, on Google and on a phone before you download it.",
+  "source": "Start from",
+  "iconMode": "Icon",
+  "sampleName": "My website",
+  "drawColor": "Drawing colour",
+  "darkWhite": "White in dark mode",
+  "darkWhiteHint": "So a dark logo is still visible on a dark tab",
+  "fineTune": "Fine tuning",
+  "surprise": "Surprise me",
+  "downloadPack": "Download all icons",
+  "imageHint": "Your logo, best square. You can also drop or paste it.",
+  "zoomed": "16 px up close",
+  "resultText": "This is how your site looks in the search results, with your icon beside its name.",
+  "putIt": "Put it on your site",
+  "guide_html": "Unzip the files into the main folder of your site and paste this inside <head>.",
+  "guide_next": "Copy favicon.ico and favicon.svg (renamed icon.svg) and apple-touch-icon.png (renamed apple-icon.png) into the app folder. Next.js writes the tags for you.",
+  "guide_wp": "In WordPress, open Settings, then General, and upload the 512 px PNG as the site icon.",
+  "guide_shopify": "In Shopify, open Online Store, Themes, Customize, then Theme settings and Logo, and upload the 512 px PNG as the favicon.",
+  "guide_wix": "Open your site settings, find Favicon and upload the 512 px PNG."
 };
