@@ -18,7 +18,6 @@ import GIFBolt from '../tools/gif-bolt/GIFBolt';
 import DiffSnap from '../tools/diffsnap/DiffSnap';
 import WatermarkSnap from '../tools/watermark-snap/WatermarkSnap';
 import FaviconBolt from '../tools/favicon-bolt/FaviconBolt';
-import EXIFClear from '../tools/exif-clear/EXIFClear';
 import MemeBolt from '../tools/meme-bolt/MemeBolt';
 import WordFlow from '../tools/wordflow/WordFlow';
 import MarkdownLive from '../tools/markdown-live/MarkdownLive';
@@ -2149,7 +2148,6 @@ const appSchema = {
         {tool === 'diffsnap' && <DiffSnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'watermark-snap' && <WatermarkSnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'favicon-bolt' && <FaviconBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'exif-clear' && <EXIFClear lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'meme-bolt' && <MemeBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'wordflow' && <WordFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'markdown-live' && <MarkdownLive lang={castLang} dictionary={dictionary} client:load transition:persist />}

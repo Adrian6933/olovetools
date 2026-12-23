@@ -59,7 +59,7 @@ export function buildStory(d: Dict, ui: Dict, name: string): Story {
     h1: firstOf(d, ['seoH1', 'h1', 'heroTitle', 'hero_title', 'seoHeroTitle', 'title']) || name,
     lead: firstOf(d, ['siteLead', ...(d.h1 ? ['subtitle'] : []), 'description', 'seo_description', 'seoHeroText']),
     howTitle: firstOf(d, ['howItWorksTitle', 'howTitle', 'how_title', 'stepsTitle', 'guideTitle']) || ui.how,
-    steps: firstList(items(d.howItWorks), items(d.steps), items(d.howSteps), items(d.guideSteps), numbered(d, ['step', 'how'])),
+    steps: firstList(items(d.howItWorks), items(d.steps), items(d.howSteps), items(d.guideSteps), numbered(d, ['step', 'how', 'howStep'])),
     featuresTitle: firstOf(d, ['featuresTitle', 'features_title', 'whatTitle']) || ui.features,
     features: firstList(items(d.features), items(d.featureList), numbered(d, ['feat', 'feature'])),
     aboutTitle: ui.about,

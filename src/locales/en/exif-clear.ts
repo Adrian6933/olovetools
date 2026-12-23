@@ -8,7 +8,6 @@ export default {
   "seo_title": "Remove EXIF and GPS Metadata From Photos Online – Free | EXIF Cleaner",
   "seoH1": "Remove EXIF Data and GPS From Photos",
   "seo_description": "Inspect and strip EXIF, GPS, XMP and IPTC metadata from JPEG, PNG, WebP and iPhone HEIC photos. Per-tag control, no quality loss, entirely in your browser.",
-
   "dropTitle": "Drop your photos here",
   "dropHint": "JPEG, PNG, WebP and iPhone HEIC — or press Ctrl+V anywhere on this page",
   "browseBtn": "Choose files",
@@ -23,7 +22,6 @@ export default {
   "badgeClean": "Clean",
   "customBadge": "custom",
   "doneBadge": "done",
-
   "errSize": "That file is larger than {max}.",
   "errFormat": "Only JPEG, PNG, WebP and HEIC files carry the metadata this tool reads.",
   "errHeic": "That HEIC could not be converted. Export it as JPEG from your phone and try again.",
@@ -31,7 +29,6 @@ export default {
   "errClean": "One of the files could not be rewritten and was left untouched.",
   "errNoClipboardImage": "There is no image in your clipboard.",
   "errClipboardBlocked": "Your browser blocked clipboard access. Press Ctrl+V over the page instead.",
-
   "statFiles": "Files",
   "statTags": "Tags",
   "statMetadata": "Metadata",
@@ -39,7 +36,6 @@ export default {
   "statSaved": "Bytes dropped",
   "statLeftover": "Tags left",
   "metaSize": "metadata {n}",
-
   "inspectorTitle": "What is inside",
   "afterLabel": "After cleaning",
   "compareBtn": "Hold to see the result",
@@ -50,7 +46,6 @@ export default {
   "partialScan": "The byte scan stopped early on this file, so the list below may be incomplete.",
   "verifiedTitle": "{n} of metadata removed",
   "verifiedText": "This is not what we intended to remove — it is what a fresh parse of the finished file actually found.",
-
   "presetTitle": "What to remove",
   "presetFull": "Remove everything",
   "presetFullDesc": "Exif, GPS, XMP, IPTC, comments and the embedded preview.",
@@ -61,18 +56,15 @@ export default {
   "presetCustom": "Manual",
   "presetCustomDesc": "Nothing is removed until you tick it yourself, tag by tag.",
   "resetSelection": "Back to the preset",
-
   "optKeepOrientation": "Keep the rotation flag",
   "optKeepOrientationHint": "Writes back a 30-byte Exif block holding nothing but Orientation, so portrait shots do not come out sideways.",
   "optRemoveIcc": "Also remove the colour profile",
   "optRemoveIccHint": "The ICC profile is not personal data and dropping it can visibly shift colours, so it stays by default.",
-
   "cleanBtn": "Clean {n} files",
   "cleaningLabel": "Cleaning…",
   "downloadBtn": "Download",
   "downloadZipBtn": "Download .zip",
   "shortcutsHint": "Ctrl+Enter cleans, Ctrl+Z and Ctrl+Shift+Z undo and redo your tag picks, ↑ ↓ walk the queue, Del removes a file, Ctrl+V pastes one in.",
-
   "alreadyCleanTitle": "Nothing to remove",
   "alreadyCleanText": "This file carries no Exif, no XMP, no IPTC and no embedded comments. It is already as anonymous as the format allows.",
   "gpsFoundTitle": "This photo knows where you were",
@@ -82,7 +74,6 @@ export default {
   "copiedLabel": "Copied",
   "openMap": "Open in OpenStreetMap",
   "mapWarning": "That link opens a third-party site and hands it these coordinates. Nothing is sent unless you click it.",
-
   "blocksTitle": "Metadata blocks in the file",
   "selectAll": "All",
   "selectNone": "None",
@@ -97,7 +88,6 @@ export default {
   "thumbnailTitle": "Embedded preview image",
   "thumbnailText": "A second copy of the picture stored inside the Exif block. It is frequently the version from before you cropped or retouched anything.",
   "wholeBlockNotice": "The whole Exif block is selected for removal, so every tag below goes with it. Untick the block to pick tags one by one.",
-
   "catLocation": "Where it was taken",
   "catIdentity": "Who and which machine",
   "catTime": "When it was taken",
@@ -105,7 +95,6 @@ export default {
   "catDevice": "The gear",
   "catCapture": "Exposure settings",
   "catImage": "The picture itself",
-
   "nextStepTitle": "Keep going",
   "nextStepHint": "The cleaned file travels with you — no re-upload",
   "nextCompress": "Compress it",
@@ -113,7 +102,6 @@ export default {
   "nextWatermark": "Add a watermark",
   "nextFormat": "Change format",
   "nextCutout": "Cut the background",
-
   "howItWorksTitle": "How it works",
   "step1Title": "Bring the photos in",
   "step1Text": "Drop a batch, choose them from disk, or paste a screenshot. iPhone HEIC files are converted on arrival.",
@@ -123,7 +111,6 @@ export default {
   "step3Text": "Pick a preset or tick tags one at a time. Nothing is written until you press the button.",
   "step4Title": "Clean and check",
   "step4Text": "The finished file is parsed again from scratch and the tool shows you what actually survived.",
-
   "features": [
     {
       "title": "Real location-only cleaning",
@@ -150,7 +137,6 @@ export default {
       "text": "The result is re-parsed after writing and the leftover tag count is shown. If something survived, you see it rather than being told everything went fine."
     }
   ],
-
   "seoHeroTitle": "Every photo you send carries more than the picture",
   "seoHeroText": "A phone writes the coordinates of the room you were standing in, the exact second, the model of the handset and often its serial number. An edited file adds the software, the author field your editor filled in years ago, and a thumbnail of the shot as it looked before you cropped anything out of it. None of that is visible when you look at the image, and all of it travels with the file. This tool decodes those blocks, shows them to you in plain words, and rewrites the file without the parts you choose to lose.",
   "seoHeroList": [
@@ -165,7 +151,6 @@ export default {
   "seoUseCaseText": "The classic accident is a photo of something for sale, taken at home, posted with the coordinates of the front door attached. The same applies to a portfolio shot that still names the client, a screenshot carrying the editor that made it, or a picture shared in a public thread with the camera's serial number in it — the same number stamped on every other picture from that camera.",
   "seoPrivacyTitle": "It cannot leak what it never sends",
   "seoPrivacyText": "The file is read by the browser's own file API, parsed in memory and written back in memory. There is no server component and no analytics on the content. Coordinates found in a photo are shown to you and copied only if you ask; the map link is an ordinary link you have to click.",
-
   "seoKeywordsTitle": "Keywords",
   "seoKeywords": [
     "Remove EXIF data online",
@@ -177,7 +162,6 @@ export default {
     "WebP metadata cleaner",
     "HEIC EXIF remover"
   ],
-
   "faqTitle": "Frequently asked questions",
   "faq": [
     {
@@ -213,10 +197,27 @@ export default {
       "answer": "After writing, the finished file is parsed again from scratch and the result is what the panel reports. The 'tags left' counter is a genuine re-read, not a record of what the tool intended to do, and you can hold the compare button to see the after state in the same inspector."
     }
   ],
-
   "footerTagline": "Free, private, local image metadata inspector and cleaner.",
   "footerCredit": "Part of the oLoveTools suite",
   "contactForIdeas": "Contact for ideas and feedback:",
   "emailCopied": "Email copied to clipboard!",
-  "emailAddress": "adrian.contact.me.69@gmail.com"
+  "emailAddress": "adrian.contact.me.69@gmail.com",
+  "siteLead": "See what your files reveal about you, like where a photo was taken, and remove it before sharing.",
+  "dropAny": "Drop photos, videos or documents",
+  "dropAnyHint": "JPEG, PNG, WebP, HEIC, PDF, Word, Excel, PowerPoint, MP4, MOV, MP3 and more. Nothing is uploaded.",
+  "errAny": "this kind of file cannot be cleaned here",
+  "mode_full": "Everything",
+  "mode_gps": "Only the place",
+  "mode_identity": "Keep camera info",
+  "mode_custom": "Choose",
+  "cleanNow": "Clean",
+  "convertedShort": "converted to JPEG",
+  "nothingFound": "This file carries nothing personal. You can share it as it is.",
+  "verified": "{n} details removed. The new file was opened again to check it.",
+  "stays": "{n} remain because you chose to keep them.",
+  "seeMap": "See on map",
+  "seeAll": "See all {n} details",
+  "namesYou": "It contains details that point to a person or a device.",
+  "cleanGet": "Clean and download ({n})",
+  "randomNames": "Replace file names with random ones"
 };
