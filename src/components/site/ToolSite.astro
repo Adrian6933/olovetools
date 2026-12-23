@@ -144,7 +144,7 @@ const width = `site-w--${site.width ?? 'lg'}`;
         <slot />
       </section>
       <div class="site-w site-w--lg pt-14">
-        <AdSlot position="content" client:idle={{ timeout: 2000 }} />
+        <AdSlot position="content" lang={lang} client:idle={{ timeout: 2000 }} />
       </div>
       <SiteStory story={story} site={site} />
     </main>

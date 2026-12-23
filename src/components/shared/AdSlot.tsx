@@ -12,6 +12,7 @@ interface AdSlotProps {
   lazyLoad?: boolean;
   adSenseClient?: string;
   adSenseSlot?: string;
+  lang?: string;
 }
 
 declare global {
@@ -26,9 +27,9 @@ const SIZE_CLASSES: Record<AdSlotSize, string> = {
 };
 
 export const AdSlot: React.FC<AdSlotProps> = ({
-  position, size = 'leaderboard', lazyLoad = true, adSenseClient, adSenseSlot,
+  position, size = 'leaderboard', lazyLoad = true, adSenseClient, adSenseSlot, lang,
 }) => {
-  const texts = useTextosAnuncio();
+  const texts = useTextosAnuncio(lang);
   const containerRef = useRef<HTMLDivElement>(null);
   const insRef = useRef<HTMLModElement>(null);
   const requestedRef = useRef(false);

@@ -96,7 +96,9 @@ export type UiStrings = Record<
   | 'after'
   | 'fileBad'
   | 'failed'
-  | 'downloadZip',
+  | 'downloadZip'
+  | 'chooseFile'
+  | 'fileName',
   string
 >;
 
@@ -199,6 +201,8 @@ export const UI: Record<string, UiStrings> = {
     fileBad: "This file could not be opened: {name}",
     failed: "Something went wrong. Try again.",
     downloadZip: "Download ZIP",
+    chooseFile: "Choose a file",
+    fileName: "File name",
   },
   es: {
     how: "Cómo funciona",
@@ -298,6 +302,8 @@ export const UI: Record<string, UiStrings> = {
     fileBad: "No se ha podido abrir este archivo: {name}",
     failed: "Algo ha fallado. Inténtalo otra vez.",
     downloadZip: "Descargar ZIP",
+    chooseFile: "Elegir un archivo",
+    fileName: "Nombre del archivo",
   },
   fr: {
     how: "Comment ça marche",
@@ -397,6 +403,8 @@ export const UI: Record<string, UiStrings> = {
     fileBad: "Impossible d’ouvrir ce fichier : {name}",
     failed: "Une erreur est survenue. Réessayez.",
     downloadZip: "Télécharger le ZIP",
+    chooseFile: "Choisir un fichier",
+    fileName: "Nom du fichier",
   },
   de: {
     how: "So funktioniert’s",
@@ -496,6 +504,8 @@ export const UI: Record<string, UiStrings> = {
     fileBad: "Datei konnte nicht geöffnet werden: {name}",
     failed: "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
     downloadZip: "ZIP herunterladen",
+    chooseFile: "Datei auswählen",
+    fileName: "Dateiname",
   },
   pt: {
     how: "Como funciona",
@@ -595,6 +605,8 @@ export const UI: Record<string, UiStrings> = {
     fileBad: "Não foi possível abrir este ficheiro: {name}",
     failed: "Algo correu mal. Tente de novo.",
     downloadZip: "Baixar ZIP",
+    chooseFile: "Escolher um arquivo",
+    fileName: "Nome do arquivo",
   },
   ru: {
     how: "Как это работает",
@@ -694,6 +706,8 @@ export const UI: Record<string, UiStrings> = {
     fileBad: "Не удалось открыть файл: {name}",
     failed: "Что-то пошло не так. Попробуйте ещё раз.",
     downloadZip: "Скачать ZIP",
+    chooseFile: "Выбрать файл",
+    fileName: "Имя файла",
   },
   hi: {
     how: "यह कैसे काम करता है",
@@ -793,6 +807,8 @@ export const UI: Record<string, UiStrings> = {
     fileBad: "यह फ़ाइल नहीं खुल सकी: {name}",
     failed: "कुछ गड़बड़ हुई। फिर कोशिश करें।",
     downloadZip: "ZIP डाउनलोड करें",
+    chooseFile: "फ़ाइल चुनें",
+    fileName: "फ़ाइल का नाम",
   },
   ja: {
     how: "使い方",
@@ -892,6 +908,8 @@ export const UI: Record<string, UiStrings> = {
     fileBad: "ファイルを開けませんでした：{name}",
     failed: "問題が発生しました。もう一度お試しください。",
     downloadZip: "ZIPをダウンロード",
+    chooseFile: "ファイルを選ぶ",
+    fileName: "ファイル名",
   },
   zh: {
     how: "使用方法",
@@ -991,5 +1009,7 @@ export const UI: Record<string, UiStrings> = {
     fileBad: "无法打开此文件：{name}",
     failed: "出了点问题，请重试。",
     downloadZip: "下载 ZIP",
+    chooseFile: "选择文件",
+    fileName: "文件名",
   },
 };

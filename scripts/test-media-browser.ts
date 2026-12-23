@@ -1,6 +1,8 @@
 // Open /review-local.html with `npm run dev` after generating review fixtures.
 // This runs production engines in a real browser; no test code ships in pages.
 import * as audio from '../src/tools/audiosnap/lib/audio';
+import * as clip from '../src/tools/audiosnap/lib/clip';
+import { encodeSound } from '../src/lib/sound';
 import * as crop from '../src/tools/cropsnap/lib/render';
 import * as gif from '../src/tools/gif-bolt/lib/gif';
 import * as exif from '../src/tools/exif-clear/lib/containers';
@@ -44,18 +46,17 @@ const ctx = canvas.getContext('2d')!;
 ctx.fillStyle = '#ff0000'; ctx.fillRect(0, 0, 16, 32);
 ctx.fillStyle = '#0000ff'; ctx.fillRect(16, 0, 16, 32);
 
-await test('audiosnap: decode, silence trim, speed, WAV 16/24/32', async () => {
-  const source = await audio.decodeAudioFile(new File([await fixture('tone-and-silence.wav')], 'tone.wav'));
-  check(source.info.sampleRate === 44100 && source.buffer.duration === 2, 'Native rate/duration changed');
-  const bounds = audio.findSpeechBounds(audio.buildPeakMip(source.buffer), -45, 0);
-  check(bounds && bounds.outSec > .99 && bounds.outSec < 1.02, 'Silence detection failed');
-  const edited = await audio.renderEdit(source.buffer, { inSec: 0, outSec: 1, gainDb: 0, normalize: false, normalizeTargetDb: -1, fadeInSec: .02, fadeOutSec: .02, speed: 2, channelMode: 'mono', sampleRate: 44100, removeDc: false });
-  check(edited.duration === .5, 'Speed output duration');
-  for (const bits of [16, 24, 32] as const) {
-    const wav = audio.encodeWav(edited, bits);
-    const decoded = await audio.decodeAudioFile(new File([wav], 'edited.wav'));
-    check(Math.abs(decoded.buffer.duration - .5) < .001, 'WAV round trip ' + bits);
-  }
+await test('audiosnap: decode, pauses, cuts, speed, WAV round trip', async () => {
+  const { buffer, info } = await audio.decodeAudioFile(new File([await fixture('tone-and-silence.wav')], 'tone.wav'));
+  check(info.sampleRate === 44100 && buffer.duration === 2, 'Native rate/duration changed');
+  const [part] = clip.loudParts(buffer, .5, 0);
+  check(part && part[1] > .97 && part[1] < 1.04, 'Silence detection failed');
+  const all = [{ src: 0, from: 0, to: 2 }];
+  check(Math.abs(clip.lengthOf(clip.cutRange(all, .5, 1)) - 1.5) < 1e-6 && clip.lengthOf(clip.keepRange(all, .5, 1)) === .5, 'Cut/keep length');
+  const fast = await clip.applyFx(clip.compose([buffer], clip.keepRange(all, 0, 1)), { ...clip.NO_FX, speed: 2, mono: true });
+  check(Math.abs(fast.duration - .5) < .001 && fast.numberOfChannels === 1, 'Speed output duration');
+  const back = await audio.decodeAudioFile(new File([await encodeSound(fast, 'wav')], 'edited.wav'));
+  check(Math.abs(back.buffer.duration - .5) < .001, 'WAV round trip');
 });
 await test('cropsnap: rotation, mirror, PNG/WebP encoding', async () => {
   const rendered = crop.renderCrop({ source: canvas, sourceWidth: 32, sourceHeight: 32, rotation: 0, flipX: true, flipY: false, crop: {x: 0, y: 0, width: 1, height: 1}, outWidth: 32, outHeight: 32, fit: 'cover' });

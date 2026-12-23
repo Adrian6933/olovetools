@@ -16,7 +16,6 @@ import { JSONFlow } from '../tools/json-flow/JSONFlow';
 import { SocialBolt } from '../tools/socialbolt/SocialBolt';
 import TTSBolt from '../tools/tts-bolt/TTSBolt';
 import GIFBolt from '../tools/gif-bolt/GIFBolt';
-import AudioSnap from '../tools/audiosnap/AudioSnap';
 import DiffSnap from '../tools/diffsnap/DiffSnap';
 import WatermarkSnap from '../tools/watermark-snap/WatermarkSnap';
 import FaviconBolt from '../tools/favicon-bolt/FaviconBolt';
@@ -2150,7 +2149,6 @@ const appSchema = {
         {tool === 'socialbolt' && <SocialBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'tts-bolt' && <TTSBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'gif-bolt' && <GIFBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'audiosnap' && <AudioSnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'diffsnap' && <DiffSnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'watermark-snap' && <WatermarkSnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'favicon-bolt' && <FaviconBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}

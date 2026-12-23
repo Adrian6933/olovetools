@@ -45,11 +45,13 @@ const TEXTOS_ANUNCIO: Record<string, { anuncio: string; cerrar: string }> = {
  * muerta. Por eso el primer render es siempre el inglés, igual en los dos lados,
  * y el idioma real entra tras montar.
  */
-export const useTextosAnuncio = () => {
-  const [txt, setTxt] = useState(TEXTOS_ANUNCIO.en);
+/** Rebuilt pages know their language on the server and pass it, so the label never flips. */
+export const useTextosAnuncio = (lang?: string) => {
+  const [txt, setTxt] = useState(TEXTOS_ANUNCIO[lang ?? 'en'] ?? TEXTOS_ANUNCIO.en);
   useEffect(() => {
+    if (lang) return;
     const l = document.documentElement.lang.slice(0, 2);
     if (TEXTOS_ANUNCIO[l]) setTxt(TEXTOS_ANUNCIO[l]);
-  }, []);
+  }, [lang]);
   return txt;
 };
