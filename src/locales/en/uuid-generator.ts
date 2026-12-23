@@ -168,5 +168,22 @@ export default {
   "quickCopied": "Copied",
   "quickNew": "New one",
   "quickTen": "Copy 10",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabGenerate": "Generate",
+  "tabInspect": "Decode",
+  "tabCode": "In your code",
+  "label_inspect_short": "Decode it",
+  "noHyphens": "No hyphens",
+  "bulkTitle": "Many at once",
+  "factKind": "Type",
+  "factVersion": "Version",
+  "factVariant": "Variant",
+  "factInteger": "As a number",
+  "field_entropy": "Randomness",
+  "field_digest": "Digest",
+  "field_machine": "Machine",
+  "field_counter": "Counter",
+  "field_node": "Node",
+  "field_nodeType": "Node type",
+  "field_clockSeq": "Clock sequence"
 };

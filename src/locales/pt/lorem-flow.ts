@@ -125,5 +125,20 @@ export default {
   "whatText2": "Ele vem de “De finibus bonorum et malorum”, de Cícero (45 a.C.), trechos 1.10.32–33, com palavras cortadas e embaralhadas: “dolorem ipsum” (“a própria dor”) virou “lorem ipsum”. Popularizou-se com as cartelas Letraset nos anos 1960 e com os programas de editoração eletrônica nos anos 1980, e hoje é o texto de preenchimento padrão nas ferramentas de design.",
   "whatQuoteLabel": "O parágrafo padrão de Lorem ipsum",
   "copyStandard": "Copiar este parágrafo",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabText": "Texto fictício",
+  "tabData": "Pessoas inventadas",
+  "newData": "Novos dados",
+  "dataRows": "linhas",
+  "dataSheet": "Copiar para Excel ou Sheets",
+  "dataNote": "Tudo é inventado. Os emails usam example.com, por isso ninguém recebe mensagens por engano.",
+  "data_name": "Nome",
+  "data_email": "Email",
+  "data_phone": "Telefone",
+  "data_company": "Empresa",
+  "data_address": "Morada",
+  "data_city": "Cidade",
+  "data_date": "Data",
+  "data_amount": "Valor",
+  "data_id": "ID"
 };

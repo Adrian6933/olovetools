@@ -70,13 +70,13 @@ export const SITES: Record<string, Site> = {
   'uuid-generator': {
     name: 'UUID Generator', palette: 'indigo', font: 'jetbrains', header: 'split', hero: 'left', width: 'lg',
     glyph: '<path d="M4 7h4M11 7h9M4 12h9M16 12h4M4 17h2M9 17h11"/>',
-    nav: [HOW, WHAT, FAQ],
+    nav: [['#generate', 'tabGenerate'], ['#inspect', 'tabInspect'], ['#code', 'tabCode'], FAQ],
     story: { how: 'rail', features: 'columns' },
   },
   'lorem-flow': {
     name: 'LoremFlow', palette: 'orange', font: 'newsreader', header: 'stack', hero: 'center', width: 'md',
     glyph: '<path d="M5 5v14M5 19h6M14 9h6M14 14h6M14 19h6"/>',
-    nav: [HOW, WHAT, FAQ],
+    nav: [['#text', 'tabText'], ['#data', 'tabData'], FAQ],
     story: { how: 'rail', features: 'columns' },
   },
   'base64-bolt': {
@@ -387,7 +387,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap']);
+  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {

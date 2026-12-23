@@ -125,5 +125,20 @@ export default {
   "whatText2": "它出自西塞罗的《论善恶之极》（公元前 45 年）第 1.10.32–33 节，单词被截断并打乱：“dolorem ipsum”（“痛苦本身”）变成了“lorem ipsum”。20 世纪 60 年代随 Letraset 转印纸流行，80 年代又随桌面排版软件普及，如今是设计工具里的标准占位文本。",
   "whatQuoteLabel": "标准 Lorem ipsum 段落",
   "copyStandard": "复制这一段",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabText": "占位文本",
+  "tabData": "虚构人物数据",
+  "newData": "换一批",
+  "dataRows": "行",
+  "dataSheet": "复制到 Excel 或表格",
+  "dataNote": "全部为虚构。邮箱使用 example.com，不会误发给任何人。",
+  "data_name": "姓名",
+  "data_email": "邮箱",
+  "data_phone": "电话",
+  "data_company": "公司",
+  "data_address": "地址",
+  "data_city": "城市",
+  "data_date": "日期",
+  "data_amount": "金额",
+  "data_id": "ID"
 };

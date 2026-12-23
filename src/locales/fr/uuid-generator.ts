@@ -168,5 +168,22 @@ export default {
   "quickCopied": "Copié",
   "quickNew": "Un autre",
   "quickTen": "Copier 10",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabGenerate": "Générer",
+  "tabInspect": "Décoder",
+  "tabCode": "Dans votre code",
+  "label_inspect_short": "Le décoder",
+  "noHyphens": "Sans tirets",
+  "bulkTitle": "En série",
+  "factKind": "Type",
+  "factVersion": "Version",
+  "factVariant": "Variante",
+  "factInteger": "En nombre",
+  "field_entropy": "Aléa",
+  "field_digest": "Empreinte",
+  "field_machine": "Machine",
+  "field_counter": "Compteur",
+  "field_node": "Nœud",
+  "field_nodeType": "Type de nœud",
+  "field_clockSeq": "Séquence d’horloge"
 };

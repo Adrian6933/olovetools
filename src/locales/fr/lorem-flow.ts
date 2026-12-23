@@ -125,5 +125,20 @@ export default {
   "whatText2": "Il vient du « De finibus bonorum et malorum » de Cicéron (45 av. J.-C.), passages 1.10.32–33, avec des mots coupés et mélangés : « dolorem ipsum » (« la douleur elle-même ») est devenu « lorem ipsum ». Il s'est répandu avec les planches Letraset dans les années 1960 puis avec la PAO dans les années 1980, et c'est aujourd'hui le faux texte standard des outils de design.",
   "whatQuoteLabel": "Le passage standard du Lorem ipsum",
   "copyStandard": "Copier ce paragraphe",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabText": "Texte factice",
+  "tabData": "Personnes fictives",
+  "newData": "Nouvelles données",
+  "dataRows": "lignes",
+  "dataSheet": "Copier pour Excel ou Sheets",
+  "dataNote": "Tout est inventé. Les e-mails utilisent example.com : personne ne recevra de message par erreur.",
+  "data_name": "Nom",
+  "data_email": "E-mail",
+  "data_phone": "Téléphone",
+  "data_company": "Entreprise",
+  "data_address": "Adresse",
+  "data_city": "Ville",
+  "data_date": "Date",
+  "data_amount": "Montant",
+  "data_id": "ID"
 };

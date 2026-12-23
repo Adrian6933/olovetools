@@ -168,5 +168,22 @@ export default {
   "quickCopied": "Kopiert",
   "quickNew": "Neue",
   "quickTen": "10 kopieren",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabGenerate": "Generieren",
+  "tabInspect": "Entschlüsseln",
+  "tabCode": "In deinem Code",
+  "label_inspect_short": "Entschlüsseln",
+  "noHyphens": "Ohne Bindestriche",
+  "bulkTitle": "Viele auf einmal",
+  "factKind": "Typ",
+  "factVersion": "Version",
+  "factVariant": "Variante",
+  "factInteger": "Als Zahl",
+  "field_entropy": "Zufallsanteil",
+  "field_digest": "Hashwert",
+  "field_machine": "Maschine",
+  "field_counter": "Zähler",
+  "field_node": "Knoten",
+  "field_nodeType": "Knotentyp",
+  "field_clockSeq": "Taktsequenz"
 };

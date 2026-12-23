@@ -125,5 +125,20 @@ export default {
   "whatText2": "元はキケロの『善と悪の究極について』（紀元前45年）の1.10.32〜33節で、単語を切ったり並べ替えたりしたものです。「dolorem ipsum（苦痛そのもの）」が「lorem ipsum」になりました。1960年代のレトラセットの転写シート、1980年代の DTP ソフトとともに広まり、今ではデザインツールの定番のダミーテキストです。",
   "whatQuoteLabel": "Lorem ipsum の定番の段落",
   "copyStandard": "この段落をコピー",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabText": "ダミーテキスト",
+  "tabData": "架空の人物データ",
+  "newData": "データを更新",
+  "dataRows": "行",
+  "dataSheet": "Excel・スプレッドシート用にコピー",
+  "dataNote": "すべて架空です。メールはexample.comなので、誤送信の心配はありません。",
+  "data_name": "氏名",
+  "data_email": "メール",
+  "data_phone": "電話",
+  "data_company": "会社",
+  "data_address": "住所",
+  "data_city": "都市",
+  "data_date": "日付",
+  "data_amount": "金額",
+  "data_id": "ID"
 };

@@ -22,5 +22,5 @@ export { Pane, TextPane } from './Pane';
 export { Code } from './Code';
 export type { CodeLang } from './Code';
 export { usePersisted, useHashMode, useShortcuts, useUndo, useDebounced } from './hooks';
-export { copyText } from '../../lib/clipboard';
+export { copyText } from './copy';
 export { downloadBlob, formatBytes } from '../../lib/download';

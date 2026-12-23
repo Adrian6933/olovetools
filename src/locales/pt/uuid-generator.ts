@@ -168,5 +168,22 @@ export default {
   "quickCopied": "Copiado",
   "quickNew": "Outro",
   "quickTen": "Copiar 10",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabGenerate": "Gerar",
+  "tabInspect": "Decifrar",
+  "tabCode": "No seu código",
+  "label_inspect_short": "Decifrar",
+  "noHyphens": "Sem hífenes",
+  "bulkTitle": "Vários de uma vez",
+  "factKind": "Tipo",
+  "factVersion": "Versão",
+  "factVariant": "Variante",
+  "factInteger": "Como número",
+  "field_entropy": "Aleatoriedade",
+  "field_digest": "Resumo",
+  "field_machine": "Máquina",
+  "field_counter": "Contador",
+  "field_node": "Nó",
+  "field_nodeType": "Tipo de nó",
+  "field_clockSeq": "Sequência do relógio"
 };

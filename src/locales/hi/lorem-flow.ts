@@ -125,5 +125,20 @@ export default {
   "whatText2": "यह सिसरो की रचना “De finibus bonorum et malorum” (45 ई.पू.) के खंड 1.10.32–33 से लिया गया है, शब्दों को काटकर और उलट-पुलट करके: “dolorem ipsum” (“दर्द स्वयं”) बन गया “lorem ipsum”। 1960 के दशक में Letraset शीट्स और 1980 के दशक में डेस्कटॉप पब्लिशिंग सॉफ़्टवेयर के साथ यह फैला, और आज डिज़ाइन टूल्स में यही मानक डमी टेक्स्ट है।",
   "whatQuoteLabel": "Lorem ipsum का मानक पैराग्राफ",
   "copyStandard": "यह पैराग्राफ कॉपी करें",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabText": "डमी टेक्स्ट",
+  "tabData": "काल्पनिक लोग",
+  "newData": "नया डेटा",
+  "dataRows": "पंक्तियाँ",
+  "dataSheet": "Excel या Sheets के लिए कॉपी करें",
+  "dataNote": "सब कुछ काल्पनिक है। ईमेल example.com पर हैं, इसलिए किसी को गलती से संदेश नहीं जाएगा।",
+  "data_name": "नाम",
+  "data_email": "ईमेल",
+  "data_phone": "फ़ोन",
+  "data_company": "कंपनी",
+  "data_address": "पता",
+  "data_city": "शहर",
+  "data_date": "तारीख",
+  "data_amount": "राशि",
+  "data_id": "ID"
 };

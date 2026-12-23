@@ -125,5 +125,20 @@ export default {
   "whatText2": "Er stammt aus Ciceros „De finibus bonorum et malorum“ (45 v. Chr.), Abschnitte 1.10.32–33, mit gekürzten und vertauschten Wörtern: Aus „dolorem ipsum“ („den Schmerz selbst“) wurde „lorem ipsum“. Verbreitet hat er sich mit den Letraset-Abreibebögen in den 1960ern und mit Desktop-Publishing-Programmen in den 1980ern; heute ist er der Standard-Blindtext in Designwerkzeugen.",
   "whatQuoteLabel": "Der Standardabsatz von Lorem ipsum",
   "copyStandard": "Diesen Absatz kopieren",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabText": "Platzhaltertext",
+  "tabData": "Erfundene Personen",
+  "newData": "Neue Daten",
+  "dataRows": "Zeilen",
+  "dataSheet": "Für Excel oder Sheets kopieren",
+  "dataNote": "Alles ist erfunden. Die E-Mails nutzen example.com, niemand erhält versehentlich eine Nachricht.",
+  "data_name": "Name",
+  "data_email": "E-Mail",
+  "data_phone": "Telefon",
+  "data_company": "Firma",
+  "data_address": "Adresse",
+  "data_city": "Stadt",
+  "data_date": "Datum",
+  "data_amount": "Betrag",
+  "data_id": "ID"
 };

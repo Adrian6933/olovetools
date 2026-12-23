@@ -168,5 +168,22 @@ export default {
   "quickCopied": "コピーしました",
   "quickNew": "別のUUID",
   "quickTen": "10個コピー",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabGenerate": "生成",
+  "tabInspect": "解析",
+  "tabCode": "コードで生成",
+  "label_inspect_short": "解析する",
+  "noHyphens": "ハイフンなし",
+  "bulkTitle": "まとめて生成",
+  "factKind": "種類",
+  "factVersion": "バージョン",
+  "factVariant": "バリアント",
+  "factInteger": "数値表現",
+  "field_entropy": "ランダム部分",
+  "field_digest": "ダイジェスト",
+  "field_machine": "マシン",
+  "field_counter": "カウンター",
+  "field_node": "ノード",
+  "field_nodeType": "ノード種別",
+  "field_clockSeq": "クロックシーケンス"
 };

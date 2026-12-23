@@ -168,5 +168,22 @@ export default {
   "quickCopied": "कॉपी हो गया",
   "quickNew": "नया",
   "quickTen": "10 कॉपी करें",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabGenerate": "बनाएं",
+  "tabInspect": "डिकोड करें",
+  "tabCode": "आपके कोड में",
+  "label_inspect_short": "इसे डिकोड करें",
+  "noHyphens": "बिना हाइफ़न",
+  "bulkTitle": "एक साथ कई",
+  "factKind": "प्रकार",
+  "factVersion": "संस्करण",
+  "factVariant": "वेरिएंट",
+  "factInteger": "संख्या के रूप में",
+  "field_entropy": "यादृच्छिकता",
+  "field_digest": "डाइजेस्ट",
+  "field_machine": "मशीन",
+  "field_counter": "काउंटर",
+  "field_node": "नोड",
+  "field_nodeType": "नोड प्रकार",
+  "field_clockSeq": "क्लॉक क्रम"
 };

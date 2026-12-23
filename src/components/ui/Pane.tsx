@@ -11,7 +11,7 @@ export function Pane({ title, meta, actions, footer, className, bodyClass, child
     <section className={cx('flex flex-col min-w-0 rounded-ui-xl bg-ui-surface shadow-ui-card overflow-hidden', className)}>
       {(title || actions || meta) && (
         <header className="flex items-center gap-2 ps-5 pe-2.5 min-h-12 border-b border-ui-border">
-          {title && <h2 className="text-[13px] font-medium text-ui-muted truncate">{title}</h2>}
+          {typeof title === 'string' ? <h2 className="text-[13px] font-medium text-ui-muted truncate">{title}</h2> : title && <div className="-ms-2.5 min-w-0 overflow-x-auto no-scrollbar">{title}</div>}
           {meta && <span className="text-xs text-ui-subtle tabular-nums truncate">{meta}</span>}
           {actions && <span className="ms-auto flex items-center gap-1 shrink-0">{actions}</span>}
         </header>

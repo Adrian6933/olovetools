@@ -168,5 +168,22 @@ export default {
   "quickCopied": "已复制",
   "quickNew": "换一个",
   "quickTen": "复制 10 个",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabGenerate": "生成",
+  "tabInspect": "解析",
+  "tabCode": "在代码中",
+  "label_inspect_short": "解析它",
+  "noHyphens": "无连字符",
+  "bulkTitle": "批量生成",
+  "factKind": "类型",
+  "factVersion": "版本",
+  "factVariant": "变体",
+  "factInteger": "十进制数",
+  "field_entropy": "随机部分",
+  "field_digest": "摘要",
+  "field_machine": "机器",
+  "field_counter": "计数器",
+  "field_node": "节点",
+  "field_nodeType": "节点类型",
+  "field_clockSeq": "时钟序列"
 };

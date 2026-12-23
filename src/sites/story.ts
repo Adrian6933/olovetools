@@ -52,7 +52,8 @@ export function buildStory(d: Dict, ui: Dict, name: string): Story {
   ]
     .filter(([t, x]) => t && x)
     .map(([title, text]) => ({ title, text }))
-    .concat(items(d.sections));
+    .concat(items(d.sections))
+    .concat(d.whatTitle && d.whatText1 ? [{ title: str(d.whatTitle), text: [d.whatText1, d.whatText2, d.whatText3].map(str).filter(Boolean).join('\n\n') }] : []);
   const seen = new Set<string>();
   return {
     h1: firstOf(d, ['seoH1', 'h1', 'heroTitle', 'hero_title', 'seoHeroTitle', 'title']) || name,

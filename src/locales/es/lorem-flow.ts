@@ -125,5 +125,20 @@ export default {
   "whatText2": "Viene de «De finibus bonorum et malorum», de Cicerón (45 a. C.), apartados 1.10.32–33, con palabras cortadas y desordenadas: «dolorem ipsum» («el dolor mismo») acabó en «lorem ipsum». Se popularizó con las láminas de Letraset en los años 60 y con los programas de autoedición en los 80, y hoy es el relleno estándar en las herramientas de diseño.",
   "whatQuoteLabel": "El párrafo estándar de Lorem ipsum",
   "copyStandard": "Copiar este párrafo",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabText": "Texto de relleno",
+  "tabData": "Personas inventadas",
+  "newData": "Datos nuevos",
+  "dataRows": "filas",
+  "dataSheet": "Copiar para Excel o Sheets",
+  "dataNote": "Todo es inventado. Los correos usan example.com, así nadie recibe un mensaje por error.",
+  "data_name": "Nombre",
+  "data_email": "Correo",
+  "data_phone": "Teléfono",
+  "data_company": "Empresa",
+  "data_address": "Dirección",
+  "data_city": "Ciudad",
+  "data_date": "Fecha",
+  "data_amount": "Importe",
+  "data_id": "ID"
 };

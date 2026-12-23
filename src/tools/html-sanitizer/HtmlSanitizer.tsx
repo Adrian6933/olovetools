@@ -91,7 +91,7 @@ export default function HtmlSanitizer({ lang, t }: ToolProps) {
         />
 
         <Pane
-          title={<Segmented label={t.ui.result} value={view} onChange={setView} className="-ms-2.5" options={[{ value: 'code', label: 'HTML' }, { value: 'markdown', label: 'Markdown' }, { value: 'preview', label: t.tab_preview }, { value: 'report', label: removed ? `${t.tab_report} (${removed})` : t.tab_report }]} />}
+          title={<Segmented label={t.ui.result} value={view} onChange={setView} options={[{ value: 'code', label: 'HTML' }, { value: 'markdown', label: 'Markdown' }, { value: 'preview', label: t.tab_preview }, { value: 'report', label: removed ? `${t.tab_report} (${removed})` : t.tab_report }]} />}
           bodyClass="min-h-[42vh] lg:h-[60vh] overflow-auto"
           footer={result && <span className="flex flex-wrap gap-x-5 gap-y-1 tabular-nums"><span>{formatBytes(result.bytesIn)} → <b className="font-semibold text-ui-text">{formatBytes(result.bytesOut)}</b></span><span>{result.elementsOut} {t.stat_elements}</span>{danger > 0 && <span className="text-ui-danger">{danger} {t.stat_dangerous}</span>}</span>}
         >

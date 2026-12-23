@@ -125,5 +125,20 @@ export default {
   "whatText2": "It comes from Cicero's “De finibus bonorum et malorum” (45 BC), sections 1.10.32–33, with words cut and scrambled: “dolorem ipsum” (“pain itself”) became “lorem ipsum”. It spread with Letraset transfer sheets in the 1960s and with desktop publishing software in the 1980s, and today it is the standard filler in design tools.",
   "whatQuoteLabel": "The standard Lorem ipsum passage",
   "copyStandard": "Copy this paragraph",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabText": "Placeholder text",
+  "tabData": "Sample people",
+  "newData": "New data",
+  "dataRows": "rows",
+  "dataSheet": "Copy for Excel or Sheets",
+  "dataNote": "All of it is invented. Emails use example.com, so nobody receives a stray message.",
+  "data_name": "Name",
+  "data_email": "Email",
+  "data_phone": "Phone",
+  "data_company": "Company",
+  "data_address": "Address",
+  "data_city": "City",
+  "data_date": "Date",
+  "data_amount": "Amount",
+  "data_id": "ID"
 };

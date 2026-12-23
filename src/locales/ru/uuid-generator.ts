@@ -168,5 +168,22 @@ export default {
   "quickCopied": "Скопировано",
   "quickNew": "Новый",
   "quickTen": "Скопировать 10",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "tabGenerate": "Создать",
+  "tabInspect": "Расшифровать",
+  "tabCode": "В коде",
+  "label_inspect_short": "Расшифровать",
+  "noHyphens": "Без дефисов",
+  "bulkTitle": "Сразу много",
+  "factKind": "Тип",
+  "factVersion": "Версия",
+  "factVariant": "Вариант",
+  "factInteger": "Как число",
+  "field_entropy": "Случайная часть",
+  "field_digest": "Хеш",
+  "field_machine": "Машина",
+  "field_counter": "Счётчик",
+  "field_node": "Узел",
+  "field_nodeType": "Тип узла",
+  "field_clockSeq": "Последовательность часов"
 };
