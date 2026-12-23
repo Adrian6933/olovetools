@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Añade o cambia textos de una herramienta en los 9 idiomas de una vez.
 //   node scripts/i18n-add.mjs <herramienta> <archivo>
+// La clave admite rutas: faq.2.a, steps.0.title
 // Cada línea: clave|en|es|fr|de|pt|ru|hi|ja|zh   (# comenta, `-clave` la borra)
 import fs from 'node:fs';
 const [slug, file] = process.argv.slice(2);
@@ -13,7 +14,13 @@ LANGS.forEach((lang, i) => {
   const p = `src/locales/${lang}/${slug}.ts`;
   const src = fs.readFileSync(p, 'utf8').replace(/^\uFEFF?\s*export\s+default\s*/, '').trim().replace(/;\s*$/, '');
   const d = new Function('return (' + src + ')')();
-  for (const r of rows) { if (r.length === 1) delete d[r[0]]; else d[r[0]] = r[i + 1].replace(/\\n/g, '\n'); }
+  for (const r of rows) {
+    const path = r[0] in d ? [r[0]] : r[0].split('.'), key = path.pop();
+    const at = path.reduce((o, k, n) => (o[k] ??= /^\d+$/.test(path[n + 1] ?? key) ? [] : {}), d);
+    if (r.length > 1) at[key] = r[i + 1].replace(/\\n/g, '\n');
+    else if (Array.isArray(at)) at.splice(Number(key), 1);
+    else delete at[key];
+  }
   fs.writeFileSync(p, 'export default ' + JSON.stringify(d, null, 2) + ';\n');
 });
 console.log(`${slug}: ${rows.length} claves en ${LANGS.length} idiomas`);
