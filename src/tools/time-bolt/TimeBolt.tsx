@@ -5,7 +5,7 @@ import { Button, Segmented, Select, Toaster, usePersisted } from '../../componen
 import { CitySearch } from './components/CitySearch';
 import { Meeting } from './components/Meeting';
 import { Row } from './components/Row';
-import { cities, here, plain, valid } from './lib/cities';
+import { cities, here, plain, valid } from '../../lib/cities';
 import { bestHour, cellsOf, dayOf, gap, pack, unpack } from './lib/plan';
 import { instantFrom, nextTransition, zoneParts, type Transition } from './lib/time';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Moon, Sun, X } from 'lucide-react';
 import { Button, cx } from '../../../components/ui';
-import type { City } from '../lib/cities';
+import type { City } from '../../../lib/cities';
 import type { Cell, Day } from '../lib/plan';
 
 const FILL = { work: 'bg-acc text-acc-ink', edge: 'bg-acc/25 text-ui-text', night: 'bg-ui-fill text-ui-subtle' };

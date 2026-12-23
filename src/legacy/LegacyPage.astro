@@ -19,7 +19,6 @@ import Unitflow from '../tools/unitflow/Unitflow';
 import CronFlow from '../tools/cron-flow/CronFlow';
 import BinaryFlow from '../tools/binary-flow/BinaryFlow';
 import MorseFlow from '../tools/morse-flow/MorseFlow';
-import EpochFlow from '../tools/epoch-flow/EpochFlow';
 import DeviceTest from '../tools/device-test/DeviceTest';
 import WhiteboardFlow from '../tools/whiteboard-flow/WhiteboardFlow';
 import SubtitlesBolt from '../tools/subtitles-bolt/SubtitlesBolt';
@@ -2125,7 +2124,6 @@ const appSchema = {
         {tool === 'cron-flow' && <CronFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'binary-flow' && <BinaryFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'morse-flow' && <MorseFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'epoch-flow' && <EpochFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'device-test' && <DeviceTest lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'whiteboard-flow' && <WhiteboardFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'subtitles-bolt' && <SubtitlesBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}

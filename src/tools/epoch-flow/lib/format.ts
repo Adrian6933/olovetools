@@ -1,5 +1,3 @@
-import type { ZoneInfo } from '../types';
-
 // ============================================================================
 // Formatting
 // ----------------------------------------------------------------------------
@@ -54,27 +52,6 @@ function abbreviation(date: Date, zone: string, locale: string): string {
   }
 }
 
-/**
- * Whether the zone is on daylight saving at that instant.
- *
- * Comparing January against July and taking the smaller offset as standard
- * works in both hemispheres, and for zones with no DST both samples agree so
- * the answer is simply false.
- */
-export function zoneInfo(date: Date, zone: string, locale: string): ZoneInfo {
-  const year = date.getUTCFullYear();
-  const jan = offsetMinutes(new Date(Date.UTC(year, 0, 1)), zone);
-  const jul = offsetMinutes(new Date(Date.UTC(year, 6, 1)), zone);
-  const standard = Math.min(jan, jul);
-  const current = offsetMinutes(date, zone);
-  return {
-    id: zone,
-    offsetMinutes: current,
-    abbreviation: abbreviation(date, zone, locale),
-    isDst: current > standard,
-    standardOffsetMinutes: standard,
-  };
-}
 
 export function offsetLabel(minutes: number): string {
   const sign = minutes < 0 ? '-' : '+';
@@ -82,26 +59,7 @@ export function offsetLabel(minutes: number): string {
   return `${sign}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;
 }
 
-/** Full date and time in one zone, in the page's locale. */
-export function formatIn(date: Date, zone: string, locale: string): string {
-  try {
-    return new Intl.DateTimeFormat(locale, {
-      timeZone: zone,
-      dateStyle: 'full',
-      timeStyle: 'medium',
-    }).format(date);
-  } catch {
-    return date.toISOString();
-  }
-}
 
-export function weekdayIn(date: Date, zone: string, locale: string): string {
-  try {
-    return new Intl.DateTimeFormat(locale, { timeZone: zone, weekday: 'long' }).format(date);
-  } catch {
-    return '';
-  }
-}
 
 /** ISO 8601 with the zone's own offset rather than a forced Z. */
 export function isoIn(date: Date, zone: string): string {
@@ -144,46 +102,7 @@ export function relative(deltaMs: number, locale: string): string {
   }
 }
 
-const FALLBACK_ZONES = [
-  'UTC',
-  'America/New_York',
-  'America/Chicago',
-  'America/Denver',
-  'America/Los_Angeles',
-  'America/Sao_Paulo',
-  'America/Mexico_City',
-  'Europe/London',
-  'Europe/Madrid',
-  'Europe/Paris',
-  'Europe/Berlin',
-  'Europe/Lisbon',
-  'Europe/Moscow',
-  'Africa/Cairo',
-  'Africa/Lagos',
-  'Africa/Johannesburg',
-  'Asia/Dubai',
-  'Asia/Kolkata',
-  'Asia/Shanghai',
-  'Asia/Tokyo',
-  'Asia/Seoul',
-  'Asia/Singapore',
-  'Australia/Sydney',
-  'Pacific/Auckland',
-];
 
-/** Every IANA zone the browser knows, or a usable subset when it will not say. */
-export function listZones(): string[] {
-  try {
-    const supported = (Intl as unknown as { supportedValuesOf?: (k: string) => string[] }).supportedValuesOf;
-    if (typeof supported === 'function') {
-      const zones = supported('timeZone');
-      if (Array.isArray(zones) && zones.length > 0) return ['UTC', ...zones.filter(z => z !== 'UTC')];
-    }
-  } catch {
-    // Older browsers throw rather than returning nothing.
-  }
-  return FALLBACK_ZONES;
-}
 
 export function localZone(): string {
   try {

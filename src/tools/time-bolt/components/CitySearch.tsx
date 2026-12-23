@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Plus, Search } from 'lucide-react';
 import { cx } from '../../../components/ui';
-import { search, type City } from '../lib/cities';
+import { search, type City } from '../../../lib/cities';
 
 export function CitySearch({ list, clock, onPick, label, none }: { list: { known: City[]; all: Map<string, City> }; clock: (tz: string) => string; onPick: (tz: string) => void; label: string; none: string }) {
   const [q, setQ] = useState(''), [open, setOpen] = useState(false), [on, setOn] = useState(0), box = useRef<HTMLDivElement>(null), found = open ? search(list, q) : [], pick = (c: City) => { onPick(c.tz); setQ(''); setOpen(false); };
