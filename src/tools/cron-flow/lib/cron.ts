@@ -560,16 +560,16 @@ export function parseCron(input: string): ParseResult {
   const day = fields.day as Field;
   const weekday = fields.weekday as Field;
   if (!day.unrestricted && !weekday.unrestricted) notes.push('bothDayFields');
-  if (weekday.terms.some(t => t.raw.toUpperCase().indexOf('7') !== -1 && t.kind === 'single')) {
+  if (weekday.terms.some(x => x.raw.toUpperCase().indexOf('7') !== -1 && x.kind === 'single')) {
     notes.push('sundayIsSeven');
   }
 
   const allTerms = order.map(k => fields[k] as Field).reduce<Term[]>((acc, f) => acc.concat(f.terms), []);
   const usesQuartz =
-    allTerms.some(t => SPECIAL_KINDS.indexOf(t.kind) !== -1 || t.kind === 'any') || flavor !== 'unix';
-  const usesJenkins = allTerms.some(t => t.kind === 'hash');
+    allTerms.some(x => SPECIAL_KINDS.indexOf(x.kind) !== -1 || x.kind === 'any') || flavor !== 'unix';
+  const usesJenkins = allTerms.some(x => x.kind === 'hash');
   if (usesJenkins) notes.push('jenkinsHash');
-  if (allTerms.some(t => t.kind === 'range' && t.from > t.to)) notes.push('wrappingRange');
+  if (allTerms.some(x => x.kind === 'range' && x.from > x.to)) notes.push('wrappingRange');
 
   return {
     cron: {

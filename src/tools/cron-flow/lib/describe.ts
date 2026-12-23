@@ -345,7 +345,8 @@ function weekdayClause(field: Field, v: Vocab): string {
   }
   if (field.values.length > 0 && field.values.length < 7) {
     const names = field.values.map(n => v.weekdaysOn[n] || String(n));
-    if (names.length === 1) {
+    if (field.values.join() === '1,2,3,4,5' && v.s('d_workdays')) parts.push(v.s('d_workdays'));
+    else if (names.length === 1) {
       parts.push(fill(v.g('d_onWeekday', v.genderOf(field.values[0])), { v: names[0] }));
     } else {
       // A mixed-gender list has no single correct article, so the plural
@@ -381,6 +382,9 @@ export function describe(cron: Cron, t: any): string {
     weekday: weekdayClause(cron.fields.weekday, v),
     year: yearClause(cron.fields.year, v),
   };
+
+  // "At 03:00" alone leaves the reader wondering which day.
+  if (!clauses.day && !clauses.month && !clauses.weekday && !clauses.year && cron.fields.hour.values.length < 5) clauses.day = v.s('d_everyDay');
 
   const order = (v.s('d_clauseOrder') || 'time,day,month,weekday,year').split(',');
   const out: string[] = [];

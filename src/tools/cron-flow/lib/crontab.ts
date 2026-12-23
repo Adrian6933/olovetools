@@ -36,18 +36,14 @@ export interface CrontabDoc {
 }
 
 const ENV_RE = /^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/;
-/** A user column is a bare name, never a path or a shell word. */
-const USER_RE = /^[a-z_][a-z0-9_-]{0,31}$/;
-
-function looksLikeCommand(token: string): boolean {
-  return token.indexOf('/') !== -1 || token.indexOf('=') !== -1 || !USER_RE.test(token);
-}
+/** Only system files name a user before the command, so a plain word is only read as one when it is a usual account or the header says so. */
+const USERS = /^(root|www-data|nobody|daemon|postgres|mysql|ubuntu|debian|admin|git|nginx|apache|deploy|jenkins|backup|mail|ec2-user|redis|app)$/;
 
 export function parseCrontab(text: string): CrontabDoc {
   const lines: CrontabLine[] = [];
   let timezone = '';
 
-  const rows = (text || '').split(/\r?\n/);
+  const rows = (text || '').split(/\r?\n/), named = rows.some(r => /^#.*\buser(-name)?\b.*\bcommand\b/i.test(r));
   for (let i = 0; i < rows.length; i++) {
     const raw = rows[i];
     const trimmed = raw.trim();
@@ -88,7 +84,7 @@ export function parseCrontab(text: string): CrontabDoc {
     const expression = tokens.slice(0, scheduleTokens).join(' ');
     let rest = tokens.slice(scheduleTokens);
     let user: string = undefined;
-    if (rest.length > 1 && !looksLikeCommand(rest[0])) {
+    if (rest.length > 1 && (USERS.test(rest[0]) || (named && /^[a-z_][a-z0-9_-]{0,31}$/.test(rest[0])))) {
       user = rest[0];
       rest = rest.slice(1);
     }

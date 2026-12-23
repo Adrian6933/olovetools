@@ -40,6 +40,7 @@ import EntropyBolt from '../tools/entropy-bolt/EntropyBolt';
 import KeyDoctor from '../tools/key-doctor/KeyDoctor';
 import TimeBolt from '../tools/time-bolt/TimeBolt';
 import EpochFlow from '../tools/epoch-flow/EpochFlow';
+import CronFlow from '../tools/cron-flow/CronFlow';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -82,3 +83,4 @@ const p = { lang, t } as any;
 {tool === 'key-doctor' && <KeyDoctor {...p} client:load />}
 {tool === 'time-bolt' && <TimeBolt {...p} client:load />}
 {tool === 'epoch-flow' && <EpochFlow {...p} client:load />}
+{tool === 'cron-flow' && <CronFlow {...p} client:load />}

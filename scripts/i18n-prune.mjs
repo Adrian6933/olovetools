@@ -13,7 +13,8 @@ const prefixes = [...code.matchAll(/t\[`([^`$]+)\$/g)].map((m) => m[1]);
 const OLD = /^(steps|features|featureList|howSteps|how|howItWorks|guideSteps|formats|hero|shortcuts|description|subtitle|badge)$/;
 // La página nueva cuenta tres pasos y cuatro ventajas; lo que pase de ahí es de la antigua.
 const EXTRA = /^(step[4-9]|feat([5-9]|1\d))(Title|Text)$/;
-const used = (k) => PAGE.test(k) || menu.has(k) || prefixes.some((p) => k.startsWith(p)) || new RegExp(`(^|[^\\w$])${k.replace(/[$.*+?^{}()|[\]\\]/g, '\\$&')}([^\\w$]|$)`).test(code);
+// `clave_f` y `clave_n` son la misma frase en otro género.
+const used = (k) => (/_[fn]$/.test(k) && used(k.slice(0, -2))) || PAGE.test(k) || menu.has(k) || prefixes.some((p) => k.startsWith(p)) || new RegExp(`(^|[^\\w$])${k.replace(/[$.*+?^{}()|[\]\\]/g, '\\$&')}([^\\w$]|$)`).test(code);
 let gone = new Set();
 for (const lang of ['en', 'es', 'fr', 'de', 'pt', 'ru', 'hi', 'ja', 'zh']) {
   const p = `src/locales/${lang}/${slug}.ts`;

@@ -9,9 +9,9 @@
 
 import type { Cron } from './cron';
 
-export type ExportId = 'crontab' | 'github' | 'k8s' | 'systemd' | 'aws' | 'nodecron' | 'spring';
+export type ExportId = 'crontab' | 'github' | 'k8s' | 'systemd' | 'aws' | 'nodecron' | 'spring' | 'jenkins';
 
-export const EXPORTS: ExportId[] = ['crontab', 'github', 'k8s', 'systemd', 'aws', 'nodecron', 'spring'];
+export const EXPORTS: ExportId[] = ['crontab', 'github', 'k8s', 'systemd', 'aws', 'nodecron', 'spring', 'jenkins'];
 
 export const EXPORT_LANGUAGE: Record<ExportId, string> = {
   crontab: 'bash',
@@ -21,6 +21,7 @@ export const EXPORT_LANGUAGE: Record<ExportId, string> = {
   aws: 'text',
   nodecron: 'javascript',
   spring: 'java',
+  jenkins: 'java',
 };
 
 export const EXPORT_FILENAME: Record<ExportId, string> = {
@@ -31,6 +32,7 @@ export const EXPORT_FILENAME: Record<ExportId, string> = {
   aws: 'eventbridge.txt',
   nodecron: 'schedule.js',
   spring: 'Schedule.java',
+  jenkins: 'Jenkinsfile',
 };
 
 export interface ExportContext {
@@ -158,14 +160,12 @@ export function generate(id: ExportId, ctx: ExportContext): string {
     }
 
     case 'github':
-      // Actions has no timezone knob at all; saying so beside the block is the
-      // only honest way to hand it over.
       return (
         `name: ${name}\n\n` +
         `on:\n` +
         `  schedule:\n` +
-        `    # Runs in UTC — GitHub Actions ignores repository timezones.\n` +
         `    - cron: '${five}'\n` +
+        (timezone && timezone !== 'UTC' ? `      timezone: '${timezone}'\n` : '') +
         `  workflow_dispatch:\n\n` +
         `jobs:\n` +
         `  run:\n` +
@@ -220,13 +220,12 @@ export function generate(id: ExportId, ctx: ExportContext): string {
 
     case 'aws':
       return (
-        `# EventBridge schedule expression\n` +
-        `${toEventBridge(cron)}\n\n` +
-        `# AWS CLI\n` +
-        `aws events put-rule \\\n` +
+        `aws scheduler create-schedule \\\n` +
         `  --name ${name} \\\n` +
-        `  --schedule-expression "${toEventBridge(cron)}"\n\n` +
-        `# EventBridge always evaluates in UTC.\n`
+        `  --schedule-expression "${toEventBridge(cron)}" \\\n` +
+        `  --schedule-expression-timezone "${timezone || 'UTC'}" \\\n` +
+        `  --flexible-time-window Mode=OFF \\\n` +
+        `  --target '{"Arn":"arn:aws:lambda:REGION:ACCOUNT:function:${name}","RoleArn":"arn:aws:iam::ACCOUNT:role/scheduler"}'\n`
       );
 
     case 'nodecron': {
@@ -253,12 +252,10 @@ export function generate(id: ExportId, ctx: ExportContext): string {
       );
     }
 
+    case 'jenkins':
+      return `pipeline {\n    agent any\n    triggers {\n        cron('${timezone && timezone !== 'UTC' ? `TZ=${timezone}\\n` : ''}${five}')\n    }\n    stages {\n        stage('${name}') {\n            steps {\n                sh '${cmd.replace(/'/g, "\\'")}'\n            }\n        }\n    }\n}\n`;
+
     default:
       return '';
   }
-}
-
-/** Every snippet at once, for the "download all" handoff. */
-export function generateAll(ctx: ExportContext): string {
-  return EXPORTS.map(id => `===== ${id} =====\n${generate(id, ctx)}`).join('\n');
 }

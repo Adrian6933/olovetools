@@ -48,8 +48,6 @@ interface Rules {
   requiresQuestionMark?: boolean;
   macros: boolean;
   jenkinsHash: boolean;
-  /** Runs in a fixed zone the user cannot change. */
-  fixedZone?: string;
   /** Shortest interval the platform actually honours, in minutes. */
   minIntervalMinutes?: number;
 }
@@ -59,7 +57,7 @@ const RULES: Record<PlatformId, Rules> = {
   k8s: { counts: [5], quartzSpecials: false, questionMark: false, macros: true, jenkinsHash: false },
   github: {
     counts: [5], quartzSpecials: false, questionMark: false, macros: false, jenkinsHash: false,
-    fixedZone: 'UTC', minIntervalMinutes: 5,
+    minIntervalMinutes: 5,
   },
   quartz: {
     counts: [6, 7], quartzSpecials: true, questionMark: true, requiresQuestionMark: true,
@@ -97,7 +95,7 @@ export function checkPlatform(cron: Cron, id: PlatformId, evenIntervalMs: number
   const specials = cron.order
     .map(k => cron.fields[k])
     .reduce<string[]>(
-      (acc, f) => acc.concat(f.specials.map(t => t.raw)),
+      (acc, f) => acc.concat(f.specials.map(x => x.raw)),
       []
     );
   if (specials.length > 0 && !rules.quartzSpecials) {
@@ -119,9 +117,6 @@ export function checkPlatform(cron: Cron, id: PlatformId, evenIntervalMs: number
     notes.push({ level: 'error', key: 'plat_noHash' });
   }
 
-  if (rules.fixedZone) {
-    notes.push({ level: 'warn', key: 'plat_fixedZone', data: { zone: rules.fixedZone } });
-  }
   if (rules.minIntervalMinutes && evenIntervalMs > 0 && evenIntervalMs < rules.minIntervalMinutes * 60000) {
     notes.push({ level: 'warn', key: 'plat_minInterval', data: { n: rules.minIntervalMinutes } });
   }
@@ -142,8 +137,4 @@ export function checkPlatform(cron: Cron, id: PlatformId, evenIntervalMs: number
   let level: Level = 'ok';
   for (const n of notes) level = worst(level, n.level);
   return { id, level, notes };
-}
-
-export function checkAll(cron: Cron, evenIntervalMs: number): PlatformReport[] {
-  return PLATFORMS.map(id => checkPlatform(cron, id, evenIntervalMs));
 }
