@@ -204,7 +204,15 @@ export default {
       },
       {
         "label": "SVG",
-        "desc": "一层外壳：把位图嵌进 SVG 里。它不做矢量化——浏览器里的工具都做不到——但在只收 .svg 的地方很管用。"
+        "desc": "用真正的矢量形状重绘，颜色数由你选择。适合标志、图标和插画。"
+      },
+      {
+        "label": "GIF",
+        "desc": "最多 256 色的静态图，适合旧网站和聊天。"
+      },
+      {
+        "label": "BMP",
+        "desc": "纯 24 位像素，供只认这种格式的软件使用。"
       }
     ]
   },
@@ -270,5 +278,35 @@ export default {
   "footer_seo_paragraph2": "它不做的，是骗你。你的浏览器编码不了的格式会显示为禁用，而不是还你一个后缀不符的 PNG；EPS 和相机 RAW 直接拒收；每一个结果都附带它的体积、尺寸，以及一个说明画质代价的 SSIM 分数。什么都不上传：整条流水线都跑在你自己的机器上。",
   "seo_title": "在线图片格式转换 – JPG、PNG、WebP、AVIF、HEIC 免费 | FormatFlow",
   "seoH1": "图片格式转换：JPG、PNG、WebP、AVIF",
-  "seo_description": "在浏览器里把图片转成 WEBP、AVIF、JPG、PNG、ICO、PDF、TIFF 或 SVG。一批 50 张、目标体积、真正的多尺寸 ICO、支持 HEIC 与 TIFF 输入，还有 SSIM 画质评分。什么都不上传。"
+  "seo_description": "在浏览器里把图片转成 WEBP、AVIF、JPG、PNG、ICO、PDF、TIFF 或 SVG。一批 50 张、目标体积、真正的多尺寸 ICO、支持 HEIC 与 TIFF 输入，还有 SSIM 画质评分。什么都不上传。",
+  "siteLead": "选择格式，拖入图片，即可下载转换后的文件。",
+  "convertTo": "转换为",
+  "why_jpg": "随处可打开",
+  "why_png": "保留透明",
+  "why_webp": "轻巧，适合网页",
+  "why_pdf": "发送或打印",
+  "why_svg": "放大不模糊",
+  "why_avif": "体积最小",
+  "why_gif": "适合旧网站和聊天",
+  "why_ico": "网站图标",
+  "why_tiff": "适合印刷",
+  "why_bmp": "适合旧软件",
+  "notHere": "此浏览器无法生成该格式",
+  "dropTitle": "把图片拖到这里",
+  "dropHint": "支持 JPG、PNG、WebP、AVIF、HEIC、TIFF、GIF、BMP、SVG，图片不离开设备。",
+  "notImages": "已跳过 {n} 个文件：不是可打开的图片",
+  "preview": "预览",
+  "failedOne": "转换失败",
+  "quality": "质量",
+  "colors": "颜色数",
+  "svgHint": "适合标志和插画，图片会重绘为矢量形状。",
+  "onePdf": "合并为一个 PDF",
+  "downloadPdf": "下载 PDF",
+  "paper": "页面",
+  "paperFit": "与图同大",
+  "maxSide": "最长边",
+  "noChange": "不变",
+  "backdrop": "背景",
+  "backdropHint": "填充透明区域",
+  "icoHint": "文件包含 16 到 256 像素共六种尺寸，裁成正方形。"
 };

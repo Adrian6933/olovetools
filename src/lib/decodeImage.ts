@@ -78,7 +78,7 @@ async function decodeTiff(file: File): Promise<DecodedSource> {
 const SVG_FALLBACK = 1024;
 const SVG_MAX = 4096;
 
-async function decodeSvg(file: File): Promise<DecodedSource> {
+async function decodeSvg(file: File, side = 0): Promise<DecodedSource> {
   const url = URL.createObjectURL(file);
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
@@ -87,8 +87,10 @@ async function decodeSvg(file: File): Promise<DecodedSource> {
       element.onerror = () => reject(new Error('svg-decode-failed'));
       element.src = url;
     });
-    const width = Math.min(SVG_MAX, img.naturalWidth || SVG_FALLBACK);
-    const height = Math.min(SVG_MAX, img.naturalHeight || SVG_FALLBACK);
+    // A drawing has no pixels of its own, so it is painted as large as asked instead of being enlarged later.
+    const w = img.naturalWidth || SVG_FALLBACK, h = img.naturalHeight || SVG_FALLBACK, k = Math.min(Math.max(1, side / Math.max(w, h)), SVG_MAX / Math.max(w, h));
+    const width = Math.max(1, Math.round(w * k));
+    const height = Math.max(1, Math.round(h * k));
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
@@ -109,10 +111,10 @@ async function decodeSvg(file: File): Promise<DecodedSource> {
  * to apply the tag is the only way to get it upright, and it is also why the
  * EXIF block itself can then be dropped without losing anything visible.
  */
-export async function decodeFile(file: File): Promise<DecodedSource> {
+export async function decodeFile(file: File, svgSide = 0): Promise<DecodedSource> {
   if (await looksLikeHeic(file)) return decodeHeic(file);
   if (looksLikeTiff(file)) return decodeTiff(file);
-  if (/^image\/svg/i.test(file.type) || /\.svg$/i.test(file.name)) return decodeSvg(file);
+  if (/^image\/svg/i.test(file.type) || /\.svg$/i.test(file.name)) return decodeSvg(file, svgSide);
 
   try {
     const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });

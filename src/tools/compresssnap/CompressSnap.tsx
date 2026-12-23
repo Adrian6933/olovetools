@@ -6,7 +6,8 @@ import { useHandoffIntake } from '../../lib/useHandoff';
 import { ssimBand } from './lib/metrics';
 import { ACCEPTED_TYPES, decodeFile, isSupportedImage } from '../../lib/decodeImage';
 import { supportedFormats } from './lib/encode';
-import { EncoderPool } from './lib/pool';
+import { WorkerPool } from '../../lib/workerPool';
+import type { Job } from './lib/compress.worker';
 import type { SmartSettings } from './lib/smart';
 import { DEFAULT_SETTINGS, type EncodeResponse, type OutputFormat } from './lib/types';
 
@@ -31,7 +32,7 @@ export default function CompressSnap({ lang, t }: ToolProps) {
   const [prefs, setPrefs] = usePersisted<Prefs>('compresssnap:v2', START, isPrefs);
   const [current, setCurrent] = useState(0);
   const [formats, setFormats] = useState<OutputFormat[]>([]);
-  const pool = useRef<EncoderPool | null>(null), wanted = useRef(new Map<number, string>()), live = useRef(items); live.current = items;
+  const pool = useRef<WorkerPool<Job, EncodeResponse> | null>(null), wanted = useRef(new Map<number, string>()), live = useRef(items); live.current = items;
   const pick = useFilePicker(ACCEPTED_TYPES, true);
   const settled = useDebounced(prefs, 220), steady = useDebounced(items.map(i => i.own && keyOf(i.own)).join(), 220);
 
@@ -39,13 +40,13 @@ export default function CompressSnap({ lang, t }: ToolProps) {
   const patch = (id: number, p: Partial<Item>) => setItems(l => l.map(x => (x.id === id ? { ...x, ...p } : x)));
 
   useEffect(() => {
-    pool.current ??= new EncoderPool();
+    pool.current ??= new WorkerPool<Job, EncodeResponse>(() => new Worker(new URL('./lib/compress.worker.ts', import.meta.url), { type: 'module' }));
     for (const i of live.current) {
       const p = i.own ?? settled, key = keyOf(p);
       if (wanted.current.get(i.id) === key) continue;
       wanted.current.set(i.id, key);
       const still = () => wanted.current.get(i.id) === key;
-      void pool.current.run(async () => { if (!still()) return null; const d = await decodeFile(i.file); if (d.converted) { const c = document.createElement('canvas'), k = Math.min(1, 2000 / Math.max(d.bitmap.width, d.bitmap.height)); c.width = Math.round(d.bitmap.width * k); c.height = Math.round(d.bitmap.height * k); c.getContext('2d')!.drawImage(d.bitmap, 0, 0, c.width, c.height); patch(i.id, { preview: c.toDataURL('image/jpeg', 0.9) }); } return d; }, settingsOf(p))
+      void pool.current.run(async () => { if (!still()) return null; const d = await decodeFile(i.file); if (d.converted) { const c = document.createElement('canvas'), k = Math.min(1, 2000 / Math.max(d.bitmap.width, d.bitmap.height)); c.width = Math.round(d.bitmap.width * k); c.height = Math.round(d.bitmap.height * k); c.getContext('2d')!.drawImage(d.bitmap, 0, 0, c.width, c.height); patch(i.id, { preview: c.toDataURL('image/jpeg', 0.9) }); } return { job: { bitmap: d.bitmap, mime: d.mime, settings: settingsOf(p) }, transfer: [d.bitmap] }; })
         .then(r => {
           if (!r || !still()) return;
           const kept = p.format !== 'image/png' && r.blob.size >= i.file.size && !p.edge && (p.format === 'original' || p.format === 'best' || p.format === i.file.type), blob = kept ? i.file : r.blob;

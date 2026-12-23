@@ -22,6 +22,8 @@ const CATALOG: Omit<FormatInfo, 'available'>[] = [
   { id: 'pdf', label: 'PDF', ext: 'pdf', alpha: false, lossy: true },
   { id: 'tiff', label: 'TIFF', ext: 'tiff', alpha: true, lossy: false },
   { id: 'svg', label: 'SVG', ext: 'svg', alpha: true, lossy: false },
+  { id: 'gif', label: 'GIF', ext: 'gif', alpha: true, lossy: false },
+  { id: 'bmp', label: 'BMP', ext: 'bmp', alpha: false, lossy: false },
 ];
 
 export function formatInfo(id: OutputId): Omit<FormatInfo, 'available'> {

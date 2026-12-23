@@ -204,7 +204,15 @@ export default {
       },
       {
         "label": "SVG",
-        "desc": "A wrapper: the raster is embedded inside an SVG. It does not trace vectors — no browser tool can — but it works wherever only .svg is accepted."
+        "desc": "Redrawn as real vector shapes, with as many colours as you choose. Made for logos, icons and drawings."
+      },
+      {
+        "label": "GIF",
+        "desc": "A still image with up to 256 colours, for old sites and chats."
+      },
+      {
+        "label": "BMP",
+        "desc": "Plain 24-bit pixels, for programs that read nothing else."
       }
     ]
   },
@@ -270,5 +278,35 @@ export default {
   "footer_seo_paragraph2": "What it will not do is lie to you. Formats your browser cannot encode are shown disabled instead of returning a PNG with the wrong extension, EPS and camera RAW are rejected outright, and every result comes with its weight, its dimensions and an SSIM score of the quality it cost. Nothing is uploaded: the whole pipeline runs on your machine.",
   "seo_title": "Image Converter Online – JPG, PNG, WebP, AVIF and HEIC, Free | FormatFlow",
   "seoH1": "Image Converter: JPG, PNG, WebP, AVIF",
-  "seo_description": "Convert images to WEBP, AVIF, JPG, PNG, ICO, PDF, TIFF or SVG in your browser. Batch of 50, target file size, real multi-size ICO, HEIC and TIFF input, and an SSIM quality score. Nothing is uploaded."
+  "seo_description": "Convert images to WEBP, AVIF, JPG, PNG, ICO, PDF, TIFF or SVG in your browser. Batch of 50, target file size, real multi-size ICO, HEIC and TIFF input, and an SSIM quality score. Nothing is uploaded.",
+  "siteLead": "Choose the format you need, drop your images and download them converted.",
+  "convertTo": "Convert to",
+  "why_jpg": "Opens everywhere",
+  "why_png": "Keeps transparency",
+  "why_webp": "Light, for websites",
+  "why_pdf": "To send or print",
+  "why_svg": "Grows without blur",
+  "why_avif": "The lightest",
+  "why_gif": "For old sites and chats",
+  "why_ico": "Website icon",
+  "why_tiff": "For print shops",
+  "why_bmp": "For old programs",
+  "notHere": "This browser cannot write this format",
+  "dropTitle": "Drop your images here",
+  "dropHint": "JPG, PNG, WebP, AVIF, HEIC, TIFF, GIF, BMP or SVG. They never leave your device.",
+  "notImages": "{n} files were left out: they are not images this browser can open",
+  "preview": "Preview",
+  "failedOne": "Could not convert",
+  "quality": "Quality",
+  "colors": "Colours",
+  "svgHint": "Best with logos and drawings. The image is redrawn as shapes.",
+  "onePdf": "All in one PDF",
+  "downloadPdf": "Download the PDF",
+  "paper": "Page",
+  "paperFit": "Image size",
+  "maxSide": "Longest side",
+  "noChange": "As it is",
+  "backdrop": "Background",
+  "backdropHint": "Behind transparent areas",
+  "icoHint": "The file carries six sizes, from 16 to 256 pixels, cropped to a square."
 };

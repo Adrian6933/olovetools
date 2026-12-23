@@ -73,29 +73,3 @@ export async function encodeIco(source: ImageBitmap | OffscreenCanvas | HTMLCanv
 
   return new Blob([buffer], { type: 'image/vnd.microsoft.icon' });
 }
-
-/**
- * Envuelve el ráster en un SVG. Que quede claro lo que es: NO vectoriza nada,
- * y por eso el texto de la herramienta ya no dice que sí. Sirve para meter una
- * imagen donde sólo se aceptan .svg, y para eso funciona perfectamente.
- */
-export async function encodeSvgWrapper(png: Blob, width: number, height: number): Promise<Blob> {
-  const dataUrl = await blobToDataUrl(png);
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ` +
-    `width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">` +
-    `<image width="${width}" height="${height}" xlink:href="${dataUrl}"/>` +
-    `</svg>`;
-  return new Blob([svg], { type: 'image/svg+xml' });
-}
-
-function blobToDataUrl(blob: Blob): Promise<string> {
-  // FileReader existe en workers; `readAsDataURL` es la vía sin copias
-  // intermedias en JS (btoa sobre un array de 20 MB es notablemente más lento).
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(blob);
-  });
-}

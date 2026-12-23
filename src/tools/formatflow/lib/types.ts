@@ -13,7 +13,7 @@
 export type RasterMime = 'image/jpeg' | 'image/png' | 'image/webp' | 'image/avif';
 
 /** Salidas que no son un `toBlob`: se construyen envolviendo un ráster. */
-export type ContainerId = 'ico' | 'pdf' | 'tiff' | 'svg';
+export type ContainerId = 'ico' | 'pdf' | 'tiff' | 'svg' | 'gif' | 'bmp';
 
 export type OutputId = RasterMime | ContainerId;
 
@@ -89,50 +89,3 @@ export const DEFAULT_SETTINGS: Settings = {
   targetBytes: 0,
   measureQuality: true,
 };
-
-// ----------------------------------------------------------------------------
-// Cola
-// ----------------------------------------------------------------------------
-
-export interface QueueItem {
-  id: string;
-  file: File;
-  /** Blob ya decodificable: el HEIC del iPhone llega aquí convertido. */
-  source: Blob;
-  /** MIME real de la fuente, después de resolver HEIC/TIFF. */
-  sourceMime: string;
-  /** objectURL de la miniatura. Se revoca al quitar la imagen. */
-  thumbUrl: string;
-  width: number;
-  height: number;
-  originalSize: number;
-  /** Ajustes propios de esta imagen; `null` = usa los globales. */
-  settings: Settings | null;
-  /** Índice del worker que guarda su bitmap decodificado. */
-  slot: number;
-  result: ConversionResult | null;
-  /** true cuando los ajustes cambiaron después de convertir. */
-  stale: boolean;
-  error: string | null;
-}
-
-export interface ConversionResult {
-  url: string;
-  blob: Blob;
-  size: number;
-  width: number;
-  height: number;
-  mime: string;
-  ext: string;
-  /** Calidad realmente empleada (tras la bisección por peso). */
-  quality: number;
-  /** SSIM contra el original, o null si no se midió. */
-  ssim: number | null;
-  ms: number;
-  /** Número de codificaciones que costó (1 salvo con peso objetivo). */
-  attempts: number;
-  /** true si había peso objetivo y no se pudo cumplir. */
-  missedTarget: boolean;
-  /** Matiz que la interfaz traduce (p. ej. que el ICO lleva varios tamaños). */
-  detail: 'ico-multisize' | null;
-}

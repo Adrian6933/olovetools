@@ -12,7 +12,7 @@
 
 import { compareSsim } from '../../../lib/imageMetrics';
 import { carrierMime, isRaster } from './formats';
-import { ICO_SIZES, encodeIco, encodeSvgWrapper } from './containers';
+import { ICO_SIZES, encodeIco } from './containers';
 import { makeSurface, resampleTo, toBlob, unsharp } from './resample';
 import type { Settings } from './types';
 
@@ -193,7 +193,7 @@ export async function runEncode(bitmap: ImageBitmap, settings: Settings): Promis
   const mime = carrierMime(target);
   const lossy = mime === 'image/jpeg' || mime === 'image/webp' || mime === 'image/avif';
   const hasAlpha = target === 'image/png' || target === 'image/webp' || target === 'image/avif'
-    || target === 'ico' || target === 'svg' || target === 'tiff';
+    || target === 'ico' || target === 'svg' || target === 'tiff' || target === 'gif';
 
   const { surface, width, height } = compose(bitmap, settings, mime, hasAlpha);
 
@@ -252,16 +252,14 @@ export async function runEncode(bitmap: ImageBitmap, settings: Settings): Promis
 
   // --- TIFF y SVG se rematan a partir del ráster -----------------------------
   let rgba: RawPixels | null = null;
-  if (target === 'tiff') {
+  if (target === 'tiff' || target === 'gif' || target === 'bmp' || target === 'svg') {
     const image = (surface.ctx as CanvasRenderingContext2D).getImageData(0, 0, width, height);
     rgba = { data: image.data, width: image.width, height: image.height };
-  } else if (target === 'svg') {
-    blob = await encodeSvgWrapper(blob, width, height);
   }
 
   // --- Cuánto costó ----------------------------------------------------------
   let ssim: number | null = null;
-  if (settings.measureQuality && lossy && target !== 'svg') {
+  if (settings.measureQuality && lossy) {
     try {
       const before = (surface.ctx as CanvasRenderingContext2D).getImageData(0, 0, width, height);
       const decoded = await createImageBitmap(blob);
@@ -285,13 +283,3 @@ export async function runEncode(bitmap: ImageBitmap, settings: Settings): Promis
   };
 }
 
-/** Miniatura para la cola. Pequeña a propósito: 50 en pantalla a la vez. */
-export async function makeThumbnail(bitmap: ImageBitmap, side = 256): Promise<Blob> {
-  const ratio = Math.min(1, side / Math.max(bitmap.width, bitmap.height));
-  const w = Math.max(1, Math.round(bitmap.width * ratio));
-  const h = Math.max(1, Math.round(bitmap.height * ratio));
-  const surface = resampleTo(bitmap, w, h);
-  return toBlob(surface, 'image/webp', 0.8).catch(() => toBlob(surface, 'image/png', 1));
-}
-
-export { isRaster };

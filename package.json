@@ -38,7 +38,7 @@
     "heic2any": "^0.0.4",
     "html-to-image": "^1.11.13",
     "i18next": "^25.9.0",
-    "jspdf": "^4.2.1",
+    "imagetracerjs": "^1.2.6",
     "jsqr": "^1.4.0",
     "jszip": "^3.10.1",
     "lottie-web": "^5.13.0",

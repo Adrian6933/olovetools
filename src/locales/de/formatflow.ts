@@ -204,7 +204,15 @@ export default {
       },
       {
         "label": "SVG",
-        "desc": "Eine Hülle: Das Rasterbild steckt in einem SVG. Es vektorisiert nicht — kein Browser-Werkzeug tut das —, aber es passt überall dorthin, wo nur .svg erlaubt ist."
+        "desc": "Wird aus echten Vektorformen nachgezeichnet, mit so vielen Farben, wie du willst. Für Logos, Symbole und Zeichnungen."
+      },
+      {
+        "label": "GIF",
+        "desc": "Ein Standbild mit bis zu 256 Farben, für alte Seiten und Chats."
+      },
+      {
+        "label": "BMP",
+        "desc": "Reine 24-Bit-Pixel, für Programme, die nichts anderes lesen."
       }
     ]
   },
@@ -270,5 +278,35 @@ export default {
   "footer_seo_paragraph2": "Was er nicht tut, ist dich anlügen. Formate, die dein Browser nicht kodieren kann, erscheinen deaktiviert, statt ein PNG mit falscher Endung zurückzugeben, EPS und Kamera-RAW werden rundheraus abgelehnt, und jedes Ergebnis kommt mit Gewicht, Abmessungen und einem SSIM-Wert für die Qualität, die es gekostet hat. Es wird nichts hochgeladen: Die ganze Kette läuft auf deinem Rechner.",
   "seo_title": "Bilder umwandeln online – JPG, PNG, WebP, AVIF und HEIC | FormatFlow",
   "seoH1": "Bilder umwandeln: JPG, PNG, WebP, AVIF",
-  "seo_description": "Wandle Bilder in deinem Browser nach WEBP, AVIF, JPG, PNG, ICO, PDF, TIFF oder SVG um. Stapel von 50, Zielgröße, echtes Mehrgrößen-ICO, HEIC- und TIFF-Eingang und ein SSIM-Qualitätswert. Es wird nichts hochgeladen."
+  "seo_description": "Wandle Bilder in deinem Browser nach WEBP, AVIF, JPG, PNG, ICO, PDF, TIFF oder SVG um. Stapel von 50, Zielgröße, echtes Mehrgrößen-ICO, HEIC- und TIFF-Eingang und ein SSIM-Qualitätswert. Es wird nichts hochgeladen.",
+  "siteLead": "Format wählen, Bilder ablegen und umgewandelt herunterladen.",
+  "convertTo": "Umwandeln in",
+  "why_jpg": "Öffnet sich überall",
+  "why_png": "Mit Transparenz",
+  "why_webp": "Klein, fürs Web",
+  "why_pdf": "Zum Senden oder Drucken",
+  "why_svg": "Skaliert ohne Unschärfe",
+  "why_avif": "Am kleinsten",
+  "why_gif": "Für alte Seiten und Chats",
+  "why_ico": "Website-Symbol",
+  "why_tiff": "Für die Druckerei",
+  "why_bmp": "Für alte Programme",
+  "notHere": "Dieser Browser kann das Format nicht schreiben",
+  "dropTitle": "Bilder hier ablegen",
+  "dropHint": "JPG, PNG, WebP, AVIF, HEIC, TIFF, GIF, BMP oder SVG. Sie bleiben auf deinem Gerät.",
+  "notImages": "{n} Dateien ausgelassen: keine hier lesbaren Bilder",
+  "preview": "Vorschau",
+  "failedOne": "Fehlgeschlagen",
+  "quality": "Qualität",
+  "colors": "Farben",
+  "svgHint": "Am besten für Logos und Zeichnungen. Das Bild wird aus Formen nachgezeichnet.",
+  "onePdf": "Alle in einem PDF",
+  "downloadPdf": "PDF herunterladen",
+  "paper": "Seite",
+  "paperFit": "Bildgröße",
+  "maxSide": "Längste Seite",
+  "noChange": "Unverändert",
+  "backdrop": "Hintergrund",
+  "backdropHint": "Hinter transparenten Stellen",
+  "icoHint": "Die Datei enthält sechs Größen von 16 bis 256 Pixel, quadratisch zugeschnitten."
 };

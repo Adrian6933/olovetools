@@ -204,7 +204,15 @@ export default {
       },
       {
         "label": "SVG",
-        "desc": "入れ物です。ラスター画像をSVGの中に埋め込みます。ベクター化はしません——ブラウザー上のどの道具にもできません——が、.svgしか受け付けない場所では役に立ちます。"
+        "desc": "選んだ色数で、本物のベクター図形として描き直します。ロゴやアイコン、イラスト向けです。"
+      },
+      {
+        "label": "GIF",
+        "desc": "最大256色の静止画。古いサイトやチャットに。"
+      },
+      {
+        "label": "BMP",
+        "desc": "24ビットの生のピクセル。ほかの形式を読めないソフト向けです。"
       }
     ]
   },
@@ -270,5 +278,35 @@ export default {
   "footer_seo_paragraph2": "しないのは、嘘をつくことです。ブラウザーがエンコードできないフォーマットは、拡張子だけ違うPNGを返す代わりに無効として表示されます。EPSとカメラのRAWは最初から断ります。そして結果には必ず容量・寸法・品質の代償を示すSSIMが付きます。アップロードは一切なく、処理はすべて手元の機械で走ります。",
   "seo_title": "画像変換（JPG・PNG・WebP・AVIF・HEIC）オンライン無料 | FormatFlow",
   "seoH1": "画像形式の変換（JPG・PNG・WebP・AVIF）",
-  "seo_description": "ブラウザーの中で画像をWEBP・AVIF・JPG・PNG・ICO・PDF・TIFF・SVGへ変換。50枚の一括処理、目標容量、本物のマルチサイズICO、HEICとTIFFの入力、SSIMによる品質評価。アップロードは一切ありません。"
+  "seo_description": "ブラウザーの中で画像をWEBP・AVIF・JPG・PNG・ICO・PDF・TIFF・SVGへ変換。50枚の一括処理、目標容量、本物のマルチサイズICO、HEICとTIFFの入力、SSIMによる品質評価。アップロードは一切ありません。",
+  "siteLead": "形式を選んで画像をドロップ。変換された画像をすぐ保存できます。",
+  "convertTo": "変換先",
+  "why_jpg": "どこでも開ける",
+  "why_png": "透明を保持",
+  "why_webp": "軽い、ウェブ向け",
+  "why_pdf": "送付や印刷に",
+  "why_svg": "拡大してもくっきり",
+  "why_avif": "最も軽い",
+  "why_gif": "古いサイトやチャットに",
+  "why_ico": "サイトのアイコン",
+  "why_tiff": "印刷所向け",
+  "why_bmp": "古いソフト向け",
+  "notHere": "このブラウザでは作成できません",
+  "dropTitle": "画像をここにドロップ",
+  "dropHint": "JPG、PNG、WebP、AVIF、HEIC、TIFF、GIF、BMP、SVG。端末の外には出ません。",
+  "notImages": "{n}件は開ける画像ではないため除外しました",
+  "preview": "プレビュー",
+  "failedOne": "失敗しました",
+  "quality": "画質",
+  "colors": "色数",
+  "svgHint": "ロゴやイラスト向き。画像を図形として描き直します。",
+  "onePdf": "1つのPDFにまとめる",
+  "downloadPdf": "PDFを保存",
+  "paper": "用紙",
+  "paperFit": "画像に合わせる",
+  "maxSide": "長辺",
+  "noChange": "そのまま",
+  "backdrop": "背景",
+  "backdropHint": "透明な部分の色",
+  "icoHint": "16〜256ピクセルの6サイズを正方形で収めます。"
 };

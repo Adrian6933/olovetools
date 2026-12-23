@@ -204,7 +204,15 @@ export default {
       },
       {
         "label": "SVG",
-        "desc": "Um invólucro: o rasterizado vai embutido dentro de um SVG. Não vetoriza — nenhuma ferramenta de navegador o faz — mas serve onde só aceitam .svg."
+        "desc": "Redesenhado em formas vetoriais de verdade, com quantas cores quiser. Feito para logos, ícones e desenhos."
+      },
+      {
+        "label": "GIF",
+        "desc": "Uma imagem fixa de até 256 cores, para chats e sites antigos."
+      },
+      {
+        "label": "BMP",
+        "desc": "Pixels de 24 bits puros, para programas que não leem mais nada."
       }
     ]
   },
@@ -270,5 +278,35 @@ export default {
   "footer_seo_paragraph2": "O que não faz é mentir-te. Os formatos que o teu navegador não sabe codificar aparecem desativados em vez de devolverem um PNG com a extensão trocada, EPS e RAW de câmara são recusados de imediato, e cada resultado vem com o seu peso, as suas dimensões e uma nota SSIM da qualidade que custou. Não é enviado nada: todo o processo corre na tua máquina.",
   "seo_title": "Converter imagens online – JPG, PNG, WebP, AVIF e HEIC grátis | FormatFlow",
   "seoH1": "Converter imagens: JPG, PNG, WebP, AVIF",
-  "seo_description": "Converte imagens para WEBP, AVIF, JPG, PNG, ICO, PDF, TIFF ou SVG no teu navegador. Lotes de 50, peso alvo, ICO multitamanho a sério, entrada HEIC e TIFF, e nota de qualidade SSIM. Não é enviado nada."
+  "seo_description": "Converte imagens para WEBP, AVIF, JPG, PNG, ICO, PDF, TIFF ou SVG no teu navegador. Lotes de 50, peso alvo, ICO multitamanho a sério, entrada HEIC e TIFF, e nota de qualidade SSIM. Não é enviado nada.",
+  "siteLead": "Escolha o formato, largue as imagens e baixe tudo convertido.",
+  "convertTo": "Converter para",
+  "why_jpg": "Abre em todo lado",
+  "why_png": "Mantém a transparência",
+  "why_webp": "Leve, para sites",
+  "why_pdf": "Para enviar ou imprimir",
+  "why_svg": "Cresce sem perder nitidez",
+  "why_avif": "A mais leve",
+  "why_gif": "Para chats e sites antigos",
+  "why_ico": "Ícone de site",
+  "why_tiff": "Para gráfica",
+  "why_bmp": "Para programas antigos",
+  "notHere": "Este navegador não cria este formato",
+  "dropTitle": "Largue as suas imagens aqui",
+  "dropHint": "JPG, PNG, WebP, AVIF, HEIC, TIFF, GIF, BMP ou SVG. Não saem do seu dispositivo.",
+  "notImages": "{n} arquivos ficaram de fora: não são imagens que abram aqui",
+  "preview": "Pré-visualização",
+  "failedOne": "Não deu",
+  "quality": "Qualidade",
+  "colors": "Cores",
+  "svgHint": "Melhor com logos e desenhos. A imagem é redesenhada em formas.",
+  "onePdf": "Todas num só PDF",
+  "downloadPdf": "Baixar o PDF",
+  "paper": "Página",
+  "paperFit": "Da imagem",
+  "maxSide": "Lado maior",
+  "noChange": "Como está",
+  "backdrop": "Fundo",
+  "backdropHint": "Sob as áreas transparentes",
+  "icoHint": "O arquivo leva seis tamanhos, de 16 a 256 pixels, cortados em quadrado."
 };
