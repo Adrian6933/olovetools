@@ -1,0 +1,63 @@
+---
+import type { Story } from '../../sites/story';
+import type { Site } from '../../sites/sites';
+interface Props { story: Story; site: Site }
+const { story: s, site } = Astro.props;
+const how = site.story?.how ?? 'row';
+const feat = site.story?.features ?? 'columns';
+const w = site.width === 'sm' || site.width === 'md' ? 'site-w--md' : 'site-w--lg';
+---
+{s.steps.length > 0 && (
+  <section id="how" class:list={['site-w site-block', w, how === 'split' && 'site-split']}>
+    <h2 class="site-h">{s.howTitle}</h2>
+    <ol class={`site-how--${how} ${how === 'split' ? '' : 'mt-8 md:mt-12'}`} style={`--n:${Math.min(4, s.steps.length)}`}>
+      {s.steps.map((x, i) => (
+        <li>
+          <span class="site-num" aria-hidden="true">{i + 1}</span>
+          <div class:list={[how === 'row' && 'mt-2']}>
+            <h3 class="site-t">{x.title}</h3>
+            <p class="site-p mt-1.5">{x.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+{s.features.length > 0 && (
+  <section id="features" class:list={['site-w site-block', w]}>
+    <h2 class="site-h max-w-[22ch]">{s.featuresTitle}</h2>
+    <ul class={`site-feat--${feat} mt-8 md:mt-12`}>
+      {s.features.map((x) => (
+        <li>
+          <h3 class="site-t">{x.title}</h3>
+          <p class:list={['site-p', feat !== 'list' && 'mt-1.5']}>{x.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+{s.about.length > 0 && (
+  <section id="about" class:list={['site-w site-block', w]}>
+    <div class="grid gap-10 md:grid-cols-2 md:gap-x-16">
+      {s.about.map((x) => (
+        <article>
+          <h2 class="site-h text-[1.375rem]! leading-tight!">{x.title}</h2>
+          <p class="site-p mt-3">{x.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+{s.faq.length > 0 && (
+  <section id="faq" class="site-w site-w--md site-block">
+    <h2 class="site-h">{s.faqTitle}</h2>
+    <div class="site-faq mt-8">
+      {s.faq.map((f) => (
+        <details>
+          <summary class="ui-focus">{f.question}</summary>
+          <p class="site-p pb-6 max-w-[68ch]">{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}

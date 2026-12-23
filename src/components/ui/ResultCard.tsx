@@ -23,23 +23,22 @@ export function ResultCard({ title, meta, actions, status = 'done', progress, er
   return (
     <section
       className={cx(
-        'rounded-ui-xl border bg-ui-surface shadow-ui-card overflow-hidden',
-        status === 'error' ? 'border-ui-danger/40' : status === 'done' ? 'border-ui-border' : 'border-ui-border',
+        'rounded-ui-xl bg-ui-surface shadow-ui-card overflow-hidden',
         className,
       )}
       aria-busy={status === 'working' || undefined}
     >
       {(title || meta || actions) && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 md:px-5 pt-4">
-          {title && <h2 className="text-sm font-black text-ui-text">{title}</h2>}
-          {meta && <span className="text-[11px] font-mono text-ui-subtle tabular-nums">{meta}</span>}
+          {title && <h2 className="text-[15px] font-semibold text-ui-text">{title}</h2>}
+          {meta && <span className="text-xs text-ui-subtle tabular-nums">{meta}</span>}
           {actions && <div className="flex flex-wrap items-center gap-2 ms-auto">{actions}</div>}
         </div>
       )}
 
       {status === 'working' && (
         <div
-          className="mx-4 md:mx-5 mt-4 h-1.5 rounded-full bg-white/[0.06] overflow-hidden"
+          className="mx-4 md:mx-5 mt-4 h-1.5 rounded-full bg-ui-fill overflow-hidden"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={100}

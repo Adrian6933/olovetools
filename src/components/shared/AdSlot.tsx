@@ -107,7 +107,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
   return (
     <div ref={containerRef} hidden={unfilled} data-ad-placement={position}
       className="w-full mx-auto" role="complementary" aria-label={texts.anuncio}>
-      <p className="mb-2 text-center text-[10px] uppercase tracking-widest text-slate-400">{texts.anuncio}</p>
+      <p className="mb-2 text-center text-[11px] text-ui-subtle">{texts.anuncio}</p>
       <div className={`w-full mx-auto ${SIZE_CLASSES[size]}`}>
         {active && nearViewport ? (
           <ins ref={insRef} className="adsbygoogle" style={{ display: 'block', width: '100%' }}
@@ -116,7 +116,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
               ? { 'data-ad-format': 'fluid', 'data-ad-layout-key': AD_INFEED_LAYOUT_KEY }
               : { 'data-ad-format': size === 'skyscraper' ? 'vertical' : size === 'rectangle' ? 'rectangle' : 'horizontal', 'data-full-width-responsive': 'true' })} />
         ) : import.meta.env.DEV ? (
-          <div className={`w-full border border-dashed border-white/10 rounded-lg bg-white/[0.015] ${SIZE_CLASSES[size]}`} />
+          <div className={`w-full border border-dashed border-ui-border rounded-ui ${SIZE_CLASSES[size]}`} />
         ) : null}
       </div>
     </div>

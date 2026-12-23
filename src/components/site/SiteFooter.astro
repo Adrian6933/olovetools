@@ -1,0 +1,46 @@
+---
+import Glyph from './Glyph.astro';
+import { SITES, type Site } from '../../sites/sites';
+import { TOOL_CTAS } from '../../config/tool-ctas';
+import { RELATED_TOOLS } from '../../config/related-tools';
+import type { UiStrings } from '../../sites/strings';
+interface Props { slug: string; site: Site; lang: string; ui: UiStrings }
+const { slug, site, lang, ui } = Astro.props;
+const next = (TOOL_CTAS[slug] ?? []).slice(0, 3);
+const related = (RELATED_TOOLS[slug] ?? []).filter((r) => SITES[r] && !next.some((n) => n.target === r)).slice(0, 5);
+---
+<footer class="relative z-10 mt-10 border-t border-ui-border">
+  <div class="site-w site-w--lg py-12 space-y-12">
+    {next.length > 0 && (
+      <nav aria-label={ui.related}>
+        <p class="site-t mb-4">{ui.related}</p>
+        <ul class="grid gap-3 sm:grid-cols-3">
+          {next.map((n) => (
+            <li>
+              <a href={`/${lang}/${n.target}/`} class="ui-focus flex items-center gap-3 h-full rounded-ui-lg bg-ui-surface shadow-ui-card px-4 py-4 hover:bg-ui-fill transition-colors">
+                <Glyph slug={n.target} class="w-6 h-6 text-ui-text shrink-0" />
+                <span class="min-w-0"><span class="block text-[15px] font-medium text-ui-text leading-snug">{n.labels[lang] ?? n.labels.en}</span><span class="block text-[13px] text-ui-subtle">{SITES[n.target]?.name ?? n.target}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between text-[13px] text-ui-subtle">
+      <div class="space-y-3">
+        <span class="inline-flex items-center gap-2 text-ui-text text-[15px] font-semibold"><Glyph slug={slug} class="w-5 h-5 text-acc-text" />{site.name}</span>
+        <p><a href={`/${lang}/`} class="ui-focus hover:text-ui-text underline-offset-4 hover:underline">{ui.by}</a></p>
+      </div>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+        {related.map((r) => <li><a class="ui-focus hover:text-ui-text" href={`/${lang}/${r}/`}>{SITES[r].name}</a></li>)}
+      </ul>
+    </div>
+    <ul class="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-ui-subtle border-t border-ui-border pt-6">
+      <li><a class="ui-focus hover:text-ui-text" href={`/${lang}/`}>{ui.more}</a></li>
+      <li><a class="ui-focus hover:text-ui-text" href={`/${lang}/privacy/`}>{ui.privacy}</a></li>
+      <li><a class="ui-focus hover:text-ui-text" href={`/${lang}/terms/`}>{ui.terms}</a></li>
+      <li><a class="ui-focus hover:text-ui-text" href={`/${lang}/cookies/`}>{ui.cookies}</a></li>
+      <li><a class="ui-focus hover:text-ui-text" href="mailto:adrian.contact.me.69@gmail.com">{ui.contact}</a></li>
+    </ul>
+  </div>
+</footer>

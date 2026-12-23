@@ -180,8 +180,8 @@ export function DropZone({
       {...boxHandlers}
       className={cx(
         'relative rounded-ui-xl transition-colors',
-        empty && 'border-2 border-dashed',
-        empty && (dragging ? 'border-acc bg-acc/10' : 'border-ui-border-strong bg-ui-sunken hover:border-acc/60'),
+        empty && 'border-[1.5px] border-dashed',
+        empty && (dragging ? 'border-acc bg-acc/10' : 'border-ui-border-strong bg-ui-surface hover:border-acc'),
         disabled && 'opacity-50 pointer-events-none',
         className,
       )}
@@ -204,17 +204,17 @@ export function DropZone({
       {empty ? (
         // The whole empty box is the click target; the real button inside keeps keyboard and screen readers happy.
         <div
-          className="flex flex-col items-center justify-center text-center gap-3 px-6 py-10 md:py-14 cursor-pointer min-h-[12rem]"
+          className="flex flex-col items-center justify-center text-center gap-3 px-6 py-10 md:py-16 cursor-pointer min-h-[13rem]"
           onClick={open}
         >
-          <span className="w-12 h-12 rounded-ui-lg bg-acc/15 text-acc-text flex items-center justify-center [&>svg]:w-6 [&>svg]:h-6" aria-hidden="true">
+          <span className="text-acc-text flex items-center justify-center [&>svg]:w-9 [&>svg]:h-9 [&>svg]:stroke-[1.5]" aria-hidden="true">
             {icon ?? <UploadCloud />}
           </span>
-          <p className="text-base font-bold text-ui-text text-balance">{title}</p>
+          <p className="text-xl font-semibold tracking-tight text-ui-text text-balance">{title}</p>
           {(hint || maxSize) && (
-            <p className="text-xs text-ui-subtle text-pretty max-w-sm">
+            <p className="text-sm text-ui-subtle text-pretty max-w-md">
               {hint}
-              {hint && maxSize ? ' · ' : ''}
+              {hint && maxSize ? ', ' : ''}
               {maxSize ? `max ${formatBytes(maxSize)}` : ''}
             </p>
           )}
@@ -224,7 +224,7 @@ export function DropZone({
               e.stopPropagation();
               open();
             }}
-            className="ui-focus mt-1 inline-flex items-center justify-center min-h-11 px-5 rounded-ui bg-acc text-acc-ink hover:bg-acc-hover text-sm font-bold transition-colors cursor-pointer"
+            className="ui-focus mt-1 inline-flex items-center justify-center min-h-11 px-6 rounded-full bg-acc text-acc-ink hover:bg-acc-hover text-[15px] font-medium transition-colors cursor-pointer"
           >
             {buttonLabel}
           </button>
@@ -240,7 +240,7 @@ export function DropZone({
             windowDrop ? 'fixed inset-0' : 'absolute inset-0 rounded-ui-xl',
           )}
         >
-          <div className="px-6 py-4 rounded-ui-lg border-2 border-dashed border-acc bg-ui-surface text-ui-text text-base font-bold shadow-ui-pop">
+          <div className="px-6 py-4 rounded-full bg-acc text-acc-ink text-lg font-semibold shadow-ui-pop">
             {dropLabel}
           </div>
         </div>

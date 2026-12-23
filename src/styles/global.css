@@ -132,11 +132,8 @@
 html,
 body {
   margin: 0;
-  /* #020203 era casi negro puro: aplastaba la separación entre el fondo, las
-     tarjetas (#0a0a0f) y la cabecera (#0d0d12). Subido lo justo para que se
-     distingan las capas sin dejar de ser un tema oscuro. */
-  background-color: #0f0f14;
-  color: #f8fafc;
+  background-color: var(--color-ui-bg);
+  color: var(--color-ui-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -411,59 +408,84 @@ cropper-grid {
   }
 }
 
-/* ══ Sistema de diseño común (A2) ══════════════════════════════════════════
-   Tokens semánticos para todas las herramientas nuevas o rehechas. Los usan
-   los componentes de src/components/ui (ver docs/DESIGN-SYSTEM.md).
-   - Colores de superficie y texto: fijos, tema oscuro de la web. Están con
-     nombre de función (surface, muted…) y no de color para que un tema claro
-     sea solo redefinir este bloque.
-   - Acento: cada herramienta pone su color con `accentVars()` en su raíz
-     (style), sin tocar el --color-accent-rgb que usan Clipy y compañía.
-   Contraste comprobado sobre ui-surface (#15151c): text 16:1, muted 7,6:1,
-   subtle 5,1:1, accent-text 9:1. */
+/* ══ Sistema de diseño ═════════════════════════════════════════════════════
+   Tokens con nombre de función. Oscuro por defecto; el claro solo redefine este
+   bloque con html[data-theme=light]. Cada web de herramienta añade su acento y
+   su fondo desde src/sites (ver docs/DESIGN-SYSTEM.md). */
 :root {
-  --ff-sans: var(--ff-jakarta, "Plus Jakarta Sans", sans-serif);
-  --ui-accent: #8b5cf6;
-  --ui-accent-hover: #a78bfa;
-  --ui-accent-text: #c4b5fd;
+  --ff-sans: var(--ff-inter, "Inter", sans-serif);
+  --ff-display: var(--ff-sans);
+  --ui-accent: #5e5ce6;
+  --ui-accent-hover: #7472f0;
+  --ui-accent-text: #a5a4ff;
   --ui-accent-ink: #ffffff;
+  color-scheme: dark;
 }
 
 @theme {
-  --color-ui-bg: #0b0b10;
-  --color-ui-sunken: #09090d;
-  --color-ui-surface: #15151c;
-  --color-ui-raised: #1c1c25;
-  --color-ui-border: rgb(255 255 255 / 0.08);
-  --color-ui-border-strong: rgb(255 255 255 / 0.16);
-  --color-ui-text: #f1f5f9;
-  --color-ui-muted: #a1a1aa;
-  --color-ui-subtle: #8b8b96;
-  --color-ui-success: #34d399;
-  --color-ui-danger: #f87171;
-  --color-ui-warning: #fbbf24;
+  --color-ui-bg: #000000;
+  --color-ui-sunken: #0d0d0f;
+  --color-ui-surface: #161618;
+  --color-ui-raised: #2a2a2d;
+  --color-ui-fill: rgb(120 120 128 / 0.2);
+  --color-ui-fill-strong: rgb(120 120 128 / 0.34);
+  --color-ui-border: rgb(255 255 255 / 0.09);
+  --color-ui-border-strong: rgb(255 255 255 / 0.18);
+  --color-ui-text: #f5f5f7;
+  --color-ui-muted: #a8a8ad;
+  --color-ui-subtle: #8e8e94;
+  --color-ui-success: #30d158;
+  --color-ui-danger: #ff7b72;
+  --color-ui-warning: #ffb340;
 
   --radius-ui-sm: 0.625rem;
   --radius-ui: 0.875rem;
   --radius-ui-lg: 1.25rem;
-  --radius-ui-xl: 1.5rem;
+  --radius-ui-xl: 1.75rem;
 
-  --shadow-ui-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -12px rgb(0 0 0 / 0.55);
-  --shadow-ui-pop: 0 18px 48px -12px rgb(0 0 0 / 0.7);
+  --shadow-ui-card: 0 0 0 0.5px rgb(255 255 255 / 0.04);
+  --shadow-ui-knob: 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-ui-pop: 0 24px 64px -16px rgb(0 0 0 / 0.8), 0 0 0 0.5px rgb(255 255 255 / 0.12);
 
   --animate-ui-toast-in: ui-toast-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-ui-pop: ui-pop 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   @keyframes ui-toast-in {
     from { opacity: 0; transform: translateY(8px) scale(0.98); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
+  @keyframes ui-pop {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-ui-bg: #f5f5f7;
+  --color-ui-sunken: #f0f0f3;
+  --color-ui-surface: #ffffff;
+  --color-ui-raised: #ffffff;
+  --color-ui-fill: rgb(118 118 128 / 0.12);
+  --color-ui-fill-strong: rgb(118 118 128 / 0.22);
+  --color-ui-border: rgb(0 0 0 / 0.08);
+  --color-ui-border-strong: rgb(0 0 0 / 0.18);
+  --color-ui-text: #1d1d1f;
+  --color-ui-muted: #55555b;
+  --color-ui-subtle: #6a6a70;
+  --color-ui-success: #177a33;
+  --color-ui-danger: #c8221d;
+  --color-ui-warning: #8f5100;
+  --shadow-ui-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -20px rgb(0 0 0 / 0.18);
+  --shadow-ui-knob: 0 1px 3px rgb(0 0 0 / 0.16), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+  --shadow-ui-pop: 0 24px 64px -20px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(0 0 0 / 0.1);
 }
 
 @theme inline {
   /* Fuentes: las variables --ff-* las pone <Font> (astro.config.mjs) con su
-     reserva de métricas iguales. --ff-sans elige la de cada página: Plus
-     Jakarta en las herramientas, Inter en la home y las legales. */
+     reserva de métricas iguales. */
   --font-sans: var(--ff-sans);
+  --font-display: var(--ff-display);
   --font-outfit: var(--ff-outfit, "Outfit", sans-serif);
   --color-acc: var(--ui-accent);
   --color-acc-hover: var(--ui-accent-hover);
@@ -478,4 +500,56 @@ cropper-grid {
     outline: 2px solid var(--ui-accent-text);
     outline-offset: 2px;
   }
+}
+
+/* Webs de herramienta: fondo, texto y barras de la página entera. */
+body.site {
+  background-color: var(--color-ui-bg);
+  color: var(--color-ui-text);
+  font-family: var(--ff-sans);
+  letter-spacing: -0.006em;
+  scrollbar-color: var(--color-ui-fill-strong) transparent;
+}
+body.site :is(textarea, pre, div) { scrollbar-width: thin; scrollbar-color: var(--color-ui-fill-strong) transparent; }
+body.site ::selection { background: color-mix(in srgb, var(--ui-accent) 40%, transparent); }
+
+/* Deslizador con la parte recorrida pintada (--p la pone el componente). */
+@utility ui-range {
+  appearance: none;
+  height: 1.75rem;
+  background: transparent;
+  cursor: pointer;
+  &::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(to right, var(--ui-accent) var(--p, 0%), var(--color-ui-fill-strong) var(--p, 0%));
+  }
+  &::-moz-range-track { height: 4px; border-radius: 99px; background: var(--color-ui-fill-strong); }
+  &::-moz-range-progress { height: 4px; border-radius: 99px; background: var(--ui-accent); }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -9px;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(0 0 0 / 0.12);
+  }
+  &::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  }
+  &:focus-visible { outline: 2px solid var(--ui-accent-text); outline-offset: 2px; border-radius: 8px; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+/* Cuadros de transparencia para previsualizar imágenes sin fondo. */
+@utility ui-checker {
+  background-color: var(--color-ui-sunken);
+  background-image: conic-gradient(var(--color-ui-fill) 25%, transparent 0 50%, var(--color-ui-fill) 0 75%, transparent 0);
+  background-size: 20px 20px;
 }

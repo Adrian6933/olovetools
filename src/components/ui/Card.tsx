@@ -4,9 +4,9 @@ import { cx } from './cx';
 type Tone = 'default' | 'raised' | 'sunken';
 
 const TONES: Record<Tone, string> = {
-  default: 'bg-ui-surface border border-ui-border shadow-ui-card',
-  raised: 'bg-ui-raised border border-ui-border-strong shadow-ui-card',
-  sunken: 'bg-ui-sunken border border-ui-border',
+  default: 'bg-ui-surface shadow-ui-card',
+  raised: 'bg-ui-raised shadow-ui-pop',
+  sunken: 'bg-ui-sunken',
 };
 
 export interface CardProps extends React.HTMLAttributes<HTMLElement> {
@@ -24,9 +24,9 @@ export function Card({ tone = 'default', as: Tag = 'div', padded = true, classNa
   );
 }
 
-/** Small uppercase label over a group of controls. */
+/** Small label over a control. */
 export function FieldLabel({ children, htmlFor, className }: { children: React.ReactNode; htmlFor?: string; className?: string }) {
-  const cls = cx('block text-[11px] font-black uppercase tracking-widest text-acc-text', className);
+  const cls = cx('block text-[13px] font-medium text-ui-muted', className);
   return htmlFor ? (
     <label htmlFor={htmlFor} className={cls}>
       {children}

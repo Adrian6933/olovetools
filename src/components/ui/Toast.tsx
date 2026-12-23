@@ -38,7 +38,8 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l);
 };
 const snapshot = () => items;
-const serverSnapshot = (): ToastItem[] => [];
+const NONE: ToastItem[] = [];
+const serverSnapshot = (): ToastItem[] => NONE;
 
 const ICONS: Record<ToastKind, React.ReactNode> = {
   success: <CheckCircle2 className="w-4 h-4 text-ui-success" />,
@@ -56,8 +57,7 @@ function ToastRow({ item, closeLabel }: { item: ToastItem; closeLabel: string })
     <div
       role={item.kind === 'error' ? 'alert' : 'status'}
       className={cx(
-        'pointer-events-auto animate-ui-toast-in flex items-start gap-2.5 ps-3.5 pe-1.5 py-1.5 rounded-ui bg-ui-raised border shadow-ui-pop text-sm text-ui-text max-w-[min(92vw,26rem)]',
-        item.kind === 'error' ? 'border-ui-danger/40' : 'border-ui-border-strong',
+        'pointer-events-auto animate-ui-toast-in flex items-start gap-2.5 ps-3.5 pe-1.5 py-1.5 rounded-ui-lg bg-ui-raised shadow-ui-pop text-sm text-ui-text max-w-[min(92vw,26rem)]',
       )}
     >
       <span className="mt-2.5 shrink-0" aria-hidden="true">{ICONS[item.kind]}</span>
@@ -66,7 +66,7 @@ function ToastRow({ item, closeLabel }: { item: ToastItem; closeLabel: string })
         type="button"
         onClick={() => dismissToast(item.id)}
         aria-label={closeLabel}
-        className="ui-focus shrink-0 w-9 h-9 rounded-ui-sm flex items-center justify-center text-ui-subtle hover:text-ui-text hover:bg-white/[0.06] cursor-pointer"
+        className="ui-focus shrink-0 w-9 h-9 rounded-ui-sm flex items-center justify-center text-ui-subtle hover:text-ui-text hover:bg-ui-fill cursor-pointer"
       >
         <X className="w-4 h-4" />
       </button>

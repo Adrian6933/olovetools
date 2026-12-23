@@ -1,0 +1,155 @@
+---
+/**
+ * Armazón de cada web de herramienta: <head>, cabecera, titular, la herramienta
+ * (slot) y el contenido, todo HTML estático salvo la isla. La identidad sale de
+ * src/sites/sites.ts y los textos del diccionario de la herramienta.
+ */
+import { Font } from 'astro:assets';
+import '../../styles/global.css';
+import '../../styles/site.css';
+import Analytics from '../Analytics.astro';
+import ThemeScript from './ThemeScript.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteStory from './SiteStory.astro';
+import SiteFooter from './SiteFooter.astro';
+import VisitCounter from './VisitCounter.astro';
+import { AdSlot } from '../shared/AdSlot';
+import { CookieBanner } from '../CookieBanner';
+import { SITES, siteIcon } from '../../sites/sites';
+import { PALETTES, paletteCss } from '../../sites/palette';
+import { DISPLAY_FONTS } from '../../sites/fonts';
+import { UI } from '../../sites/strings';
+import { LANGS } from '../../sites/tools';
+import { buildStory } from '../../sites/story';
+import { resolveOgImage } from '../../lib/ogImage';
+import { isIndexedLang } from '../../config/search-languages.mjs';
+import { MOCK_PROJECTS } from '../../constants';
+import { categoryPath } from '../../lib/categories';
+import { useTranslation } from '../../locales/dictionary';
+
+interface Props { slug: string; lang: string; dictionary: Record<string, any> }
+const { slug, lang, dictionary: d } = Astro.props;
+const site = SITES[slug];
+const ui = UI[lang] ?? UI.en;
+const story = buildStory(d, ui, site.name);
+const pick = (key: string): string => (key.startsWith('ui.') ? ui[key.slice(3) as keyof typeof ui] : d[key]) || key;
+const nav = site.nav
+  .filter(([href]) => href !== '#how' || story.steps.length > 0)
+  .filter(([href]) => href !== '#features' || story.features.length > 0)
+  .map(([href, label]) => ({ href, label: pick(label) }));
+
+const BASE = 'https://olovetools.com';
+const url = `${BASE}/${lang}/${slug}/`;
+const rawTitle = String(d.seo_title ?? site.name).replace(/^oLoveTools\s*[|\-]\s*/i, '');
+const title = d.seo_title_exact === true || rawTitle.toLowerCase().includes(site.name.toLowerCase()) ? rawTitle : `${rawTitle} | ${site.name}`;
+const description = String(d.seo_description ?? story.lead);
+const og = resolveOgImage(`og-${slug}.png`);
+const ogLocale: Record<string, string> = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', pt: 'pt_BR', ru: 'ru_RU', hi: 'hi_IN', ja: 'ja_JP', zh: 'zh_CN' };
+const searchLangs = LANGS.filter(isIndexedLang);
+const [fill, ink] = PALETTES[site.palette];
+const icon = `data:image/svg+xml,${encodeURIComponent(siteIcon(slug, fill, ink))}`;
+const font = DISPLAY_FONTS[site.font];
+const category = MOCK_PROJECTS.find((p) => p.slug === slug)?.category;
+const hub = useTranslation(lang as any, 'hub');
+const catName = category ? hub.t(`categories.${category}`) : '';
+
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: site.name, headline: story.h1, url, inLanguage: lang,
+    applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
+    description, image: `${BASE}/${og.file}`, isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    ...(story.features.length ? { featureList: story.features.map((f) => f.title) } : {}),
+    publisher: { '@type': 'Organization', name: 'oLoveTools', url: BASE },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'oLoveTools', item: `${BASE}/${lang}/` },
+      ...(category ? [{ '@type': 'ListItem', position: 2, name: catName, item: `${BASE}${categoryPath(lang, category)}` }] : []),
+      { '@type': 'ListItem', position: category ? 3 : 2, name: story.h1, item: url },
+    ],
+  },
+  ...(story.steps.length ? [{ '@context': 'https://schema.org', '@type': 'HowTo', name: story.h1, description, step: story.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })) }] : []),
+  ...(story.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: story.faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }] : []),
+];
+const css = `${paletteCss(site.palette)}:root{--ff-display:var(${font.css}),var(--ff-inter);--display-weight:${font.weight};--display-tracking:${font.tracking}}`;
+const width = `site-w--${site.width ?? 'lg'}`;
+---
+<!doctype html>
+<html lang={lang} data-theme="dark" data-site={slug}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <ThemeScript />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="robots" content={isIndexedLang(lang) ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow'} />
+    {searchLangs.map((l) => <link rel="alternate" hreflang={l} href={`${BASE}/${l}/${slug}/`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${BASE}/en/${slug}/`} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={`${BASE}/${og.file}`} />
+    {og.width && <meta property="og:image:width" content={String(og.width)} />}
+    {og.height && <meta property="og:image:height" content={String(og.height)} />}
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {searchLangs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="application-name" content={site.name} />
+    <meta name="apple-mobile-web-app-title" content={site.name} />
+    <link rel="icon" type="image/svg+xml" href={icon} />
+    <link rel="apple-touch-icon" href={`/apps/${slug}.svg`} />
+    <link rel="manifest" href={`/${lang}/${slug}/app.webmanifest`} />
+    <Font cssVariable="--ff-inter" preload={[{ weight: '100 900', subset: 'latin', style: 'normal' }]} />
+    {font.css !== '--ff-inter' && <Font cssVariable={font.css} preload={[{ weight: '100 900', subset: 'latin', style: 'normal' }]} />}
+    <style is:inline set:html={css}></style>
+    <meta name="google-adsense-account" content="ca-pub-4601581729676999" />
+    <!-- AdSense al primer gesto o 3,5 s después de cargar, para no competir con la herramienta por pintar. -->
+    <script is:inline>
+      (function () {
+        var done = false, evs = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+        function load() {
+          if (done) return; done = true;
+          evs.forEach(function (e) { removeEventListener(e, load); });
+          var s = document.createElement('script');
+          s.async = true; s.crossOrigin = 'anonymous';
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4601581729676999';
+          document.head.appendChild(s);
+        }
+        evs.forEach(function (e) { addEventListener(e, load, { passive: true, once: true }); });
+        addEventListener('load', function () { setTimeout(load, 3500); });
+      })();
+    </script>
+    {ld.map((x) => <script type="application/ld+json" is:inline set:html={JSON.stringify(x).replace(/</g, '\\u003c')} />)}
+    <Analytics />
+  </head>
+  <body class="site">
+    {site.ambient && <div class:list={['site-ambient', `site-ambient--${site.ambient}`]} aria-hidden="true"></div>}
+    <SiteHeader slug={slug} site={site} lang={lang} ui={ui} nav={nav} />
+    <main class="relative z-10">
+      <div class:list={['site-w', width]}>
+        <div class:list={['site-hero', `site-hero--${site.hero}`]}>
+          <h1 class="site-h">{story.h1}</h1>
+          <p>{story.lead}</p>
+        </div>
+      </div>
+      <section id="tool" aria-label={site.name} class:list={['site-w', width]}>
+        <slot />
+      </section>
+      <div class="site-w site-w--lg pt-14">
+        <AdSlot position="content" client:idle={{ timeout: 2000 }} />
+      </div>
+      <SiteStory story={story} site={site} />
+    </main>
+    <SiteFooter slug={slug} site={site} lang={lang} ui={ui} />
+    <CookieBanner lang={lang} client:idle />
+    <VisitCounter />
+  </body>
+</html>

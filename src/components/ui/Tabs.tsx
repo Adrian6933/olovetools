@@ -64,8 +64,8 @@ export function Segmented<T extends string>({
       role={isTabs ? 'tablist' : 'radiogroup'}
       aria-label={label}
       className={cx(
-        'rounded-ui bg-ui-sunken border border-ui-border p-1 gap-0.5',
-        fill ? 'grid' : 'inline-flex',
+        'rounded-full bg-ui-fill p-[3px] gap-0.5 max-w-full',
+        fill ? cx('grid', columns && columns < options.length && 'rounded-ui-lg!') : 'inline-flex overflow-x-auto no-scrollbar',
         className,
       )}
       style={fill ? { gridTemplateColumns: `repeat(${columns ?? options.length}, minmax(0, 1fr))` } : undefined}
@@ -89,8 +89,8 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             onKeyDown={e => onKeyDown(e, i)}
             className={cx(
-              'ui-focus px-3 min-h-9 rounded-ui-sm text-xs font-bold transition-colors cursor-pointer whitespace-nowrap',
-              active ? 'bg-acc/25 text-ui-text shadow-sm' : 'text-ui-muted hover:text-ui-text',
+              'ui-focus inline-flex items-center justify-center gap-1.5 px-3.5 min-h-9 rounded-full text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap [&_svg]:w-4 [&_svg]:h-4',
+              active ? 'bg-ui-raised text-ui-text shadow-ui-knob' : 'text-ui-muted hover:text-ui-text',
             )}
           >
             {o.label}
@@ -112,10 +112,10 @@ export function Chip({ active = false, className, children, type = 'button', ...
       type={type}
       aria-pressed={active}
       className={cx(
-        'ui-focus px-3 min-h-10 rounded-ui text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap',
+        'ui-focus inline-flex items-center justify-center gap-1.5 px-3.5 min-h-9 rounded-full text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap [&_svg]:w-4 [&_svg]:h-4',
         active
-          ? 'bg-acc/20 text-ui-text border-acc/60'
-          : 'bg-ui-sunken text-ui-muted border-ui-border hover:text-ui-text hover:border-ui-border-strong',
+          ? 'bg-ui-text text-ui-bg'
+          : 'bg-ui-fill text-ui-text hover:bg-ui-fill-strong',
         className,
       )}
       {...rest}

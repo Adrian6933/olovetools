@@ -19,21 +19,48 @@ import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
 import { NOINDEX_LANGS } from './src/config/search-languages.mjs';
 
+const RANGES = {
+  latin: ['U+0000-00FF', 'U+0131', 'U+0152-0153', 'U+02BB-02BC', 'U+02C6', 'U+02DA', 'U+02DC', 'U+2000-206F', 'U+20AC', 'U+2122', 'U+2191', 'U+2193', 'U+2212', 'U+2215', 'U+FEFF', 'U+FFFD'],
+  'latin-ext': ['U+0100-0130', 'U+0132-0151', 'U+0154-02BA', 'U+1E00-1E9F', 'U+1EF2-1EFF', 'U+20A0-20AB', 'U+20AD-20C0'],
+  cyrillic: ['U+0301', 'U+0400-045F', 'U+0490-0491', 'U+04B0-04B1', 'U+2116'],
+};
+const localFont = (name, cssVariable, pkg, subsets, fallbacks = ['sans-serif']) => ({
+  provider: fontProviders.local(),
+  name,
+  cssVariable,
+  fallbacks,
+  options: {
+    variants: subsets.map((s) => ({
+      src: [`@fontsource-variable/${pkg}/files/${pkg}-${s}-wght-normal.woff2`],
+      weight: '100 900',
+      style: 'normal',
+      unicodeRange: RANGES[s],
+    })),
+  },
+});
+
 // output: 'server' + the Cloudflare adapter builds one Worker for "/",
 // src/pages/proxy.ts and src/pages/api/** (same origin as the site). Every other
 // page keeps `export const prerender = true` and ships as a static asset, which
 // Cloudflare serves without running the Worker. Config lives in wrangler.jsonc.
 export default defineConfig({
-  // Fuentes autoalojadas (antes CSS de Google Fonts cargado tarde): llegaban a
-  // los ~5 s en 4G, el texto se repintaba (LCP) y todo saltaba (CLS 0,3-0,4).
-  // Astro las descarga en el build, las sirve desde el mismo dominio y crea una
-  // fuente de reserva con las mismas métricas, así el cambio no mueve nada.
-  // Solo subset latin en Jakarta y Outfit: FontAliases.astro les da también su
-  // nombre de siempre y, sin unicode-range, un segundo subset chocaría.
+  // Fuentes autoalojadas desde npm (@fontsource-variable): el build ya no
+  // depende de que Google Fonts responda, y Astro crea igualmente la reserva con
+  // las mismas métricas. Cada web de herramienta carga Inter para el texto y,
+  // si acaso, una sola fuente de titulares (ver src/sites/fonts.ts).
+  // Jakarta y Outfit siguen por las herramientas de clips, que las piden por nombre.
   fonts: [
-    { provider: fontProviders.google(), name: 'Plus Jakarta Sans', cssVariable: '--ff-jakarta', weights: [400, 500, 600, 700, 800], styles: ['normal'], subsets: ['latin'], fallbacks: ['sans-serif'] },
-    { provider: fontProviders.google(), name: 'Outfit', cssVariable: '--ff-outfit', weights: [300, 400, 500, 600, 700, 800], styles: ['normal'], subsets: ['latin'], fallbacks: ['sans-serif'] },
-    { provider: fontProviders.google(), name: 'Inter', cssVariable: '--ff-inter', weights: [300, 400, 500, 600, 700], styles: ['normal'], subsets: ['latin', 'latin-ext', 'cyrillic'], fallbacks: ['sans-serif'] },
+    localFont('Inter', '--ff-inter', 'inter', ['latin', 'latin-ext', 'cyrillic']),
+    localFont('Sora', '--ff-sora', 'sora', ['latin', 'latin-ext']),
+    localFont('Bricolage Grotesque', '--ff-bricolage', 'bricolage-grotesque', ['latin', 'latin-ext']),
+    localFont('Newsreader', '--ff-newsreader', 'newsreader', ['latin', 'latin-ext'], ['serif']),
+    localFont('JetBrains Mono', '--ff-jetbrains', 'jetbrains-mono', ['latin', 'latin-ext', 'cyrillic'], ['monospace']),
+    localFont('Onest', '--ff-onest', 'onest', ['latin', 'latin-ext', 'cyrillic']),
+    localFont('Geist', '--ff-geist', 'geist', ['latin', 'latin-ext', 'cyrillic']),
+    localFont('Unbounded', '--ff-unbounded', 'unbounded', ['latin', 'cyrillic']),
+    localFont('Fredoka', '--ff-fredoka', 'fredoka', ['latin', 'latin-ext']),
+    localFont('Plus Jakarta Sans', '--ff-jakarta', 'plus-jakarta-sans', ['latin']),
+    localFont('Outfit', '--ff-outfit', 'outfit', ['latin']),
   ],
   site: 'https://olovetools.com',
   output: 'server',

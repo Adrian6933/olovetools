@@ -16,5 +16,8 @@ export { Toaster, toast, dismissToast } from './Toast';
 export type { ToastKind } from './Toast';
 export { SectionTitle, HowToSteps, FaqBlock, FeatureGrid } from './Sections';
 export type { HowToStep, FaqItem, FeatureItem } from './Sections';
+export { Group, Row, Switch, Slider, Select, TextInput, NumberInput, TextArea, ColorInput, Disclosure, Stat, Kbd, Menu, MenuItem, Progress, Empty, Field } from './controls';
+export { NextSteps } from './NextSteps';
+export { usePersisted, useHashMode, useShortcuts, useUndo, useDebounced } from './hooks';
 export { copyText } from '../../lib/clipboard';
 export { downloadBlob, formatBytes } from '../../lib/download';

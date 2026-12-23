@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X } from 'lucide-react';
+import { Button } from './ui/Button';
 
 declare global {
   interface Window {
@@ -88,32 +88,12 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ lang }) => {
   const t = translations[lang] || translations['en'];
 
   return (
-    <div role="region" aria-label="Cookies" className="fixed bottom-0 left-0 w-full z-[9999] p-4 md:p-6 pointer-events-none flex justify-center">
-      <div className="bg-[#111114]/95 backdrop-blur-xl border border-white/10 p-5 md:p-6 rounded-3xl shadow-2xl max-w-4xl w-full flex flex-col md:flex-row items-center gap-6 pointer-events-auto animate-slide-up">
-        <div className="flex-1 text-sm md:text-base text-gray-300 font-medium leading-relaxed">
-          {t.text}
-        </div>
-        <div className="flex items-center gap-3 w-full md:w-auto shrink-0">
-          <button 
-            onClick={handleDecline}
-            className="flex-1 md:flex-none px-6 py-3 min-h-11 rounded-xl border border-white/10 text-white font-bold text-xs uppercase tracking-widest hover:bg-white/5 transition-colors cursor-pointer"
-          >
-            {t.decline}
-          </button>
-          <button 
-            onClick={handleAccept}
-            className="flex-1 md:flex-none px-6 py-3 min-h-11 rounded-xl bg-indigo-600 text-white font-bold text-xs uppercase tracking-widest hover:bg-indigo-500 transition-colors shadow-lg shadow-indigo-600/20 cursor-pointer"
-          >
-            {t.accept}
-          </button>
-          <button 
-            onClick={handleDecline}
-            aria-label={t.decline}
-            title={t.decline}
-            className="w-11 h-11 shrink-0 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5 transition-colors md:hidden cursor-pointer"
-          >
-            <X className="w-5 h-5" aria-hidden="true" />
-          </button>
+    <div role="region" aria-label="Cookies" className="fixed bottom-0 inset-x-0 z-[9999] p-3 md:p-5 pointer-events-none flex justify-center">
+      <div className="bg-ui-raised/95 backdrop-blur-xl shadow-ui-pop p-4 md:ps-6 rounded-ui-xl max-w-3xl w-full flex flex-col md:flex-row items-center gap-4 pointer-events-auto animate-ui-toast-in">
+        <p className="flex-1 text-[13px] text-ui-muted leading-relaxed">{t.text}</p>
+        <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
+          <Button className="flex-1" onClick={handleDecline}>{t.decline}</Button>
+          <Button className="flex-1 bg-ui-text! text-ui-bg!" onClick={handleAccept}>{t.accept}</Button>
         </div>
       </div>
     </div>

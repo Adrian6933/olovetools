@@ -42,7 +42,7 @@ export function CopyButton({
       variant={variant}
       size={size}
       disabled={disabled}
-      className={copied ? `${className ?? ''} bg-emerald-400! text-emerald-950! border-emerald-400!` : className}
+      className={copied ? `${className ?? ''} bg-ui-success! text-ui-bg!` : className}
       aria-label={iconOnly ? (copied ? copiedLabel : label) : undefined}
       title={iconOnly ? label : undefined}
       onClick={() => {

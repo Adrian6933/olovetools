@@ -5,23 +5,23 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'md' | 'sm' | 'icon' | 'icon-sm';
 
 const BASE =
-  'ui-focus inline-flex items-center justify-center gap-2 font-bold whitespace-nowrap select-none cursor-pointer ' +
-  'transition-[background-color,border-color,color,transform,box-shadow] duration-150 active:scale-[0.98] ' +
+  'ui-focus inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap select-none cursor-pointer ' +
+  'transition-[background-color,color,transform] duration-150 active:scale-[0.97] ' +
   'disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-acc text-acc-ink hover:bg-acc-hover shadow-lg shadow-black/30',
-  secondary: 'border border-ui-border-strong bg-white/[0.04] text-ui-text hover:bg-white/[0.08] hover:border-acc/50',
-  ghost: 'text-ui-muted hover:text-ui-text hover:bg-white/[0.06]',
-  danger: 'border border-ui-danger/40 bg-ui-danger/10 text-ui-danger hover:bg-ui-danger/20',
+  primary: 'bg-acc text-acc-ink hover:bg-acc-hover',
+  secondary: 'bg-ui-fill text-ui-text hover:bg-ui-fill-strong',
+  ghost: 'text-ui-muted hover:text-ui-text hover:bg-ui-fill',
+  danger: 'bg-ui-danger/12 text-ui-danger hover:bg-ui-danger/20',
 };
 
 // 44 px is the touch minimum; `sm` (40 px) is for dense toolbars on desktop.
 const SIZES: Record<ButtonSize, string> = {
-  md: 'min-h-11 px-5 rounded-ui text-sm',
-  sm: 'min-h-10 px-3.5 rounded-ui-sm text-xs',
-  icon: 'w-11 h-11 rounded-ui',
-  'icon-sm': 'w-10 h-10 rounded-ui-sm',
+  md: 'min-h-11 px-5 rounded-full text-[15px]',
+  sm: 'min-h-9 px-3.5 rounded-full text-[13px]',
+  icon: 'w-11 h-11 rounded-full',
+  'icon-sm': 'w-9 h-9 rounded-full',
 };
 
 /** Classes of a button, for links (`<a>`) that should look like one. */

@@ -1,0 +1,27 @@
+---
+// Antes de pintar nada: el tema elegido (oscuro si no hay elección) y el
+// interruptor de la cabecera. En línea y en <head> para que no parpadee.
+---
+<script is:inline>
+  (function () {
+    var KEY = 'olovetools_theme', root = document.documentElement;
+    function apply(t) {
+      root.dataset.theme = t;
+      var m = document.querySelector('meta[name=theme-color]');
+      if (m) m.content = t === 'light' ? '#f5f5f7' : '#000000';
+    }
+    var t = 'dark';
+    try { t = localStorage.getItem(KEY) === 'light' ? 'light' : 'dark'; } catch (e) {}
+    apply(t);
+    window.__toggleTheme = function () {
+      t = root.dataset.theme === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem(KEY, t); } catch (e) {}
+      root.classList.add('theme-switch');
+      apply(t);
+      window.dispatchEvent(new CustomEvent('site:theme', { detail: t }));
+      setTimeout(function () { root.classList.remove('theme-switch'); }, 260);
+    };
+    addEventListener('storage', function (e) { if (e.key === KEY) apply(e.newValue === 'light' ? 'light' : 'dark'); });
+    document.addEventListener('astro:after-swap', function () { apply(t); });
+  })();
+</script>
