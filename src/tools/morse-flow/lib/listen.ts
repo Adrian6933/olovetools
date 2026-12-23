@@ -289,20 +289,3 @@ export async function listen(buffer: AudioBuffer): Promise<ListenResult> {
     reason: text.length > 0 ? null : 'no-elements',
   };
 }
-
-/** Reads a file into an AudioBuffer with a throwaway context. */
-export async function bufferFromFile(file: File): Promise<AudioBuffer | null> {
-  const Ctor =
-    typeof window === 'undefined'
-      ? null
-      : window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Ctor) return null;
-  const context = new Ctor();
-  try {
-    return await context.decodeAudioData(await file.arrayBuffer());
-  } catch {
-    return null;
-  } finally {
-    void context.close();
-  }
-}

@@ -8,6 +8,7 @@
 // a visible placeholder so the two panes still line up.
 // ============================================================================
 
+import { READ, codeOf, spread, type Script } from './scripts';
 import { FROM_CODE, MAX_CODE_LENGTH, PROSIGNS, TO_CODE } from './alphabet';
 
 /** Between symbols of a letter: nothing. Between letters: a space. Words: /. */
@@ -43,7 +44,7 @@ export function encode(text: string): TranslateResult {
   let current: string[] = [];
   let translated = 0;
 
-  const source = text.trim();
+  const source = spread(text.trim());
   let i = 0;
 
   while (i < source.length) {
@@ -75,7 +76,7 @@ export function encode(text: string): TranslateResult {
     // salian como # y "Ñandú" o "canción" quedaban rotas en español, portugués
     // o francés. Las que si tienen codigo (Ñ, É, Ü…) lo conservan.
     const base = raw.normalize('NFD').replace(/[̀-ͯ]/g, '');
-    const code = TO_CODE[raw.toUpperCase()] || (base !== raw ? TO_CODE[base.toUpperCase()] : undefined);
+    const code = TO_CODE[raw.toUpperCase()] || (base !== raw ? TO_CODE[base.toUpperCase()] : undefined) || codeOf(raw);
     if (code) {
       current.push(code);
       translated += 1;
@@ -99,9 +100,9 @@ export function encode(text: string): TranslateResult {
  * Morse → text. Accepts `_` for a dash and any run of whitespace as a letter
  * gap, because that is how Morse arrives when it is pasted from somewhere else.
  */
-export function decode(morse: string): TranslateResult {
+export function decode(morse: string, script: Script = 'latin'): TranslateResult {
   const issues: TranslateIssue[] = [];
-  const cleaned = morse.replace(/_/g, '-').replace(/[·•]/g, '.');
+  const cleaned = morse.replace(/[_–—−－ー]/g, '-').replace(/[·•・…．]/g, m => (m === '…' ? '...' : '.')).replace(/[|\n]+/g, '/');
   const out: string[] = [];
   let translated = 0;
 
@@ -130,7 +131,7 @@ export function decode(morse: string): TranslateResult {
         continue;
       }
 
-      const character = FROM_CODE[token];
+      const character = READ[script][token] ?? FROM_CODE[token];
       if (character) {
         out.push(character);
         translated += 1;
@@ -141,7 +142,7 @@ export function decode(morse: string): TranslateResult {
     }
   });
 
-  return { output: out.join('').trim(), issues, translated };
+  return { output: out.join('').normalize('NFC').trim(), issues, translated };
 }
 
 // ---------------------------------------------------------------------------

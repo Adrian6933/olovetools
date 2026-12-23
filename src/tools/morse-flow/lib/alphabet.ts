@@ -42,7 +42,7 @@ export const PUNCTUATION: Record<string, string> = {
 /** National variants. Sending them is legal; receiving them is common. */
 export const ACCENTED: Record<string, string> = {
   À: '.--.-', Ä: '.-.-', Å: '.--.-', Ç: '-.-..', È: '.-..-', É: '..-..',
-  Ñ: '--.--', Ö: '---.', Ü: '..--', ß: '...--..',
+  Ñ: '--.--', Ö: '---.', Ü: '..--', ß: '...--..', '¿': '..-.-', '¡': '--...-',
 };
 
 export const PROSIGNS: Prosign[] = [

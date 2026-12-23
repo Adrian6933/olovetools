@@ -195,3 +195,10 @@ function encodeWav(buffer: AudioBuffer): Blob {
 
   return new Blob([bytes], { type: 'audio/wav' });
 }
+
+/** A tone that lasts as long as the finger does. */
+export async function keyDown(tone: ToneOptions): Promise<() => void> {
+  const context = await getContext(); if (!context) return () => undefined;
+  const o = context.createOscillator(), g = context.createGain(), at = context.currentTime; o.type = tone.waveform; o.frequency.value = tone.frequency; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(PEAK * tone.volume, at + RAMP); o.connect(g).connect(context.destination); o.start();
+  return () => { const end = context.currentTime; g.gain.cancelScheduledValues(end); g.gain.setValueAtTime(PEAK * tone.volume, end); g.gain.linearRampToValueAtTime(0, end + RAMP); o.stop(end + 0.02); };
+}
