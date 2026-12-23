@@ -79,11 +79,8 @@ export interface DocStats {
   uniqueKeys: number;
 }
 
-export type OutputTab = 'tree' | 'code' | 'table' | 'convert' | 'schema' | 'diff';
 
-export type ConvertFormat = 'xml' | 'yaml' | 'csv' | 'tsv' | 'jsonl' | 'query';
 
-export type SchemaFormat = 'json-schema' | 'typescript' | 'go';
 
 export type IndentMode = 2 | 4 | -1;
 
@@ -92,11 +89,4 @@ export interface TableModel {
   rows: Record<string, unknown>[];
   /** True when the document was not an array of objects and got wrapped. */
   wrapped: boolean;
-}
-
-/** One entry of the patch-based undo history (see lib/history.ts). */
-export interface TextPatch {
-  at: number;
-  removed: string;
-  inserted: string;
 }

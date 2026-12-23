@@ -7,7 +7,6 @@ import Kickbolt from '../tools/kickbolt/Kickbolt';
 import Pdfflow from '../tools/pdf-flow/Pdfflow';
 import Codecard from '../tools/codecard/Codecard';
 import CSSDesigner from '../tools/css-designer/CSSDesigner';
-import { JSONFlow } from '../tools/json-flow/JSONFlow';
 import { SocialBolt } from '../tools/socialbolt/SocialBolt';
 import TTSBolt from '../tools/tts-bolt/TTSBolt';
 import DiffSnap from '../tools/diffsnap/DiffSnap';
@@ -2123,7 +2122,6 @@ const appSchema = {
         {tool === 'pdf-flow' && <Pdfflow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'codecard' && <Codecard lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'css-designer' && <CSSDesigner lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'json-flow' && <JSONFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'socialbolt' && <SocialBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'tts-bolt' && <TTSBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'diffsnap' && <DiffSnap lang={castLang} dictionary={dictionary} client:load transition:persist />}

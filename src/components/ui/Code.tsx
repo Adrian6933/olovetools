@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { cx } from './cx';
 
 export type CodeLang = 'markup' | 'css' | 'javascript' | 'json' | 'sql' | 'bash' | 'python' | 'php' | 'markdown' | 'typescript' | 'graphql' | 'yaml';
@@ -30,6 +30,13 @@ async function load(lang: CodeLang): Promise<Prism> {
 
 /** Above this the tokenizer costs more than the colour is worth. */
 const LIMIT = 200_000;
+
+/** Highlighted HTML in the same render as the text, once the grammar is in memory. Null while loading or when the text is long. */
+export function useHighlight(code: string, lang: CodeLang | undefined, limit = 60_000): string | null {
+  const [ready, setReady] = useState<CodeLang | null>(null);
+  useEffect(() => { if (!lang) return; let live = true; void load(lang).then(() => { if (live) setReady(lang); }).catch(() => undefined); return () => { live = false; }; }, [lang]);
+  return useMemo(() => { const g = lang && ready === lang && prism?.languages[lang]; return g && code.length <= limit ? prism!.highlight(code, g, lang) : null; }, [code, lang, ready, limit]);
+}
 
 /** Read-only highlighted code. Paints plain text first and adds the colour when the grammar arrives. */
 export function Code({ code, lang, className, wrap = true, lines }: { code: string; lang: CodeLang; className?: string; wrap?: boolean; lines?: boolean }) {
