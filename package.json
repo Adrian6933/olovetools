@@ -21,6 +21,7 @@
     "@astrojs/cloudflare": "^13.7.0",
     "@astrojs/react": "^5.0.1",
     "@astrojs/sitemap": "^3.7.2",
+    "@cantoo/pdf-lib": "^2.11.1",
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@ffmpeg/util": "^0.12.2",
     "@fontsource-variable/caveat": "^5.3.1",

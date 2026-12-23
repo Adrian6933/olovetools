@@ -50,6 +50,7 @@ import WordFlow from '../tools/wordflow/WordFlow';
 import BinaryFlow from '../tools/binary-flow/BinaryFlow';
 import MarkdownLive from '../tools/markdown-live/MarkdownLive';
 import ZipFlow from '../tools/zip-flow/ZipFlow';
+import PdfFlow from '../tools/pdf-flow/PdfFlow';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -102,3 +103,4 @@ const p = { lang, t } as any;
 {tool === 'binary-flow' && <BinaryFlow {...p} client:load />}
 {tool === 'markdown-live' && <MarkdownLive {...p} client:load />}
 {tool === 'zip-flow' && <ZipFlow {...p} client:load />}
+{tool === 'pdf-flow' && <PdfFlow {...p} client:load />}

@@ -135,5 +135,5 @@ export function isSupportedImage(file: File): boolean {
   if (file.type.startsWith('image/')) return true;
   // iOS hands over HEIC with an empty type often enough that the extension has
   // to count as evidence on its own.
-  return HEIC_EXT.test(file.name) || TIFF_EXT.test(file.name) || /\.avif$/i.test(file.name);
+  return HEIC_EXT.test(file.name) || TIFF_EXT.test(file.name) || (!file.type && /\.(avif|jpe?g|jfif|png|webp|gif|bmp|svg)$/i.test(file.name));
 }
