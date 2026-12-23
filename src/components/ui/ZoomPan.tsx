@@ -51,7 +51,7 @@ export function ZoomPan({ children, max = 24, className, labels, disabled, contr
       onPointerDown={e => { if (disabled || (e.target as HTMLElement).closest('button')) return; pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (v.z > 1 && pan) e.currentTarget.setPointerCapture(e.pointerId); }}
       onPointerMove={move} onPointerUp={drop} onPointerCancel={drop} onPointerLeave={e => { if (!e.currentTarget.hasPointerCapture(e.pointerId)) drop(e); }}
       onDoubleClick={e => { if (!disabled && pan && !(e.target as HTMLElement).closest('button')) (v.z > 1 ? setV(FIT) : zoomAt(3, e.clientX, e.clientY)); }}>
-      <div className="w-full h-full" style={{ transform: `translate(${v.x}px,${v.y}px) scale(${v.z})`, imageRendering: v.z > 6 ? 'pixelated' : undefined }}>{children}</div>
+      <div className="w-full h-full" style={{ transform: `translate(${v.x}px,${v.y}px) scale(${v.z})`, imageRendering: v.z > 6 ? 'pixelated' : undefined, '--zoom': v.z } as React.CSSProperties}>{children}</div>
       {controls && !disabled && (
         <div className="absolute bottom-3 end-3 flex items-center rounded-full bg-black/55 backdrop-blur-md text-white p-0.5">
           <button type="button" className={btn} aria-label={labels.out} title={labels.out} disabled={v.z <= 1} onClick={() => zoomAt(1 / 1.6)}><Minus className="w-4 h-4" /></button>

@@ -22,6 +22,7 @@ export { Pane, TextPane } from './Pane';
 export { Code } from './Code';
 export { Trim, clock } from './Trim';
 export { ZoomPan } from './ZoomPan';
+export * from './Compare';
 export type { CodeLang } from './Code';
 export { usePersisted, useHashMode, useShortcuts, useUndo, useDebounced } from './hooks';
 export { copyText } from './copy';
