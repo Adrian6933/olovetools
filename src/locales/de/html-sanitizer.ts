@@ -215,5 +215,11 @@ export default {
   "sample_docs": "Aus Google Docs eingefügt",
   "preset_clean": "HTML bereinigen",
   "preset_clean_hint": "Aus Word oder Google Docs eingefügt: Struktur behalten, Styles und Ballast entfernen.",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "outputHint": "Die saubere Version erscheint hier, sobald Sie etwas einfügen.",
+  "dropLinks": "Links entfernen",
+  "dropImages": "Bilder entfernen",
+  "dropTables": "Tabellen entfernen",
+  "advanced": "Festlegen, was bleibt",
+  "openMarkdown": "Als Markdown bearbeiten"
 };

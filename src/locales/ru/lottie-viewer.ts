@@ -225,5 +225,13 @@ export default {
   "finding_tgs_fps": "Стикеры Telegram должны идти с частотой 30 или 60 fps. У этого — {d} fps.",
   "finding_tgs_duration": "Стикеры Telegram длятся не больше 3 секунд. Этот длится {d} с.",
   "finding_tgs_ok": "Соответствует правилам стикеров Telegram: 512×512, 30/60 fps, не дольше 3 с.",
-  "openAnother": "Открыть другой"
+  "openAnother": "Открыть другой",
+  "dropTitle": "Перетащите анимацию Lottie",
+  "dropHint": ".json, .lottie или стикер Telegram .tgs. Перетащите несколько, чтобы увидеть их рядом.",
+  "palette_hint_short": "Выберите другой цвет, и анимация сразу изменится, включая градиенты и анимированные цвета.",
+  "tabInfo": "Данные",
+  "hintEverywhere": "работает везде",
+  "hintSocial": "для соцсетей",
+  "hintVideo": "с прозрачностью",
+  "hintFrame": "этот кадр"
 };

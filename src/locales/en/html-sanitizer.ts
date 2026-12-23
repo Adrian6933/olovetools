@@ -215,5 +215,11 @@ export default {
   "sample_docs": "Pasted from Google Docs",
   "preset_clean": "Clean HTML",
   "preset_clean_hint": "Pasted from Word or Google Docs: keep the structure, drop styles and junk.",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "outputHint": "The clean version appears here as soon as you paste something.",
+  "dropLinks": "Remove links",
+  "dropImages": "Remove images",
+  "dropTables": "Remove tables",
+  "advanced": "Fine-tune what stays",
+  "openMarkdown": "Edit as Markdown"
 };

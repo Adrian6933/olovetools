@@ -225,5 +225,13 @@ export default {
   "finding_tgs_fps": "Figurinhas do Telegram precisam rodar a 30 ou 60 fps. Esta está a {d} fps.",
   "finding_tgs_duration": "Figurinhas do Telegram duram no máximo 3 segundos. Esta dura {d} s.",
   "finding_tgs_ok": "Segue as regras de figurinhas do Telegram: 512×512, 30/60 fps, 3 s ou menos.",
-  "openAnother": "Abrir outro"
+  "openAnother": "Abrir outro",
+  "dropTitle": "Largue uma animação Lottie",
+  "dropHint": ".json, .lottie ou um sticker .tgs do Telegram. Largue várias para as ver lado a lado.",
+  "palette_hint_short": "Escolha outra cor e a animação muda na hora, também em gradientes e cores animadas.",
+  "tabInfo": "Dados",
+  "hintEverywhere": "funciona em todo o lado",
+  "hintSocial": "para redes",
+  "hintVideo": "com transparência",
+  "hintFrame": "este fotograma"
 };

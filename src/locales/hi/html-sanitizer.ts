@@ -215,5 +215,11 @@ export default {
   "sample_docs": "Google Docs से पेस्ट किया",
   "preset_clean": "HTML साफ़ करें",
   "preset_clean_hint": "Word या Google Docs से पेस्ट: ढाँचा रखें, स्टाइल और कचरा हटाएँ।",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "outputHint": "कुछ पेस्ट करते ही साफ़ संस्करण यहाँ दिखेगा।",
+  "dropLinks": "लिंक हटाएं",
+  "dropImages": "इमेज हटाएं",
+  "dropTables": "टेबल हटाएं",
+  "advanced": "क्या रहे, यह तय करें",
+  "openMarkdown": "Markdown के रूप में संपादित करें"
 };

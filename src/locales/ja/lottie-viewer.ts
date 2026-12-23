@@ -225,5 +225,13 @@ export default {
   "finding_tgs_fps": "Telegramスタンプは30か60fpsである必要があります。このファイルは{d}fpsです。",
   "finding_tgs_duration": "Telegramスタンプは最長3秒です。このファイルは{d}秒です。",
   "finding_tgs_ok": "Telegramスタンプのルールを満たしています：512×512、30/60fps、3秒以内。",
-  "openAnother": "別のファイルを開く"
+  "openAnother": "別のファイルを開く",
+  "dropTitle": "Lottieアニメーションをドロップ",
+  "dropHint": ".json、.lottie、Telegramの.tgsステッカー。複数ドロップすると並べて表示します。",
+  "palette_hint_short": "色を選ぶとすぐに反映されます。グラデーションやアニメーションの色も編集できます。",
+  "tabInfo": "情報",
+  "hintEverywhere": "どこでも再生",
+  "hintSocial": "SNS向け",
+  "hintVideo": "透過対応",
+  "hintFrame": "このフレーム"
 };

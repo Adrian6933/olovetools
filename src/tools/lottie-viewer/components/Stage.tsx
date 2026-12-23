@@ -7,19 +7,8 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  Maximize2,
-  Pause,
-  Play,
-  Repeat,
-  Rewind,
-  Square,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play, Repeat, SkipBack, Square, ZoomIn, ZoomOut } from 'lucide-react';
+import { Button, Chip, Select, Slider, cx } from '../../../components/ui';
 import type { LottieJson } from '../types';
 
 // ============================================================================
@@ -77,7 +66,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   const loopRef = useRef(true);
   const reverseRef = useRef(false);
 
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [currentFrame, setCurrentFrame] = useState(0);
   const [totalFrames, setTotalFrames] = useState(0);
   const [frameRate, setFrameRate] = useState(30);
@@ -163,7 +152,7 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
 
     // A Lottie can fail *after* it parses — a broken expression, an asset that
     // will not decode. The old try/catch only ever saw synchronous throws.
-    const onDataFailed = () => onError(t.error_render || 'The animation failed to render');
+    const onDataFailed = () => onError(t.error_render);
     instance.addEventListener('data_failed', onDataFailed);
     instance.addEventListener('error', onDataFailed);
 
@@ -405,257 +394,65 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   // -------------------------------------------------------------------------
   // Rendering
   // -------------------------------------------------------------------------
-  const backdrop = useMemo((): React.CSSProperties => {
-    if (bgMode === 'white') return { backgroundColor: '#ffffff' };
-    if (bgMode === 'dark') return { backgroundColor: '#111827' };
-    if (bgMode === 'custom') return { backgroundColor: customBg };
-    return {
-      backgroundImage: `linear-gradient(45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
-                        linear-gradient(-45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
-                        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.04) 75%),
-                        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.04) 75%)`,
-      backgroundSize: '20px 20px',
-      backgroundPosition: '0 0, 0 10px, 10px -10px, -10px 0px',
-      backgroundColor: '#0a0a0f',
-    };
-  }, [bgMode, customBg]);
-
-  const duration = frameRate > 0 ? (totalFrames / frameRate).toFixed(2) : '0.00';
-  const bgLabels: Record<BgMode, string> = {
-    checkered: t.bg_checkered || 'Checkered',
-    white: t.bg_white || 'White',
-    dark: t.bg_dark || 'Dark',
-    custom: t.bg_custom || 'Custom',
-  };
+  const last = Math.max(1, totalFrames - 1);
+  const swatch = (mode: BgMode, label: string, style: React.CSSProperties, cls = '') => (
+    <button key={mode} type="button" aria-label={label} title={label} aria-pressed={bgMode === mode} onClick={() => setBgMode(mode)} style={style} className={cx('ui-focus relative w-7 h-7 rounded-full cursor-pointer ring-1 ring-ui-border-strong', bgMode === mode && 'ring-[3px] ring-acc-text', cls)}>
+      {mode === 'custom' && <input type="color" value={customBg} onChange={e => { setCustomBg(e.target.value); setBgMode('custom'); }} aria-label={label} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />}
+    </button>
+  );
 
   return (
-    <div ref={hostRef} className="flex flex-col gap-5" tabIndex={-1}>
-      {/* Backdrop selector */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
-            {t.label_bg_color || 'Backdrop'}
-          </span>
-          <div className="flex flex-wrap items-center bg-black/40 border border-white/5 rounded-xl p-1 gap-1">
-            {(['checkered', 'white', 'dark', 'custom'] as BgMode[]).map(mode => (
-              <button
-                key={mode}
-                onClick={() => setBgMode(mode)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  bgMode === mode ? 'bg-indigo-500 text-white' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {bgLabels[mode]}
-              </button>
-            ))}
-            {bgMode === 'custom' && (
-              <input
-                type="color"
-                value={customBg}
-                onChange={event => setCustomBg(event.target.value)}
-                aria-label={bgLabels.custom}
-                className="w-6 h-6 border-none cursor-pointer rounded bg-transparent p-0 mx-1"
-              />
-            )}
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => zoomBy(1 / 1.25)}
-            title={t.zoom_out || 'Zoom out'}
-            className="p-2 bg-white/5 border border-white/10 hover:bg-white/10 rounded-lg text-slate-300 cursor-pointer transition-colors"
-          >
-            <ZoomOut className="w-4 h-4" />
-          </button>
-          <span className="font-mono text-xs text-slate-400 w-12 text-center tabular-nums">
-            {Math.round(zoom * 100)}%
-          </span>
-          <button
-            onClick={() => zoomBy(1.25)}
-            title={t.zoom_in || 'Zoom in'}
-            className="p-2 bg-white/5 border border-white/10 hover:bg-white/10 rounded-lg text-slate-300 cursor-pointer transition-colors"
-          >
-            <ZoomIn className="w-4 h-4" />
-          </button>
-          <button
-            onClick={fit}
-            title={t.zoom_fit || 'Fit'}
-            className="p-2 bg-white/5 border border-white/10 hover:bg-white/10 rounded-lg text-slate-300 cursor-pointer transition-colors"
-          >
-            <Maximize2 className="w-4 h-4" />
-          </button>
-          {compareJson && (
-            <button
-              onPointerDown={() => setComparing(true)}
-              onPointerUp={() => setComparing(false)}
-              onPointerLeave={() => setComparing(false)}
-              title={t.compare_hint || 'Hold to compare with the original'}
-              className={`flex items-center gap-1.5 px-3 py-2 border rounded-lg text-xs font-bold cursor-pointer transition-all select-none ${
-                comparing
-                  ? 'bg-cyan-500/20 border-cyan-500/40 text-cyan-300'
-                  : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
-              }`}
-            >
-              <Eye className="w-4 h-4" />
-              {t.compare_label || 'Compare'}
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Viewport */}
+    <div ref={hostRef} className="rounded-ui-xl bg-ui-surface shadow-ui-card overflow-hidden" tabIndex={-1}>
       <div
         ref={viewportRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        className="w-full h-80 md:h-[420px] rounded-2xl relative border border-white/10 overflow-hidden touch-none cursor-grab active:cursor-grabbing"
-        style={backdrop}
+        className={cx('relative w-full h-[46vh] min-h-72 lg:h-[56vh] overflow-hidden touch-none cursor-grab active:cursor-grabbing', bgMode === 'checkered' && 'ui-checker')}
+        style={bgMode === 'checkered' ? undefined : { backgroundColor: bgMode === 'white' ? '#ffffff' : bgMode === 'dark' ? '#16161a' : customBg }}
       >
-        <div
-          className="absolute inset-0 flex items-center justify-center"
-          style={{
-            transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-            // A transition here would fight the wheel handler on every notch.
-            transformOrigin: 'center center',
-          }}
-        >
+        <div className="absolute inset-0 flex items-center justify-center origin-center" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}>
           <div ref={containerRef} className="w-full h-full" />
         </div>
-
-        {comparing && (
-          <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/30 text-[10px] font-black uppercase tracking-wider text-cyan-200 pointer-events-none">
-            {t.compare_badge || 'Original'}
-          </div>
+        {comparing && <span className="absolute top-3 start-3 px-3 py-1.5 rounded-full bg-ui-raised text-[13px] font-medium pointer-events-none">{t.compare_badge}</span>}
+        <div className="absolute top-3 end-3 flex items-center gap-1 rounded-full bg-ui-raised/90 backdrop-blur p-1 shadow-ui-knob" onPointerDown={e => e.stopPropagation()}>
+          <Button size="icon-sm" variant="ghost" aria-label={t.zoom_out} title={t.zoom_out} icon={<ZoomOut />} onClick={() => zoomBy(1 / 1.25)} />
+          <button type="button" onClick={fit} title={t.zoom_fit} className="ui-focus min-w-12 h-9 rounded-full text-[13px] tabular-nums cursor-pointer hover:bg-ui-fill">{Math.round(zoom * 100)} %</button>
+          <Button size="icon-sm" variant="ghost" aria-label={t.zoom_in} title={t.zoom_in} icon={<ZoomIn />} onClick={() => zoomBy(1.25)} />
+        </div>
+        {compareJson && (
+          <button type="button" onPointerDown={e => { e.stopPropagation(); setComparing(true); }} onPointerUp={() => setComparing(false)} onPointerLeave={() => setComparing(false)} title={t.compare_hint} className="ui-focus absolute bottom-3 end-3 h-9 px-3.5 rounded-full bg-ui-raised/90 backdrop-blur text-[13px] font-medium cursor-pointer select-none shadow-ui-knob">{t.compare_label}</button>
         )}
       </div>
 
-      {/* Timeline */}
-      <div className="flex items-center gap-3">
-        <span className="font-mono text-xs text-slate-400 w-12 text-left tabular-nums">
-          {currentFrame}
-        </span>
-        <input
-          type="range"
-          min={0}
-          max={Math.max(1, totalFrames - 1)}
-          value={Math.min(currentFrame, Math.max(1, totalFrames - 1))}
-          onChange={event => seek(Number(event.target.value))}
-          aria-label={t.label_timeline || 'Timeline'}
-          className="flex-grow h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-indigo-500 focus:outline-none"
-        />
-        <span className="font-mono text-xs text-slate-500 w-20 text-right tabular-nums">
-          {totalFrames} · {duration}s
-        </span>
-      </div>
-
-      {/* Transport */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <div className="flex items-center gap-2">
-          <button
-            onClick={togglePlay}
-            title={isPlaying ? t.btn_pause || 'Pause' : t.btn_play || 'Play'}
-            aria-label={isPlaying ? t.btn_pause || 'Pause' : t.btn_play || 'Play'}
-            className="p-3 bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition-all text-white rounded-xl cursor-pointer"
-          >
-            {isPlaying ? <Pause className="w-5 h-5 fill-white" /> : <Play className="w-5 h-5 fill-white" />}
-          </button>
-          <button
-            onClick={stop}
-            title={t.btn_stop || 'Stop'}
-            aria-label={t.btn_stop || 'Stop'}
-            className="p-3 bg-white/5 border border-white/10 hover:bg-white/10 active:scale-95 transition-all text-slate-300 rounded-xl cursor-pointer"
-          >
-            <Square className="w-5 h-5 fill-slate-300" />
-          </button>
-          <button
-            onClick={() => seek(0)}
-            title={t.btn_rewind || 'Back to start'}
-            aria-label={t.btn_rewind || 'Back to start'}
-            className="p-3 bg-white/5 border border-white/10 hover:bg-white/10 active:scale-95 transition-all text-slate-300 rounded-xl cursor-pointer"
-          >
-            <Rewind className="w-5 h-5" />
-          </button>
-          <button
-            onClick={() => step(-1)}
-            title={t.btn_prev_frame || 'Previous frame'}
-            aria-label={t.btn_prev_frame || 'Previous frame'}
-            className="p-3 bg-white/5 border border-white/10 hover:bg-white/10 active:scale-95 transition-all text-slate-300 rounded-xl cursor-pointer"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            onClick={() => step(1)}
-            title={t.btn_next_frame || 'Next frame'}
-            aria-label={t.btn_next_frame || 'Next frame'}
-            className="p-3 bg-white/5 border border-white/10 hover:bg-white/10 active:scale-95 transition-all text-slate-300 rounded-xl cursor-pointer"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
+      <div className="px-4 pt-4 pb-4 space-y-3">
+        <div className="flex items-center gap-3 text-[13px] text-ui-muted tabular-nums">
+          <span className="w-10">{currentFrame}</span>
+          <Slider label={t.label_timeline} min={0} max={last} value={Math.min(currentFrame, last)} onChange={seek} />
+          <span className="shrink-0 text-end">{totalFrames} <span className="text-ui-subtle">({(frameRate > 0 ? totalFrames / frameRate : 0).toFixed(2)} s)</span></span>
         </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
-            {t.label_speed || 'Speed'}
-          </span>
-          <div className="flex flex-wrap bg-black/40 border border-white/10 rounded-xl p-1 gap-1">
-            {SPEED_PRESETS.map(value => (
-              <button
-                key={value}
-                onClick={() => setSpeed(value)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  speed === value ? 'bg-indigo-500 text-white' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {value}x
-              </button>
-            ))}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <div className="flex items-center gap-1">
+            <Button size="icon-sm" variant="ghost" aria-label={t.btn_rewind} title={t.btn_rewind} icon={<SkipBack />} onClick={() => seek(0)} />
+            <Button size="icon-sm" variant="ghost" aria-label={t.btn_prev_frame} title={t.btn_prev_frame} icon={<ChevronLeft />} onClick={() => step(-1)} />
+            <Button size="icon" variant="primary" aria-label={isPlaying ? t.btn_pause : t.btn_play} icon={isPlaying ? <Pause fill="currentColor" /> : <Play fill="currentColor" />} onClick={togglePlay} />
+            <Button size="icon-sm" variant="ghost" aria-label={t.btn_next_frame} title={t.btn_next_frame} icon={<ChevronRight />} onClick={() => step(1)} />
+            <Button size="icon-sm" variant="ghost" aria-label={t.btn_stop} title={t.btn_stop} icon={<Square />} onClick={stop} />
+          </div>
+          <div className="flex items-center gap-2">
+            <Chip active={loop} onClick={() => setLoop(v => !v)}><Repeat />{t.label_loop}</Chip>
+            <Chip active={reverse} onClick={() => setReverse(v => !v)}>{t.label_reverse}</Chip>
+            <Select label={t.label_speed} value={String(speed)} onChange={v => setSpeed(Number(v))} options={SPEED_PRESETS.map(v => ({ value: String(v), label: `${v}×` }))} />
+          </div>
+          <div className="flex items-center gap-2" role="group" aria-label={t.label_bg_color}>
+            {swatch('checkered', t.bg_checkered, {}, 'ui-checker')}
+            {swatch('white', t.bg_white, { background: '#fff' })}
+            {swatch('dark', t.bg_dark, { background: '#16161a' })}
+            {swatch('custom', t.bg_custom, { background: bgMode === 'custom' ? customBg : 'conic-gradient(#ff5f57,#ffd60a,#30d158,#0a84ff,#bf5af2,#ff5f57)' })}
           </div>
         </div>
-
-        <button
-          onClick={() => setLoop(value => !value)}
-          className={`px-3.5 py-2 border rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-            loop
-              ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30'
-              : 'bg-white/5 text-slate-400 border-white/10 hover:bg-white/10'
-          }`}
-        >
-          <Repeat className="w-3.5 h-3.5" />
-          {t.label_loop || 'Loop'}
-        </button>
-
-        <button
-          onClick={() => setReverse(value => !value)}
-          className={`px-3.5 py-2 border rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-            reverse
-              ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
-              : 'bg-white/5 text-slate-400 border-white/10 hover:bg-white/10'
-          }`}
-        >
-          <Rewind className="w-3.5 h-3.5" />
-          {t.label_reverse || 'Reverse'}
-        </button>
-
-        <span
-          className={`px-2.5 py-1 rounded-full text-[10px] font-bold border ${
-            isPlaying
-              ? 'text-green-400 bg-green-500/10 border-green-500/20'
-              : 'text-amber-400 bg-amber-500/10 border-amber-500/20'
-          }`}
-        >
-          {isPlaying ? t.status_playing || 'Playing' : t.status_paused || 'Paused'}
-        </span>
       </div>
-
-      <p className="text-[11px] text-slate-600 font-medium">
-        {t.shortcuts_hint ||
-          'Space play/pause · ← → step a frame (Shift for ten) · L loop · R reverse · +/- zoom · 0 fit · wheel to zoom, drag to pan'}
-      </p>
     </div>
   );
 });
-
-export default Stage;

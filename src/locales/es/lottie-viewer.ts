@@ -225,5 +225,13 @@ export default {
   "finding_tgs_fps": "Los stickers de Telegram tienen que ir a 30 o 60 fps. Este va a {d} fps.",
   "finding_tgs_duration": "Los stickers de Telegram duran como mucho 3 segundos. Este dura {d} s.",
   "finding_tgs_ok": "Cumple las reglas de stickers de Telegram: 512×512, 30/60 fps y 3 s o menos.",
-  "openAnother": "Abrir otro"
+  "openAnother": "Abrir otro",
+  "dropTitle": "Suelta una animación Lottie",
+  "dropHint": ".json, .lottie o un sticker .tgs de Telegram. Suelta varias para verlas juntas.",
+  "palette_hint_short": "Elige otro color y la animación cambia al momento, también en degradados y colores animados.",
+  "tabInfo": "Datos",
+  "hintEverywhere": "funciona en todas partes",
+  "hintSocial": "para redes",
+  "hintVideo": "con transparencia",
+  "hintFrame": "este fotograma"
 };

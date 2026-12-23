@@ -215,5 +215,11 @@ export default {
   "sample_docs": "Pegado de Google Docs",
   "preset_clean": "Limpiar HTML",
   "preset_clean_hint": "Pegado de Word o Google Docs: conserva la estructura, quita estilos y basura.",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "outputHint": "La versión limpia aparece aquí en cuanto pegues algo.",
+  "dropLinks": "Quitar enlaces",
+  "dropImages": "Quitar imágenes",
+  "dropTables": "Quitar tablas",
+  "advanced": "Ajustar qué se conserva",
+  "openMarkdown": "Editar como Markdown"
 };

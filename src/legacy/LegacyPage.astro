@@ -29,14 +29,12 @@ import MarkdownLive from '../tools/markdown-live/MarkdownLive';
 import HashBolt from '../tools/hash-bolt/HashBolt';
 import ZipFlow from '../tools/zip-flow/ZipFlow';
 import RegexFlow from '../tools/regex-flow/RegexFlow';
-import LottieViewer from '../tools/lottie-viewer/LottieViewer';
 import SVGOptimizer from '../tools/svg-optimizer/SVGOptimizer';
 import GraphFlow from '../tools/graph-flow/GraphFlow';
 import UrlBolt from '../tools/url-bolt/UrlBolt';
 import Base64Bolt from '../tools/base64-bolt/Base64Bolt';
 import UuidGenerator from '../tools/uuid-generator/UuidGenerator';
 import ListMixer from '../tools/list-mixer/ListMixer';
-import HtmlSanitizer from '../tools/html-sanitizer/HtmlSanitizer';
 import Colorsnap from '../tools/colorsnap/Colorsnap';
 import HexToRgb from '../tools/hex-to-rgb/HexToRgb';
 import Unitflow from '../tools/unitflow/Unitflow';
@@ -2172,14 +2170,12 @@ const appSchema = {
         {tool === 'hash-bolt' && <HashBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'zip-flow' && <ZipFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'regex-flow' && <RegexFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'lottie-viewer' && <LottieViewer lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'svg-optimizer' && <SVGOptimizer lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'graph-flow' && <GraphFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'url-bolt' && <UrlBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'base64-bolt' && <Base64Bolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'uuid-generator' && <UuidGenerator lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'list-mixer' && <ListMixer lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'html-sanitizer' && <HtmlSanitizer lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'colorsnap' && <Colorsnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'hex-to-rgb' && <HexToRgb lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'unitflow' && <Unitflow lang={castLang} dictionary={dictionary} client:load transition:persist />}

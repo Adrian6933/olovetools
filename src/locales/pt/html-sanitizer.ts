@@ -215,5 +215,11 @@ export default {
   "sample_docs": "Colado do Google Docs",
   "preset_clean": "Limpar HTML",
   "preset_clean_hint": "Colado do Word ou Google Docs: mantém a estrutura, tira estilos e lixo.",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "outputHint": "A versão limpa aparece aqui assim que colar algo.",
+  "dropLinks": "Remover links",
+  "dropImages": "Remover imagens",
+  "dropTables": "Remover tabelas",
+  "advanced": "Ajustar o que fica",
+  "openMarkdown": "Editar como Markdown"
 };

@@ -225,5 +225,13 @@ export default {
   "finding_tgs_fps": "Telegram 贴纸必须是 30 或 60 fps。这个是 {d} fps。",
   "finding_tgs_duration": "Telegram 贴纸最长 3 秒。这个时长为 {d} 秒。",
   "finding_tgs_ok": "符合 Telegram 贴纸规则：512×512、30/60 fps、不超过 3 秒。",
-  "openAnother": "打开其他文件"
+  "openAnother": "打开其他文件",
+  "dropTitle": "拖入 Lottie 动画",
+  "dropHint": "支持 .json、.lottie 或 Telegram .tgs 贴纸。拖入多个可并排查看。",
+  "palette_hint_short": "选择新颜色后动画立即更新，渐变和动画颜色也支持。",
+  "tabInfo": "信息",
+  "hintEverywhere": "随处可用",
+  "hintSocial": "社交媒体",
+  "hintVideo": "支持透明",
+  "hintFrame": "当前帧"
 };

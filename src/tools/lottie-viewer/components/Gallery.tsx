@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pause, Play, X } from 'lucide-react';
+import { Button, cx } from '../../../components/ui';
 import type { StagedFile } from '../types';
 import { formatBytes } from '../utils/lottieFile';
 
@@ -69,46 +70,22 @@ export function Gallery({ lottie, files, t, onOpen, onClose }: Props) {
   const [bg, setBg] = useState<'dark' | 'light'>('dark');
 
   return (
-    <div className="glass-card rounded-3xl p-4 md:p-6 flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-black text-white">
-          {(t.galleryTitle || '{n} animations').replace('{n}', String(files.length))}
-        </h2>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setBg(b => (b === 'dark' ? 'light' : 'dark'))}
-            className="px-3 h-9 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-300 cursor-pointer"
-          >
-            {bg === 'dark' ? t.galleryLight || 'Light background' : t.galleryDark || 'Dark background'}
-          </button>
-          <button
-            onClick={() => setPlaying(p => !p)}
-            aria-label={playing ? t.btn_pause || 'Pause' : t.btn_play || 'Play'}
-            className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-slate-300 flex items-center justify-center cursor-pointer"
-          >
-            {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-          </button>
-          <button onClick={onClose} aria-label={t.btn_close || 'Close'} className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-slate-300 flex items-center justify-center cursor-pointer">
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="text-xl font-semibold tracking-tight me-auto">{t.galleryTitle.replace('{n}', String(files.length))}</h2>
+        <Button size="sm" onClick={() => setBg(b => (b === 'dark' ? 'light' : 'dark'))}>{bg === 'dark' ? t.galleryLight : t.galleryDark}</Button>
+        <Button size="icon-sm" aria-label={playing ? t.btn_pause : t.btn_play} icon={playing ? <Pause /> : <Play />} onClick={() => setPlaying(p => !p)} />
+        <Button size="icon-sm" aria-label={t.btn_close} icon={<X />} onClick={onClose} />
       </div>
-      <p className="text-xs text-slate-500">{t.galleryHint || 'Click one to open it in the player and editor.'}</p>
-      <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 list-none p-0 m-0">
+      <p className="text-sm text-ui-subtle">{t.galleryHint}</p>
+      <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {files.map((file, i) => (
           <li key={`${i}-${file.name}`}>
-            <button
-              onClick={() => onOpen(file)}
-              className={`w-full text-left rounded-2xl overflow-hidden border border-white/10 hover:border-indigo-400/60 transition-colors cursor-pointer ${
-                bg === 'dark' ? 'bg-[#0b0b14]' : 'bg-white'
-              }`}
-            >
-              <Thumb lottie={lottie} file={file} playing={playing} />
-              <span className="block px-3 py-2 bg-black/60 border-t border-white/5">
-                <span className="block text-xs font-bold text-slate-200 truncate">{file.name}</span>
-                <span className="block text-[10px] text-slate-500 font-mono">
-                  {file.json.w}×{file.json.h} · {formatBytes(file.diagnostics.bytes)}
-                </span>
+            <button type="button" onClick={() => onOpen(file)} className="ui-focus w-full text-start rounded-ui-lg overflow-hidden bg-ui-surface shadow-ui-card hover:ring-2 hover:ring-acc-text cursor-pointer">
+              <span className={cx('block', bg === 'dark' ? 'bg-[#16161a]' : 'bg-white')}><Thumb lottie={lottie} file={file} playing={playing} /></span>
+              <span className="block px-3 py-2.5">
+                <span className="block text-[13px] font-medium truncate">{file.name}</span>
+                <span className="block text-xs text-ui-subtle tabular-nums">{file.json.w}×{file.json.h}, {formatBytes(file.diagnostics.bytes)}</span>
               </span>
             </button>
           </li>

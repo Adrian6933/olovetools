@@ -215,5 +215,11 @@ export default {
   "sample_docs": "Collé depuis Google Docs",
   "preset_clean": "Nettoyer le HTML",
   "preset_clean_hint": "Collé depuis Word ou Google Docs : garde la structure, retire les styles et le superflu.",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "outputHint": "La version propre apparaît ici dès que vous collez quelque chose.",
+  "dropLinks": "Retirer les liens",
+  "dropImages": "Retirer les images",
+  "dropTables": "Retirer les tableaux",
+  "advanced": "Régler ce qui est conservé",
+  "openMarkdown": "Modifier en Markdown"
 };

@@ -1,52 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  AlertTriangle,
-  Braces,
-  Check,
-  ChevronDown,
-  Code2,
-  Copy,
-  Download,
-  Eye,
-  EyeOff,
-  FileDown,
-  Film,
-  Info,
-  Link2,
-  Loader2,
-  Redo2,
-  RotateCcw,
-  Sparkles,
-  Trash2,
-  Undo2,
-  Upload,
-  Wand2,
-  X,
-} from 'lucide-react';
-
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
-import { LegalModal } from './components/LegalModal';
-import { AdBanner } from '../../components/shared/AdBanner';
-import { NextStepBar } from './components/NextStepBar';
+import { AlertTriangle, Eye, EyeOff, Info, Redo2, Undo2, X } from 'lucide-react';
+import type { ToolProps } from '../../sites/props';
+import { Button, Chip, ColorInput, CopyButton, DropZone, Group, NextSteps, NumberInput, Progress, Row, Segmented, Slider, Stat, Switch, TextArea, TextInput, Toaster, buttonClass, cx, toast, useFilePicker } from '../../components/ui';
+import { canEncodeMp4 } from '../../lib/encode';
 import { Stage, type StageHandle } from './components/Stage';
 import { Gallery } from './components/Gallery';
-import { SeoSections } from './components/SeoSections';
-import {
-  IconFrames,
-  IconHandoff,
-  IconLayers,
-  IconLocal,
-  IconPalette,
-  IconReport,
-  IconShrink,
-  PlayerHeroArt,
-  StepDropArt,
-  StepExportArt,
-  StepInspectArt,
-  StepRecolorArt,
-} from './components/Illustrations';
-
 import { PRESETS } from './utils/presetAnimations';
 import {
   applyColorMap,
@@ -73,6 +31,7 @@ import {
   exportDotLottie,
   exportFramePng,
   exportFrameSequenceZip,
+  exportMotion,
   exportWebm,
 } from './utils/exporters';
 import { buildEmbedSnippet, type EmbedFlavor } from './utils/embed';
@@ -87,14 +46,7 @@ import type {
   StagedFile,
 } from './types';
 
-import { legalTranslations } from '../../locales/legal';
 import { useHandoffIntake } from '../../lib/useHandoff';
-import { useReducedMotion } from '../../components/shared/motion';
-
-interface LottieViewerProps {
-  lang: string;
-  dictionary: any;
-}
 
 interface OpenDocument {
   /** Pristine, never mutated. Every edit is expressed as a patch over this. */
@@ -103,17 +55,13 @@ interface OpenDocument {
   source: StagedFile['source'];
 }
 
+const ACCEPT = '.json,.lottie,.tgs,.gz,application/json';
 const EMPTY_EDIT: EditState = { colors: {}, hiddenLayers: [], trim: null, fps: null };
 
 const PRESET_KEYS = ['spinner', 'square', 'circle', 'gradient'] as const;
 type PresetKey = (typeof PRESET_KEYS)[number];
 
-const PRESET_META: Record<PresetKey, { labelKey: string; fallback: string; descKey: string; descFallback: string }> = {
-  spinner: { labelKey: 'preset_bars', fallback: 'Bouncing Bars', descKey: 'preset_bars_desc', descFallback: 'Three-colour loader, 60 frames' },
-  square: { labelKey: 'preset_square', fallback: 'Rotating Square', descKey: 'preset_square_desc', descFallback: 'Single animated rotation property' },
-  circle: { labelKey: 'preset_circle', fallback: 'Pulsing Circle', descKey: 'preset_circle_desc', descFallback: 'Elastic scale loop' },
-  gradient: { labelKey: 'preset_gradient', fallback: 'Gradient Sweep', descKey: 'preset_gradient_desc', descFallback: 'Gradient fill with three editable stops' },
-};
+const PRESET_META: Record<PresetKey, string> = { spinner: 'preset_bars', square: 'preset_square', circle: 'preset_circle', gradient: 'preset_gradient' };
 
 /** Cheap structural equality for the (deliberately tiny) edit state. */
 function sameEdit(a: EditState, b: EditState): boolean {
@@ -124,20 +72,13 @@ function interpolate(template: string, count?: number): string {
   return count === undefined ? template : template.replace(/\{n\}/g, String(count));
 }
 
-export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) => {
-  const t = dictionary;
-  const prefersReduced = useReducedMotion();
-
+export default function LottieViewer({ lang, t }: ToolProps) {
   const [lottie, setLottie] = useState<any>(null);
-  const [activeModal, setActiveModal] = useState<'privacy' | 'terms' | 'cookies' | null>(null);
 
   // --- Intake --------------------------------------------------------------
-  const [staged, setStaged] = useState<StagedFile | null>(null);
   const [doc, setDoc] = useState<OpenDocument | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
   const [pasteOpen, setPasteOpen] = useState(false);
   const [pasteText, setPasteText] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
   const [busyReading, setBusyReading] = useState(false);
   const [gallery, setGallery] = useState<StagedFile[]>([]);
   const [urlInput, setUrlInput] = useState('');
@@ -164,14 +105,10 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
   const [exportBg, setExportBg] = useState('#0a0a0f');
   const [exportBusy, setExportBusy] = useState<string | null>(null);
   const [exportProgress, setExportProgress] = useState(0);
-  const [copied, setCopied] = useState<string | null>(null);
   const [embedFlavor, setEmbedFlavor] = useState<EmbedFlavor>('webComponent');
 
   const stageRef = useRef<StageHandle>(null);
   const workspaceRef = useRef<HTMLElement | null>(null);
-  const otherInputRef = useRef<HTMLInputElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // -------------------------------------------------------------------------
   // lottie-web is imported lazily: it is the single heaviest dependency on the
@@ -186,8 +123,6 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
       cancelled = true;
     };
   }, []);
-
-  useEffect(() => () => clearTimeout(copyTimerRef.current), []);
 
   // -------------------------------------------------------------------------
   // Derived document data. Computed once per document, not per keystroke.
@@ -250,14 +185,12 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
 
   const stageFile = useCallback(
     async (file: File) => {
-      setErrorMsg('');
       setBusyReading(true);
       try {
         if (file.size > LARGE_FILE_BYTES) {
-          setErrorMsg(
+          toast.error(
             interpolate(
-              t.error_too_large ||
-                'That file is {n} MB. Anything above 12 MB will lock up the tab while it parses.',
+              t.error_too_large,
               Math.round(file.size / (1024 * 1024))
             )
           );
@@ -273,7 +206,7 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
         window.setTimeout(() => workspaceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
       } catch (err: any) {
         const key = err instanceof LottieParseError ? err.key : 'error_no_lottie';
-        setErrorMsg(t[key] || err?.message || 'Could not read that file');
+        toast.error(t[key]);
       } finally {
         setBusyReading(false);
       }
@@ -288,7 +221,6 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
         if (files[0]) await stageFile(files[0]);
         return;
       }
-      setErrorMsg('');
       setBusyReading(true);
       const read: StagedFile[] = [];
       let failed = 0;
@@ -311,7 +243,7 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
         setDoc(null);
         setGallery(read);
       }
-      if (failed) setErrorMsg(interpolate(t.galleryFailed || '{n} files could not be read as Lottie.', failed));
+      if (failed) toast.error(interpolate(t.galleryFailed, failed));
     },
     [stageFile, resetEdits, t]
   );
@@ -321,10 +253,9 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
     async (raw: string) => {
       const url = raw.trim();
       if (!/^https?:\/\//i.test(url)) {
-        setErrorMsg(t.urlInvalid || 'Paste a link that starts with https://');
+        toast.error(t.urlInvalid);
         return;
       }
-      setErrorMsg('');
       setBusyReading(true);
       try {
         const res = await fetch(url, { mode: 'cors' });
@@ -336,7 +267,7 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
         setDocUrl(url);
       } catch {
         setBusyReading(false);
-        setErrorMsg(t.urlFailed || 'That link could not be loaded. The server may not allow it to be opened from another site: download the file and drop it here instead.');
+        toast.error(t.urlFailed);
       }
     },
     [stageFile, t]
@@ -356,51 +287,21 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Dropping a file anywhere on the page opens it, even with one already open.
-  useEffect(() => {
-    const over = (e: DragEvent) => {
-      if (e.dataTransfer?.types?.includes('Files')) e.preventDefault();
-    };
-    const drop = (e: DragEvent) => {
-      const files = Array.from(e.dataTransfer?.files || []);
-      if (!files.length) return;
-      e.preventDefault();
-      setIsDragging(false);
-      void stageFiles(files);
-    };
-    window.addEventListener('dragover', over);
-    window.addEventListener('drop', drop);
-    return () => {
-      window.removeEventListener('dragover', over);
-      window.removeEventListener('drop', drop);
-    };
-  }, [stageFiles]);
-
   // Receives a file handed over by another tool in the suite.
   useHandoffIntake(file => {
     void stageFile(file);
   });
 
-  const openStaged = useCallback(() => {
-    if (!staged) return;
-    resetEdits();
-    setDoc({ json: staged.json, name: staged.name, source: staged.source });
-    setStaged(null);
-  }, [resetEdits, staged]);
-
   const loadPreset = useCallback(
     (key: PresetKey) => {
-      setErrorMsg('');
-      setStaged(null);
       resetEdits();
       const json = PRESETS[key] as LottieJson;
-      setDoc({ json, name: `${PRESET_META[key].fallback}.json`, source: 'json' });
+      setDoc({ json, name: `${t[PRESET_META[key]]}.json`, source: 'json' });
     },
     [resetEdits]
   );
 
   const openPasted = useCallback(() => {
-    setErrorMsg('');
     try {
       const result = readLottieText(pasteText);
       resetEdits();
@@ -409,19 +310,9 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
       setPasteText('');
     } catch (err: any) {
       const key = err instanceof LottieParseError ? err.key : 'error_invalid_json';
-      setErrorMsg(t[key] || 'Invalid JSON');
+      toast.error(t[key]);
     }
   }, [pasteText, resetEdits, t]);
-
-  const onDrop = useCallback(
-    (event: React.DragEvent) => {
-      event.preventDefault();
-      setIsDragging(false);
-      const files = Array.from(event.dataTransfer.files || []);
-      if (files.length) void stageFiles(files);
-    },
-    [stageFiles]
-  );
 
   // -------------------------------------------------------------------------
   // Editing
@@ -512,7 +403,7 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
     try {
       await run();
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Export failed');
+      toast.error(err?.message || 'Export failed');
     } finally {
       setExportBusy(null);
       setExportProgress(0);
@@ -539,7 +430,7 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
     if (!exportJson) return;
     const blob = exportCurrentSvg(stageRef.current?.getContainer() ?? null, exportJson);
     if (!blob) {
-      setErrorMsg(t.error_no_svg || 'Nothing is rendered yet');
+      toast.error(t.error_no_svg);
       return;
     }
     downloadBlob(blob, `${currentName}_frame${stageRef.current?.getFrame() ?? 0}.svg`);
@@ -568,36 +459,17 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
     });
   }, [background, currentName, exportJson, exportWidth, frameRange, lottie, withBusy]);
 
-  const doExportWebm = useCallback(() => {
+  const doExportMotion = useCallback((kind: 'gif' | 'mp4' | 'webm') => {
     if (!exportJson || !lottie) return;
-    void withBusy('webm', async () => {
+    void withBusy(kind, async () => {
       stageRef.current?.pause();
-      const blob = await exportWebm(
-        lottie,
-        exportJson,
-        {
-          width: exportWidth,
-          background,
-          from: frameRange[0],
-          to: frameRange[1],
-          fps: committed.fps || meta.frameRate || 30,
-        },
-        (done, total) => setExportProgress(Math.round((done / total) * 100))
-      );
-      downloadBlob(blob, `${currentName}.webm`);
+      const options = { width: exportWidth, background, from: frameRange[0], to: frameRange[1], fps: committed.fps || meta.frameRate || 30 };
+      const blob = kind === 'webm'
+        ? await exportWebm(lottie, exportJson, options, (done, total) => setExportProgress(Math.round((done / total) * 100)))
+        : await exportMotion(kind, lottie, exportJson, options, f => setExportProgress(Math.round(f * 100)));
+      downloadBlob(blob, `${currentName}.${kind}`);
     });
   }, [background, committed.fps, currentName, exportJson, exportWidth, frameRange, lottie, meta.frameRate, withBusy]);
-
-  const copyToClipboard = useCallback(async (id: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(id);
-      clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = setTimeout(() => setCopied(null), 2000);
-    } catch {
-      setErrorMsg(t.error_clipboard || 'The browser blocked clipboard access');
-    }
-  }, [t]);
 
   /** Produces the file the NextStepBar hands to the next tool. */
   const getHandoffResult = useCallback(
@@ -642,898 +514,190 @@ export const LottieViewer: React.FC<LottieViewerProps> = ({ lang, dictionary }) 
     [currentName, doc, embedFlavor]
   );
 
-  const steps = [
-    { art: StepDropArt, title: t.step1Title || 'Drop the file', text: t.step1Text || '' },
-    { art: StepInspectArt, title: t.step2Title || 'Read the report', text: t.step2Text || '' },
-    { art: StepRecolorArt, title: t.step3Title || 'Recolour and trim', text: t.step3Text || '' },
-    { art: StepExportArt, title: t.step4Title || 'Export or keep going', text: t.step4Text || '' },
-  ];
+  const [panel, setPanel] = useState<'colors' | 'layers' | 'info' | 'export'>('colors');
+  const pick = useFilePicker(ACCEPT, true);
+  const changed = Object.keys(edit.colors).length;
+  const lastFrame = Math.max(0, meta.totalFrames - 1);
+  const say = (f: Finding) => interpolate(t[f.key] ?? f.fallback, f.count).replace('{d}', f.detail ?? '');
+  const share = docUrl ? `${location.origin}/${lang}/lottie-viewer/?url=${encodeURIComponent(docUrl)}` : null;
+  const exporting = exportBusy !== null;
 
-  const featureIcons = [IconLocal, IconPalette, IconLayers, IconShrink, IconFrames, IconReport, IconHandoff];
-
-  const findingTone: Record<Finding['level'], string> = {
-    error: 'text-red-300 bg-red-500/10 border-red-500/25',
-    warn: 'text-amber-300 bg-amber-500/10 border-amber-500/25',
-    info: 'text-slate-300 bg-white/5 border-white/10',
-  };
-
-  const renderFindings = (findings: Finding[]) => (
-    <ul className="flex flex-col gap-2 list-none p-0 m-0">
-      {findings.map((finding, index) => (
-        <li
-          key={`${finding.key}-${index}`}
-          className={`flex items-start gap-2.5 px-3 py-2.5 rounded-xl border text-xs leading-relaxed font-medium ${findingTone[finding.level]}`}
-        >
-          {finding.level === 'info' ? (
-            <Info className="w-4 h-4 shrink-0 mt-px" />
-          ) : (
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-px" />
-          )}
-          <span>{interpolate(t[finding.key] || finding.fallback, finding.count).replace('{d}', finding.detail || '')}</span>
-        </li>
-      ))}
-    </ul>
+  const exportButton = (id: string, label: string, hint: string, run: () => void, ready = true) => (
+    <button key={id} type="button" disabled={exporting || !ready} onClick={run} className="ui-focus flex items-baseline justify-between gap-2 rounded-ui bg-ui-fill hover:bg-ui-fill-strong px-4 min-h-12 py-3 text-start cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+      <span className="text-[15px] font-medium">{label}</span><span className="text-xs text-ui-subtle">{exportBusy === id && exportProgress > 0 ? `${exportProgress} %` : hint}</span>
+    </button>
   );
 
-  const panelTitle = (icon: React.ReactNode, label: string, accent = 'text-indigo-400') => (
-    <div className="flex items-center gap-2 text-[11px] font-black tracking-[0.2em] text-slate-400 uppercase">
-      <span className={accent}>{icon}</span>
-      <span>{label}</span>
-    </div>
-  );
+  if (!doc) {
+    return (
+      <div className="space-y-6">
+        <Toaster closeLabel={t.ui.close} />
+        {gallery.length > 0 ? (
+          <Gallery lottie={lottie} files={gallery} t={t} onOpen={f => { resetEdits(); setDocUrl(null); setDoc({ json: f.json, name: f.name, source: f.source }); }} onClose={() => setGallery([])} />
+        ) : (
+          <>
+            <DropZone accept={ACCEPT} multiple windowDrop acceptPaste onFiles={stageFiles} title={t.dropTitle} hint={t.dropHint} buttonLabel={t.ui.chooseFiles} dropLabel={t.ui.dropNow} disabled={busyReading} className="[&>div]:min-h-[340px]" />
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start">
+              <Group title={t.label_presets}>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-2">
+                  {PRESET_KEYS.map(k => (
+                    <button key={k} type="button" onClick={() => loadPreset(k)} className="ui-focus rounded-ui p-2 text-center cursor-pointer hover:bg-ui-fill">
+                      <Sample lottie={lottie} json={PRESETS[k] as LottieJson} />
+                      <span className="block mt-1 text-[13px]">{t[PRESET_META[k]]}</span>
+                    </button>
+                  ))}
+                </div>
+              </Group>
+              <div className="space-y-4">
+                <form className="flex gap-2 pt-9" onSubmit={e => { e.preventDefault(); void openFromUrl(urlInput); }}>
+                  <TextInput type="url" value={urlInput} onChange={e => setUrlInput(e.target.value)} aria-label={t.urlLabel} placeholder={t.urlPlaceholder} />
+                  <Button type="submit" disabled={!urlInput.trim() || busyReading}>{t.urlOpen}</Button>
+                </form>
+                <Button size="sm" variant="ghost" onClick={() => setPasteOpen(v => !v)} aria-expanded={pasteOpen}>{t.btn_paste}</Button>
+                {pasteOpen && (
+                  <div className="rounded-ui-lg bg-ui-surface shadow-ui-card">
+                    <TextArea code rows={5} value={pasteText} onChange={e => setPasteText(e.target.value)} aria-label={t.btn_paste} placeholder={t.paste_placeholder} />
+                    <div className="p-3 pt-0 flex justify-end"><Button size="sm" variant="primary" disabled={!pasteText.trim()} onClick={openPasted}>{t.btn_open_pasted}</Button></div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-[#05050a] text-slate-100 flex flex-col font-sans selection:bg-indigo-500/30 selection:text-white">
-      <Header
-        onReset={resetEdits}
-        currentLang={lang}
-        onLanguageChange={l => {
-          window.location.href = `/${l.toLowerCase()}/lottie-viewer`;
-        }}
-        t={t}
-      />
+    <DropZone accept={ACCEPT} multiple windowDrop onFiles={stageFiles} dropLabel={t.ui.dropNow}>
+      <Toaster closeLabel={t.ui.close} />
+      <div className="flex flex-wrap items-center gap-2 mb-4">
+        <h2 className="text-[17px] font-semibold truncate me-auto min-w-0 max-w-full">{doc.name}</h2>
+        <Button size="icon-sm" variant="ghost" aria-label={t.btn_undo} title={t.btn_undo} disabled={historyIndex === 0} icon={<Undo2 />} onClick={undo} />
+        <Button size="icon-sm" variant="ghost" aria-label={t.btn_redo} title={t.btn_redo} disabled={historyIndex >= history.length - 1} icon={<Redo2 />} onClick={redo} />
+        {share && <CopyButton size="sm" variant="secondary" text={share} label={t.shareLinkShort} copiedLabel={t.copied} />}
+        <Button size="sm" onClick={async () => stageFiles(await pick())}>{t.openAnother}</Button>
+        <Button size="icon-sm" variant="ghost" aria-label={t.btn_close} title={t.btn_close} icon={<X />} onClick={() => { setDoc(null); setDocUrl(null); resetEdits(); }} />
+      </div>
 
-      {/* Keep the workspace centered within its own maximum width. */}
-      <main className="flex-1 flex flex-col gap-6 md:gap-8 pt-20 md:pt-28 pb-24 px-4 md:px-8 relative z-10 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))]">
-        <div className="space-y-2">
-          <h1 className="text-[1.7rem] leading-tight md:text-5xl font-black tracking-tight text-white">
-            {t.h1 || 'Lottie viewer and player online'}
-          </h1>
-          <p className="text-sm md:text-lg text-slate-400 leading-relaxed max-w-3xl">
-            {t.subtitle || 'Play .json, .lottie and .tgs animations online, check them, change their colours and export them. Free, in your browser.'}
-          </p>
-        </div>
+      <div ref={workspaceRef as React.RefObject<HTMLDivElement>} className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] items-start scroll-mt-24">
+        <Stage ref={stageRef} lottie={lottie} json={exportJson} compareJson={hasEdits || optimized ? doc.json : null} trim={committed.trim} t={t} onMeta={setMeta} onError={m => toast.error(t.error_render || m)} />
 
-        {errorMsg && (
-          <div className="flex items-start gap-3 px-4 py-3.5 rounded-2xl border border-red-500/30 bg-red-500/10 text-red-300 text-sm font-semibold">
-            <AlertTriangle className="w-5 h-5 shrink-0 mt-px" />
-            <span className="flex-1">{errorMsg}</span>
-            <button
-              onClick={() => setErrorMsg('')}
-              aria-label={t.btn_dismiss || 'Dismiss'}
-              className="text-red-300/70 hover:text-red-200 cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        )}
+        <div className="space-y-4">
+          <Segmented fill role="tabs" idBase="lv" label={t.ui.options} value={panel} onChange={setPanel} options={[{ value: 'colors', label: t.label_layers_colors }, { value: 'layers', label: t.label_layers_tree }, { value: 'info', label: t.tabInfo }, { value: 'export', label: t.label_export }]} />
 
-        {/* ================================================================= */}
-        {/* Workspace                                                         */}
-        {/* ================================================================= */}
-        {gallery.length > 0 && (
-          <Gallery
-            lottie={lottie}
-            files={gallery}
-            t={t}
-            onOpen={file => {
-              resetEdits();
-              setDocUrl(null);
-              setDoc({ json: file.json, name: file.name, source: file.source });
-              window.setTimeout(() => workspaceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
-            }}
-            onClose={() => setGallery([])}
-          />
-        )}
-
-        <input
-          ref={otherInputRef}
-          type="file"
-          accept=".json,.lottie,.tgs,.gz,application/json"
-          multiple
-          className="hidden"
-          aria-hidden="true"
-          tabIndex={-1}
-          onChange={event => {
-            const files = Array.from(event.target.files || []);
-            if (files.length) void stageFiles(files);
-            event.target.value = '';
-          }}
-        />
-
-        <section ref={workspaceRef} className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start scroll-mt-24">
-          <div className="lg:col-span-2 flex flex-col gap-6">
-            {/* ---------------------------------------------------------- */}
-            {/* Staged file: nothing renders until the user says so         */}
-            {/* ---------------------------------------------------------- */}
-            {staged && (
-              <div className="glass-card rounded-3xl p-6 md:p-8 flex flex-col gap-5 border border-indigo-500/20">
-                {panelTitle(<IconReport className="w-4 h-4" />, t.label_staged || 'Ready to open')}
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-indigo-300 max-w-full truncate">
-                    {staged.name}
-                  </span>
-                  <span className="text-xs text-slate-500 font-semibold">
-                    {formatBytes(staged.diagnostics.bytes)} · {staged.json.w}×{staged.json.h} ·{' '}
-                    {staged.diagnostics.layerCount} {t.meta_layers || 'layers'}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/25 text-[10px] font-black uppercase tracking-wider text-cyan-300">
-                    {staged.source}
-                  </span>
+          <div role="tabpanel" id={`lv-panel-${panel}`} aria-labelledby={`lv-tab-${panel}`} className="space-y-4">
+            {panel === 'colors' && (
+              <Group footer={t.palette_hint_short} action={changed > 0 && <Button size="sm" variant="ghost" onClick={() => setEdit(p => ({ ...p, colors: {} }))}>{t.btn_reset_colors}</Button>} title={`${swatches.length} ${t.label_layers_colors.toLowerCase()}`}>
+                {swatches.length === 0 && <p className="p-4 text-sm text-ui-subtle">{t.palette_empty}</p>}
+                <div className="max-h-[46vh] overflow-auto divide-y divide-ui-border">
+                  {swatches.map((s: ColorSwatch) => (
+                    <Row key={s.hex} label={<span className="font-mono text-[13px]">{s.hex.toUpperCase()}</span>} hint={[...s.kinds.map(k => t[`kind_${k}`]), s.animated ? t.kind_animated : ''].filter(Boolean).join(', ')}>
+                      <ColorInput label={s.hex} value={edit.colors[s.hex] ?? s.hex} onChange={v => setColor(s.hex, v)} />
+                    </Row>
+                  ))}
                 </div>
-
-                {renderFindings(staged.diagnostics.findings)}
-
-                <div className="flex flex-wrap gap-3">
-                  <button
-                    onClick={openStaged}
-                    className="flex-1 min-w-[200px] py-3.5 bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition-all text-white font-bold rounded-2xl cursor-pointer flex items-center justify-center gap-2"
-                  >
-                    <Eye className="w-4 h-4" />
-                    {t.btn_open || 'Open in the player'}
-                  </button>
-                  <button
-                    onClick={() => setStaged(null)}
-                    className="px-5 py-3.5 bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-slate-300 font-bold rounded-2xl cursor-pointer flex items-center justify-center gap-2"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                    {t.btn_discard || 'Discard'}
-                  </button>
-                </div>
-                <p className="text-[11px] text-slate-600 font-medium">
-                  {t.staged_hint ||
-                    'Nothing has been rendered or modified yet — the file is only parsed and inspected.'}
-                </p>
-              </div>
+              </Group>
             )}
 
-            {/* ---------------------------------------------------------- */}
-            {/* Player                                                      */}
-            {/* ---------------------------------------------------------- */}
-            {doc ? (
-              <div className="glass-card rounded-3xl p-5 md:p-7 flex flex-col gap-5 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1.5 h-full bg-indigo-500" />
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-indigo-300 max-w-[min(100%,320px)] truncate">
-                    {doc.name}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => otherInputRef.current?.click()}
-                      className="px-3 h-9 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 cursor-pointer transition-colors flex items-center gap-1.5 text-xs font-bold"
-                    >
-                      <Upload className="w-4 h-4" />
-                      {t.openAnother || 'Open another'}
-                    </button>
-                    {docUrl && (
-                      <button
-                        onClick={() =>
-                          copyToClipboard(
-                            'share',
-                            `${window.location.origin}${window.location.pathname}?url=${encodeURIComponent(docUrl)}`
-                          )
-                        }
-                        title={t.shareLink || 'Copy a link that plays this animation'}
-                        className="px-3 h-9 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 cursor-pointer transition-colors flex items-center gap-1.5 text-xs font-bold"
-                      >
-                        {copied === 'share' ? <Check className="w-4 h-4 text-emerald-400" /> : <Link2 className="w-4 h-4" />}
-                        {t.shareLinkShort || 'Share link'}
-                      </button>
-                    )}
-                    <button
-                      onClick={undo}
-                      disabled={historyIndex <= 0}
-                      title={t.btn_undo || 'Undo'}
-                      aria-label={t.btn_undo || 'Undo'}
-                      className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                    >
-                      <Undo2 className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={redo}
-                      disabled={historyIndex >= history.length - 1}
-                      title={t.btn_redo || 'Redo'}
-                      aria-label={t.btn_redo || 'Redo'}
-                      className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                    >
-                      <Redo2 className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => {
-                        setDoc(null);
-                        resetEdits();
-                      }}
-                      title={t.btn_close || 'Close'}
-                      aria-label={t.btn_close || 'Close'}
-                      className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 cursor-pointer transition-colors"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                <Stage
-                  ref={stageRef}
-                  lottie={lottie}
-                  json={renderJson}
-                  compareJson={hasEdits ? doc.json : null}
-                  trim={committed.trim}
-                  t={t}
-                  onMeta={setMeta}
-                  onError={setErrorMsg}
-                />
-              </div>
-            ) : (
-              !staged && (
-                <div className="glass-card rounded-3xl p-6 md:p-10 flex flex-col gap-6">
-                  {panelTitle(<Upload className="w-4 h-4" />, t.label_lottie_file || 'Lottie file')}
-
-                  <div
-                    onDrop={onDrop}
-                    onDragOver={event => {
-                      event.preventDefault();
-                      setIsDragging(true);
-                    }}
-                    onDragLeave={() => setIsDragging(false)}
-                    className={`relative border-2 border-dashed rounded-3xl p-10 flex flex-col items-center justify-center text-center transition-all ${
-                      isDragging
-                        ? 'border-indigo-400/70 bg-indigo-500/10'
-                        : 'border-white/10 hover:border-indigo-500/40 bg-black/20'
-                    }`}
-                  >
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept=".json,.lottie,.tgs,.gz,application/json"
-                      multiple
-                      onChange={event => {
-                        const files = Array.from(event.target.files || []);
-                        if (files.length) void stageFiles(files);
-                        event.target.value = '';
-                      }}
-                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      aria-label={t.drop_inactive || 'Choose a Lottie file'}
-                    />
-                    {busyReading ? (
-                      <Loader2 className="w-9 h-9 text-indigo-400 mb-3 animate-spin" />
-                    ) : (
-                      <Upload className="w-9 h-9 text-slate-500 mb-3" />
-                    )}
-                    <span className="text-sm font-bold text-slate-200">
-                      {isDragging ? t.drop_active || 'Drop it' : t.drop_inactive || 'Drag & drop a Lottie file'}
-                    </span>
-                    <span className="text-[11px] text-slate-500 mt-2 font-mono uppercase tracking-wider">
-                      .json · .lottie · .tgs · .json.gz
-                    </span>
-                  </div>
-
-                  <form
-                    onSubmit={event => {
-                      event.preventDefault();
-                      void openFromUrl(urlInput);
-                    }}
-                    className="flex flex-col sm:flex-row gap-2"
-                  >
-                    <label className="sr-only" htmlFor="lv-url">{t.urlLabel || 'Link to a Lottie file'}</label>
-                    <div className="flex-1 min-w-0 flex items-center gap-2 px-3 rounded-2xl bg-black/30 border border-white/10 focus-within:border-indigo-400/60">
-                      <Link2 className="w-4 h-4 text-slate-500 shrink-0" />
-                      <input
-                        id="lv-url"
-                        type="url"
-                        inputMode="url"
-                        value={urlInput}
-                        onChange={event => setUrlInput(event.target.value)}
-                        placeholder={t.urlPlaceholder || 'https://…/animation.json'}
-                        className="flex-1 min-w-0 h-12 bg-transparent text-sm text-slate-200 placeholder-slate-600 focus:outline-none"
-                      />
-                    </div>
-                    <button
-                      type="submit"
-                      disabled={!urlInput.trim() || busyReading}
-                      className="h-12 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white text-sm font-bold cursor-pointer"
-                    >
-                      {t.urlOpen || 'Open link'}
-                    </button>
-                  </form>
-
-                  {/* Manual route: skip the file intake and the report entirely. */}
-                  <div className="flex flex-col gap-3">
-                    <button
-                      onClick={() => setPasteOpen(value => !value)}
-                      className="flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 text-sm font-bold text-slate-200 cursor-pointer transition-colors"
-                    >
-                      <span className="flex items-center gap-2">
-                        <Code2 className="w-4 h-4 text-cyan-400" />
-                        {t.btn_paste || 'Paste the JSON by hand'}
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform ${pasteOpen ? 'rotate-180' : ''}`}
-                      />
-                    </button>
-                    {pasteOpen && (
-                      <div className="flex flex-col gap-3">
-                        <textarea
-                          value={pasteText}
-                          onChange={event => setPasteText(event.target.value)}
-                          placeholder={t.paste_placeholder || '{"v":"5.5.2","fr":30,...}'}
-                          spellCheck={false}
-                          className="w-full h-40 rounded-2xl bg-black/40 border border-white/10 p-4 font-mono text-xs text-slate-300 focus:outline-none focus:border-cyan-500/40 resize-y"
-                        />
-                        <button
-                          onClick={openPasted}
-                          disabled={!pasteText.trim()}
-                          className="py-3 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-white font-bold rounded-2xl cursor-pointer"
-                        >
-                          {t.btn_open_pasted || 'Open it straight away'}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">
-                      {t.label_presets || 'Sample animations'}
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {PRESET_KEYS.map(key => (
-                        <button
-                          key={key}
-                          onClick={() => loadPreset(key)}
-                          className="text-left px-4 py-3 bg-white/5 border border-white/10 hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-all rounded-2xl cursor-pointer flex flex-col gap-0.5"
-                        >
-                          <span className="text-sm font-bold text-slate-200">
-                            {t[PRESET_META[key].labelKey] || PRESET_META[key].fallback}
-                          </span>
-                          <span className="text-[11px] text-slate-500">
-                            {t[PRESET_META[key].descKey] || PRESET_META[key].descFallback}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )
-            )}
-
-            {/* ---------------------------------------------------------- */}
-            {/* Palette                                                     */}
-            {/* ---------------------------------------------------------- */}
-            {doc && (
-              <div className="glass-card rounded-3xl p-6 md:p-8 flex flex-col gap-5 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1.5 h-full bg-cyan-500" />
-                <div className="flex flex-wrap justify-between items-center gap-3">
-                  {panelTitle(<IconPalette className="w-4 h-4" />, t.label_layers_colors || 'Colours', 'text-cyan-400')}
-                  {Object.keys(edit.colors).length > 0 && (
-                    <button
-                      onClick={() => setEdit(prev => ({ ...prev, colors: {} }))}
-                      className="text-xs text-slate-400 hover:text-cyan-300 transition-colors border border-white/10 bg-white/5 px-3 py-1.5 rounded-lg cursor-pointer font-bold flex items-center gap-1.5"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      {t.btn_reset_colors || 'Reset colours'}
-                    </button>
-                  )}
-                </div>
-
-                {swatches.length > 0 ? (
-                  <>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                      {swatches.map((swatch: ColorSwatch) => {
-                        const current = edit.colors[swatch.hex] || swatch.hex;
-                        const changed = current !== swatch.hex;
-                        return (
-                          <label
-                            key={swatch.hex}
-                            className={`relative flex flex-col gap-2 p-3 rounded-2xl border cursor-pointer transition-all ${
-                              changed
-                                ? 'bg-cyan-500/10 border-cyan-500/30'
-                                : 'bg-black/40 border-white/5 hover:border-cyan-500/25'
-                            }`}
-                          >
-                            <div className="relative w-full h-14 rounded-xl overflow-hidden border border-white/10">
-                              <input
-                                type="color"
-                                value={current}
-                                onChange={event => setColor(swatch.hex, event.target.value)}
-                                className="absolute inset-[-6px] w-[calc(100%+12px)] h-[calc(100%+12px)] border-none p-0 cursor-pointer"
-                                aria-label={`${t.label_layers_colors || 'Colour'} ${swatch.hex}`}
-                              />
-                              <span
-                                className={`absolute bottom-1 right-1.5 text-[10px] font-black font-mono pointer-events-none ${
-                                  isLightHex(current) ? 'text-black/60' : 'text-white/70'
-                                }`}
-                              >
-                                {current.toUpperCase()}
-                              </span>
-                            </div>
-                            <div className="flex flex-wrap items-center gap-1">
-                              {/* A count and a multiplication sign: nothing to
-                                  translate, so no dictionary key for it. */}
-                              <span className="text-[10px] font-bold text-slate-400 tabular-nums">
-                                {swatch.refs.length}×
-                              </span>
-                              {swatch.kinds.map(kind => (
-                                <span
-                                  key={kind}
-                                  className="text-[9px] uppercase tracking-wider font-black px-1.5 py-0.5 rounded bg-white/5 text-slate-500"
-                                >
-                                  {t[`kind_${kind}`] || kind}
-                                </span>
-                              ))}
-                              {swatch.animated && (
-                                <span className="text-[9px] uppercase tracking-wider font-black px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">
-                                  {t.kind_animated || 'anim'}
-                                </span>
-                              )}
-                            </div>
-                          </label>
-                        );
-                      })}
-                    </div>
-                    <p className="text-[11px] text-slate-600 font-medium">
-                      {t.palette_hint ||
-                        'Fills, strokes, gradient stops, animated colour keyframes and solid layers are all editable. Hold Compare on the player to see the original.'}
-                    </p>
-                  </>
-                ) : (
-                  <p className="py-4 text-sm text-slate-500 leading-relaxed">
-                    {t.palette_empty ||
-                      'This animation carries no editable colour values — its visuals probably come from embedded images or effects rather than vector fills.'}
-                  </p>
-                )}
-              </div>
-            )}
-
-            {/* ---------------------------------------------------------- */}
-            {/* Layer tree                                                  */}
-            {/* ---------------------------------------------------------- */}
-            {doc && layers.length > 0 && (
-              <div className="glass-card rounded-3xl p-6 md:p-8 flex flex-col gap-4">
-                {panelTitle(<IconLayers className="w-4 h-4" />, t.label_layers_tree || 'Layers')}
-                <div className="flex flex-col gap-1.5 max-h-72 overflow-y-auto pr-1">
-                  {layers.map(layer => {
-                    const hidden = committed.hiddenLayers.includes(layer.index) || layer.hidden;
+            {panel === 'layers' && (
+              <Group footer={t.layers_hint}>
+                <ul className="max-h-[50vh] overflow-auto divide-y divide-ui-border">
+                  {layers.map(l => {
+                    const off = l.hidden || edit.hiddenLayers.includes(l.index);
                     return (
-                      <div
-                        key={layer.index}
-                        className={`flex items-center gap-3 px-3 py-2 rounded-xl border transition-colors ${
-                          hidden ? 'bg-black/40 border-white/5 opacity-50' : 'bg-white/5 border-white/10'
-                        }`}
-                      >
-                        <button
-                          onClick={() => toggleLayer(layer.index)}
-                          aria-label={hidden ? t.btn_show_layer || 'Show layer' : t.btn_hide_layer || 'Hide layer'}
-                          className="text-slate-400 hover:text-white cursor-pointer transition-colors"
-                        >
-                          {hidden ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                        </button>
-                        <span className="flex-1 text-xs font-bold text-slate-200 truncate">{layer.name}</span>
-                        <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 shrink-0">
-                          {layer.typeLabel}
-                        </span>
-                        {layer.hasExpressions && (
-                          <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 shrink-0">
-                            fx
-                          </span>
-                        )}
-                        {layer.hasMatte && (
-                          <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 shrink-0">
-                            matte
-                          </span>
-                        )}
-                      </div>
+                      <li key={l.index} className="flex items-center gap-3 ps-4 pe-2 min-h-12">
+                        <span className={cx('flex-1 min-w-0', off && 'opacity-40')}><span className="block text-[15px] truncate">{l.name}</span><span className="block text-xs text-ui-subtle">{l.typeLabel}</span></span>
+                        <Button size="icon-sm" variant="ghost" aria-pressed={off} aria-label={`${off ? t.btn_show_layer : t.btn_hide_layer}: ${l.name}`} icon={off ? <EyeOff /> : <Eye />} onClick={() => toggleLayer(l.index)} />
+                      </li>
                     );
                   })}
+                </ul>
+              </Group>
+            )}
+
+            {panel === 'info' && (
+              <>
+                <div className="grid grid-cols-3 gap-4 rounded-ui-lg bg-ui-surface shadow-ui-card p-4">
+                  <Stat label={t.meta_dimensions} value={`${doc.json.w}×${doc.json.h}`} />
+                  <Stat label={t.meta_duration} value={`${(meta.totalFrames / (meta.frameRate || 30)).toFixed(2)} s`} />
+                  <Stat label={t.meta_framerate} value={`${Math.round(meta.frameRate * 100) / 100}`} />
+                  <Stat label={t.meta_total_frames} value={meta.totalFrames} />
+                  <Stat label={t.meta_layers} value={countLayers(doc.json)} />
+                  <Stat label={t.meta_size} value={formatBytes(liveDiagnostics?.bytes ?? 0)} />
                 </div>
-                <p className="text-[11px] text-slate-600 font-medium">
-                  {t.layers_hint ||
-                    'Hidden layers stay in the file until you export with "drop hidden layers" enabled in the optimizer.'}
-                </p>
-              </div>
+                <Group title={t.label_report}>
+                  <ul className="divide-y divide-ui-border">
+                    {liveDiagnostics?.findings.map((f, i) => (
+                      <li key={i} className="flex gap-2.5 px-4 py-3 text-[13px] leading-relaxed text-ui-muted">
+                        {f.level === 'info' ? <Info className="w-4 h-4 mt-0.5 shrink-0 text-ui-success" /> : <AlertTriangle className={cx('w-4 h-4 mt-0.5 shrink-0', f.level === 'error' ? 'text-ui-danger' : 'text-ui-warning')} />}
+                        {say(f)}
+                      </li>
+                    ))}
+                  </ul>
+                </Group>
+                <Group title={t.label_timeline} action={(committed.trim || committed.fps) && <Button size="sm" variant="ghost" onClick={() => setEdit(p => ({ ...p, trim: null, fps: null }))}>{t.btn_reset_timing}</Button>}>
+                  <Row label={t.label_fps_override}><NumberInput label={t.label_fps_override} min={1} max={120} value={Math.round(edit.fps ?? meta.frameRate)} onChange={fps => setEdit(p => ({ ...p, fps }))} /></Row>
+                  <Row stack label={t.label_trim} value={`${edit.trim?.[0] ?? 0} – ${edit.trim?.[1] ?? lastFrame}`}>
+                    <Slider label={`${t.label_trim} 1`} min={0} max={Math.max(1, lastFrame)} value={edit.trim?.[0] ?? 0} onChange={v => setEdit(p => ({ ...p, trim: [Math.min(v, (p.trim?.[1] ?? lastFrame) - 1), p.trim?.[1] ?? lastFrame] }))} />
+                    <Slider label={`${t.label_trim} 2`} min={0} max={Math.max(1, lastFrame)} value={edit.trim?.[1] ?? lastFrame} onChange={v => setEdit(p => ({ ...p, trim: [p.trim?.[0] ?? 0, Math.max(v, (p.trim?.[0] ?? 0) + 1)] }))} className="mt-3" />
+                  </Row>
+                </Group>
+              </>
             )}
 
-            {doc && <NextStepBar lang={lang} t={t} getResult={getHandoffResult} />}
-          </div>
-
-          {/* ============================================================= */}
-          {/* Sidebar                                                       */}
-          {/* ============================================================= */}
-          <div className="flex flex-col gap-6">
-            {/* Inspector */}
-            <div className="glass-card rounded-3xl p-6 flex flex-col gap-4">
-              {panelTitle(<Info className="w-4 h-4" />, t.label_metadata || 'Inspector')}
-              {doc ? (
-                <div className="flex flex-col gap-2 text-xs font-medium">
-                  {[
-                    [t.meta_version || 'Version', doc.json.v || 'N/A'],
-                    [t.meta_dimensions || 'Dimensions', `${doc.json.w || 0} × ${doc.json.h || 0}`],
-                    [t.meta_framerate || 'Framerate', `${committed.fps || meta.frameRate} fps`],
-                    [
-                      t.meta_duration || 'Duration',
-                      `${meta.frameRate > 0 ? (meta.totalFrames / meta.frameRate).toFixed(2) : '0.00'} s`,
-                    ],
-                    [t.meta_total_frames || 'Frames', String(meta.totalFrames)],
-                    [t.meta_layers || 'Layers', String(countLayers(doc.json))],
-                    [t.meta_size || 'Size', formatBytes(liveDiagnostics?.bytes || 0)],
-                  ].map(([label, value]) => (
-                    <div key={label} className="flex justify-between gap-3 py-1.5 border-b border-white/5">
-                      <span className="text-slate-500">{label}</span>
-                      <span className="font-mono text-slate-200 text-right truncate">{value}</span>
-                    </div>
-                  ))}
-
-                  <div className="flex flex-col gap-2 pt-2">
-                    <label className="flex items-center justify-between gap-3 text-slate-400">
-                      <span>{t.label_fps_override || 'Override fps'}</span>
-                      <input
-                        type="number"
-                        min={1}
-                        max={120}
-                        value={committed.fps ?? meta.frameRate}
-                        onChange={event => {
-                          const value = Number(event.target.value);
-                          setEdit(prev => ({ ...prev, fps: value > 0 ? value : null }));
-                        }}
-                        className="w-20 px-2 py-1 rounded-lg bg-black/40 border border-white/10 text-right font-mono text-slate-200 focus:outline-none focus:border-indigo-500/40"
-                      />
-                    </label>
-                    <label className="flex items-center justify-between gap-3 text-slate-400">
-                      <span>{t.label_trim || 'Trim (in / out)'}</span>
-                      <span className="flex items-center gap-1">
-                        <input
-                          type="number"
-                          min={0}
-                          max={Math.max(0, meta.totalFrames - 1)}
-                          value={committed.trim?.[0] ?? 0}
-                          onChange={event =>
-                            setEdit(prev => ({
-                              ...prev,
-                              trim: [Number(event.target.value), prev.trim?.[1] ?? Math.max(0, meta.totalFrames - 1)],
-                            }))
-                          }
-                          className="w-14 px-2 py-1 rounded-lg bg-black/40 border border-white/10 text-right font-mono text-slate-200 focus:outline-none focus:border-indigo-500/40"
-                        />
-                        <input
-                          type="number"
-                          min={0}
-                          max={Math.max(0, meta.totalFrames - 1)}
-                          value={committed.trim?.[1] ?? Math.max(0, meta.totalFrames - 1)}
-                          onChange={event =>
-                            setEdit(prev => ({ ...prev, trim: [prev.trim?.[0] ?? 0, Number(event.target.value)] }))
-                          }
-                          className="w-14 px-2 py-1 rounded-lg bg-black/40 border border-white/10 text-right font-mono text-slate-200 focus:outline-none focus:border-indigo-500/40"
-                        />
-                      </span>
-                    </label>
-                    {(committed.trim || committed.fps) && (
-                      <button
-                        onClick={() => setEdit(prev => ({ ...prev, trim: null, fps: null }))}
-                        className="text-[11px] text-slate-500 hover:text-slate-300 cursor-pointer font-bold text-left"
-                      >
-                        {t.btn_reset_timing || 'Back to the file’s own timing'}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  {t.inspector_empty || 'Open an animation to see its structure.'}
-                </p>
-              )}
-            </div>
-
-            {/* Compatibility report */}
-            {doc && liveDiagnostics && (
-              <div className="glass-card rounded-3xl p-6 flex flex-col gap-4">
-                {panelTitle(<IconReport className="w-4 h-4" />, t.label_report || 'Compatibility')}
-                {renderFindings(liveDiagnostics.findings)}
-              </div>
-            )}
-
-            {/* Optimizer */}
-            {doc && (
-              <div className="glass-card rounded-3xl p-6 flex flex-col gap-4">
-                {panelTitle(<IconShrink className="w-4 h-4" />, t.label_optimize || 'Optimizer')}
-
-                <label className="flex flex-col gap-1.5 text-xs text-slate-400 font-medium">
-                  <span className="flex justify-between">
-                    <span>{t.opt_precision || 'Decimal precision'}</span>
-                    <span className="font-mono text-slate-200">{optimizeOptions.precision}</span>
-                  </span>
-                  <input
-                    type="range"
-                    min={0}
-                    max={6}
-                    value={optimizeOptions.precision}
-                    onChange={event =>
-                      setOptimizeOptions(prev => ({ ...prev, precision: Number(event.target.value) }))
-                    }
-                    className="h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-indigo-500"
-                  />
-                </label>
-
-                {(
-                  [
-                    ['dropHidden', t.opt_drop_hidden || 'Drop hidden layers'],
-                    ['dropNames', t.opt_drop_names || 'Drop author metadata'],
-                    ['dropExpressions', t.opt_drop_expressions || 'Drop expressions'],
-                  ] as [keyof OptimizeOptions, string][]
-                ).map(([key, label]) => (
-                  <label key={key} className="flex items-center gap-2.5 text-xs text-slate-300 font-medium cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={Boolean(optimizeOptions[key])}
-                      onChange={event =>
-                        setOptimizeOptions(prev => ({ ...prev, [key]: event.target.checked }))
-                      }
-                      className="w-4 h-4 accent-indigo-500 cursor-pointer"
-                    />
-                    {label}
-                  </label>
-                ))}
-
-                <button
-                  onClick={runOptimize}
-                  disabled={optimizing}
-                  className="py-3 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 transition-all text-white font-bold rounded-2xl cursor-pointer flex items-center justify-center gap-2 text-sm"
-                >
-                  {optimizing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Wand2 className="w-4 h-4" />}
-                  {t.btn_optimize || 'Optimize'}
-                </button>
-
-                {optimized && (
-                  <div className="rounded-2xl border border-green-500/25 bg-green-500/10 p-3.5 text-xs text-green-200 font-semibold space-y-1">
-                    <div className="flex justify-between">
-                      <span>{formatBytes(optimized.bytesBefore)}</span>
-                      <span>→</span>
-                      <span>{formatBytes(optimized.bytesAfter)}</span>
-                    </div>
-                    <div className="text-center text-lg font-black">
-                      −
-                      {optimized.bytesBefore > 0
-                        ? Math.max(
-                            0,
-                            Math.round(
-                              ((optimized.bytesBefore - optimized.bytesAfter) / optimized.bytesBefore) * 100
-                            )
-                          )
-                        : 0}
-                      %
-                    </div>
-                    {optimized.removedLayers > 0 && (
-                      <div className="text-green-300/80">
-                        {interpolate(t.opt_removed_layers || '{n} hidden layer(s) removed', optimized.removedLayers)}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Export */}
-            {doc && (
-              <div className="glass-card rounded-3xl p-6 flex flex-col gap-4">
-                {panelTitle(<FileDown className="w-4 h-4" />, t.label_export || 'Export')}
-
-                <label className="flex items-center justify-between gap-3 text-xs text-slate-400 font-medium">
-                  <span>{t.export_width || 'Raster width'}</span>
-                  <input
-                    type="number"
-                    min={16}
-                    max={4096}
-                    value={exportWidth}
-                    onChange={event => setExportWidth(Math.max(16, Number(event.target.value) || 16))}
-                    className="w-24 px-2 py-1 rounded-lg bg-black/40 border border-white/10 text-right font-mono text-slate-200 focus:outline-none focus:border-indigo-500/40"
-                  />
-                </label>
-
-                <label className="flex items-center gap-2.5 text-xs text-slate-300 font-medium cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={exportTransparent}
-                    onChange={event => setExportTransparent(event.target.checked)}
-                    className="w-4 h-4 accent-indigo-500 cursor-pointer"
-                  />
-                  {t.export_transparent || 'Transparent background'}
-                </label>
-                {!exportTransparent && (
-                  <input
-                    type="color"
-                    value={exportBg}
-                    onChange={event => setExportBg(event.target.value)}
-                    aria-label={t.export_bg || 'Export background'}
-                    className="w-full h-8 rounded-lg border border-white/10 bg-transparent cursor-pointer p-0"
-                  />
-                )}
-
+            {panel === 'export' && (
+              <>
                 <div className="grid grid-cols-2 gap-2">
-                  <button
-                    onClick={doExportJson}
-                    className="py-2.5 px-2 bg-indigo-600 hover:bg-indigo-500 transition-all text-white font-bold rounded-xl cursor-pointer flex items-center justify-center gap-1.5 text-xs"
-                  >
-                    <Braces className="w-3.5 h-3.5" />
-                    JSON
-                  </button>
-                  <button
-                    onClick={doExportDotLottie}
-                    disabled={exportBusy !== null}
-                    className="py-2.5 px-2 bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-40 transition-all text-slate-200 font-bold rounded-xl cursor-pointer flex items-center justify-center gap-1.5 text-xs"
-                  >
-                    {exportBusy === 'dotlottie' ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    ) : (
-                      <Download className="w-3.5 h-3.5" />
-                    )}
-                    .lottie
-                  </button>
-                  <button
-                    onClick={doExportSvg}
-                    className="py-2.5 px-2 bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-slate-200 font-bold rounded-xl cursor-pointer flex items-center justify-center gap-1.5 text-xs"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    SVG
-                  </button>
-                  <button
-                    onClick={doExportPng}
-                    disabled={exportBusy !== null}
-                    className="py-2.5 px-2 bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-40 transition-all text-slate-200 font-bold rounded-xl cursor-pointer flex items-center justify-center gap-1.5 text-xs"
-                  >
-                    {exportBusy === 'png' ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    ) : (
-                      <Download className="w-3.5 h-3.5" />
-                    )}
-                    PNG
-                  </button>
-                  <button
-                    onClick={doExportSequence}
-                    disabled={exportBusy !== null}
-                    className="py-2.5 px-2 bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-40 transition-all text-slate-200 font-bold rounded-xl cursor-pointer flex items-center justify-center gap-1.5 text-xs col-span-2"
-                  >
-                    {exportBusy === 'sequence' ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    ) : (
-                      <Film className="w-3.5 h-3.5" />
-                    )}
-                    {t.export_sequence || 'PNG sequence (ZIP)'}
-                  </button>
-                  {canRecordWebm() && (
-                    <button
-                      onClick={doExportWebm}
-                      disabled={exportBusy !== null}
-                      className="py-2.5 px-2 bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-40 transition-all text-slate-200 font-bold rounded-xl cursor-pointer flex items-center justify-center gap-1.5 text-xs col-span-2"
-                    >
-                      {exportBusy === 'webm' ? (
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      ) : (
-                        <Film className="w-3.5 h-3.5" />
-                      )}
-                      {t.export_webm || 'Video (WebM)'}
-                    </button>
-                  )}
+                  {exportButton('gif', 'GIF', t.hintEverywhere, () => doExportMotion('gif'))}
+                  {exportButton('mp4', 'MP4', t.hintSocial, () => doExportMotion('mp4'), canEncodeMp4())}
+                  {exportButton('webm', 'WebM', t.hintVideo, () => doExportMotion('webm'), canRecordWebm())}
+                  {exportButton('sequence', 'PNG × N', 'ZIP', doExportSequence)}
+                  {exportButton('png', 'PNG', t.hintFrame, doExportPng)}
+                  {exportButton('svg', 'SVG', t.hintFrame, doExportSvg)}
+                  {exportButton('json', 'JSON', formatBytes(optimized?.bytesAfter ?? liveDiagnostics?.bytes ?? 0), doExportJson)}
+                  {exportButton('dotlottie', '.lottie', 'ZIP', doExportDotLottie)}
                 </div>
+                {exporting && <Progress label={t.ui.working} value={exportProgress || undefined} />}
+                <Group>
+                  <Row label={t.export_width}><NumberInput label={t.export_width} unit="px" min={16} max={4096} value={exportWidth} onChange={setExportWidth} className="w-28!" /></Row>
+                  <Row label={t.export_transparent}><Switch label={t.export_transparent} checked={exportTransparent} onChange={setExportTransparent} /></Row>
+                  {!exportTransparent && <Row label={t.export_bg}><ColorInput label={t.export_bg} value={exportBg} onChange={setExportBg} /></Row>}
+                </Group>
 
-                {exportBusy && exportProgress > 0 && (
-                  <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                    <div
-                      className="h-full bg-indigo-500 transition-all"
-                      style={{ width: `${exportProgress}%` }}
-                    />
+                <Group title={t.label_optimize}>
+                  <Row stack label={t.opt_precision} value={optimizeOptions.precision}><Slider label={t.opt_precision} min={0} max={5} value={optimizeOptions.precision} onChange={precision => setOptimizeOptions(o => ({ ...o, precision }))} /></Row>
+                  {(['dropHidden', 'dropNames', 'dropExpressions'] as const).map(k => {
+                    const label = t[{ dropHidden: 'opt_drop_hidden', dropNames: 'opt_drop_names', dropExpressions: 'opt_drop_expressions' }[k]];
+                    return <Row key={k} label={<span className="text-sm">{label}</span>}><Switch label={label} checked={optimizeOptions[k]} onChange={v => setOptimizeOptions(o => ({ ...o, [k]: v }))} /></Row>;
+                  })}
+                  <div className="p-3 flex items-center gap-3">
+                    <Button size="sm" variant="primary" disabled={optimizing} onClick={runOptimize}>{t.btn_optimize}</Button>
+                    {optimized && <span className="text-[13px] text-ui-success tabular-nums">{formatBytes(optimized.bytesBefore)} → {formatBytes(optimized.bytesAfter)} (−{Math.round((1 - optimized.bytesAfter / optimized.bytesBefore) * 100)} %)</span>}
                   </div>
-                )}
+                </Group>
 
-                <button
-                  onClick={() => exportJson && copyToClipboard('json', JSON.stringify(exportJson, null, 2))}
-                  className="py-2.5 bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-slate-200 font-bold rounded-xl cursor-pointer flex items-center justify-center gap-2 text-xs"
-                >
-                  {copied === 'json' ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-green-400" />
-                      <span className="text-green-400">{t.copied || 'Copied'}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      {t.btn_copy_json || 'Copy the JSON'}
-                    </>
-                  )}
-                </button>
-
-                <p className="text-[11px] text-slate-600 font-medium leading-relaxed">
-                  {t.export_hint ||
-                    'PNG, the sequence and the video are rasterised frame by frame on a canvas in this tab. WebM has no alpha channel, so a transparent export falls back to black.'}
-                </p>
-              </div>
-            )}
-
-            {/* Embed */}
-            {doc && (
-              <div className="glass-card rounded-3xl p-6 flex flex-col gap-3">
-                {panelTitle(<Code2 className="w-4 h-4" />, t.label_embed || 'Embed')}
-                <div className="flex bg-black/40 border border-white/10 rounded-xl p-1 gap-1">
-                  {(
-                    [
-                      ['webComponent', t.embed_wc || 'Web'],
-                      ['react', t.embed_react || 'React'],
-                      ['vanilla', t.embed_vanilla || 'JS'],
-                    ] as [EmbedFlavor, string][]
-                  ).map(([flavor, label]) => (
-                    <button
-                      key={flavor}
-                      onClick={() => setEmbedFlavor(flavor)}
-                      className={`flex-1 px-2 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                        embedFlavor === flavor ? 'bg-indigo-500 text-white' : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <pre className="rounded-xl bg-black/50 border border-white/5 p-3 text-[10px] leading-relaxed text-slate-400 overflow-x-auto max-h-48">
-                  <code>{embedSnippet}</code>
-                </pre>
-                <button
-                  onClick={() => copyToClipboard('embed', embedSnippet)}
-                  className="py-2.5 bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-slate-200 font-bold rounded-xl cursor-pointer flex items-center justify-center gap-2 text-xs"
-                >
-                  {copied === 'embed' ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-green-400" />
-                      <span className="text-green-400">{t.copied || 'Copied'}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      {t.btn_copy_embed || 'Copy the snippet'}
-                    </>
-                  )}
-                </button>
-                <p className="text-[11px] text-slate-600 font-medium leading-relaxed">
-                  {t.embed_hint ||
-                    'The player script comes from a CDN; the animation file itself stays on your own server.'}
-                </p>
-              </div>
+                <Group title={t.label_embed} action={<Segmented label={t.label_embed} value={embedFlavor} onChange={setEmbedFlavor} options={[{ value: 'webComponent', label: t.embed_wc }, { value: 'react', label: t.embed_react }, { value: 'vanilla', label: t.embed_vanilla }]} />}>
+                  <pre className="p-4 text-xs font-mono leading-relaxed overflow-auto max-h-48 text-ui-muted">{embedSnippet}</pre>
+                  <div className="p-3"><CopyButton size="sm" variant="secondary" text={embedSnippet} label={t.btn_copy_embed} copiedLabel={t.copied} /></div>
+                </Group>
+                <NextSteps t={t} lang={lang} from="lottie-viewer" steps={[['compresssnap', 'nextCompress'], ['favicon-bolt', 'nextFavicon']]} getResult={() => getHandoffResult('png')} />
+              </>
             )}
           </div>
-        </section>
-
-        <AdBanner id="adsense-lottie-viewer-top" />
-
-        <SeoSections t={t} />
-      </main>
-
-      <Footer lang={lang} t={t} onOpenModal={modal => setActiveModal(modal)} />
-
-      <LegalModal
-        isOpen={activeModal !== null}
-        onClose={() => setActiveModal(null)}
-        title={
-          activeModal === 'privacy'
-            ? legalTranslations[lang]?.privacy.title || 'Privacy Policy'
-            : activeModal === 'terms'
-              ? legalTranslations[lang]?.terms.title || 'Terms of Service'
-              : legalTranslations[lang]?.cookies.title || 'Cookie Policy'
-        }
-        content={
-          activeModal === 'privacy'
-            ? legalTranslations[lang]?.privacy.content || ''
-            : activeModal === 'terms'
-              ? legalTranslations[lang]?.terms.content || ''
-              : legalTranslations[lang]?.cookies.content || ''
-        }
-        t={t}
-      />
-    </div>
+        </div>
+      </div>
+    </DropZone>
   );
-};
+}
 
-export default LottieViewer;
+/** A looping sample in the start screen. */
+function Sample({ lottie, json }: { lottie: any; json: LottieJson }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!lottie || !ref.current) return;
+    const anim = lottie.loadAnimation({ container: ref.current, renderer: 'svg', loop: true, autoplay: !matchMedia('(prefers-reduced-motion: reduce)').matches, animationData: structuredClone(json) });
+    return () => anim.destroy();
+  }, [lottie, json]);
+  return <span ref={ref} className="block aspect-square w-full max-w-24 mx-auto" />;
+}

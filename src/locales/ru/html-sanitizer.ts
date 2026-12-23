@@ -215,5 +215,11 @@ export default {
   "sample_docs": "Вставлено из Google Docs",
   "preset_clean": "Очистить HTML",
   "preset_clean_hint": "Из Word или Google Docs: сохраняет структуру, убирает стили и мусор.",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "outputHint": "Чистая версия появится здесь, как только вы что-нибудь вставите.",
+  "dropLinks": "Убрать ссылки",
+  "dropImages": "Убрать картинки",
+  "dropTables": "Убрать таблицы",
+  "advanced": "Настроить, что остаётся",
+  "openMarkdown": "Редактировать как Markdown"
 };

@@ -215,5 +215,11 @@ export default {
   "sample_docs": "从 Google 文档粘贴",
   "preset_clean": "清理 HTML",
   "preset_clean_hint": "从 Word 或 Google 文档粘贴：保留结构，去掉样式和冗余。",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "outputHint": "粘贴内容后，干净的版本会立即显示在这里。",
+  "dropLinks": "移除链接",
+  "dropImages": "移除图片",
+  "dropTables": "移除表格",
+  "advanced": "细调保留内容",
+  "openMarkdown": "以 Markdown 编辑"
 };

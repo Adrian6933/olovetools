@@ -312,3 +312,38 @@ export function downloadBlob(blob: Blob, fileName: string): void {
   anchor.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
+
+/** GIF or MP4 of a frame range. Both read the frames from one plain canvas with even sides. */
+export async function exportMotion(
+  kind: 'gif' | 'mp4',
+  lottie: LottieModule,
+  json: LottieJson,
+  options: RasterOptions & { fps: number },
+  onProgress?: (fraction: number) => void
+): Promise<Blob> {
+  const { encodeGif, encodeMp4 } = await import('../../../lib/encode');
+  const off = await createOffscreen(lottie, json, options.width, options.background);
+  const canvas = document.createElement('canvas');
+  canvas.width = off.canvas.width & ~1;
+  canvas.height = off.canvas.height & ~1;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  const background = options.background ?? (kind === 'mp4' ? '#ffffff' : null);
+  const source = Math.max(1, options.to - options.from + 1);
+  // Above 50 fps most GIF players fall back to 10 fps: sample down instead.
+  const fps = kind === 'gif' ? Math.min(options.fps, 33) : options.fps;
+  const frames = Math.max(1, Math.round((source / options.fps) * fps));
+  const draw = (i: number) => {
+    clear(off.canvas);
+    off.anim.goToAndStop(options.from + (i * options.fps) / fps, true);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (background) { ctx.fillStyle = background; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+    ctx.drawImage(off.canvas, 0, 0, canvas.width, canvas.height);
+  };
+  try {
+    return kind === 'gif'
+      ? await encodeGif({ canvas, frames, fps, draw, onProgress, transparent: !background })
+      : await encodeMp4({ canvas, frames, fps, draw, onProgress });
+  } finally {
+    off.destroy();
+  }
+}

@@ -225,5 +225,13 @@ export default {
   "finding_tgs_fps": "Telegram स्टिकर 30 या 60 fps पर चलने चाहिए। यह {d} fps पर है।",
   "finding_tgs_duration": "Telegram स्टिकर अधिकतम 3 सेकंड के होते हैं। यह {d} सेकंड का है।",
   "finding_tgs_ok": "Telegram स्टिकर के नियमों पर खरा: 512×512, 30/60 fps, 3 सेकंड या कम।",
-  "openAnother": "दूसरी खोलें"
+  "openAnother": "दूसरी खोलें",
+  "dropTitle": "Lottie ऐनिमेशन छोड़ें",
+  "dropHint": ".json, .lottie या Telegram .tgs स्टिकर। कई एक साथ देखने के लिए सब छोड़ें।",
+  "palette_hint_short": "नया रंग चुनें, ऐनिमेशन तुरंत बदलेगा, ग्रेडिएंट और ऐनिमेटेड रंग भी।",
+  "tabInfo": "जानकारी",
+  "hintEverywhere": "हर जगह चलता है",
+  "hintSocial": "सोशल मीडिया",
+  "hintVideo": "पारदर्शी",
+  "hintFrame": "यह फ़्रेम"
 };

@@ -225,5 +225,13 @@ export default {
   "finding_tgs_fps": "Telegram-Sticker müssen mit 30 oder 60 fps laufen. Dieser hat {d} fps.",
   "finding_tgs_duration": "Telegram-Sticker dürfen höchstens 3 Sekunden dauern. Dieser dauert {d} s.",
   "finding_tgs_ok": "Erfüllt Telegrams Sticker-Regeln: 512×512, 30/60 fps, höchstens 3 s.",
-  "openAnother": "Andere öffnen"
+  "openAnother": "Andere öffnen",
+  "dropTitle": "Lottie-Animation hier ablegen",
+  "dropHint": ".json, .lottie oder ein Telegram-Sticker .tgs. Mehrere ablegen, um sie nebeneinander zu sehen.",
+  "palette_hint_short": "Neue Farbe wählen, die Animation ändert sich sofort, auch bei Verläufen und animierten Farben.",
+  "tabInfo": "Infos",
+  "hintEverywhere": "läuft überall",
+  "hintSocial": "für Social Media",
+  "hintVideo": "mit Transparenz",
+  "hintFrame": "dieses Bild"
 };

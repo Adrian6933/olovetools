@@ -215,5 +215,11 @@ export default {
   "sample_docs": "Googleドキュメントから貼り付け",
   "preset_clean": "HTMLをクリーンに",
   "preset_clean_hint": "WordやGoogleドキュメントから貼り付け：構造は残し、スタイルや不要なものを削除。",
-  "seo_title_exact": true
+  "seo_title_exact": true,
+  "outputHint": "貼り付けるとすぐに整形結果がここに表示されます。",
+  "dropLinks": "リンクを削除",
+  "dropImages": "画像を削除",
+  "dropTables": "表を削除",
+  "advanced": "残す内容を細かく設定",
+  "openMarkdown": "Markdownとして編集"
 };

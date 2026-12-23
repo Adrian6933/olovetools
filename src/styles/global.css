@@ -553,3 +553,14 @@ body.site ::selection { background: color-mix(in srgb, var(--ui-accent) 40%, tra
   background-image: conic-gradient(var(--color-ui-fill) 25%, transparent 0 50%, var(--color-ui-fill) 0 75%, transparent 0);
   background-size: 20px 20px;
 }
+
+/* Código resaltado (components/ui/Code): mismos papeles en oscuro y claro. */
+:root { --tok-key: #7cc4ff; --tok-str: #8be0a4; --tok-num: #ffb86b; --tok-tag: #ff8fa3; --tok-kw: #c9a0ff; --tok-dim: #8e8e94; }
+html[data-theme="light"] { --tok-key: #0060b8; --tok-str: #12722f; --tok-num: #9a4a00; --tok-tag: #b81f45; --tok-kw: #7031c4; --tok-dim: #6a6a70; }
+.ui-code .token:is(.comment, .prolog, .doctype, .cdata, .punctuation, .operator) { color: var(--tok-dim); }
+.ui-code .token:is(.property, .attr-name, .selector, .class-name, .function) { color: var(--tok-key); }
+.ui-code .token:is(.string, .attr-value, .char, .inserted, .url) { color: var(--tok-str); }
+.ui-code .token:is(.number, .boolean, .constant, .symbol, .entity, .variable) { color: var(--tok-num); }
+.ui-code .token:is(.tag, .deleted, .important) { color: var(--tok-tag); }
+.ui-code .token:is(.keyword, .atrule, .builtin, .null) { color: var(--tok-kw); }
+.ui-code .token.tag .punctuation, .ui-code .token.attr-value .punctuation { color: var(--tok-dim); }
