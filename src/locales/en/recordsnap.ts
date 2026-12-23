@@ -214,5 +214,17 @@ export default {
   "privacyContent": "Your privacy is important to us.\n\nAll recording functions are performed locally in your web browser. No audio, video, or image data is ever sent to our servers. We only gather basic browser/technical configurations for rendering checks.\n\nYour recordings belong to you and remain entirely on your device.",
   "termsContent": "By using RecordSnap, you agree to these terms.\n\n1. This tool is provided \"as-is\" without any warranties.\n2. We are not responsible for any data loss, corruption, or privacy issues arising from the use of this tool.\n3. You are responsible for the legal rights of the content you record.\n4. We reserve the right to modify these terms at any time.",
   "cookiesContent": "We use cookies to improve your experience.\n\n1. Essential Cookies: Required for site operations.\n2. Preference Cookies: Used to save your language and cookie preferences.\n\nYou can configure your cookies in browser settings.",
-  "contact": "Contact"
+  "contact": "Contact",
+  "cutStart": "Start of the cut",
+  "cutEnd": "End of the cut",
+  "downloadCut": "Download the cut",
+  "otherFormats": "Other formats",
+  "formatVideo": "video",
+  "formatGif": "animation, up to 30 s",
+  "formatAudio": "sound only",
+  "floatBtn": "Floating controls",
+  "scriptTitle": "Script to read",
+  "scriptHint": "Scrolls next to the camera while you record. It never appears in the video.",
+  "scriptPlaceholder": "Paste what you want to say…",
+  "nextSubs": "Add subtitles"
 };

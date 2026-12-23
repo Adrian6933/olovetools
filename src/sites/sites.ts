@@ -387,7 +387,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt']);
+  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {

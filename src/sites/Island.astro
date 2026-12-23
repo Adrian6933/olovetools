@@ -12,6 +12,7 @@ import DrawSnap from '../tools/drawsnap/DrawSnap';
 import UuidGenerator from '../tools/uuid-generator/UuidGenerator';
 import LoremFlow from '../tools/lorem-flow/LoremFlow';
 import Base64Bolt from '../tools/base64-bolt/Base64Bolt';
+import RecordSnap from '../tools/recordsnap/RecordSnap';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -26,3 +27,4 @@ const p = { lang, t } as any;
 {tool === 'uuid-generator' && <UuidGenerator {...p} client:load />}
 {tool === 'lorem-flow' && <LoremFlow {...p} client:load />}
 {tool === 'base64-bolt' && <Base64Bolt {...p} client:load />}
+{tool === 'recordsnap' && <RecordSnap {...p} client:load />}

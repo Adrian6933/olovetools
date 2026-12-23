@@ -40,7 +40,7 @@ export const LevelMeter: React.FC<LevelMeterProps> = ({ read, active, bars = 14,
             key={i}
             style={{ height: `${height}%` }}
             className={`w-1 rounded-full transition-[height,background-color] duration-75 ${
-              lit ? (threshold > 0.85 ? 'bg-red-400' : threshold > 0.65 ? 'bg-amber-300' : 'bg-amber-500') : 'bg-white/10'
+              lit ? (threshold > 0.85 ? 'bg-ui-danger' : threshold > 0.65 ? 'bg-ui-warning' : 'bg-ui-success') : 'bg-ui-fill-strong'
             }`}
           />
         );

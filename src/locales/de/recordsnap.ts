@@ -214,5 +214,17 @@ export default {
   "privacyContent": "Ihr Datenschutz ist uns wichtig.\n\nAlle Aufnahmefunktionen werden lokal in Ihrem Webbrowser ausgeführt. Es werden keine Audio-, Video- oder Bilddaten an unsere Server gesendet. Wir erfassen nur grundlegende technische Daten Ihres Browsers zur Funktionsprüfung.\n\nIhre Aufnahmen gehören Ihnen und verbleiben vollständig auf Ihrem Gerät.",
   "termsContent": "Durch die Nutzung von RecordSnap stimmen Sie diesen Bedingungen zu.\n\n1. Dieses Tool wird \"wie besehen\" ohne jegliche Gewährleistung bereitgestellt.\n2. Wir sind nicht verantwortlich für Datenverluste, Fehler oder Datenschutzprobleme, die sich aus der Nutzung dieses Tools ergeben.\n3. Sie sind für die Urheberrechte des von Ihnen aufgenommenen Inhalts verantwortlich.\n4. Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern.",
   "cookiesContent": "Wir verwenden Cookies, um Ihre Erfahrung zu verbessern.\n\n1. Essenzielle Cookies: Für den grundlegenden Betrieb der Website erforderlich.\n2. Präferenz-Cookies: Werden verwendet, um Ihre Sprachauswahl und Cookie-Einwilligung zu speichern.\n\nSie können Cookies in Ihren Browsereinstellungen verwalten.",
-  "contact": "Kontakt"
+  "contact": "Kontakt",
+  "cutStart": "Schnittanfang",
+  "cutEnd": "Schnittende",
+  "downloadCut": "Ausschnitt laden",
+  "otherFormats": "Andere Formate",
+  "formatVideo": "Video",
+  "formatGif": "Animation, bis 30 s",
+  "formatAudio": "nur Ton",
+  "floatBtn": "Schwebende Steuerung",
+  "scriptTitle": "Text zum Ablesen",
+  "scriptHint": "Läuft bei der Aufnahme neben der Kamera mit. Im Video ist er nicht zu sehen.",
+  "scriptPlaceholder": "Füge ein, was du sagen willst…",
+  "nextSubs": "Untertitel hinzufügen"
 };

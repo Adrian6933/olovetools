@@ -214,5 +214,17 @@ export default {
   "privacyContent": "您的隐私对我们至关重要。\n\n所有录制功能都在您的浏览器本地执行。绝对不会向我们的服务器传输任何音频、视频或图像数据。我们仅收集某些基础技术配置，用于渲染与功能兼容性检查。\n\n您的录像文件属于您，且仅保存在您的设备中。",
   "termsContent": "使用 RecordSnap 即表示您同意以下条款。\n\n1. 本工具按“原样”提供，不提供任何形式的明示或暗示保证。\n2. 我们不对因使用本工具而造成的任何数据丢失、损坏或隐私问题承担任何责任。\n3. 您对您录制的视频内容的版权合规性独立承担全部责任。\n4. 我们保留随时修改这些条款的权利。",
   "cookiesContent": "我们使用 Cookie 来提升您的体验。\n\n1. 必需 Cookie：网站正常运行所必需。\n2. 偏好 Cookie：用于记住您的语言和 Cookie 同意状态设置。\n\n您可以在浏览器设置中管理或禁用 Cookie。",
-  "contact": "联系我们"
+  "contact": "联系我们",
+  "cutStart": "剪辑起点",
+  "cutEnd": "剪辑终点",
+  "downloadCut": "下载片段",
+  "otherFormats": "其他格式",
+  "formatVideo": "视频",
+  "formatGif": "动图，最长 30 秒",
+  "formatAudio": "仅声音",
+  "floatBtn": "悬浮控制",
+  "scriptTitle": "提词稿",
+  "scriptHint": "录制时在摄像头旁滚动，不会出现在视频里。",
+  "scriptPlaceholder": "粘贴你要说的内容…",
+  "nextSubs": "添加字幕"
 };

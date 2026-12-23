@@ -6,6 +6,7 @@ export interface TabOption<T extends string> {
   label: React.ReactNode;
   /** Accessible name when the label is only an icon. */
   ariaLabel?: string;
+  disabled?: boolean;
 }
 
 export interface SegmentedProps<T extends string> {
@@ -55,6 +56,7 @@ export function Segmented<T extends string>({
     // RTL: the visual order flips, so do the arrows.
     const rtl = (e.currentTarget as HTMLElement).closest('[dir=rtl]') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft');
     if (rtl) next = e.key === 'ArrowRight' ? (i === 0 ? last : i - 1) : i === last ? 0 : i + 1;
+    if (options[next].disabled) return;
     onChange(options[next].value);
     refs.current[next]?.focus();
   };
@@ -85,11 +87,12 @@ export function Segmented<T extends string>({
             aria-selected={isTabs ? active : undefined}
             aria-checked={isTabs ? undefined : active}
             aria-label={o.ariaLabel}
+            disabled={o.disabled}
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(o.value)}
             onKeyDown={e => onKeyDown(e, i)}
             className={cx(
-              'ui-focus inline-flex items-center justify-center gap-1.5 px-3.5 min-h-9 rounded-full text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap [&_svg]:w-4 [&_svg]:h-4',
+              'ui-focus inline-flex items-center justify-center gap-1.5 px-3.5 min-h-9 rounded-full text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed [&_svg]:w-4 [&_svg]:h-4',
               active ? 'bg-ui-raised text-ui-text shadow-ui-knob' : 'text-ui-muted hover:text-ui-text',
             )}
           >
