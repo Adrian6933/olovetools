@@ -1,0 +1,22 @@
+import React, { useMemo, useState } from 'react';
+import { Download, Shuffle } from 'lucide-react';
+import { Button, Chip, CopyButton, Disclosure, Field, Row, Select, Switch, TextInput, downloadBlob } from '../../../components/ui';
+import { TIDY, guess, toSteps, write, type Order, type Tidy } from '../lib/tidy';
+import { useTidy } from '../lib/useTidy';
+import { ListBox } from './ListBox';
+import type { Shared } from '../ListMixer';
+
+const ORDERS: Order[] = ['same', 'az', 'za', 'random', 'back', 'short', 'long'], SHAPES = ['plain', 'csv', 'quoted', 'markdown', 'json', 'sql', 'html'] as const, EXT: Record<string, string> = { json: 'json', sql: 'sql', html: 'html', markdown: 'md' };
+export function TidyUp({ lang, t, list, setList }: Shared) {
+  const [o, setO] = useState<Tidy>(TIDY), [seed, setSeed] = useState('1'), put = (v: Partial<Tidy>) => setO({ ...o, ...v }), input = useMemo(() => guess(list), [list]), steps = useMemo(() => toSteps(o, seed), [o, seed]), { result, busy } = useTidy(list, input, steps, lang), out = useMemo(() => (result ? write(result.items, o.shape) : ''), [result, o.shape]), n = result?.items.length ?? 0, less = result ? result.itemsIn - n : 0, count = (x: number) => t.items.replace('{n}', x.toLocaleString(lang)), shown = out.length > 400_000 ? `${out.slice(0, 400_000)}\n…` : out;
+  const text = (key: 'before' | 'after' | 'find' | 'put' | 'keep' | 'drop') => <Field label={t[`f_${key}`]}><TextInput value={o[key]} onChange={e => put({ [key]: e.target.value })} /></Field>;
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap justify-center gap-2" role="group" aria-label={t.order}>{ORDERS.map(k => <Chip key={k} active={o.order === k} onClick={() => { if (k === 'random') setSeed(String(Math.random())); put({ order: k }); }}>{t[`o_${k}`]}</Chip>)}</div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5"><ListBox value={list} onChange={setList} label={t.yourList} hint={t.listHint} count={result ? count(result.itemsIn) : ''} ui={t.ui} />
+        <section className="rounded-ui-xl bg-ui-surface shadow-ui-card p-5 flex flex-col"><div className="flex items-baseline justify-between gap-3 mb-2"><h2 className="font-semibold">{t.result}</h2><span role="status" className="text-[13px] text-ui-muted tabular-nums">{busy ? t.ui.working : result && <>{count(n)}{less > 0 && <span className="text-acc-text ms-2">−{less.toLocaleString(lang)}</span>}</>}</span></div><textarea readOnly value={shown} rows={10} aria-label={t.result} placeholder={t.resultHint} className="flex-1 min-h-56 w-full resize-none bg-transparent outline-none text-[16px] leading-relaxed placeholder:text-ui-muted" /><div className="flex flex-wrap gap-2 pt-2"><CopyButton text={out} disabled={!out} label={t.ui.copy} /><Button variant="secondary" disabled={!out} icon={<Download />} onClick={() => downloadBlob(new Blob([out], { type: 'text/plain;charset=utf-8' }), `list.${EXT[o.shape] ?? 'txt'}`)}>{t.ui.download}</Button>{o.order === 'random' && out && <Button variant="secondary" icon={<Shuffle />} onClick={() => setSeed(String(Math.random()))}>{t.again}</Button>}</div></section></div>
+      <section className="rounded-ui-xl bg-ui-surface shadow-ui-card overflow-hidden grid grid-cols-1 md:grid-cols-2 md:gap-x-6"><Row label={t.repeated}><Select label={t.repeated} value={o.repeated} onChange={repeated => put({ repeated })} options={(['all', 'once', 'only'] as const).map(value => ({ value, label: t[`r_${value}`] }))} /></Row><Row label={t.shape}><Select label={t.shape} value={o.shape as string} onChange={v => put({ shape: v as Tidy['shape'] })} options={SHAPES.map(value => ({ value, label: t[`s_${value}`] }))} /></Row><Row label={t.casing}><Select label={t.casing} value={o.casing} onChange={casing => put({ casing })} options={(['same', 'upper', 'lower', 'title', 'sentence'] as const).map(value => ({ value, label: t[`c_${value}`] }))} /></Row><Row label={t.number}><Switch label={t.number} checked={o.number} onChange={number => put({ number })} /></Row><Row label={t.unnumber} hint={t.unnumberHint}><Switch label={t.unnumber} checked={o.unnumber} onChange={unnumber => put({ unnumber })} /></Row><Row label={t.blank}><Switch label={t.blank} checked={o.blank} onChange={blank => put({ blank })} /></Row></section>
+      <Disclosure pad title={t.words}><div className="grid grid-cols-1 sm:grid-cols-2 gap-4">{text('keep')}{text('drop')}{text('find')}{text('put')}{text('before')}{text('after')}</div></Disclosure>
+    </div>
+  );
+}

@@ -44,6 +44,7 @@ import CronFlow from '../tools/cron-flow/CronFlow';
 import UnitFlow from '../tools/unitflow/UnitFlow';
 import UrlBolt from '../tools/url-bolt/UrlBolt';
 import MorseFlow from '../tools/morse-flow/MorseFlow';
+import ListMixer from '../tools/list-mixer/ListMixer';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -90,3 +91,4 @@ const p = { lang, t } as any;
 {tool === 'unitflow' && <UnitFlow {...p} client:load />}
 {tool === 'url-bolt' && <UrlBolt {...p} client:load />}
 {tool === 'morse-flow' && <MorseFlow {...p} client:load />}
+{tool === 'list-mixer' && <ListMixer {...p} client:load />}

@@ -1,29 +1,5 @@
-// ============================================================================
-// The palette: which operations exist, how they are grouped, and what the
-// "inverted" variant of each one is.
-// ----------------------------------------------------------------------------
-// Holding Alt (or right-clicking) a palette button adds the opposite operation:
-// sort descending instead of ascending, remove matches instead of keeping them,
-// keep the last duplicate instead of the first. One button, both directions —
-// which is how the pair fits in a palette that is already nineteen entries long.
-// ============================================================================
-
+// Builds one step with sensible defaults; `alt` is its opposite (Z to A, remove instead of keep…).
 import type { OpId, Step } from '../types';
-
-export type GroupId = 'order' | 'clean' | 'text' | 'filter' | 'mix';
-
-export const GROUPS: GroupId[] = ['order', 'clean', 'text', 'filter', 'mix'];
-
-export const GROUP_OPS: Record<GroupId, OpId[]> = {
-  order: ['sort', 'reverse', 'shuffle', 'sample', 'slice'],
-  clean: ['trim', 'collapse', 'removeEmpty', 'dedupe', 'onlyDupes', 'dedupeWords'],
-  text: ['case', 'replace', 'affix', 'number', 'unnumber'],
-  filter: ['filter', 'length'],
-  mix: ['set'],
-};
-
-/** Ops whose Alt variant is a genuinely different operation, for the tooltip. */
-export const HAS_INVERSE: OpId[] = ['sort', 'dedupe', 'case', 'filter', 'length', 'set', 'slice'];
 
 let counter = 0;
 function nextId(op: OpId): string {
@@ -81,23 +57,4 @@ export function makeStep(op: OpId, alt: boolean): Step {
     default:
       return { id, enabled: true, op: 'trim' };
   }
-}
-
-/** Ops that need the second list to do anything. */
-export const NEEDS_LIST_B: OpId[] = ['set'];
-
-/**
- * Recipes offered as one-click starting points. Each entry is a list of
- * `[op, alt]` pairs; the labels live in the dictionary under `recipe<Name>`.
- */
-export const RECIPES: { key: string; ops: [OpId, boolean][] }[] = [
-  { key: 'tidy', ops: [['trim', false], ['removeEmpty', false], ['dedupe', false]] },
-  { key: 'alphabetical', ops: [['trim', false], ['removeEmpty', false], ['dedupe', false], ['sort', false]] },
-  { key: 'raffle', ops: [['trim', false], ['removeEmpty', false], ['dedupe', false], ['shuffle', false]] },
-  { key: 'onlyRepeated', ops: [['trim', false], ['removeEmpty', false], ['onlyDupes', false]] },
-  { key: 'numbered', ops: [['trim', false], ['removeEmpty', false], ['number', false]] },
-];
-
-export function buildRecipe(ops: [OpId, boolean][]): Step[] {
-  return ops.map(([op, alt]) => makeStep(op, alt));
 }
