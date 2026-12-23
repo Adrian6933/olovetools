@@ -101,7 +101,7 @@ export default function ExifClear({ lang, t }: ToolProps) {
                   <span className="min-w-0 text-[15px]"><span className="font-medium">{t[LABEL[c]]}</span><span className="block text-sm text-ui-muted truncate">{[...new Set([...rows].sort((a, b) => 'hml'.indexOf(a.risk[0]) - 'hml'.indexOf(b.risk[0])).map(r => r.value).filter(v => v && v !== '✓'))].slice(0, 3).join(', ') || rows.map(r => r.name).slice(0, 3).join(', ')}</span></span></li>
               ))}
             </ul>
-            <Disclosure title={t.seeAll.replace('{n}', String(lines.length))} open={preset === 'custom' && !!i.report}>
+            <Disclosure pad title={t.seeAll.replace('{n}', String(lines.length))} open={preset === 'custom' && !!i.report}>
               <ul className="divide-y divide-ui-border max-h-96 overflow-auto -mx-1 px-1">{lines.map(l => { const out = goes(i, l); return <li key={l.id}><label className={cx('flex items-center gap-3 py-2 text-[13px]', i.report && 'cursor-pointer')}><input type="checkbox" checked={out} disabled={!i.report} onChange={() => toggle(i, l.id)} className="w-4 h-4 accent-acc shrink-0" /><span className="w-36 sm:w-44 shrink-0 truncate font-mono text-xs">{l.name}</span><span className={cx('truncate text-ui-muted', out && 'line-through decoration-ui-subtle')}>{l.value}</span></label></li>; })}</ul>
             </Disclosure>
           </>}

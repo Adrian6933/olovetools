@@ -13,7 +13,6 @@ import WordFlow from '../tools/wordflow/WordFlow';
 import MarkdownLive from '../tools/markdown-live/MarkdownLive';
 import ZipFlow from '../tools/zip-flow/ZipFlow';
 import GraphFlow from '../tools/graph-flow/GraphFlow';
-import UrlBolt from '../tools/url-bolt/UrlBolt';
 import ListMixer from '../tools/list-mixer/ListMixer';
 import BinaryFlow from '../tools/binary-flow/BinaryFlow';
 import MorseFlow from '../tools/morse-flow/MorseFlow';
@@ -2116,7 +2115,6 @@ const appSchema = {
         {tool === 'markdown-live' && <MarkdownLive lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'zip-flow' && <ZipFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'graph-flow' && <GraphFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'url-bolt' && <UrlBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'list-mixer' && <ListMixer lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'binary-flow' && <BinaryFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'morse-flow' && <MorseFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}

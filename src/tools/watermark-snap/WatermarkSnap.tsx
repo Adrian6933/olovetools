@@ -137,7 +137,7 @@ export default function WatermarkSnap({ lang, t }: ToolProps) {
               {range(t.labelOpacity, layer.opacity * 100, 3, 100, n => put({ opacity: n / 100 }), ' %')}
               {layer.placement === 'tile' ? range(t.labelRotation, layer.tile.angle, -90, 90, angle => put({ tile: { ...layer.tile, angle } }), '°') : range(t.labelRotation, layer.rotation, -180, 180, rotation => put({ rotation }), '°')}
             </Group>
-            <Disclosure title={t.fineTune}><div className="space-y-1 -mx-1">
+            <Disclosure title={t.fineTune}><div className="divide-y divide-ui-border">
               {layer.kind === 'text' && <>
                 <Row label={t.labelStroke}><Toggle on={layer.stroke.enabled} label={t.labelStroke} color={layer.stroke.color} set={(enabled, color) => put({ stroke: { ...layer.stroke, enabled, color } })} /></Row>
                 <Row label={t.labelShadow}><Switch label={t.labelShadow} checked={layer.shadow.enabled} onChange={enabled => put({ shadow: { ...layer.shadow, enabled } })} /></Row>
@@ -162,7 +162,7 @@ export default function WatermarkSnap({ lang, t }: ToolProps) {
               <button type="button" aria-label={`${ui.remove}: ${i.name}`} onClick={() => { setItems(l => l.filter(x => x !== i)); setCurrent(c => Math.max(0, c > n ? c - 1 : c)); }} className="ui-focus absolute top-1 end-1 grid place-items-center w-6 h-6 rounded-full bg-black/60 text-white cursor-pointer sm:opacity-0 group-hover:opacity-100 focus-visible:opacity-100"><X className="w-3 h-3" /></button></div>)}
             <button type="button" aria-label={ui.addMore} title={ui.addMore} onClick={async () => void add(await pick())} className="ui-focus shrink-0 grid place-items-center w-20 h-20 rounded-xl border border-dashed border-ui-border-strong text-ui-muted hover:text-ui-text cursor-pointer"><Plus className="w-5 h-5" /></button>
           </div>
-          <Disclosure title={t.fileOptions}><div className="grid sm:grid-cols-3 gap-4 pt-1 text-sm">
+          <Disclosure pad title={t.fileOptions}><div className="grid sm:grid-cols-3 gap-4 pt-1 text-sm">
             <label className="space-y-2">{ui.format}<Select label={ui.format} className="w-full" value={out.format} onChange={v => setOut(o => ({ ...o, format: v as Out['format'] }))} options={[{ value: 'keep', label: t.keepFormat }, { value: 'image/jpeg', label: 'JPG' }, { value: 'image/png', label: 'PNG' }, { value: 'image/webp', label: 'WebP' }]} /></label>
             <label className="space-y-2">{t.labelMaxSize}<Select label={t.labelMaxSize} className="w-full" value={String(out.edge)} onChange={v => setOut(o => ({ ...o, edge: Number(v) }))} options={[0, 3840, 2560, 1920, 1280, 1080].map(e => ({ value: String(e), label: e ? `${e} px` : t.sizeOriginal }))} /></label>
             <label className="space-y-2"><span className="flex justify-between">{t.labelQuality}<span className="text-ui-muted tabular-nums">{out.quality}</span></span><Slider label={t.labelQuality} min={40} max={100} value={out.quality} onChange={quality => setOut(o => ({ ...o, quality }))} /></label>

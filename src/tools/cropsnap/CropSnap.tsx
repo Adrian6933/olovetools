@@ -112,7 +112,7 @@ export default function CropSnap({ lang, t }: ToolProps) {
           <Button fill icon={<Scan />} disabled={!ready} onClick={trim}>{t.autoTrimBtn}</Button>
           <Group title={t.shapeTitle}><div className="p-3 grid grid-cols-6 gap-1">{SHAPES.map(s => <button key={s} type="button" aria-label={t[`shape_${s}`]} title={t[`shape_${s}`]} aria-pressed={output.shape === s} onClick={() => put({ shape: s, ...(s !== 'rect' && output.format === 'image/jpeg' ? { format: 'image/png' } : {}) })} className={cx('ui-focus grid place-items-center aspect-square rounded-xl cursor-pointer', output.shape === s ? 'bg-acc text-acc-ink' : 'text-ui-muted hover:bg-ui-fill')}><ShapeIcon shape={s} /></button>)}</div></Group>
           <Group title={t.splitTitle}><div className="p-4 flex flex-wrap gap-1.5">{SPLITS.map(([c, r]) => <Chip key={`${c}${r}`} active={output.cols === c && output.rows === r} onClick={() => put({ cols: c, rows: r })}>{c * r === 1 ? t.noSplit : `${c} × ${r}`}</Chip>)}</div></Group>
-          <Disclosure title={t.fileOptions}>
+          <Disclosure pad title={t.fileOptions}>
             <div className="space-y-4 pt-1">
               <Segmented fill label={ui.format} value={output.format} onChange={format => put({ format })} options={[{ value: 'image/jpeg', label: 'JPG' }, { value: 'image/png', label: 'PNG' }, { value: 'image/webp', label: 'WebP' }]} />
               {output.format !== 'image/png' && <label className="block text-sm"><span className="flex justify-between mb-2">{t.labelOutputQuality}<span className="text-ui-muted tabular-nums">{output.quality}</span></span><Slider label={t.labelOutputQuality} min={10} max={100} value={output.quality} onChange={quality => put({ quality })} /></label>}

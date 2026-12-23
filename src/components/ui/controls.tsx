@@ -170,7 +170,8 @@ export function ColorInput({ value, onChange, label, className }: { value: strin
 }
 
 /** "More options" block: closed by default so the first screen stays simple. */
-export function Disclosure({ title, hint, open, className, children }: { title: React.ReactNode; hint?: React.ReactNode; open?: boolean; className?: string; children: React.ReactNode }) {
+/** Rows bring their own margin; anything else needs `pad`. */
+export function Disclosure({ title, hint, open, pad, className, children }: { title: React.ReactNode; hint?: React.ReactNode; open?: boolean; pad?: boolean; className?: string; children: React.ReactNode }) {
   return (
     <details open={open} className={cx('group rounded-ui-lg bg-ui-surface shadow-ui-card', className)}>
       <summary className="ui-focus flex items-center justify-between gap-3 px-4 min-h-12 rounded-ui-lg cursor-pointer list-none [&::-webkit-details-marker]:hidden">
@@ -180,7 +181,7 @@ export function Disclosure({ title, hint, open, className, children }: { title: 
         </span>
         <ChevronDown aria-hidden="true" className="w-4 h-4 text-ui-subtle transition-transform group-open:rotate-180 shrink-0" />
       </summary>
-      <div className="border-t border-ui-border">{children}</div>
+      <div className={cx('border-t border-ui-border', pad && 'p-4 sm:p-5')}>{children}</div>
     </details>
   );
 }
