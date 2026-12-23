@@ -38,13 +38,18 @@ await test('xml-json', async () => {
   assert.ok(m.parseXml('<root><a></root>').issues.some(x => x.level === 'error'));
 });
 await test('graph-flow', async () => {
-  const m = await load('src/tools/graph-flow/utils/dataParser.ts');
-  const parsed = m.parseDelimited('Mes;Ventas;Meta\nEnero;1.234,5;1.100\nFebrero;2.000,75;3.500\n');
-  assert.deepEqual(parsed.data.labels, ['Enero', 'Febrero']);
-  assert.deepEqual(parsed.data.series[0].values, [1234.5, 2000.75]);
-  assert.deepEqual(parsed.data.series[1].values, [1100, 3500]);
-  const round = m.parseDelimited(m.datasetToCSV(parsed.data));
-  assert.deepEqual(round.data.series.map(s => s.values), parsed.data.series.map(s => s.values));
+  const m = await load('src/tools/graph-flow/lib/data.ts'), look = { hide: [], sort: 'none' };
+  const grid = m.fromText('Mes;Ventas;Meta\nEnero;1.234,5;1.100\nFebrero;2.000,75;3.500\n'), table = m.readGrid(grid, look, 'en');
+  assert.deepEqual(table.rows, ['Enero', 'Febrero']);
+  assert.deepEqual(table.cols[0].values, [1234.5, 2000.75]);
+  assert.deepEqual(table.cols[1].values, [1100, 3500]);
+  assert.deepEqual(m.readGrid(m.fromText(m.toCsv(grid)), look, 'en').cols.map(c => c.values), table.cols.map(c => c.values));
+  assert.deepEqual(m.flip(m.flip(grid)), grid);
+  assert.deepEqual(m.readGrid(m.fromText('a\t1,234.5\nb\t(20)\nc\t12 %'), look, 'es').cols[0].values, [1234.5, -20, 12]);
+  assert.deepEqual(m.guessUnit([['', 'x'], ['a', '42%'], ['b', '3.5 %']]), { unit: '%', front: false });
+  const d = await load('src/tools/graph-flow/lib/draw/index.ts'), y = await load('src/tools/graph-flow/types.ts'), p = await load('src/tools/graph-flow/lib/paint.ts');
+  const wide = m.readGrid(m.fromText('Año,A,B,C\n2020,1,2,3\n2021,4,1,2\n2022,2,6,1\n2023,5,5,5'), look, 'es');
+  for (const kind of y.KINDS) for (const at of [{}, { grow: 0 }, { grow: 0.4, when: 1.5 }]) { const svg = p.toSvg(d.draw(wide, { ...y.LOOK, title: 'T <b>', kind }, { w: 800, h: 450, measure: p.measureWith('Inter'), lang: 'es', words: { total: 'T', other: 'O' }, ...at })); assert.ok(!/NaN|Infinity|undefined|<b>/.test(svg), `${kind} ${JSON.stringify(at)}`); }
 });
 await test('list-mixer', async () => {
   const m = await load('src/tools/list-mixer/lib/pipeline.ts'), c = await load('src/tools/list-mixer/lib/catalog.ts');

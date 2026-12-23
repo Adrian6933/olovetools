@@ -8,7 +8,6 @@ import Codecard from '../tools/codecard/Codecard';
 import CSSDesigner from '../tools/css-designer/CSSDesigner';
 import { SocialBolt } from '../tools/socialbolt/SocialBolt';
 import TTSBolt from '../tools/tts-bolt/TTSBolt';
-import GraphFlow from '../tools/graph-flow/GraphFlow';
 import DeviceTest from '../tools/device-test/DeviceTest';
 import WhiteboardFlow from '../tools/whiteboard-flow/WhiteboardFlow';
 import SubtitlesBolt from '../tools/subtitles-bolt/SubtitlesBolt';
@@ -2101,7 +2100,6 @@ const appSchema = {
         {tool === 'css-designer' && <CSSDesigner lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'socialbolt' && <SocialBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'tts-bolt' && <TTSBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'graph-flow' && <GraphFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'device-test' && <DeviceTest lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'whiteboard-flow' && <WhiteboardFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'subtitles-bolt' && <SubtitlesBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
