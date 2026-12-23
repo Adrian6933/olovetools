@@ -1,0 +1,52 @@
+import React, { useMemo, useRef, useState } from 'react';
+import { CircleAlert, CircleCheck, Download, FolderOpen, Info, Settings2, TriangleAlert, X } from 'lucide-react';
+import type { SqlLanguage } from 'sql-formatter';
+import type { ToolProps } from '../../../sites/props';
+import { Button, Chip, Code, CopyButton, Editor, Lines, Pane, Popover, Row, Segmented, Select, Switch, TextInput, cx, downloadBlob, toast, useFilePicker, usePersisted, type EditorHandle } from '../../../components/ui';
+import { readText } from '../../../lib/readText';
+import type { Issue } from '../lib/analyze';
+import { DIALECTS, DIALECT_IDS, detectDialect, paramTypesFor } from '../lib/dialects';
+import { HOSTS } from '../lib/embed';
+import { SAMPLES } from '../lib/samples';
+import { commasFirst, fillParams, fromCode } from '../lib/transform';
+import { useSql } from '../lib/useSql';
+
+interface Style { words: 'upper' | 'lower' | 'preserve'; tab: '2' | '4' | 'tab'; and: 'before' | 'after'; width: string; comma: 'end' | 'start'; look: 'standard' | 'tabularLeft' }
+const BASE: Style = { words: 'upper', tab: '2', and: 'before', width: '60', comma: 'end', look: 'standard' }, isObj = (v: unknown): v is Style => !!v && typeof v === 'object' && 'words' in v && 'look' in v;
+type View = 'clean' | 'line' | 'review' | 'code';
+const ICON = { error: CircleAlert, warning: TriangleAlert, info: Info }, INK = { error: 'text-ui-danger', warning: 'text-ui-warning', info: 'text-ui-muted' };
+
+export function Tidy({ lang, t, text, setText }: ToolProps & { text: string; setText: (s: string) => void }) {
+  const ui = t.ui, field = useRef<EditorHandle>(null), choose = useFilePicker('.sql,.ddl,.dml,.psql,.txt,.log,text/*');
+  const [dialect, setDialect] = usePersisted<SqlLanguage | 'auto'>('sql:dialect', 'auto', v => v === 'auto' || DIALECT_IDS.has(v as SqlLanguage)), [style, setStyle] = usePersisted<Style>('sql:style', BASE, isObj), [view, setView] = useState<View>('clean'), [host, setHost] = usePersisted('sql:host', 'js', v => HOSTS.some(h => h.id === v)), [values, setValues] = useState<Record<string, string>>({});
+  const found = useMemo(() => (dialect === 'auto' ? detectDialect(text)?.dialect ?? 'sql' : dialect), [dialect, text]), out = useSql({ text, mode: view === 'line' ? 'minify' : 'format', stripComments: true, options: { language: found, keywordCase: style.words, dataTypeCase: style.words, functionCase: style.words, tabWidth: style.tab === '4' ? 4 : 2, useTabs: style.tab === 'tab', indentStyle: style.look, logicalOperatorNewline: style.and, expressionWidth: +style.width, linesBetweenQueries: 1, paramTypes: paramTypesFor(found) } });
+  const issues = useMemo(() => (out?.analysis.issues ?? []).filter(i => i.id !== 'missingSemicolon'), [out]), errors = issues.filter(i => i.severity === 'error'), params = out?.analysis.params ?? [];
+  const result = useMemo(() => { if (!out) return ''; let s = out.output; if (view !== 'line' && style.comma === 'start') s = commasFirst(s); return Object.values(values).some(Boolean) ? fillParams(s, values) : s; }, [out, style.comma, values, view]), put = (s: Partial<Style>) => setStyle({ ...style, ...s }), h = HOSTS.find(x => x.id === host)!;
+  const change = (v: string) => { if (Math.abs(v.length - text.length) > 12) { const sql = fromCode(v); if (sql) { setText(sql); toast.success(t.fromCode); return; } } setText(v); };
+  const load = async (f?: File) => { if (!f) return; try { field.current?.replace(await readText(f)); } catch { toast.error(ui.fileBad); } }, say = (s: string, i: Issue) => (i.args ?? []).reduce((x, a, n) => x.replaceAll(`{${n}}`, a), s);
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-2 pb-4"><Select label={t.database} value={dialect} onChange={v => setDialect(v as SqlLanguage | 'auto')} options={[{ value: 'auto', label: dialect === 'auto' && text ? `${ui.auto}: ${DIALECTS.find(d => d.id === found)!.label}` : `${t.database}: ${ui.auto}` }, ...DIALECTS.map(d => ({ value: d.id, label: d.label }))]} />
+        <Popover label={t.style} trigger={p => <Button {...p} variant="secondary" icon={<Settings2 />}>{t.style}</Button>}><div className="w-64 p-1">
+          <Row label={t.words} stack><Segmented fill label={t.words} value={style.words} onChange={words => put({ words })} options={[{ value: 'upper', label: 'SELECT' }, { value: 'lower', label: 'select' }, { value: 'preserve', label: t.asIs }]} /></Row>
+          <Row label={t.indent} stack><Segmented fill label={t.indent} value={style.tab} onChange={tab => put({ tab })} options={[{ value: '2', label: '2' }, { value: '4', label: '4' }, { value: 'tab', label: t.tab }]} /></Row>
+          <Row label={t.lineWidth} stack><Segmented fill label={t.lineWidth} value={style.width} onChange={width => put({ width })} options={[{ value: '30', label: t.short }, { value: '60', label: t.medium }, { value: '110', label: t.long }]} /></Row>
+          <Row label={t.commaFirst}><Switch label={t.commaFirst} checked={style.comma === 'start'} onChange={v => put({ comma: v ? 'start' : 'end' })} /></Row><Row label={t.andLast}><Switch label={t.andLast} checked={style.and === 'after'} onChange={v => put({ and: v ? 'after' : 'before' })} /></Row><Row label={t.columns}><Switch label={t.columns} checked={style.look === 'tabularLeft'} onChange={v => put({ look: v ? 'tabularLeft' : 'standard' })} /></Row>
+        </div></Popover>
+        {!text && <span className="flex flex-wrap items-center gap-2 text-sm text-ui-muted sm:ms-auto">{ui.tryExample}{(['report', 'params', 'messy'] as const).map(id => <Chip key={id} onClick={() => setText(SAMPLES.find(s => s.id === id)!.sql)}>{t[`sample_${id}`]}</Chip>)}</span>}</div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:h-[36rem]">
+        <Pane className="h-[38svh] lg:h-auto" title={t.yourQuery} actions={<><Button size="icon-sm" variant="ghost" aria-label={ui.chooseFile} title={ui.chooseFile} icon={<FolderOpen />} onClick={() => void choose().then(f => load(f[0]))} />{text && <Button size="icon-sm" variant="ghost" aria-label={ui.clear} title={ui.clear} icon={<X />} onClick={() => { field.current?.replace(''); setValues({}); }} />}</>}><Editor ref={field} lang="sql" wrap value={text} onChange={change} label={t.yourQuery} placeholder={t.pasteQuery} onFile={f => void load(f)} /></Pane>
+        <Pane className="h-[56svh] lg:h-auto" title={<Segmented label={t.view} value={view} onChange={setView} options={[{ value: 'clean', label: t.viewClean }, { value: 'line', label: t.viewLine }, { value: 'review', label: issues.length ? `${t.viewReview} ${issues.length}` : t.viewReview }, { value: 'code', label: t.viewCode }]} />} actions={result && view !== 'review' && <><Button size="icon-sm" variant="ghost" aria-label={ui.download} title={ui.download} icon={<Download />} onClick={() => downloadBlob(new Blob([view === 'code' ? h.wrap(result) : result]), view === 'code' ? `query.${host}.txt` : 'query.sql')} /><CopyButton size="sm" text={view === 'code' ? h.wrap(result) : result} label={ui.copy} /></>}>
+          {!out ? <p className="p-6 text-ui-muted">{t.emptyOut}</p> : view === 'review' ? <div className="h-full overflow-auto">
+            <p className={cx('flex items-center gap-2.5 px-5 py-4 text-lg font-medium', errors.length ? 'text-ui-danger' : issues.length ? 'text-ui-warning' : 'text-ui-success')} role="status">{errors.length ? <CircleAlert className="w-5 h-5" /> : issues.length ? <TriangleAlert className="w-5 h-5" /> : <CircleCheck className="w-5 h-5" />}{errors.length ? t.hasErrors : issues.length ? t.hasWarnings : t.allGood}</p>
+            {issues.length > 0 && <ul>{issues.map((i, n) => { const Icon = ICON[i.severity]; return <li key={n}><button type="button" onClick={() => field.current?.go(i.offset, i.offset + 1)} className="ui-focus w-full flex gap-3 text-start px-5 py-3 border-t border-ui-border hover:bg-ui-fill"><Icon className={cx('w-4.5 h-4.5 mt-0.5 shrink-0', INK[i.severity])} /><span><span className="block font-medium">{say(t[`issue_${i.id}`], i)}</span><span className="block text-sm text-ui-muted">{t[`issueHint_${i.id}`]}</span></span><span className="ms-auto text-xs text-ui-subtle tabular-nums whitespace-nowrap">{t.lineN.replace('{n}', String(i.line))}</span></button></li>; })}</ul>}
+            <h3 className="px-5 pt-6 pb-2 text-sm font-medium text-ui-muted">{t.inside}</h3><ul>{out.analysis.statements.map(s => <li key={s.index}><button type="button" onClick={() => field.current?.go(s.start, s.end)} className="ui-focus w-full flex flex-wrap items-baseline gap-x-4 gap-y-1 text-start px-5 py-3 border-t border-ui-border hover:bg-ui-fill"><code className="text-[13px] font-semibold text-acc-text">{s.kind}</code><span className="text-sm">{s.tables.length ? new Intl.ListFormat(lang, { type: 'conjunction' }).format(s.tables) : s.subject}</span>{s.joins > 0 && <span className="text-xs text-ui-muted">{t.joins.replace('{n}', String(s.joins))}</span>}</button></li>)}</ul></div>
+            : <div className="h-full flex flex-col">{(errors.length > 0 || !out.ok) && <button type="button" onClick={() => setView('review')} className="ui-focus flex items-center gap-2 text-start px-5 py-3 text-sm text-ui-danger border-b border-ui-border"><CircleAlert className="w-4.5 h-4.5 shrink-0" />{errors[0] ? `${say(t[`issue_${errors[0].id}`], errors[0])}. ${t.lineN.replace('{n}', String(errors[0].line))}` : t.notFormatted}</button>}
+              {view === 'code' && <div className="flex flex-wrap gap-1.5 p-3 border-b border-ui-border">{HOSTS.map(x => <Chip key={x.id} active={host === x.id} onClick={() => setHost(x.id)}>{x.label}</Chip>)}</div>}
+              <div className="flex-1 min-h-0">{view === 'clean' ? <Lines lang="sql" text={result} /> : <div className="h-full overflow-auto p-5"><Code lang={view === 'code' ? h.lang : 'sql'} code={view === 'code' ? h.wrap(result) : result} /></div>}</div></div>}
+        </Pane>
+      </div>
+      {params.length > 0 && <section className="mt-4 rounded-ui-xl bg-ui-surface shadow-ui-card p-5"><h2 className="font-medium">{t.params}</h2><p className="text-sm text-ui-muted mb-4">{t.paramsHint}</p><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">{params.slice(0, 40).map(p => <label key={p} className="block"><code className="block text-[13px] text-ui-muted mb-1" dir="ltr">{p}</code><TextInput value={values[p] ?? ''} placeholder="'…'" onChange={e => setValues(v => ({ ...v, [p]: e.target.value }))} className="font-mono" /></label>)}</div></section>}
+    </>
+  );
+}

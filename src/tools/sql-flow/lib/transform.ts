@@ -59,29 +59,6 @@ function needsSpace(prev: Token, next: Token): boolean {
   return false;
 }
 
-/** Comenta o descomenta las líneas que toca la selección (Ctrl+/). */
-export function toggleComment(text: string, from: number, to: number): { text: string; from: number; to: number } {
-  const startOfFirst = text.lastIndexOf('\n', Math.max(0, from - 1)) + 1;
-  const endOfLast = text.indexOf('\n', to) === -1 ? text.length : text.indexOf('\n', to);
-  const block = text.slice(startOfFirst, endOfLast);
-  const lines = block.split('\n');
-  const allCommented = lines.every(line => !line.trim() || /^\s*--/.test(line));
-
-  const next = lines
-    .map(line => {
-      if (!line.trim()) return line;
-      return allCommented ? line.replace(/^(\s*)--\s?/, '$1') : line.replace(/^(\s*)/, '$1-- ');
-    })
-    .join('\n');
-
-  const delta = next.length - block.length;
-  return {
-    text: text.slice(0, startOfFirst) + next + text.slice(endOfLast),
-    from: startOfFirst,
-    to: endOfLast + delta,
-  };
-}
-
 /**
  * Sustituye los parámetros por los valores que haya escrito el usuario.
  * Sólo toca tokens `param`/`variable`, así que un `:algo` dentro de una cadena
@@ -102,4 +79,24 @@ export function fillParams(sql: string, values: Record<string, string>): string 
     out += value === undefined || value === '' ? token.text : value;
   }
   return out;
+}
+
+/** Moves the comma to the start of the next line, outside texts and comments. */
+export function commasFirst(sql: string): string {
+  const lines = sql.split('\n'), last = new Map<number, number>();
+  for (const k of tokenize(sql).tokens) if (k.kind !== 'whitespace') last.set(k.line - 1, k.text === ',' ? k.col - 1 : -1);
+  for (let i = lines.length - 2; i >= 0; i--) {
+    const at = last.get(i) ?? -1, next = lines[i + 1]; if (at < 0 || !next?.trim() || /^\s*(--|\/\*)/.test(next)) continue;
+    const pad = next.length - next.trimStart().length; lines[i] = lines[i].slice(0, at) + lines[i].slice(at + 1); lines[i + 1] = `${' '.repeat(Math.max(0, pad - 2))}, ${next.trimStart()}`;
+  }
+  return lines.map(l => l.trimEnd()).join('\n');
+}
+/** Pulls the query out of source code: quotes, line joins and written-out line breaks. */
+export function fromCode(text: string): string | null {
+  const t = text.trim(); if (!/^(?:[\w$.\s:]+=\s*)?[rbf$@]{0,2}(["'`])/.test(t) || !/["'`]\s*\)?\s*;?$/.test(t)) return null;
+  const body = t.replace(/^[\w$.\s:]+=\s*/, ''), parts: string[] = [], re = /"""([\s\S]*?)"""|\'\'\'([\s\S]*?)\'\'\'|`((?:\\.|[^`\\])*)`|"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'/g; let m: RegExpExecArray | null, end = 0;
+  while ((m = re.exec(body))) { if (!/^[\s+.&_,()rbf$@\\]*$/.test(body.slice(end, m.index))) return null; parts.push(m[1] ?? m[2] ?? m[3] ?? m[4] ?? m[5] ?? ''); end = re.lastIndex; }
+  if (!parts.length || !/^[\s;)]*$/.test(body.slice(end))) return null;
+  const sql = parts.join(/\n|\\n|\s$/.test(parts[0]) || parts.length === 1 ? '' : ' ').replace(/\\(n|r|t|.)/g, (_, c: string) => (c === 'n' ? '\n' : c === 'r' ? '' : c === 't' ? '\t' : c));
+  return /^\s*(select|with|insert|update|delete|create|alter|drop|merge|exec|call|begin|explain)\b/i.test(sql) ? sql.trim() : null;
 }

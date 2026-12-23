@@ -4,13 +4,11 @@
 // paragraph where only a few words moved.
 // ============================================================================
 
-import type { LanguageId } from './highlight';
 
 export type SampleId = 'code' | 'indent' | 'config' | 'prose';
 
 export interface Sample {
   id: SampleId;
-  language: LanguageId;
   a: string;
   b: string;
 }
@@ -95,8 +93,8 @@ Support replies within one business day, Monday to Saturday.
 Prices shown exclude VAT for customers outside the European Union.`;
 
 export const SAMPLES: Record<SampleId, Sample> = {
-  code: { id: 'code', language: 'javascript', a: CODE_A, b: CODE_B },
-  indent: { id: 'indent', language: 'javascript', a: INDENT_A, b: INDENT_B },
-  config: { id: 'config', language: 'json', a: CONFIG_A, b: CONFIG_B },
-  prose: { id: 'prose', language: 'none', a: PROSE_A, b: PROSE_B },
+  code: { id: 'code', a: CODE_A, b: CODE_B },
+  indent: { id: 'indent', a: INDENT_A, b: INDENT_B },
+  config: { id: 'config', a: CONFIG_A, b: CONFIG_B },
+  prose: { id: 'prose', a: PROSE_A, b: PROSE_B },
 };

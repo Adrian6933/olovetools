@@ -9,7 +9,6 @@
 // ============================================================================
 
 import { ALGORITHMS, type AlgoId } from './algorithms';
-import { hexToBytes } from './format';
 
 export interface ExpectedEntry {
   /** Lowercase hex, whatever the input notation was. */
@@ -150,26 +149,11 @@ function sameName(a: string, b: string): boolean {
   return base(a) === base(b);
 }
 
-/** Both sides of the standalone hash comparison, reduced to hex. */
-export function compareHashes(a: string, b: string): { equal: boolean; hexA: string; hexB: string } {
-  const hexA = toHex(a);
-  const hexB = toHex(b);
-  return { equal: !!hexA && hexA === hexB, hexA, hexB };
-}
-
 /** Builds a coreutils-compatible SUMS file for the computed results. */
 export function buildSumsFile(
   rows: { name: string; hex: string }[],
   algo: AlgoId
 ): string {
-  const header = `# ${algo.toUpperCase()} checksums generated with oLoveTools HashBolt\n`;
+  const header = `# ${algo.toUpperCase()}\n`;
   return header + rows.map(row => `${row.hex}  ${row.name}`).join('\n') + '\n';
 }
-
-/** Rough sanity check used to colour the input while typing. */
-export function looksLikeDigest(value: string): boolean {
-  const hex = toHex(value);
-  return hex.length >= 8 && candidatesFor(hex).length > 0;
-}
-
-export { hexToBytes };

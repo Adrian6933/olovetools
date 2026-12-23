@@ -216,7 +216,7 @@ export const SITES: Record<string, Site> = {
   'sql-flow': {
     name: 'SQLFlow', palette: 'teal', font: 'jetbrains', header: 'bar', hero: 'compact', width: 'full',
     glyph: '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.500v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-    nav: [HOW, WHAT, FAQ],
+    nav: [['#format','navTidy'], ['#table','navTable'], FAQ],
     story: { how: 'row', features: 'list' },
   },
   'jwt-bolt': {
@@ -228,7 +228,7 @@ export const SITES: Record<string, Site> = {
   'hash-bolt': {
     name: 'HashBolt', palette: 'sky', font: 'jetbrains', header: 'split', hero: 'left', width: 'lg',
     glyph: '<path d="M9.5 3L7 21M17 3l-2.5 18M4 9h17M3 15h17"/>',
-    nav: [HOW, WHAT, FAQ],
+    nav: [['#hash','navHash'], ['#password','navPass'], FAQ],
     story: { how: 'rail', features: 'columns' },
   },
   'url-bolt': {
@@ -389,7 +389,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt']);
+  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt', 'regex-flow', 'diffsnap', 'sql-flow', 'hash-bolt']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {

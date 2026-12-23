@@ -117,10 +117,3 @@ export interface Anchor {
   /** 0-based line index in B. */
   b: number;
 }
-
-/** Undo/redo step: the smallest replacement that turns one text into the other. */
-export interface TextPatch {
-  at: number;
-  removed: string;
-  inserted: string;
-}

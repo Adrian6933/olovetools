@@ -9,6 +9,7 @@
 //      useFormatter.ts y usa import dinámico, así que sigue siendo perezoso.
 // ============================================================================
 
+import { paramTypesFor } from './dialects';
 import { format, type FormatOptionsWithLanguage } from 'sql-formatter';
 import { analyze, type Analysis } from './analyze';
 import { minify } from './transform';
@@ -32,6 +33,15 @@ export interface FormatResponse {
   ms: number;
 }
 
+/** Without a clear dialect, the first one that understands the query is used. */
+function tidy(text: string, options: FormatOptionsWithLanguage): string {
+  try { return format(text, options); } catch (error) {
+    if (options.language !== 'sql') throw error;
+    for (const language of ['postgresql', 'mysql', 'transactsql', 'bigquery', 'snowflake', 'plsql'] as const) try { return format(text, { ...options, language, paramTypes: paramTypesFor(language) }); } catch { /* the next one */ }
+    throw error;
+  }
+}
+
 self.onmessage = (event: MessageEvent<FormatRequest>) => {
   const { id, text, mode, options, stripComments } = event.data;
   const started = performance.now();
@@ -41,7 +51,7 @@ self.onmessage = (event: MessageEvent<FormatRequest>) => {
   let engineError: string | undefined;
 
   try {
-    output = mode === 'minify' ? minify(text, { stripComments }) : format(text, options);
+    output = mode === 'minify' ? minify(text, { stripComments }) : tidy(text, options);
   } catch (error) {
     // El motor lanza en sintaxis que no reconoce. La entrada se devuelve tal
     // cual: perder lo que el usuario escribió sería mucho peor que no formatear.

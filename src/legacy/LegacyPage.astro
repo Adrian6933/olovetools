@@ -9,17 +9,13 @@ import Codecard from '../tools/codecard/Codecard';
 import CSSDesigner from '../tools/css-designer/CSSDesigner';
 import { SocialBolt } from '../tools/socialbolt/SocialBolt';
 import TTSBolt from '../tools/tts-bolt/TTSBolt';
-import DiffSnap from '../tools/diffsnap/DiffSnap';
 import WordFlow from '../tools/wordflow/WordFlow';
 import MarkdownLive from '../tools/markdown-live/MarkdownLive';
-import HashBolt from '../tools/hash-bolt/HashBolt';
 import ZipFlow from '../tools/zip-flow/ZipFlow';
-import RegexFlow from '../tools/regex-flow/RegexFlow';
 import GraphFlow from '../tools/graph-flow/GraphFlow';
 import UrlBolt from '../tools/url-bolt/UrlBolt';
 import ListMixer from '../tools/list-mixer/ListMixer';
 import Unitflow from '../tools/unitflow/Unitflow';
-import SqlFlow from '../tools/sql-flow/SqlFlow';
 import CronFlow from '../tools/cron-flow/CronFlow';
 import BinaryFlow from '../tools/binary-flow/BinaryFlow';
 import MorseFlow from '../tools/morse-flow/MorseFlow';
@@ -2122,17 +2118,13 @@ const appSchema = {
         {tool === 'css-designer' && <CSSDesigner lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'socialbolt' && <SocialBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'tts-bolt' && <TTSBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'diffsnap' && <DiffSnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'wordflow' && <WordFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'markdown-live' && <MarkdownLive lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'hash-bolt' && <HashBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'zip-flow' && <ZipFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'regex-flow' && <RegexFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'graph-flow' && <GraphFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'url-bolt' && <UrlBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'list-mixer' && <ListMixer lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'unitflow' && <Unitflow lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'sql-flow' && <SqlFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'cron-flow' && <CronFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'binary-flow' && <BinaryFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'morse-flow' && <MorseFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}

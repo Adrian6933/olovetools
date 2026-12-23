@@ -14,7 +14,7 @@ import { meaningful, tokenize, type Token, type TokenizeResult } from './tokeniz
 export type Severity = 'error' | 'warning' | 'info';
 
 export interface Issue {
-  /** Clave del diccionario: `issue_<id>` para el título, `issueText_<id>` para el detalle. */
+  /** Clave del diccionario: `issue_<id>` para el tokítulo, `issueText_<id>` para el detalle. */
   id: string;
   severity: Severity;
   line: number;
@@ -73,9 +73,9 @@ function readQualifiedName(tokens: Token[], from: number): { name: string; next:
   let i = from;
   const parts: string[] = [];
   while (i < tokens.length) {
-    const t = tokens[i];
-    if (t.kind === 'identifier' || t.kind === 'quoted-identifier' || t.kind === 'function') {
-      parts.push(t.text.replace(/^["`[]|["`\]]$/g, ''));
+    const tok = tokens[i];
+    if (tok.kind === 'identifier' || tok.kind === 'quoted-identifier' || tok.kind === 'function') {
+      parts.push(tok.text.replace(/^["`[]|["`\]]$/g, ''));
       i++;
       if (tokens[i] && tokens[i].kind === 'operator' && tokens[i].text === '.') {
         i++;
@@ -89,10 +89,10 @@ function readQualifiedName(tokens: Token[], from: number): { name: string; next:
 
 /** Salta el alias que sigue a una tabla (`orders o`, `orders AS o`). */
 function skipAlias(tokens: Token[], from: number): number {
-  const t = tokens[from];
-  if (!t) return from;
-  if (t.text.toUpperCase() === 'AS') return from + 2;
-  if (t.kind === 'identifier' || t.kind === 'quoted-identifier') return from + 1;
+  const tok = tokens[from];
+  if (!tok) return from;
+  if (tok.text.toUpperCase() === 'AS') return from + 2;
+  if (tok.kind === 'identifier' || tok.kind === 'quoted-identifier') return from + 1;
   return from;
 }
 
@@ -158,66 +158,66 @@ export function analyze(sql: string, pre?: TokenizeResult): Analysis {
   let comments = 0;
   let keywords = 0;
   let positional = 0;
-  for (const t of tokens) {
-    if (t.kind === 'comment') comments++;
-    if (t.kind === 'keyword') keywords++;
-    if (t.unterminated) {
+  for (const tok of tokens) {
+    if (tok.kind === 'comment') comments++;
+    if (tok.kind === 'keyword') keywords++;
+    if (tok.unterminated) {
       issues.push({
         id:
-          t.kind === 'string'
+          tok.kind === 'string'
             ? 'unterminatedString'
-            : t.kind === 'comment'
+            : tok.kind === 'comment'
               ? 'unterminatedComment'
               : 'unterminatedIdentifier',
         severity: 'error',
-        line: t.line,
-        col: t.col,
-        offset: t.start,
+        line: tok.line,
+        col: tok.col,
+        offset: tok.start,
       });
     }
     // Los `?` no tienen nombre: se numeran por orden para poder darles un valor
     // distinto a cada uno (si se dedujeran por texto, todos compartirían uno).
-    if (t.kind === 'param' || t.kind === 'variable') {
-      const name = t.text === '?' ? `?${++positional}` : t.text;
+    if (tok.kind === 'param' || tok.kind === 'variable') {
+      const name = tok.text === '?' ? `?${++positional}` : tok.text;
       if (!params.includes(name)) params.push(name);
     }
   }
 
   // --- paréntesis: se reporta el que sobra, no un contador anónimo ---------
   const openStack: Token[] = [];
-  for (const t of real) {
-    if (t.text === '(') openStack.push(t);
-    else if (t.text === ')') {
+  for (const tok of real) {
+    if (tok.text === '(') openStack.push(tok);
+    else if (tok.text === ')') {
       if (openStack.length === 0) {
         issues.push({
           id: 'extraClosingParen',
           severity: 'error',
-          line: t.line,
-          col: t.col,
-          offset: t.start,
+          line: tok.line,
+          col: tok.col,
+          offset: tok.start,
         });
       } else {
         openStack.pop();
       }
     }
   }
-  for (const t of openStack) {
-    issues.push({ id: 'unclosedParen', severity: 'error', line: t.line, col: t.col, offset: t.start });
+  for (const tok of openStack) {
+    issues.push({ id: 'unclosedParen', severity: 'error', line: tok.line, col: tok.col, offset: tok.start });
   }
 
   // --- corte en sentencias por el `;` de nivel superior --------------------
   const groups: Token[][] = [];
   let current: Token[] = [];
   let depth = 0;
-  for (const t of real) {
-    if (t.text === '(') depth++;
-    if (t.text === ')') depth = Math.max(0, depth - 1);
-    if (t.text === ';' && depth === 0) {
+  for (const tok of real) {
+    if (tok.text === '(') depth++;
+    if (tok.text === ')') depth = Math.max(0, depth - 1);
+    if (tok.text === ';' && depth === 0) {
       if (current.length) groups.push(current);
       current = [];
       continue;
     }
-    current.push(t);
+    current.push(tok);
   }
   if (current.length) groups.push(current);
 
@@ -235,8 +235,8 @@ export function analyze(sql: string, pre?: TokenizeResult): Analysis {
     let commaJoin = false;
 
     for (let i = 0; i < group.length; i++) {
-      const t = group[i];
-      const up = t.text.toUpperCase();
+      const tok = group[i];
+      const up = tok.text.toUpperCase();
 
       if (up === 'WHERE') hasWhere = true;
       if (up === 'ORDER') hasOrderBy = true;
@@ -356,7 +356,7 @@ export function analyze(sql: string, pre?: TokenizeResult): Analysis {
       });
     }
     if (kind === 'INSERT') {
-      const intoAt = group.findIndex(t => t.text.toUpperCase() === 'INTO');
+      const intoAt = group.findIndex(tok => tok.text.toUpperCase() === 'INTO');
       const read = intoAt >= 0 ? readQualifiedName(group, intoAt + 1) : null;
       if (read && read.name && group[read.next]?.text.toUpperCase() === 'VALUES') {
         issues.push({

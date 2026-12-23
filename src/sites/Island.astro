@@ -32,6 +32,10 @@ import SvgOptimizer from '../tools/svg-optimizer/SvgOptimizer';
 import JsonFlow from '../tools/json-flow/JsonFlow';
 import XmlJson from '../tools/xml-json/XmlJson';
 import JwtBolt from '../tools/jwt-bolt/JwtBolt';
+import RegexFlow from '../tools/regex-flow/RegexFlow';
+import DiffSnap from '../tools/diffsnap/DiffSnap';
+import SqlFlow from '../tools/sql-flow/SqlFlow';
+import HashBolt from '../tools/hash-bolt/HashBolt';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -66,3 +70,7 @@ const p = { lang, t } as any;
 {tool === 'json-flow' && <JsonFlow {...p} client:load />}
 {tool === 'xml-json' && <XmlJson {...p} client:load />}
 {tool === 'jwt-bolt' && <JwtBolt {...p} client:load />}
+{tool === 'regex-flow' && <RegexFlow {...p} client:load />}
+{tool === 'diffsnap' && <DiffSnap {...p} client:load />}
+{tool === 'sql-flow' && <SqlFlow {...p} client:load />}
+{tool === 'hash-bolt' && <HashBolt {...p} client:load />}

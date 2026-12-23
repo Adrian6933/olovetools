@@ -307,5 +307,5 @@ function scanQuoted(sql: string, from: number, quote: string): { end: number; cl
 
 /** Tokens que aportan significado (todo menos espacios y comentarios). */
 export function meaningful(tokens: Token[]): Token[] {
-  return tokens.filter(t => t.kind !== 'whitespace' && t.kind !== 'comment');
+  return tokens.filter(k => k.kind !== 'whitespace' && k.kind !== 'comment');
 }

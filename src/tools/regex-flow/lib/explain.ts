@@ -90,7 +90,7 @@ function quantifierText(node: Extract<AstNode, { kind: 'quantifier' }>, t: Trans
   else if (min === max) base = t('ex_quantExact', { count: min });
   else base = t('ex_quantRange', { min, max });
 
-  return `${base} — ${lazy ? t('ex_lazy') : t('ex_greedy')}`;
+  return lazy ? `${base}, ${t('ex_lazy')}` : base;
 }
 
 function classText(node: Extract<AstNode, { kind: 'class' }>, t: Translate): string {

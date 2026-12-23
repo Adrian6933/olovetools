@@ -146,41 +146,23 @@ export function toHtmlReport(
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title>
 <style>
-:root{color-scheme:dark}
-body{margin:0;background:#050809;color:#e2e8f0;font:14px/1.5 system-ui,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:32px 16px}
-h1{font-size:20px;margin:0 0 4px}
-p.meta{color:#94a3b8;font-size:12px;margin:0 0 20px}
-table{width:100%;border-collapse:collapse;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
-  background:#080f12;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden}
+:root{color-scheme:light dark;--bg:#fff;--ink:#1d1d1f;--dim:#6e6e73;--line:#e5e5ea;--del:#ffe5e5;--del2:#ffb3b3;--ins:#dff7e3;--ins2:#9fe3ac}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--ink:#f5f5f7;--dim:#98989d;--line:#2c2c2e;--del:#3b1215;--del2:#7d2229;--ins:#0f2e18;--ins2:#1f6b37}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:40px 20px}
+h1{font-size:24px;margin:0 0 4px}
+p.meta{color:var(--dim);margin:0 0 24px}
+table{width:100%;border-collapse:collapse;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;border-block:1px solid var(--line)}
 td{padding:0 8px;white-space:pre-wrap;word-break:break-word;vertical-align:top}
-td.n{width:52px;text-align:right;color:#475569;user-select:none;background:rgba(0,0,0,.35)}
-td.s{width:14px;text-align:center;user-select:none;color:#64748b}
-tr.delete{background:rgba(136,19,55,.28);color:#fecdd3}
-tr.insert{background:rgba(6,78,59,.28);color:#bbf7d0}
-mark.delete{background:rgba(244,63,94,.35);color:#ffe4e6;border-radius:2px}
-mark.insert{background:rgba(16,185,129,.35);color:#d1fae5;border-radius:2px}
+td.n{width:44px;text-align:right;color:var(--dim);user-select:none}
+td.s{width:14px;text-align:center;user-select:none;color:var(--dim)}
+tr.delete{background:var(--del)}tr.insert{background:var(--ins)}
+mark{color:inherit;border-radius:3px}mark.delete{background:var(--del2)}mark.insert{background:var(--ins2)}
 </style></head><body><main>
 <h1>${escapeHtml(title)}</h1>
-<p class="meta">${escapeHtml(options.nameA)} → ${escapeHtml(options.nameB)} ·
-+${stats.added + stats.modified} / −${stats.removed + stats.modified} ·
-${(stats.similarity * 100).toFixed(1)}% identical</p>
+<p class="meta">${escapeHtml(options.nameA)} / ${escapeHtml(options.nameB)}: +${stats.added + stats.modified}, −${stats.removed + stats.modified}, ${(stats.similarity * 100).toFixed(1)}%</p>
 <table><tbody>
 ${body}
 </tbody></table></main></body></html>
 `;
-}
-
-/** The one-paragraph version, for a commit message or a ticket. */
-export function toSummary(stats: DiffStats, options: PatchOptions): string {
-  return [
-    `${options.nameA} → ${options.nameB}`,
-    `lines: ${stats.linesA} → ${stats.linesB}`,
-    `added: ${stats.added}`,
-    `removed: ${stats.removed}`,
-    `modified: ${stats.modified}`,
-    `unchanged: ${stats.unchanged}`,
-    `blocks: ${stats.hunks}`,
-    `identical: ${(stats.similarity * 100).toFixed(1)}%`,
-  ].join('\n');
 }

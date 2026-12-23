@@ -30,27 +30,3 @@ export function formatDigest(hex: string, format: OutputFormat, uppercase: boole
   // Base64URL: what JWT, WebAuthn and Subresource-Integrity-adjacent tooling use.
   return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
-
-/** Splits a digest into 8-character blocks — the way checksums are printed to be read aloud. */
-export function groupDigest(value: string): string {
-  return value.replace(/(.{8})/g, '$1 ').trim();
-}
-
-export function formatBytes(bytes: number): string {
-  if (!bytes) return '0 B';
-  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-  const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
-  const value = bytes / Math.pow(1024, i);
-  return `${value >= 100 || i === 0 ? Math.round(value) : value.toFixed(1)} ${units[i]}`;
-}
-
-export function formatDuration(ms: number): string {
-  if (ms < 1000) return `${Math.round(ms)} ms`;
-  if (ms < 60000) return `${(ms / 1000).toFixed(ms < 10000 ? 2 : 1)} s`;
-  return `${Math.floor(ms / 60000)}m ${Math.round((ms % 60000) / 1000)}s`;
-}
-
-export function formatSpeed(bytesPerSecond: number): string {
-  if (!isFinite(bytesPerSecond) || bytesPerSecond <= 0) return '—';
-  return `${formatBytes(bytesPerSecond)}/s`;
-}

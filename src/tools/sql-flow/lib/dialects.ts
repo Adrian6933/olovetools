@@ -19,15 +19,15 @@ export interface DialectInfo {
 
 /** Los que la gente usa de verdad primero; el resto, en orden alfabético. */
 export const DIALECTS: DialectInfo[] = [
-  { id: 'sql', label: 'Standard SQL' },
+  { id: 'sql', label: 'SQL', paramTypes: { positional: true, numbered: ['$', ':'], named: [':', '@'] } },
   { id: 'postgresql', label: 'PostgreSQL', paramTypes: { numbered: ['$'], named: [':'] } },
-  { id: 'mysql', label: 'MySQL', paramTypes: { positional: true } },
-  { id: 'mariadb', label: 'MariaDB', paramTypes: { positional: true } },
+  { id: 'mysql', label: 'MySQL', paramTypes: { positional: true, named: [':'] } },
+  { id: 'mariadb', label: 'MariaDB', paramTypes: { positional: true, named: [':'] } },
   { id: 'sqlite', label: 'SQLite', paramTypes: { positional: true, numbered: ['?'], named: [':', '@', '$'] } },
   { id: 'transactsql', label: 'SQL Server (T-SQL)', paramTypes: { named: ['@'] } },
   { id: 'bigquery', label: 'BigQuery', paramTypes: { positional: true, named: ['@'] } },
   { id: 'snowflake', label: 'Snowflake', paramTypes: { positional: true, numbered: [':'] } },
-  { id: 'redshift', label: 'Redshift' },
+  { id: 'redshift', label: 'Redshift', paramTypes: { numbered: ['$'], named: [':'] } },
   { id: 'duckdb', label: 'DuckDB', paramTypes: { numbered: ['$'], named: ['$'] } },
   { id: 'clickhouse', label: 'ClickHouse' },
   { id: 'spark', label: 'Spark SQL' },
