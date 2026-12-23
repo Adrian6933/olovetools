@@ -36,6 +36,8 @@ import RegexFlow from '../tools/regex-flow/RegexFlow';
 import DiffSnap from '../tools/diffsnap/DiffSnap';
 import SqlFlow from '../tools/sql-flow/SqlFlow';
 import HashBolt from '../tools/hash-bolt/HashBolt';
+import EntropyBolt from '../tools/entropy-bolt/EntropyBolt';
+import KeyDoctor from '../tools/key-doctor/KeyDoctor';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -74,3 +76,5 @@ const p = { lang, t } as any;
 {tool === 'diffsnap' && <DiffSnap {...p} client:load />}
 {tool === 'sql-flow' && <SqlFlow {...p} client:load />}
 {tool === 'hash-bolt' && <HashBolt {...p} client:load />}
+{tool === 'entropy-bolt' && <EntropyBolt {...p} client:load />}
+{tool === 'key-doctor' && <KeyDoctor {...p} client:load />}

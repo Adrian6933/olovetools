@@ -136,11 +136,10 @@ export interface Estimate {
  * Estimación conservadora para una contraseña escrita a mano.
  *
  * Las penalizaciones se restan en bits y se acumulan, en vez de aplicar topes
- * duros que se pisaban entre sí: la versión anterior hacía `Math.min(entropy,
- * 20)` y después `entropy - 12`, de modo que el ORDEN de las comprobaciones
- * cambiaba el resultado final.
+ * duros que se pisaban entre sí: con topes, el orden de las
+ * comprobaciones cambiaría el resultado final.
  */
-export function estimateBits(pw: string, commonSet?: Set<string>): Estimate {
+export function estimateBits(pw: string, commonSet?: Set<string>, words: ReadonlySet<string> = new Set()): Estimate {
   if (!pw) return { bits: 0, rawBits: 0, weaknesses: [] };
 
   const perChar = Math.log2(observedCharsetSize(pw));
@@ -199,6 +198,14 @@ export function estimateBits(pw: string, commonSet?: Set<string>): Estimate {
   if (/(19|20)\d{2}$/.test(pw)) {
     penalise('weakYear', 4 * Math.log2(10) - Math.log2(150));
   }
+
+  // Una palabra del diccionario vale lo que cuesta elegirla de la lista (unos
+  // 13 bits), por muchas letras que tenga.
+  let rest = deLeet(pw), inWords = 0, found = 0;
+  for (let size = Math.min(14, rest.length); size >= 4 && words.size; size--) {
+    for (let i = 0; i + size <= rest.length; i++) if (words.has(rest.slice(i, i + size))) { rest = rest.slice(0, i) + '\0' + rest.slice(i + size); inWords += size; found++; }
+  }
+  if (found && !isKnown) penalise('weakWords', inWords * perChar - found * 13);
 
   // Mayúscula sólo en la primera letra: no añade el bit que aparenta.
   if (/^[A-Z][^A-Z]*$/.test(pw)) {
@@ -274,31 +281,5 @@ export function describeDuration(seconds: number): Duration {
   return { unit: 'years', value: Math.round(years) };
 }
 
-// --- niveles ---------------------------------------------------------------
-
-export type StrengthId = 'veryWeak' | 'weak' | 'fair' | 'strong' | 'veryStrong';
-
-export interface Strength {
-  id: StrengthId;
-  /** 0-4, para la barra. */
-  level: number;
-  bar: string;
-  text: string;
-  ring: string;
-}
-
-const LEVELS: Strength[] = [
-  { id: 'veryWeak', level: 0, bar: 'bg-red-500', text: 'text-red-400', ring: 'ring-red-500/30' },
-  { id: 'weak', level: 1, bar: 'bg-orange-500', text: 'text-orange-400', ring: 'ring-orange-500/30' },
-  { id: 'fair', level: 2, bar: 'bg-amber-400', text: 'text-amber-300', ring: 'ring-amber-400/30' },
-  { id: 'strong', level: 3, bar: 'bg-emerald-500', text: 'text-emerald-300', ring: 'ring-emerald-500/30' },
-  { id: 'veryStrong', level: 4, bar: 'bg-emerald-400', text: 'text-emerald-300', ring: 'ring-emerald-400/40' },
-];
-
-export function strengthOf(bits: number): Strength {
-  if (bits < 28) return LEVELS[0];
-  if (bits < 36) return LEVELS[1];
-  if (bits < 60) return LEVELS[2];
-  if (bits < 90) return LEVELS[3];
-  return LEVELS[4];
-}
+/** 0 to 4: from trivial to beyond reach. */
+export const levelOf = (bits: number): 0 | 1 | 2 | 3 | 4 => (bits < 28 ? 0 : bits < 45 ? 1 : bits < 60 ? 2 : bits < 85 ? 3 : 4);

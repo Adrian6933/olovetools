@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
+import { registerHooks } from 'node:module';
 import { build } from 'esbuild';
-import { handleSocial, handleSocialMedia, isAllowedRelayUrl, youtubeIdFrom } from '../server/socialResolve.mjs';
-import { parseRdap } from '../server/rdapLookup.mjs';
-import { parseRegistration } from '../server/whoisLookup.mjs';
-import { synthesizeSpeech } from '../server/ttsGenerate.mjs';
+// The whois lookup opens sockets with a module that only exists inside Cloudflare Workers.
+registerHooks({ resolve: (id, context, next) => id === 'cloudflare:sockets' ? { url: 'data:text/javascript,export const connect = () => { throw new Error("no sockets"); };', shortCircuit: true } : next(id, context) });
+const { handleSocial, handleSocialMedia, isAllowedRelayUrl, youtubeIdFrom } = await import('../server/socialResolve.mjs');
+const { parseRdap } = await import('../server/rdapLookup.mjs');
+const { parseRegistration } = await import('../server/whoisLookup.mjs');
+const { synthesizeSpeech } = await import('../server/ttsGenerate.mjs');
 
 async function load(file) {
   const result = await build({ entryPoints: [file], bundle: true, write: false, format: 'esm', platform: 'node', packages: 'external', logLevel: 'silent' });

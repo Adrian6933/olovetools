@@ -231,7 +231,7 @@ await test('hash-bolt', async () => {
   const parsed = m.parseExpected(`SHA256 (hello world.txt) = ${hash}\n${hash} *hello.txt`);
   assert.equal(parsed.length, 2); assert.equal(parsed[0].name, 'hello world.txt');
   assert.ok(parsed[0].candidates.includes('sha256'));
-  assert.equal(m.compareHashes(hash.toUpperCase(), hash).equal, true);
+  assert.equal(m.toHex(hash.toUpperCase()), hash);
 });
 await test('codecard', async () => {
   const m = await load('src/tools/codecard/lib/lines.ts');

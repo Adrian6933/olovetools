@@ -276,13 +276,13 @@ export const SITES: Record<string, Site> = {
   'entropy-bolt': {
     name: 'EntropyBolt', palette: 'green', font: 'geist', header: 'corner', hero: 'center', width: 'md',
     glyph: '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M9 15.500h.01M12 15.500h.01M15 15.500h.01"/>',
-    nav: [HOW, WHAT, FAQ],
+    nav: [['#create','navMake'], ['#check','navCheck'], FAQ],
     story: { how: 'split', features: 'columns' },
   },
   'key-doctor': {
     name: 'Key Doctor', palette: 'coral', font: 'geist', header: 'split', hero: 'center', width: 'xl',
     glyph: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16l4-9 4 9M9.5 13h5"/>',
-    nav: [HOW, WHAT, FAQ],
+    nav: [['#test','navTest'], ['#codes','navCodes'], FAQ],
     story: { how: 'rail', features: 'columns' },
   },
   'markdown-live': {
@@ -389,7 +389,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt', 'regex-flow', 'diffsnap', 'sql-flow', 'hash-bolt']);
+  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt', 'regex-flow', 'diffsnap', 'sql-flow', 'hash-bolt', 'entropy-bolt', 'key-doctor']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {

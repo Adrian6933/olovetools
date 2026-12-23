@@ -22,10 +22,8 @@ import MorseFlow from '../tools/morse-flow/MorseFlow';
 import EpochFlow from '../tools/epoch-flow/EpochFlow';
 import TimeBolt from '../tools/time-bolt/TimeBolt';
 import DeviceTest from '../tools/device-test/DeviceTest';
-import KeyDoctor from '../tools/key-doctor/KeyDoctor';
 import WhiteboardFlow from '../tools/whiteboard-flow/WhiteboardFlow';
 import SubtitlesBolt from '../tools/subtitles-bolt/SubtitlesBolt';
-import EntropyBolt from '../tools/entropy-bolt/EntropyBolt';
 import WhoisBolt from '../tools/whois-bolt/WhoisBolt';
 import Klipy from '../tools/klipy/Klipy';
 import ClipFlow from '../tools/clip-flow/ClipFlow';
@@ -2131,10 +2129,8 @@ const appSchema = {
         {tool === 'epoch-flow' && <EpochFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'time-bolt' && <TimeBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'device-test' && <DeviceTest lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'key-doctor' && <KeyDoctor lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'whiteboard-flow' && <WhiteboardFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'subtitles-bolt' && <SubtitlesBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'entropy-bolt' && <EntropyBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'whois-bolt' && <WhoisBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'klipy' && <Klipy lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'clip-flow' && <ClipFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
