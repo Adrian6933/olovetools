@@ -179,5 +179,22 @@ export default {
   "zoomOut": "Afastar",
   "zoomReset": "Ajustar ao enquadramento",
   "zoomActual": "Píxeis reais (1:1)",
-  "zoomCloser": "Aproximar bem mais"
+  "zoomCloser": "Aproximar bem mais",
+  "siteLead": "Percorra um vídeo quadro a quadro e guarde a imagem exata que quer, na qualidade máxima.",
+  "dropTitle": "Largue um vídeo aqui",
+  "dropHint": "MP4, MOV, WebM e mais. Nada é enviado.",
+  "tabOne": "Um",
+  "tabMany": "Vários",
+  "tabCuts": "Cortes",
+  "timeline": "Posição no vídeo",
+  "sharpest": "Achar o mais nítido",
+  "sharpHint": "Compara os quadros à volta e fica no menos desfocado",
+  "sharpDone": "Este é o quadro mais nítido por perto",
+  "holdCompare": "Segure para comparar",
+  "until": "Até (s)",
+  "grabN": "Guardar {n} quadros",
+  "sensitivity": "Sensibilidade",
+  "scenesHint": "Encontra cada mudança de plano e guarda o primeiro quadro de cada um.",
+  "contactSheet": "Folha de contacto",
+  "otherVideo": "Outro vídeo"
 };

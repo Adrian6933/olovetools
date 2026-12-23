@@ -179,5 +179,22 @@ export default {
   "zoomOut": "缩小",
   "zoomReset": "适应画面",
   "zoomActual": "实际像素 (1:1)",
-  "zoomCloser": "再放大一些"
+  "zoomCloser": "再放大一些",
+  "siteLead": "逐帧浏览任意视频，以原始画质保存你想要的画面。",
+  "dropTitle": "把视频拖到这里",
+  "dropHint": "支持 MP4、MOV、WebM 等，绝不上传。",
+  "tabOne": "单张",
+  "tabMany": "多张",
+  "tabCuts": "镜头",
+  "timeline": "视频位置",
+  "sharpest": "找最清晰的",
+  "sharpHint": "比较附近的帧并停在最不模糊的一帧",
+  "sharpDone": "这是附近最清晰的一帧",
+  "holdCompare": "按住对比",
+  "until": "到（秒）",
+  "grabN": "保存 {n} 帧",
+  "sensitivity": "灵敏度",
+  "scenesHint": "找出每次镜头切换并保存首帧。",
+  "contactSheet": "拼图总览",
+  "otherVideo": "换个视频"
 };

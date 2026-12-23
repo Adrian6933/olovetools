@@ -179,5 +179,22 @@ export default {
   "zoomOut": "Zoom out",
   "zoomReset": "Fit to the frame",
   "zoomActual": "Actual pixels (1:1)",
-  "zoomCloser": "Get much closer"
+  "zoomCloser": "Get much closer",
+  "siteLead": "Move through any video frame by frame and save the exact image you want, at full quality.",
+  "dropTitle": "Drop a video here",
+  "dropHint": "MP4, MOV, WebM and more. It is never uploaded.",
+  "tabOne": "One",
+  "tabMany": "Several",
+  "tabCuts": "Scene cuts",
+  "timeline": "Position in the video",
+  "sharpest": "Find the sharpest",
+  "sharpHint": "Compares the frames around this moment and stops on the least blurry one",
+  "sharpDone": "This is the sharpest frame nearby",
+  "holdCompare": "Hold to compare",
+  "until": "To (s)",
+  "grabN": "Save {n} frames",
+  "sensitivity": "Sensitivity",
+  "scenesHint": "Finds every change of shot and saves the first frame of each one.",
+  "contactSheet": "Contact sheet",
+  "otherVideo": "Another video"
 };

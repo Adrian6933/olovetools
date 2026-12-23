@@ -179,5 +179,22 @@ export default {
   "zoomOut": "縮小",
   "zoomReset": "画面に合わせる",
   "zoomActual": "等倍表示 (1:1)",
-  "zoomCloser": "さらに大きく"
+  "zoomCloser": "さらに大きく",
+  "siteLead": "動画を1フレームずつ送り、欲しい瞬間をそのままの画質で保存できます。",
+  "dropTitle": "動画をここにドロップ",
+  "dropHint": "MP4、MOV、WebMなど。アップロードはしません。",
+  "tabOne": "1枚",
+  "tabMany": "複数",
+  "tabCuts": "場面",
+  "timeline": "再生位置",
+  "sharpest": "最も鮮明なコマ",
+  "sharpHint": "前後のコマを比べ、最もブレの少ないコマで止まります",
+  "sharpDone": "周辺で最も鮮明なコマです",
+  "holdCompare": "長押しで比較",
+  "until": "終了 (秒)",
+  "grabN": "{n}コマを保存",
+  "sensitivity": "感度",
+  "scenesHint": "カットの切り替わりを見つけ、それぞれの最初のコマを保存します。",
+  "contactSheet": "一覧画像",
+  "otherVideo": "別の動画"
 };

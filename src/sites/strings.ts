@@ -95,7 +95,8 @@ export type UiStrings = Record<
   | 'before'
   | 'after'
   | 'fileBad'
-  | 'failed',
+  | 'failed'
+  | 'downloadZip',
   string
 >;
 
@@ -197,6 +198,7 @@ export const UI: Record<string, UiStrings> = {
     after: "After",
     fileBad: "This file could not be opened: {name}",
     failed: "Something went wrong. Try again.",
+    downloadZip: "Download ZIP",
   },
   es: {
     how: "Cómo funciona",
@@ -295,6 +297,7 @@ export const UI: Record<string, UiStrings> = {
     after: "Después",
     fileBad: "No se ha podido abrir este archivo: {name}",
     failed: "Algo ha fallado. Inténtalo otra vez.",
+    downloadZip: "Descargar ZIP",
   },
   fr: {
     how: "Comment ça marche",
@@ -393,6 +396,7 @@ export const UI: Record<string, UiStrings> = {
     after: "Après",
     fileBad: "Impossible d’ouvrir ce fichier : {name}",
     failed: "Une erreur est survenue. Réessayez.",
+    downloadZip: "Télécharger le ZIP",
   },
   de: {
     how: "So funktioniert’s",
@@ -491,6 +495,7 @@ export const UI: Record<string, UiStrings> = {
     after: "Nachher",
     fileBad: "Datei konnte nicht geöffnet werden: {name}",
     failed: "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    downloadZip: "ZIP herunterladen",
   },
   pt: {
     how: "Como funciona",
@@ -589,6 +594,7 @@ export const UI: Record<string, UiStrings> = {
     after: "Depois",
     fileBad: "Não foi possível abrir este ficheiro: {name}",
     failed: "Algo correu mal. Tente de novo.",
+    downloadZip: "Baixar ZIP",
   },
   ru: {
     how: "Как это работает",
@@ -687,6 +693,7 @@ export const UI: Record<string, UiStrings> = {
     after: "После",
     fileBad: "Не удалось открыть файл: {name}",
     failed: "Что-то пошло не так. Попробуйте ещё раз.",
+    downloadZip: "Скачать ZIP",
   },
   hi: {
     how: "यह कैसे काम करता है",
@@ -785,6 +792,7 @@ export const UI: Record<string, UiStrings> = {
     after: "बाद में",
     fileBad: "यह फ़ाइल नहीं खुल सकी: {name}",
     failed: "कुछ गड़बड़ हुई। फिर कोशिश करें।",
+    downloadZip: "ZIP डाउनलोड करें",
   },
   ja: {
     how: "使い方",
@@ -883,6 +891,7 @@ export const UI: Record<string, UiStrings> = {
     after: "後",
     fileBad: "ファイルを開けませんでした：{name}",
     failed: "問題が発生しました。もう一度お試しください。",
+    downloadZip: "ZIPをダウンロード",
   },
   zh: {
     how: "使用方法",
@@ -981,5 +990,6 @@ export const UI: Record<string, UiStrings> = {
     after: "之后",
     fileBad: "无法打开此文件：{name}",
     failed: "出了点问题，请重试。",
+    downloadZip: "下载 ZIP",
   },
 };

@@ -46,7 +46,6 @@ import WhiteboardFlow from '../tools/whiteboard-flow/WhiteboardFlow';
 import SubtitlesBolt from '../tools/subtitles-bolt/SubtitlesBolt';
 import EntropyBolt from '../tools/entropy-bolt/EntropyBolt';
 import WhoisBolt from '../tools/whois-bolt/WhoisBolt';
-import Framesnap from '../tools/framesnap/Framesnap';
 import Cleansnap from '../tools/cleansnap/Cleansnap';
 import Klipy from '../tools/klipy/Klipy';
 import ClipFlow from '../tools/clip-flow/ClipFlow';
@@ -2181,7 +2180,6 @@ const appSchema = {
         {tool === 'subtitles-bolt' && <SubtitlesBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'entropy-bolt' && <EntropyBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'whois-bolt' && <WhoisBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'framesnap' && <Framesnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'cleansnap' && <Cleansnap lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'klipy' && <Klipy lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'clip-flow' && <ClipFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}

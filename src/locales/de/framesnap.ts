@@ -179,5 +179,22 @@ export default {
   "zoomOut": "Herauszoomen",
   "zoomReset": "Ins Bild einpassen",
   "zoomActual": "Echte Pixel (1:1)",
-  "zoomCloser": "Viel näher heran"
+  "zoomCloser": "Viel näher heran",
+  "siteLead": "Geh Bild für Bild durch ein Video und sichere genau das gewünschte Bild in voller Qualität.",
+  "dropTitle": "Video hier ablegen",
+  "dropHint": "MP4, MOV, WebM und mehr. Es wird nichts hochgeladen.",
+  "tabOne": "Einzeln",
+  "tabMany": "Mehrere",
+  "tabCuts": "Schnitte",
+  "timeline": "Position im Video",
+  "sharpest": "Schärfstes finden",
+  "sharpHint": "Vergleicht die Bilder ringsum und bleibt beim schärfsten stehen",
+  "sharpDone": "Das ist das schärfste Bild in der Nähe",
+  "holdCompare": "Halten zum Vergleichen",
+  "until": "Bis (s)",
+  "grabN": "{n} Bilder sichern",
+  "sensitivity": "Empfindlichkeit",
+  "scenesHint": "Findet jeden Schnitt und sichert das erste Bild jeder Szene.",
+  "contactSheet": "Kontaktbogen",
+  "otherVideo": "Anderes Video"
 };

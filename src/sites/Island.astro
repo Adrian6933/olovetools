@@ -14,6 +14,7 @@ import LoremFlow from '../tools/lorem-flow/LoremFlow';
 import Base64Bolt from '../tools/base64-bolt/Base64Bolt';
 import RecordSnap from '../tools/recordsnap/RecordSnap';
 import HexToRgb from '../tools/hex-to-rgb/HexToRgb';
+import FrameSnap from '../tools/framesnap/FrameSnap';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -30,3 +31,4 @@ const p = { lang, t } as any;
 {tool === 'base64-bolt' && <Base64Bolt {...p} client:load />}
 {tool === 'recordsnap' && <RecordSnap {...p} client:load />}
 {tool === 'hex-to-rgb' && <HexToRgb {...p} client:load />}
+{tool === 'framesnap' && <FrameSnap {...p} client:load />}

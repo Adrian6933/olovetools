@@ -179,5 +179,22 @@ export default {
   "zoomOut": "Alejar",
   "zoomReset": "Ajustar al marco",
   "zoomActual": "Píxeles reales (1:1)",
-  "zoomCloser": "Acercarse mucho más"
+  "zoomCloser": "Acercarse mucho más",
+  "siteLead": "Muévete por cualquier vídeo fotograma a fotograma y guarda la imagen exacta que quieres, a máxima calidad.",
+  "dropTitle": "Suelta un vídeo aquí",
+  "dropHint": "MP4, MOV, WebM y más. No se sube a ningún sitio.",
+  "tabOne": "Uno",
+  "tabMany": "Varios",
+  "tabCuts": "Cambios",
+  "timeline": "Posición en el vídeo",
+  "sharpest": "Buscar el más nítido",
+  "sharpHint": "Compara los fotogramas de alrededor y se queda en el menos borroso",
+  "sharpDone": "Este es el fotograma más nítido de la zona",
+  "holdCompare": "Mantén para comparar",
+  "until": "Hasta (s)",
+  "grabN": "Guardar {n} fotogramas",
+  "sensitivity": "Sensibilidad",
+  "scenesHint": "Encuentra cada cambio de plano y guarda el primer fotograma de cada uno.",
+  "contactSheet": "Hoja de contactos",
+  "otherVideo": "Otro vídeo"
 };
