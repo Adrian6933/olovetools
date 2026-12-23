@@ -9,12 +9,14 @@ const PAGE = /^(title|name|h1|seoH1|siteLead|seo_title|seo_description|seoKeywor
 const prefixes = [...code.matchAll(/t\[`([^`$]+)\$/g)].map((m) => m[1]);
 // Bloques de la página antigua: su sitio lo ocupan stepN y featN.
 const OLD = /^(steps|features|featureList|howSteps|how|howItWorks|guideSteps|formats|hero|shortcuts|description|subtitle|badge)$/;
+// La página nueva cuenta tres pasos y cuatro ventajas; lo que pase de ahí es de la antigua.
+const EXTRA = /^(step[4-9]|feat([5-9]|1\d))(Title|Text)$/;
 const used = (k) => PAGE.test(k) || prefixes.some((p) => k.startsWith(p)) || new RegExp(`(^|[^\\w$])${k.replace(/[$.*+?^{}()|[\]\\]/g, '\\$&')}([^\\w$]|$)`).test(code);
 let gone = new Set();
 for (const lang of ['en', 'es', 'fr', 'de', 'pt', 'ru', 'hi', 'ja', 'zh']) {
   const p = `src/locales/${lang}/${slug}.ts`;
   const d = new Function('return (' + fs.readFileSync(p, 'utf8').replace(/^\uFEFF?\s*export\s+default\s*/, '').trim().replace(/;\s*$/, '') + ')')();
-  for (const k of Object.keys(d)) if (!used(k) || (d.siteLead && d.step1Title && OLD.test(k))) { delete d[k]; gone.add(k); }
+  for (const k of Object.keys(d)) if (!used(k) || EXTRA.test(k) || (d.siteLead && d.step1Title && OLD.test(k))) { delete d[k]; gone.add(k); }
   fs.writeFileSync(p, 'export default ' + JSON.stringify(d, null, 2) + ';\n');
 }
 console.log(`${slug}: ${gone.size} claves fuera`);

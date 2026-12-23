@@ -112,7 +112,7 @@ export default {
   "find": "Rechercher, ou un chemin comme $.items[0]",
   "openAll": "Tout ouvrir",
   "closeAll": "Tout fermer",
-  "found": "{n} trouvés",
+  "found": "Résultats : {n}",
   "badPath": "Ce chemin n’est pas encore complet",
   "tree": "Arbre des valeurs",
   "table": "Tableau des valeurs",

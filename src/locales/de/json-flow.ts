@@ -112,7 +112,7 @@ export default {
   "find": "Suchen oder Pfad wie $.items[0]",
   "openAll": "Alles öffnen",
   "closeAll": "Alles schließen",
-  "found": "{n} gefunden",
+  "found": "Treffer: {n}",
   "badPath": "Dieser Pfad ist noch nicht vollständig",
   "tree": "Wertebaum",
   "table": "Wertetabelle",

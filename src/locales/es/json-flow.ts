@@ -112,7 +112,7 @@ export default {
   "find": "Busca, o una ruta como $.items[0]",
   "openAll": "Abrir todo",
   "closeAll": "Cerrar todo",
-  "found": "{n} resultados",
+  "found": "Resultados: {n}",
   "badPath": "Esa ruta aún no está completa",
   "tree": "Árbol de valores",
   "table": "Tabla de valores",

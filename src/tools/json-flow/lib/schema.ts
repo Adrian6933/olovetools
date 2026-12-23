@@ -167,7 +167,8 @@ export function toTypeScript(root: JsonNode, rootName = 'Root'): string {
   const render = (current: Shape, hint: string): string => {
     switch (current.t) {
       case 'array':
-        return current.items ? `${render(current.items, singular(hint))}[]` : 'unknown[]';
+        if (!current.items) return 'unknown[]';
+        { const item = render(current.items, singular(hint)); return item.includes(' | ') ? `(${item})[]` : `${item}[]`; }
       case 'object': {
         if (current.props.size === 0) return 'Record<string, unknown>';
         const name = reserve(hint);
