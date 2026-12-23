@@ -18,6 +18,7 @@ import FrameSnap from '../tools/framesnap/FrameSnap';
 import AudioSnap from '../tools/audiosnap/AudioSnap';
 import PasteSnap from '../tools/pastesnap/PasteSnap';
 import ExifClear from '../tools/exif-clear/ExifClear';
+import BackgroundRemover from '../tools/backgroundremover/BackgroundRemover';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -38,3 +39,4 @@ const p = { lang, t } as any;
 {tool === 'audiosnap' && <AudioSnap {...p} client:load />}
 {tool === 'pastesnap' && <PasteSnap {...p} client:load />}
 {tool === 'exif-clear' && <ExifClear {...p} client:load />}
+{tool === 'backgroundremover' && <BackgroundRemover {...p} client:load />}

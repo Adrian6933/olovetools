@@ -6,8 +6,8 @@ interface View { z: number; x: number; y: number }
 const FIT: View = { z: 1, x: 0, y: 0 };
 
 /** Wheel (or pinch) zooms to the pointer, drag pans once zoomed in, double click goes back to fit. */
-export function ZoomPan({ children, max = 24, className, labels, disabled, controls = true, resetKey }: {
-  children: React.ReactNode; max?: number; className?: string; labels: { in: string; out: string; fit: string }; disabled?: boolean; controls?: boolean; resetKey?: unknown;
+export function ZoomPan({ children, max = 24, className, labels, disabled, controls = true, pan = true, resetKey }: {
+  children: React.ReactNode; max?: number; className?: string; labels: { in: string; out: string; fit: string }; disabled?: boolean; controls?: boolean; /** Off while a brush needs the drag; pinch and wheel still zoom. */ pan?: boolean; resetKey?: unknown;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [v, setV] = useState<View>(FIT);
@@ -41,16 +41,16 @@ export function ZoomPan({ children, max = 24, className, labels, disabled, contr
     if (other) {
       const before = Math.hypot(prev.x - other.x, prev.y - other.y), now = Math.hypot(e.clientX - other.x, e.clientY - other.y);
       if (before > 0) zoomAt(now / before, (e.clientX + other.x) / 2, (e.clientY + other.y) / 2);
-    } else setV(o => clampView({ ...o, x: o.x + e.clientX - prev.x, y: o.y + e.clientY - prev.y }));
+    } else if (pan) setV(o => clampView({ ...o, x: o.x + e.clientX - prev.x, y: o.y + e.clientY - prev.y }));
     pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
   };
   const drop = (e: React.PointerEvent) => { pts.current.delete(e.pointerId); };
   const btn = 'ui-focus grid place-items-center h-9 min-w-9 px-2 rounded-full cursor-pointer hover:bg-white/15 disabled:opacity-40 text-xs tabular-nums';
   return (
-    <div ref={box} data-zoomed={v.z > 1 || undefined} className={cx('relative overflow-hidden', v.z > 1 && 'cursor-grab active:cursor-grabbing touch-none', className)}
-      onPointerDown={e => { if (disabled || (e.target as HTMLElement).closest('button')) return; pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (v.z > 1) e.currentTarget.setPointerCapture(e.pointerId); }}
+    <div ref={box} data-zoomed={v.z > 1 || undefined} className={cx('relative overflow-hidden', v.z > 1 && 'touch-none', v.z > 1 && pan && 'cursor-grab active:cursor-grabbing', className)}
+      onPointerDown={e => { if (disabled || (e.target as HTMLElement).closest('button')) return; pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (v.z > 1 && pan) e.currentTarget.setPointerCapture(e.pointerId); }}
       onPointerMove={move} onPointerUp={drop} onPointerCancel={drop} onPointerLeave={e => { if (!e.currentTarget.hasPointerCapture(e.pointerId)) drop(e); }}
-      onDoubleClick={e => { if (!disabled && !(e.target as HTMLElement).closest('button')) (v.z > 1 ? setV(FIT) : zoomAt(3, e.clientX, e.clientY)); }}>
+      onDoubleClick={e => { if (!disabled && pan && !(e.target as HTMLElement).closest('button')) (v.z > 1 ? setV(FIT) : zoomAt(3, e.clientX, e.clientY)); }}>
       <div className="w-full h-full" style={{ transform: `translate(${v.x}px,${v.y}px) scale(${v.z})`, imageRendering: v.z > 6 ? 'pixelated' : undefined }}>{children}</div>
       {controls && !disabled && (
         <div className="absolute bottom-3 end-3 flex items-center rounded-full bg-black/55 backdrop-blur-md text-white p-0.5">
