@@ -1,9 +1,4 @@
-// ============================================================================
-// Exports
-// ----------------------------------------------------------------------------
-// The old tool offered one .txt and one CSS block, and both had the tool name
-// hardcoded in English with a mojibake em dash baked into the source file.
-// ============================================================================
+// Text formats for the palette.
 
 import { nameColor, rgbToHex, rgbToHsl, rgbToOklch, readableInk, type RGB } from './color';
 import type { Swatch } from './quantize';
@@ -46,7 +41,7 @@ export function slugFor(c: RGB, taken: Set<string>): string {
   return name;
 }
 
-function slugs(colors: RGB[]): string[] {
+export function slugs(colors: RGB[]): string[] {
   const taken = new Set<string>();
   return colors.map(c => slugFor(c, taken));
 }
@@ -62,7 +57,7 @@ export function buildExport(
   switch (format) {
     case 'css':
       return [
-        `/* Palette from ${sourceName} — oLoveTools ColorSnap */`,
+        `/* Palette from ${sourceName}, ColorSnap */`,
         ':root {',
         ...swatches.map((c, i) => `  --${names[i]}: ${hexes[i]};`),
         '}',
@@ -70,7 +65,7 @@ export function buildExport(
 
     case 'scss':
       return [
-        `// Palette from ${sourceName} — oLoveTools ColorSnap`,
+        `// Palette from ${sourceName}, ColorSnap`,
         ...swatches.map((c, i) => `$${names[i]}: ${hexes[i]};`),
         '',
         '$palette: (',
@@ -81,7 +76,7 @@ export function buildExport(
     case 'tailwind':
       // Tailwind v4 reads its theme from CSS, not from a JS config file.
       return [
-        `/* Palette from ${sourceName} — oLoveTools ColorSnap */`,
+        `/* Palette from ${sourceName}, ColorSnap */`,
         '@theme {',
         ...swatches.map((c, i) => `  --color-${names[i]}: ${hexes[i]};`),
         '}',
@@ -158,82 +153,4 @@ export function buildExport(
         ),
       ].join('\n');
   }
-}
-
-/**
- * Renders the palette as a PNG sheet. This is what travels to the next tool in
- * the suite, and what people drop into a moodboard.
- */
-export async function paletteSheet(swatches: Swatch[], sourceName: string): Promise<Blob | null> {
-  if (swatches.length === 0) return null;
-
-  const cell = 260;
-  const height = 360;
-  const footer = 56;
-  const canvas = document.createElement('canvas');
-  canvas.width = cell * swatches.length;
-  canvas.height = height + footer;
-
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return null;
-
-  ctx.fillStyle = '#0a0204';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  const names = slugs(swatches);
-
-  swatches.forEach((c, i) => {
-    const hex = rgbToHex(c.r, c.g, c.b);
-    const ink = readableInk(c);
-    const inkHex = rgbToHex(ink.r, ink.g, ink.b);
-
-    ctx.fillStyle = hex;
-    ctx.fillRect(i * cell, 0, cell, height);
-
-    ctx.fillStyle = inkHex;
-    ctx.globalAlpha = 1;
-    ctx.font = 'bold 30px ui-monospace, "SFMono-Regular", Menlo, monospace';
-    ctx.fillText(hex, i * cell + 24, height - 76);
-
-    ctx.globalAlpha = 0.72;
-    ctx.font = '18px system-ui, sans-serif';
-    ctx.fillText(names[i], i * cell + 24, height - 46);
-    ctx.fillText(`${(c.share * 100).toFixed(1)}%`, i * cell + 24, height - 24);
-    ctx.globalAlpha = 1;
-  });
-
-  ctx.fillStyle = '#f43f5e';
-  ctx.font = 'bold 20px system-ui, sans-serif';
-  ctx.fillText('ColorSnap', 24, height + 36);
-  ctx.fillStyle = '#64748b';
-  ctx.font = '17px system-ui, sans-serif';
-  ctx.fillText(sourceName, 150, height + 36);
-
-  return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-}
-
-export function download(content: string, filename: string, mime: string): void {
-  const blob = new Blob([content], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-}
-
-export function downloadBlob(blob: Blob, filename: string): void {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-}
-
-/** `sunset.heic` → `sunset-palette` */
-export function paletteBaseName(sourceName: string): string {
-  const dot = sourceName.lastIndexOf('.');
-  const stem = dot > 0 ? sourceName.slice(0, dot) : sourceName || 'palette';
-  return `${stem.replace(/[^\w.-]+/g, '-').slice(0, 48)}-palette`;
 }

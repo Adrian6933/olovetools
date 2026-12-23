@@ -24,6 +24,7 @@ import CropSnap from '../tools/cropsnap/CropSnap';
 import FormatFlow from '../tools/formatflow/FormatFlow';
 import WatermarkSnap from '../tools/watermark-snap/WatermarkSnap';
 import FaviconBolt from '../tools/favicon-bolt/FaviconBolt';
+import ColorSnap from '../tools/colorsnap/ColorSnap';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -50,3 +51,4 @@ const p = { lang, t } as any;
 {tool === 'formatflow' && <FormatFlow {...p} client:load />}
 {tool === 'watermark-snap' && <WatermarkSnap {...p} client:load />}
 {tool === 'favicon-bolt' && <FaviconBolt {...p} client:load />}
+{tool === 'colorsnap' && <ColorSnap {...p} client:load />}
