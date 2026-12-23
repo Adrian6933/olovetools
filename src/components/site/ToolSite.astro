@@ -5,6 +5,7 @@
  * src/sites/sites.ts y los textos del diccionario de la herramienta.
  */
 import { Font } from 'astro:assets';
+import FontAliases from '../FontAliases.astro';
 import '../../styles/global.css';
 import '../../styles/site.css';
 import Analytics from '../Analytics.astro';
@@ -109,6 +110,7 @@ const width = `site-w--${site.width ?? 'lg'}`;
     <link rel="manifest" href={`/${lang}/${slug}/app.webmanifest`} />
     <Font cssVariable="--ff-inter" preload={[{ weight: '100 900', subset: 'latin', style: 'normal' }]} />
     {font.css !== '--ff-inter' && <Font cssVariable={font.css} preload={[{ weight: '100 900', subset: 'latin', style: 'normal' }]} />}
+    {site.studio && <FontAliases studio />}
     <style is:inline set:html={css}></style>
     <meta name="google-adsense-account" content="ca-pub-4601581729676999" />
     <!-- AdSense al primer gesto o 3,5 s después de cargar, para no competir con la herramienta por pintar. -->

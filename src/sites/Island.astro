@@ -22,6 +22,7 @@ import BackgroundRemover from '../tools/backgroundremover/BackgroundRemover';
 import CompressSnap from '../tools/compresssnap/CompressSnap';
 import CropSnap from '../tools/cropsnap/CropSnap';
 import FormatFlow from '../tools/formatflow/FormatFlow';
+import WatermarkSnap from '../tools/watermark-snap/WatermarkSnap';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -46,3 +47,4 @@ const p = { lang, t } as any;
 {tool === 'compresssnap' && <CompressSnap {...p} client:load />}
 {tool === 'cropsnap' && <CropSnap {...p} client:load />}
 {tool === 'formatflow' && <FormatFlow {...p} client:load />}
+{tool === 'watermark-snap' && <WatermarkSnap {...p} client:load />}

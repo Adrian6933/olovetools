@@ -20,6 +20,8 @@ export interface Site {
   ambient?: 'halo' | 'grid' | 'dots' | 'duo' | 'floor' | 'rings';
   /** Ancho máximo del contenido. */
   width?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  /** Declara las tipografías para escribir sobre imágenes (src/lib/studioFonts.ts). */
+  studio?: boolean;
   /** Menú propio: [destino, clave del diccionario o `ui.xxx`]. */
   nav: Array<[href: string, label: string]>;
   /** Presentación de los bloques de debajo. */
@@ -153,7 +155,7 @@ export const SITES: Record<string, Site> = {
   },
   'watermark-snap': {
     name: 'WatermarkSnap', palette: 'yellow', font: 'bricolage', header: 'split', hero: 'compact', width: 'xl',
-    glyph: '<circle cx="12" cy="12" r="9"/><path d="M15 9.500a4 4 0 1 0 0 5"/>',
+    studio: true, glyph: '<circle cx="12" cy="12" r="9"/><path d="M15 9.500a4 4 0 1 0 0 5"/>',
     nav: [HOW, WHAT, FAQ],
     story: { how: 'row', features: 'list' },
   },
@@ -165,7 +167,7 @@ export const SITES: Record<string, Site> = {
   },
   'meme-bolt': {
     name: 'MemeBolt', palette: 'yellow', font: 'fredoka', header: 'corner', hero: 'compact', width: 'xl',
-    glyph: '<circle cx="12" cy="12" r="9.5"/><path d="M7 13.500c1 3 3 4.5 5 4.500s4-1.5 5-4.500z" fill="currentColor"/><path d="M7.5 9.500h2M14.5 9.500h2"/>',
+    studio: true, glyph: '<circle cx="12" cy="12" r="9.5"/><path d="M7 13.500c1 3 3 4.5 5 4.500s4-1.5 5-4.500z" fill="currentColor"/><path d="M7.5 9.500h2M14.5 9.500h2"/>',
     nav: [HOW, WHAT, FAQ],
     story: { how: 'row', features: 'bento' },
   },
@@ -357,7 +359,7 @@ export const SITES: Record<string, Site> = {
   },
   'socialbolt': {
     name: 'SocialBolt', palette: 'pink', font: 'sora', header: 'island', hero: 'center', width: 'md',
-    glyph: '<path d="M12 3v12M6.5 10l5.5 5.500L17.5 10M4 21h16"/>',
+    studio: true, glyph: '<path d="M12 3v12M6.5 10l5.5 5.500L17.5 10M4 21h16"/>',
     nav: [HOW, WHAT, FAQ],
     story: { how: 'split', features: 'columns' },
   },
@@ -387,7 +389,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow']);
+  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {

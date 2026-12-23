@@ -1,1151 +1,191 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createUniqueNamer } from '../../lib/uniqueName';
-import { motion } from 'framer-motion';
-import {
-  AlertCircle, ArrowUp, Check, Copy, Download, Eye, Image as ImageIcon, Layers as LayersIcon,
-  Loader2, Package, Plus, Redo2, Stamp, Trash2, Type, Undo2, Upload, X, Zap,
-} from 'lucide-react';
-
-import { createTranslator } from '../../locales/meta';
-import { HeavyTaskNote } from '../../components/shared/HeavyTaskNote';
-import { AdBanner } from '../../components/shared/AdBanner';
-import { fadeInUp } from '../../components/shared/motion';
+import { Download, Eye, Film, Image as ImageIcon, Plus, Redo2, Stamp, Trash2, Type, Undo2, X } from 'lucide-react';
+import type { ToolProps } from '../../sites/props';
+import { Button, Chip, ColorInput, Disclosure, DropZone, Group, Menu, MenuItem, NextSteps, Progress, Row, Select, Slider, Switch, TextInput, Toaster, cx, downloadBlob, formatBytes, toast, useFilePicker, usePersisted, useShortcuts, useUndo } from '../../components/ui';
 import { useHandoffIntake } from '../../lib/useHandoff';
-
-import { Header } from './components/Header';
-import { LayerPanel } from './components/LayerPanel';
-import { NextStepBar } from './components/NextStepBar';
+import { ACCEPTED_TYPES, decodeFile, isSupportedImage } from '../../lib/decodeImage';
+import { STUDIO_FONTS, fontStack } from '../../lib/studioFonts';
+import { convertVideo, probeMedia, thumbnails } from '../../lib/video';
+import { Signature } from './components/Signature';
 import { Stage } from './components/Stage';
-import { Toggle } from './components/Fields';
-import {
-  IconBatch, IconHandoff, IconLayers, IconLocal, IconPlace, IconTile,
-  StepDesign, StepDrop, StepExport, StepPlace,
-} from './components/Illustrations';
+import { ANCHORS, BLEND_MODES, PRESET_IDS, applyPreset, createLogoLayer, createTextLayer, type PresetId } from './lib/layers';
+import { buildAsset, keyFor, lookOf, readLogo, type Logo } from './lib/logos';
+import { ensureFonts, renderComposite } from './lib/render';
+import type { Layer, LogoAsset, LogoLayer, TextLayer } from './types';
 
-import type {
-  EditorSnapshot, ExportSettings, ImageItem, Layer, LogoAsset, OutputFormat, TextLayer,
-} from './types';
-import { applyPreset, createLogoLayer, createTextLayer, duplicateLayer, newId, type PresetId } from './lib/layers';
-import { ensureFonts } from './lib/render';
-import {
-  ACCEPT_ATTRIBUTE, Encoder, PREVIEW_MAX_EDGE, decodeImage, downloadBlob, formatBytes,
-  looksLikeImage, normaliseFile, outputName,
-} from './lib/pipeline';
+interface Item { id: number; file: File; name: string; video: boolean; thumb: string; width: number; height: number }
+interface Out { format: 'keep' | 'image/jpeg' | 'image/png' | 'image/webp'; quality: number; edge: number }
+const EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+const isVideo = (f: File) => /^video\//.test(f.type) || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name);
+const isOut = (v: unknown): v is Out => { const o = v as Out; return !!o && ['keep', 'image/jpeg', 'image/png', 'image/webp'].includes(o.format) && o.quality > 0 && o.quality <= 100 && o.edge >= 0; };
+const isLogos = (v: unknown): v is Logo[] => Array.isArray(v) && v.every(l => typeof l?.id === 'string' && typeof l?.data === 'string');
+const isLayers = (v: unknown): v is Layer[] => Array.isArray(v) && v.every(l => typeof l?.id === 'string' && ['text', 'logo'].includes(l?.kind) && typeof l?.scale === 'number' && !!l?.tile && !!l?.pos);
+/** {n}, {date}, {file} in a text become the number, the day or the name of each picture. */
+const fill = (layers: Layer[], i: Item, n: number, lang: string): Layer[] => layers.map(l => (l.kind === 'text' && l.text.includes('{') ? { ...l, text: l.text.replaceAll('{n}', String(n + 1)).replaceAll('{file}', i.name).replaceAll('{date}', new Date(i.file.lastModified || Date.now()).toLocaleDateString(lang)) } : l));
+const preset = (l: Layer, p: PresetId): Layer => { if (l.kind === 'text') return applyPreset(l, p); const r = applyPreset(createTextLayer(''), p); return { ...l, placement: r.placement, anchor: r.anchor, margin: r.margin, rotation: r.rotation, tile: r.tile, blend: 'normal', opacity: p === 'tiled' ? 0.4 : p === 'stamp' ? 0.45 : 0.85, scale: r.scale * (p === 'corner' || p === 'banner' ? 4 : 3.5) }; };
+const CORNERS = ['bottom-right', 'bottom-left', 'top-right', 'top-left', 'bottom-center'] as const;
+let seq = 0;
 
-interface WatermarkSnapProps {
-  lang: string;
-  dictionary: any;
+export default function WatermarkSnap({ lang, t }: ToolProps) {
+  const ui = t.ui;
+  const [items, setItems] = useState<Item[]>([]);
+  const [current, setCurrent] = useState(0);
+  const [saved, setSaved] = usePersisted<Layer[]>('watermark:layers', [], isLayers);
+  const [logos, setLogos] = usePersisted<Logo[]>('watermark:logos', [], isLogos);
+  const [out, setOut] = usePersisted<Out>('watermark:out', { format: 'keep', quality: 92, edge: 0 }, isOut);
+  const { value: layers, set: setLayers, undo, redo, reset, canUndo, canRedo } = useUndo<Layer[]>([]);
+  const [picked, setPicked] = useState('');
+  const [assets, setAssets] = useState<Map<string, LogoAsset>>(new Map());
+  const [shot, setShot] = useState<{ id: number; source: ImageBitmap } | null>(null);
+  const [signing, setSigning] = useState(false);
+  const [bare, setBare] = useState(false);
+  const [job, setJob] = useState<{ done: number; total: number; part: number } | null>(null);
+  const abort = useRef<AbortController | null>(null), fontsReady = useRef(0), [, tick] = useState(0);
+  const pick = useFilePicker(`${ACCEPTED_TYPES},video/*`, true), pickLogo = useFilePicker('image/*,.svg');
+  const item = items[Math.min(current, items.length - 1)], layer = layers.find(l => l.id === picked) ?? layers[layers.length - 1];
+
+  useEffect(() => { if (items.length && !layers.length) { const first = saved.length ? saved : [applyPreset(createTextLayer(t.defaultWatermarkText), 'corner')]; reset(first); setPicked(first[first.length - 1].id); } }, [items.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (layers.length) setSaved(layers); }, [layers, setSaved]);
+  useEffect(() => { const n = ++fontsReady.current; void ensureFonts(layers).then(() => { if (n === fontsReady.current) tick(x => x + 1); }); }, [layers.map(l => (l.kind === 'text' ? l.fontFamily + l.fontWeight : '')).join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const needed = [...new Set(layers.filter((l): l is LogoLayer => l.kind === 'logo').map(l => l.assetId))].join('|');
+  useEffect(() => { for (const key of needed.split('|')) { const look = lookOf(key), logo = logos.find(l => l.id === look.id); if (logo && !assets.has(key)) void buildAsset(logo, look).then(a => setAssets(m => new Map(m).set(key, a))); } }, [needed, logos]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const add = useCallback(async (files: File[]) => {
+    for (const file of files) {
+      const name = (file.name || 'image').replace(/\.[^.]+$/, '');
+      try {
+        if (isVideo(file)) { const m = await probeMedia(file); if (!m.video) throw new Error('no video'); const [thumb] = await thumbnails(file, 1, 160); setItems(l => [...l, { id: ++seq, file, name, video: true, thumb, width: m.width, height: m.height }]); continue; }
+        if (!isSupportedImage(file)) throw new Error('type');
+        const { bitmap: b } = await decodeFile(file), c = document.createElement('canvas'), k = Math.min(1, 240 / Math.max(b.width, b.height)); c.width = Math.max(1, Math.round(b.width * k)); c.height = Math.max(1, Math.round(b.height * k)); c.getContext('2d')!.drawImage(b, 0, 0, c.width, c.height);
+        const it: Item = { id: ++seq, file, name, video: false, thumb: c.toDataURL('image/jpeg', 0.8), width: b.width, height: b.height }; b.close(); setItems(l => [...l, it]);
+      } catch { toast.error(`${file.name}: ${t.errorDecode}`); }
+    }
+  }, [t]);
+  useHandoffIntake((f, _s, more) => void add([f, ...more]));
+  useEffect(() => {
+    if (!item) return; let on = true;
+    const load = item.video ? thumbnails(item.file, 1, Math.min(1080, item.height)).then(async ([u]) => createImageBitmap(await (await fetch(u)).blob())) : decodeFile(item.file).then(d => d.bitmap);
+    void load.then(source => { if (on) setShot(o => { o?.source.close(); return { id: item.id, source }; }); else source.close(); });
+    return () => { on = false; };
+  }, [item?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const patch = useCallback((id: string, p: Partial<Layer>) => setLayers(l => l.map(x => (x.id === id ? ({ ...x, ...p } as Layer) : x))), [setLayers]);
+  const put = (p: Partial<TextLayer> | Partial<LogoLayer>) => patch(layer.id, p as Partial<Layer>);
+  /** A new mark goes to a corner nobody is using yet. */
+  const push = (l: Layer) => { const free = CORNERS.find(a => !layers.some(x => x.placement === 'anchor' && x.anchor === a)) ?? 'center'; setLayers(x => [...x, { ...l, anchor: free }]); setPicked(l.id); };
+  const addLogo = async (file: Blob, name: string, tint = '') => { try { const logo = await readLogo(file, name), look = { tint, clear: false }; setLogos(l => [...l.slice(-3), logo]); const a = await buildAsset(logo, look); setAssets(m => new Map(m).set(a.id, a)); push(createLogoLayer(a.id, { placement: 'anchor', anchor: 'bottom-right', scale: 20 })); } catch { toast.error(t.errorLogo); } };
+  const remove = (l: Layer) => { setLayers(x => x.filter(y => y.id !== l.id)); };
+  useShortcuts({ 'mod+z': undo, 'shift+mod+z': redo });
+
+  const shown = useMemo(() => (item ? fill(layers, item, Math.min(current, items.length - 1), lang) : []), [layers, item, current, items.length, lang]);
+  const make = async (i: Item, n: number, onPart: (p: number) => void, signal: AbortSignal): Promise<{ blob: Blob; name: string }> => {
+    const marks = fill(layers, i, n, lang);
+    if (i.video) {
+      const flat = marks.every(l => l.blend === 'normal'), empty = new OffscreenCanvas(1, 1); empty.getContext('2d'); let sheet: OffscreenCanvas | null = null;
+      const blob = await convertVideo(i.file, { format: 'mp4', width: out.edge && Math.max(i.width, i.height) > out.edge ? Math.round((i.width * out.edge) / Math.max(i.width, i.height)) : undefined, onProgress: onPart, signal, paint: (g, w, h) => { if (!flat) { renderComposite(g, empty, w, h, marks, assets); return; } if (sheet?.width !== w) { sheet = new OffscreenCanvas(w, h); renderComposite(sheet.getContext('2d')!, empty, w, h, marks, assets); } g.drawImage(sheet!, 0, 0); } });
+      return { blob, name: `${i.name}-${t.fileSuffix}.mp4` };
+    }
+    const { bitmap: b, mime } = await decodeFile(i.file), k = out.edge ? Math.min(1, out.edge / Math.max(b.width, b.height)) : 1, c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
+    const type = out.format === 'keep' ? (EXT[mime] ? mime : 'image/jpeg') : out.format, g = c.getContext('2d')!; if (type === 'image/jpeg') { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); }
+    renderComposite(g, b, c.width, c.height, marks, assets); b.close();
+    const blob = await new Promise<Blob>((ok, no) => c.toBlob(x => (x ? ok(x) : no(new Error('encode'))), type, out.quality / 100));
+    return { blob, name: `${i.name}-${t.fileSuffix}.${EXT[type]}` };
+  };
+  const save = async (list: Item[]) => {
+    const ctl = new AbortController(); abort.current = ctl; await ensureFonts(layers); const files: Array<{ blob: Blob; name: string }> = [];
+    for (const [n, i] of list.entries()) { if (ctl.signal.aborted) break; setJob({ done: n, total: list.length, part: 0 }); try { files.push(await make(i, items.indexOf(i), part => setJob({ done: n, total: list.length, part }), ctl.signal)); } catch (e) { if (!ctl.signal.aborted) toast.error(`${i.name}: ${t.errorExport.replace('{msg}', String((e as Error).message ?? e))}`); } await new Promise(r => setTimeout(r)); }
+    setJob(null); if (ctl.signal.aborted || !files.length) return;
+    if (files.length === 1) { downloadBlob(files[0].blob, files[0].name); toast.success(`${files[0].name}, ${formatBytes(files[0].blob.size, lang)}`); return; }
+    const { default: JSZip } = await import('jszip'), z = new JSZip(); files.forEach((f, n) => z.file(z.file(f.name) ? `${n + 1}-${f.name}` : f.name, f.blob)); downloadBlob(await z.generateAsync({ type: 'blob', compression: 'STORE' }), 'watermarked.zip');
+  };
+
+  if (!item) return <><Toaster closeLabel={ui.close} /><DropZone accept={`${ACCEPTED_TYPES},video/*`} multiple acceptPaste onFiles={f => void add(f)} icon={<Stamp />} title={t.dropTitle} hint={t.dropHint} buttonLabel={ui.chooseFiles} dropLabel={ui.dropNow} className="min-h-[26rem]" /></>;
+
+  const look = layer?.kind === 'logo' ? lookOf(layer.assetId) : null, setLook = (p: Partial<{ tint: string; clear: boolean }>) => look && put({ assetId: keyFor(look.id, { ...look, ...p }) });
+  const range = (label: string, value: number, min: number, max: number, on: (n: number) => void, unit = '') => <Row stack label={label} value={`${Math.round(value)}${unit}`}><Slider label={label} min={min} max={max} value={value} onChange={on} /></Row>;
+  const source = shot?.id === item.id ? shot.source : null;
+  return (
+    <DropZone accept={`${ACCEPTED_TYPES},video/*`} multiple acceptPaste onFiles={f => void add(f)} dropLabel={ui.dropNow} className="border-0! bg-transparent! p-0! rounded-none! cursor-default block! text-start">
+      <Toaster closeLabel={ui.close} />
+      <div className="grid gap-5 lg:grid-cols-[21rem_minmax(0,1fr)] items-start">
+        <aside className="space-y-4 max-lg:order-2">
+          <div className="flex flex-wrap gap-1.5 items-center">
+            {layers.map(l => <Chip key={l.id} active={l.id === layer?.id} onClick={() => setPicked(l.id)}><span className="inline-flex items-center gap-1.5 max-w-36">{l.kind === 'text' ? <Type className="w-3.5 h-3.5 shrink-0" /> : <ImageIcon className="w-3.5 h-3.5 shrink-0" />}<span className="truncate">{l.kind === 'text' ? l.text || t.textMark : t.logoMark}</span></span></Chip>)}
+            <Menu trigger={p => <Button {...p} size="sm" icon={<Plus />}>{t.addMark}</Button>}>
+              <MenuItem onClick={() => push(applyPreset(createTextLayer(t.defaultWatermarkText), 'corner'))}>{t.textMark}</MenuItem>
+              <MenuItem onClick={async () => { const f = (await pickLogo())[0]; if (f) void addLogo(f, f.name); }}>{t.logoMark}</MenuItem>
+              <MenuItem onClick={() => setSigning(true)}>{t.signMark}</MenuItem>
+            </Menu>
+          </div>
+          {signing && <Group><div className="p-4"><Signature t={t} onCancel={() => setSigning(false)} onDone={b => { setSigning(false); void addLogo(b, t.signMark, '#ffffff'); }} /></div></Group>}
+          {layer && !signing && <>
+            <Group>
+              {layer.kind === 'text' ? <div className="p-4 space-y-3">
+                <TextInput aria-label={t.sectionContent} value={layer.text} onChange={e => put({ text: e.target.value })} placeholder={t.textPlaceholder} />
+                <div className="flex flex-wrap gap-1.5">{[['{n}', t.varNumber], ['{date}', t.varDate], ['{file}', t.varName]].map(([v, l]) => <Chip key={v} onClick={() => put({ text: `${layer.text} ${v}`.trim() })}>{l}</Chip>)}</div>
+                <div className="flex gap-2"><Select label={t.labelFont} className="flex-1" value={layer.fontFamily} onChange={fontFamily => put({ fontFamily })} options={STUDIO_FONTS.map(f => ({ value: fontStack(f.family), label: f.family }))} /><ColorInput label={t.labelColor} value={layer.color} onChange={color => put({ color })} /></div>
+              </div> : look && <>
+                <Row label={t.oneColor}><span className="flex gap-1.5">{['', '#ffffff', '#000000'].map(c => <button key={c} type="button" aria-label={c || ui.none} title={c || ui.none} aria-pressed={look.tint === c} onClick={() => setLook({ tint: c })} className={cx('ui-focus w-8 h-8 rounded-full cursor-pointer shadow-[inset_0_0_0_1px_rgba(128,128,128,.5)]', look.tint === c && 'ring-2 ring-acc ring-offset-2 ring-offset-ui-surface')} style={{ background: c || 'conic-gradient(#ff453a,#ffd60a,#30d158,#0a84ff,#bf5af2,#ff453a)' }} />)}</span></Row>
+                <Row label={t.clearWhite}><Switch label={t.clearWhite} checked={look.clear} onChange={clear => setLook({ clear })} /></Row></>}
+            </Group>
+            <div className="grid grid-cols-4 gap-2">{PRESET_IDS.map(p => <StyleTile key={p} label={t[`preset_${p}`]} thumb={item.thumb} layers={fill([preset(layer, p)], item, current, lang)} assets={assets} onClick={() => patch(layer.id, preset(layer, p))} />)}</div>
+            <Group>
+              <Row label={t.repeat}><Switch label={t.repeat} checked={layer.placement === 'tile'} onChange={on => put({ placement: on ? 'tile' : 'anchor' })} /></Row>
+              {layer.placement !== 'tile' ? <Row label={t.where} hint={t.whereHint}><span role="group" aria-label={t.where} className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-ui-fill">{ANCHORS.map(a => <button key={a} type="button" aria-label={t[`anchor_${a}`]} title={t[`anchor_${a}`]} aria-pressed={layer.placement === 'anchor' && layer.anchor === a} onClick={() => put({ placement: 'anchor', anchor: a })} className={cx('ui-focus w-7 h-6 rounded-md cursor-pointer', layer.placement === 'anchor' && layer.anchor === a ? 'bg-acc' : 'bg-ui-surface hover:bg-ui-border-strong')} />)}</span></Row>
+                : range(t.spacing, layer.tile.gapX, 0, 300, n => put({ tile: { ...layer.tile, gapX: n, gapY: n * 2 } }), ' %')}
+              {range(t.labelSize, layer.scale, 1, layer.kind === 'logo' ? 100 : 40, scale => put({ scale }))}
+              {range(t.labelOpacity, layer.opacity * 100, 3, 100, n => put({ opacity: n / 100 }), ' %')}
+              {layer.placement === 'tile' ? range(t.labelRotation, layer.tile.angle, -90, 90, angle => put({ tile: { ...layer.tile, angle } }), '°') : range(t.labelRotation, layer.rotation, -180, 180, rotation => put({ rotation }), '°')}
+            </Group>
+            <Disclosure title={t.fineTune}><div className="space-y-1 -mx-1">
+              {layer.kind === 'text' && <>
+                <Row label={t.labelStroke}><Toggle on={layer.stroke.enabled} label={t.labelStroke} color={layer.stroke.color} set={(enabled, color) => put({ stroke: { ...layer.stroke, enabled, color } })} /></Row>
+                <Row label={t.labelShadow}><Switch label={t.labelShadow} checked={layer.shadow.enabled} onChange={enabled => put({ shadow: { ...layer.shadow, enabled } })} /></Row>
+                <Row label={t.labelPlate}><Toggle on={layer.plate.enabled} label={t.labelPlate} color={/^#/.test(layer.plate.color) ? layer.plate.color : '#000000'} set={(enabled, color) => put({ plate: { ...layer.plate, enabled, color: enabled && !layer.plate.enabled ? layer.plate.color : color } })} /></Row>
+                {range(t.labelWeight, layer.fontWeight, 300, 900, n => put({ fontWeight: Math.round(n / 100) * 100 }))}
+                {range(t.labelTracking, layer.letterSpacing, -10, 60, letterSpacing => put({ letterSpacing }), ' %')}
+              </>}
+              {layer.placement === 'anchor' && range(t.labelMargin, layer.margin, 0, 20, margin => put({ margin }), ' %')}
+              <Row label={t.labelBlend}><Select label={t.labelBlend} value={layer.blend} onChange={v => put({ blend: v as Layer['blend'] })} options={BLEND_MODES.map(b => ({ value: b, label: t[`blend_${b}`] }))} /></Row>
+            </div></Disclosure>
+            <Button fill variant="ghost" icon={<Trash2 />} onClick={() => remove(layer)}>{t.removeMark}</Button>
+          </>}
+        </aside>
+        <section className="min-w-0 space-y-3">
+          <div className="flex items-center gap-1"><Button size="icon-sm" variant="ghost" aria-label={ui.undo} title={ui.undo} disabled={!canUndo} icon={<Undo2 />} onClick={undo} /><Button size="icon-sm" variant="ghost" aria-label={ui.redo} title={ui.redo} disabled={!canRedo} icon={<Redo2 />} onClick={redo} />
+            <Button size="sm" variant="ghost" aria-label={t.holdOriginal} title={t.holdOriginal} icon={<Eye />} onPointerDown={() => setBare(true)} onPointerUp={() => setBare(false)} onPointerLeave={() => setBare(false)}><span className="hidden sm:inline">{t.holdOriginal}</span></Button>
+            <Button variant="primary" className="ms-auto" disabled={!!job || !layers.length} icon={<Download />} onClick={() => void save(items)}>{items.length > 1 ? `${ui.downloadAll} (${items.length})` : ui.download}</Button></div>
+          {job && <div className="rounded-ui-lg bg-ui-surface shadow-ui-card p-4 flex items-center gap-4"><div className="flex-1"><Progress label={t.exportingTitle} value={((job.done + job.part) / job.total) * 100} /></div><span className="text-sm text-ui-muted tabular-nums">{job.done + 1} / {job.total}</span><Button size="sm" onClick={() => { abort.current?.abort(); setJob(null); }}>{t.stop}</Button></div>}
+          <div className="h-[52vh] min-h-80 lg:h-[66vh] rounded-[1.75rem] bg-ui-surface shadow-ui-card p-4">{source ? <Stage source={source} width={item.width} height={item.height} layers={shown} assets={assets} selected={layer?.id ?? ''} bare={bare} onSelect={setPicked} onPatch={patch} label={item.name} turnLabel={t.labelRotation} sizeLabel={t.labelSize} /> : <div className="grid place-items-center h-full text-ui-muted">{ui.working}</div>}</div>
+          <div className="flex gap-2 overflow-x-auto p-1 -m-1">
+            {items.map((i, n) => <div key={i.id} className="relative shrink-0 group"><button type="button" aria-label={i.name} aria-pressed={i === item} onClick={() => setCurrent(n)} className={cx('ui-focus relative block h-20 rounded-xl overflow-hidden cursor-pointer', i === item ? 'ring-3 ring-acc' : 'opacity-80 hover:opacity-100')}><Mini item={i} layers={fill(layers, i, n, lang)} assets={assets} />{i.video && <Film className="absolute bottom-1.5 start-1.5 w-4 h-4 text-white drop-shadow" />}</button>
+              <button type="button" aria-label={`${ui.remove}: ${i.name}`} onClick={() => { setItems(l => l.filter(x => x !== i)); setCurrent(c => Math.max(0, c > n ? c - 1 : c)); }} className="ui-focus absolute top-1 end-1 grid place-items-center w-6 h-6 rounded-full bg-black/60 text-white cursor-pointer sm:opacity-0 group-hover:opacity-100 focus-visible:opacity-100"><X className="w-3 h-3" /></button></div>)}
+            <button type="button" aria-label={ui.addMore} title={ui.addMore} onClick={async () => void add(await pick())} className="ui-focus shrink-0 grid place-items-center w-20 h-20 rounded-xl border border-dashed border-ui-border-strong text-ui-muted hover:text-ui-text cursor-pointer"><Plus className="w-5 h-5" /></button>
+          </div>
+          <Disclosure title={t.fileOptions}><div className="grid sm:grid-cols-3 gap-4 pt-1 text-sm">
+            <label className="space-y-2">{ui.format}<Select label={ui.format} className="w-full" value={out.format} onChange={v => setOut(o => ({ ...o, format: v as Out['format'] }))} options={[{ value: 'keep', label: t.keepFormat }, { value: 'image/jpeg', label: 'JPG' }, { value: 'image/png', label: 'PNG' }, { value: 'image/webp', label: 'WebP' }]} /></label>
+            <label className="space-y-2">{t.labelMaxSize}<Select label={t.labelMaxSize} className="w-full" value={String(out.edge)} onChange={v => setOut(o => ({ ...o, edge: Number(v) }))} options={[0, 3840, 2560, 1920, 1280, 1080].map(e => ({ value: String(e), label: e ? `${e} px` : t.sizeOriginal }))} /></label>
+            <label className="space-y-2"><span className="flex justify-between">{t.labelQuality}<span className="text-ui-muted tabular-nums">{out.quality}</span></span><Slider label={t.labelQuality} min={40} max={100} value={out.quality} onChange={quality => setOut(o => ({ ...o, quality }))} /></label>
+          </div></Disclosure>
+        </section>
+      </div>
+      {!item.video && layers.length > 0 && <div className="mt-6"><NextSteps t={t} lang={lang} from="watermark-snap" steps={[['compresssnap', 'nextCompress'], ['cropsnap', 'nextCrop'], ['formatflow', 'nextFormat']]} getResult={() => make(item, current, () => {}, new AbortController().signal)} /></div>}
+    </DropZone>
+  );
 }
 
-const MAX_HISTORY = 80;
-const OUTPUT_FORMATS: OutputFormat[] = ['png', 'jpeg', 'webp'];
-const SIZE_LIMITS = [0, 4096, 2560, 1920, 1280];
+const Toggle = ({ on, label, color, set }: { on: boolean; label: string; color: string; set: (on: boolean, color: string) => void }) => <span className="flex items-center gap-2">{on && <ColorInput label={label} value={color} onChange={c => set(true, c)} />}<Switch label={label} checked={on} onChange={v => set(v, color)} /></span>;
 
-export const WatermarkSnap: React.FC<WatermarkSnapProps> = ({ lang, dictionary }) => {
-  const t = createTranslator(dictionary);
-
-  // ---------------------------------------------------------------------------
-  // Estado
-  // ---------------------------------------------------------------------------
-  const [items, setItems] = useState<ImageItem[]>([]);
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const [preview, setPreview] = useState<{ id: string; bitmap: ImageBitmap; width: number; height: number } | null>(null);
-
-  const [layers, setLayers] = useState<Layer[]>([]);
-  const [selectedLayerId, setSelectedLayerId] = useState<string | null>(null);
-  const [assetTick, setAssetTick] = useState(0);
-  const assetsRef = useRef<Map<string, LogoAsset>>(new Map());
-
-  // El historial vive en refs y no en el estado: un `commit` disparado desde el
-  // mismo manejador que acaba de llamar a `patchLayer` leería el `layers` viejo
-  // si dependiera del closure de React.
-  const historyRef = useRef<EditorSnapshot[]>([{ layers: [], selectedLayerId: null }]);
-  const historyIndexRef = useRef(0);
-  const [, bumpHistory] = useState(0);
-
-  const [settings, setSettings] = useState<ExportSettings>({
-    format: 'png',
-    quality: 0.92,
-    maxSize: 0,
-    suffix: '-watermarked',
-  });
-
-  const [compare, setCompare] = useState(false);
-  const [dragging, setDragging] = useState(false);
-  const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
-  const [notice, setNotice] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
-  const [stats, setStats] = useState<{ drawCalls: number; ms: number } | null>(null);
-  const [redrawKey, setRedrawKey] = useState(0);
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  const [prefersReduced, setPrefersReduced] = useState(false);
-
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const logoInputRef = useRef<HTMLInputElement>(null);
-  const encoderRef = useRef<Encoder | null>(null);
-  const previewRef = useRef(preview);
-  previewRef.current = preview;
-
-  const activeItem = useMemo(() => items.find(i => i.id === activeId) || null, [items, activeId]);
-  // Copia nueva en cada `assetTick`: el Map de refs conserva su identidad, así
-  // que sin esto el visor no se enteraría de que hay un logo nuevo que dibujar.
-  const assets = useMemo(() => new Map(assetsRef.current), [assetTick]);
-
-  const layersRef = useRef(layers);
-  layersRef.current = layers;
-  const selectedLayerRef = useRef(selectedLayerId);
-  selectedLayerRef.current = selectedLayerId;
-
+function useDrawn(thumb: string, layers: Layer[], assets: Map<string, LogoAsset>, height: number) {
+  const ref = useRef<HTMLCanvasElement>(null), img = useRef<HTMLImageElement | null>(null), sign = JSON.stringify(layers);
   useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setPrefersReduced(query.matches);
-    sync();
-    query.addEventListener('change', sync);
-    const onScroll = () => setShowScrollTop(window.scrollY > 900);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      query.removeEventListener('change', sync);
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!notice) return;
-    const id = setTimeout(() => setNotice(null), 6000);
-    return () => clearTimeout(id);
-  }, [notice]);
-
-  // ---------------------------------------------------------------------------
-  // Historial (guarda descripciones de capa, no bitmaps: ~400 bytes por paso)
-  // ---------------------------------------------------------------------------
-  const pushSnapshot = useCallback((snapshot: EditorSnapshot) => {
-    const stack = historyRef.current.slice(0, historyIndexRef.current + 1);
-    const last = stack[stack.length - 1];
-    // Un slider emite decenas de eventos; sólo entra en el historial lo que
-    // realmente cambió el resultado.
-    if (last && JSON.stringify(last.layers) === JSON.stringify(snapshot.layers)) return;
-    stack.push(snapshot);
-    while (stack.length > MAX_HISTORY) stack.shift();
-    historyRef.current = stack;
-    historyIndexRef.current = stack.length - 1;
-    bumpHistory(n => n + 1);
-  }, []);
-
-  /** Cierra el cambio en curso. Se aplaza un tick para leer el estado ya aplicado. */
-  const commit = useCallback(() => {
-    window.setTimeout(
-      () => pushSnapshot({ layers: layersRef.current, selectedLayerId: selectedLayerRef.current }),
-      0
-    );
-  }, [pushSnapshot]);
-
-  const jumpHistory = useCallback((direction: -1 | 1) => {
-    const target = historyIndexRef.current + direction;
-    if (target < 0 || target >= historyRef.current.length) return;
-    historyIndexRef.current = target;
-    const snapshot = historyRef.current[target];
-    setLayers(snapshot.layers);
-    setSelectedLayerId(snapshot.selectedLayerId);
-    bumpHistory(n => n + 1);
-  }, []);
-
-  const canUndo = historyIndexRef.current > 0;
-  const canRedo = historyIndexRef.current < historyRef.current.length - 1;
-
-  // ---------------------------------------------------------------------------
-  // Entrada de ficheros
-  // ---------------------------------------------------------------------------
-  const addFiles = useCallback(async (list: FileList | File[]) => {
-    const incoming = Array.from(list);
-    if (incoming.length === 0) return;
-
-    const accepted: ImageItem[] = [];
-    let rejected = 0;
-
-    for (const raw of incoming) {
-      if (!looksLikeImage(raw)) {
-        rejected++;
-        continue;
-      }
-      try {
-        // El HEIC se convierte aquí, en la entrada, para que el resto del
-        // programa trabaje siempre con algo que el canvas sepa dibujar.
-        const file = await normaliseFile(raw);
-        const probe = await decodeImage(file, 64);
-        accepted.push({
-          id: newId('i'),
-          file,
-          name: file.name,
-          size: file.size,
-          width: probe.width,
-          height: probe.height,
-          url: URL.createObjectURL(file),
-          status: 'ready',
-        });
-        probe.bitmap.close();
-      } catch {
-        rejected++;
-      }
-    }
-
-    if (rejected > 0) {
-      setNotice({
-        kind: 'error',
-        text: (t.errorUnsupported || '{n} file(s) could not be read. Supported: JPG, PNG, WebP, AVIF, GIF, SVG and HEIC.')
-          .replace('{n}', String(rejected)),
-      });
-    }
-    if (accepted.length === 0) return;
-
-    setItems(prev => [...prev, ...accepted]);
-    setActiveId(current => current ?? accepted[0].id);
-  }, [t]);
-
-  // Recibe un fichero de otra herramienta (p. ej. un recorte de Background Remover).
-  useHandoffIntake(file => { void addFiles([file]); });
-
-  // Pegar una imagen del portapapeles.
-  useEffect(() => {
-    const onPaste = (e: ClipboardEvent) => {
-      const files = Array.from(e.clipboardData?.files || []);
-      if (files.length > 0) {
-        e.preventDefault();
-        void addFiles(files);
-      }
-    };
-    window.addEventListener('paste', onPaste);
-    return () => window.removeEventListener('paste', onPaste);
-  }, [addFiles]);
-
-  // ---------------------------------------------------------------------------
-  // Decodificación perezosa: sólo la imagen activa mantiene un bitmap abierto.
-  // Con 40 fotos de 12 MP, tenerlas todas decodificadas serían ~1,9 GB.
-  // ---------------------------------------------------------------------------
-  useEffect(() => {
-    if (!activeItem) {
-      previewRef.current?.bitmap.close();
-      setPreview(null);
-      return;
-    }
-    if (previewRef.current?.id === activeItem.id) return;
-
-    let cancelled = false;
-    decodeImage(activeItem.file, PREVIEW_MAX_EDGE)
-      .then(decoded => {
-        if (cancelled) {
-          decoded.bitmap.close();
-          return;
-        }
-        previewRef.current?.bitmap.close();
-        setPreview({ id: activeItem.id, bitmap: decoded.bitmap, width: decoded.width, height: decoded.height });
-      })
-      .catch(() => {
-        if (!cancelled) setNotice({ kind: 'error', text: t.errorDecode || 'That image could not be decoded.' });
-      });
-
-    return () => { cancelled = true; };
-  }, [activeItem, t]);
-
-  // Libera todo al desmontar. La versión anterior tenía este mismo efecto con
-  // deps [] y cerraba sobre el array vacío del primer render, así que no
-  // revocaba absolutamente nada.
-  const itemsRef = useRef(items);
-  itemsRef.current = items;
-  useEffect(() => {
-    return () => {
-      itemsRef.current.forEach(item => URL.revokeObjectURL(item.url));
-      previewRef.current?.bitmap.close();
-      assetsRef.current.forEach(asset => asset.bitmap.close());
-      encoderRef.current?.dispose();
-    };
-  }, []);
-
-  const removeItem = (id: string, event?: React.MouseEvent) => {
-    event?.stopPropagation();
-    setItems(prev => {
-      const target = prev.find(i => i.id === id);
-      if (target) URL.revokeObjectURL(target.url);
-      const next = prev.filter(i => i.id !== id);
-      setActiveId(current => (current === id ? next[0]?.id ?? null : current));
-      return next;
-    });
-  };
-
-  const clearAll = () => {
-    items.forEach(item => URL.revokeObjectURL(item.url));
-    setItems([]);
-    setActiveId(null);
-    setProgress(null);
-    setNotice(null);
-  };
-
-  const resetAll = () => {
-    clearAll();
-    assetsRef.current.forEach(asset => asset.bitmap.close());
-    assetsRef.current = new Map();
-    setLayers([]);
-    setSelectedLayerId(null);
-    historyRef.current = [{ layers: [], selectedLayerId: null }];
-    historyIndexRef.current = 0;
-    bumpHistory(n => n + 1);
-  };
-
-  // ---------------------------------------------------------------------------
-  // Capas
-  // ---------------------------------------------------------------------------
-  const pushLayers = useCallback((next: Layer[], selected: string | null) => {
-    setLayers(next);
-    setSelectedLayerId(selected);
-    pushSnapshot({ layers: next, selectedLayerId: selected });
-  }, [pushSnapshot]);
-
-  const addTextLayer = (placement: 'anchor' | 'free' = 'anchor') => {
-    const layer = createTextLayer(t.defaultWatermarkText || '© Your Brand', {
-      placement,
-      ...(placement === 'free' ? { pos: { x: 0.5, y: 0.5 }, opacity: 0.6 } : {}),
-    });
-    pushLayers([...layers, layer], layer.id);
-  };
-
-  const handleLogoFile = async (file: File | undefined) => {
-    if (!file) return;
-    try {
-      const normalised = await normaliseFile(file);
-      const decoded = await decodeImage(normalised, 1600);
-      const asset: LogoAsset = {
-        id: newId('a'),
-        name: normalised.name,
-        bitmap: decoded.bitmap,
-        width: decoded.bitmap.width,
-        height: decoded.bitmap.height,
-      };
-      assetsRef.current.set(asset.id, asset);
-      setAssetTick(n => n + 1);
-      const layer = createLogoLayer(asset.id);
-      pushLayers([...layers, layer], layer.id);
-    } catch {
-      setNotice({ kind: 'error', text: t.errorLogo || 'That logo could not be read. Try a PNG with transparency.' });
-    }
-  };
-
-  const patchLayer = (id: string, patch: Partial<Layer>) => {
-    setLayers(prev => prev.map(l => (l.id === id ? ({ ...l, ...patch } as Layer) : l)));
-  };
-
-  const removeLayer = (id: string) => {
-    const next = layers.filter(l => l.id !== id);
-    pushLayers(next, next[next.length - 1]?.id ?? null);
-  };
-
-  const duplicate = (id: string) => {
-    const source = layers.find(l => l.id === id);
-    if (!source) return;
-    const copy = duplicateLayer(source);
-    pushLayers([...layers, copy], copy.id);
-  };
-
-  const reorder = (id: string, direction: -1 | 1) => {
-    const index = layers.findIndex(l => l.id === id);
-    const target = index + direction;
-    if (index < 0 || target < 0 || target >= layers.length) return;
-    const next = [...layers];
-    [next[index], next[target]] = [next[target], next[index]];
-    pushLayers(next, id);
-  };
-
-  const usePreset = (id: string, preset: PresetId) => {
-    const source = layers.find(l => l.id === id);
-    if (!source || source.kind !== 'text') return;
-    const next = layers.map(l => (l.id === id ? applyPreset(l as TextLayer, preset) : l));
-    pushLayers(next, id);
-  };
-
-  const moveLayer = (id: string, pos: { x: number; y: number }, shouldCommit: boolean) => {
-    setLayers(prev => prev.map(l => (l.id === id ? ({ ...l, placement: 'free', pos } as Layer) : l)));
-    if (shouldCommit) commit();
-  };
-
-  // Las fuentes de Google llegan con `display=swap`: si dibujamos antes de que
-  // estén rasterizadas, el canvas usa Arial en silencio. Esto redibuja cuando
-  // la familia real ya está lista.
-  const fontSignature = layers.map(l => (l.kind === 'text' ? `${l.fontFamily}|${l.fontWeight}|${l.italic}` : '')).join(',');
-  useEffect(() => {
-    let cancelled = false;
-    void ensureFonts(layers).then(() => { if (!cancelled) setRedrawKey(n => n + 1); });
-    return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fontSignature]);
-
-  // ---------------------------------------------------------------------------
-  // Atajos de teclado
-  // ---------------------------------------------------------------------------
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const typing = !!target && (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.isContentEditable);
-
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
-        e.preventDefault();
-        jumpHistory(e.shiftKey ? 1 : -1);
-        return;
-      }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
-        e.preventDefault();
-        jumpHistory(1);
-        return;
-      }
-      if (typing) return;
-
-      if (!e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'c' && !e.altKey) {
-        setCompare(c => !c);
-        return;
-      }
-
-      if (!selectedLayerId) return;
-      const layer = layers.find(l => l.id === selectedLayerId);
-      if (!layer || layer.placement !== 'free') return;
-
-      const step = (e.shiftKey ? 0.02 : 0.002);
-      const delta: Record<string, [number, number]> = {
-        ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step],
-      };
-      const move = delta[e.key];
-      if (!move) return;
-      e.preventDefault();
-      patchLayer(selectedLayerId, {
-        pos: {
-          x: Math.min(1, Math.max(0, layer.pos.x + move[0])),
-          y: Math.min(1, Math.max(0, layer.pos.y + move[1])),
-        },
-      } as Partial<Layer>);
-      commit();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [jumpHistory, layers, selectedLayerId, commit]);
-
-  // ---------------------------------------------------------------------------
-  // Exportación
-  // ---------------------------------------------------------------------------
-  const getEncoder = () => {
-    if (!encoderRef.current) encoderRef.current = new Encoder();
-    return encoderRef.current;
-  };
-
-  const renderItem = async (item: ImageItem, options: { archive: boolean; wantBlob: boolean; name?: string }) => {
-    const decoded = await decodeImage(item.file, 0);
-    try {
-      return await getEncoder().add({
-        id: item.id,
-        name: options.name || outputName(item.name, settings),
-        source: decoded.bitmap,
-        width: decoded.width,
-        height: decoded.height,
-        layers,
-        assets: assetsRef.current,
-        settings,
-        archive: options.archive,
-        wantBlob: options.wantBlob,
-      });
-    } finally {
-      decoded.bitmap.close();
-    }
-  };
-
-  const runExport = async (mode: 'single' | 'all') => {
-    const targets = mode === 'single' ? (activeItem ? [activeItem] : []) : items;
-    if (targets.length === 0 || progress) return;
-
-    setNotice(null);
-    setProgress({ current: 0, total: targets.length });
-    await ensureFonts(layers);
-    getEncoder().reset();
-    // Nombres repetidos dentro del ZIP se pisaban y se perdia una imagen.
-    const uniqueName = createUniqueNamer();
-
-    try {
-      for (let i = 0; i < targets.length; i++) {
-        const item = targets[i];
-        setProgress({ current: i + 1, total: targets.length });
-        setItems(prev => prev.map(it => (it.id === item.id ? { ...it, status: 'exporting' } : it)));
-
-        try {
-          const result = await renderItem(item, {
-            archive: mode === 'all',
-            wantBlob: mode === 'single',
-            name: mode === 'all' ? uniqueName(outputName(item.name, settings)) : undefined,
-          });
-          setItems(prev => prev.map(it => (it.id === item.id ? { ...it, status: 'done', outputSize: result.size } : it)));
-          if (mode === 'single' && result.blob) downloadBlob(result.blob, outputName(item.name, settings));
-        } catch (err) {
-          setItems(prev => prev.map(it => (it.id === item.id ? { ...it, status: 'error', error: String(err) } : it)));
-        }
-
-        // Cede el hilo entre imágenes: sin esto la barra de progreso se queda
-        // congelada en 0 hasta que termina todo el lote.
-        await new Promise(resolve => setTimeout(resolve, 0));
-      }
-
-      if (mode === 'all') {
-        const blob = await getEncoder().zip();
-        downloadBlob(blob, `watermark-snap-${Date.now()}.zip`);
-      }
-    } catch (err) {
-      setNotice({ kind: 'error', text: (t.errorExport || 'Export failed: {msg}').replace('{msg}', String(err)) });
-    } finally {
-      setProgress(null);
-    }
-  };
-
-  /** Para el handoff: la imagen activa, ya compuesta, sin pasar por Descargas. */
-  const getResult = useCallback(async () => {
-    if (!activeItem) return null;
-    await ensureFonts(layers);
-    const result = await renderItem(activeItem, { archive: false, wantBlob: true });
-    if (!result.blob) return null;
-    return { blob: result.blob, name: outputName(activeItem.name, settings) };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeItem, layers, settings]);
-
-  const copyToClipboard = async () => {
-    if (!activeItem) return;
-    try {
-      await ensureFonts(layers);
-      // Sólo PNG: es el único tipo de imagen que la Clipboard API acepta.
-      const png = { ...settings, format: 'png' as OutputFormat };
-      const decoded = await decodeImage(activeItem.file, 0);
-      const result = await getEncoder().add({
-        id: `clip-${activeItem.id}`,
-        name: outputName(activeItem.name, png),
-        source: decoded.bitmap,
-        width: decoded.width,
-        height: decoded.height,
-        layers,
-        assets: assetsRef.current,
-        settings: png,
-        archive: false,
-        wantBlob: true,
-      });
-      decoded.bitmap.close();
-      if (!result.blob) throw new Error('blob');
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': result.blob })]);
-      setNotice({ kind: 'info', text: t.copiedNotice || 'Watermarked image copied to the clipboard.' });
-    } catch {
-      setNotice({ kind: 'error', text: t.errorClipboard || 'Your browser refused the clipboard write. Download it instead.' });
-    }
-  };
-
-  // ---------------------------------------------------------------------------
-  // Arrastrar y soltar sobre la página
-  // ---------------------------------------------------------------------------
-  const onDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setDragging(false);
-    if (e.dataTransfer.files.length) void addFiles(e.dataTransfer.files);
-  };
-
-  // ---------------------------------------------------------------------------
-  // Contenido editorial
-  // ---------------------------------------------------------------------------
-  const steps = [
-    { art: StepDrop, title: t.step1Title || 'Drop your images', text: t.step1Text || 'JPG, PNG, WebP, AVIF, GIF, SVG or HEIC from an iPhone. They queue up; nothing is processed yet.' },
-    { art: StepDesign, title: t.step2Title || 'Design the watermark', text: t.step2Text || 'Text or logo, outline, shadow, plate and blend modes. Stack as many layers as you need.' },
-    { art: StepPlace, title: t.step3Title || 'Place it exactly', text: t.step3Text || 'Nine anchors, free dragging with the mouse, or a diagonal tiled grid across the whole photo.' },
-    { art: StepExport, title: t.step4Title || 'Export when you say so', text: t.step4Text || 'PNG, WebP or JPEG at full resolution, one file or the whole batch as a ZIP.' },
-  ];
-
-  const featureIcons = [IconLocal, IconLayers, IconTile, IconPlace, IconBatch, IconHandoff];
-  const fallbackFeatures = [
-    { title: 'Nothing leaves your device', text: 'Every pixel is composited by your own browser. No upload, no server, no queue.' },
-    { title: 'Non-destructive layers', text: 'The watermark stays a description, never baked in. Undo costs bytes, not megabytes.' },
-    { title: 'Real diagonal tiling', text: 'The whole grid rotates in a single pass, so the pattern is even edge to edge.' },
-    { title: 'Place it by hand', text: 'Drag it on the canvas, nudge with arrows, zoom to the cursor, hold Alt to see the original.' },
-    { title: 'Batch that scales', text: 'Only the image you are looking at stays decoded, so a folder of 12 MP photos does not eat your RAM.' },
-    { title: 'Chained with the suite', text: 'Send the result to compress, crop, convert or resize for social without downloading it.' },
-  ];
-  const features = Array.isArray(t.features) && t.features.length >= 6 ? t.features : fallbackFeatures;
-
-  const outputInfo = activeItem?.outputSize ? formatBytes(activeItem.outputSize) : null;
-  const doneCount = items.filter(i => i.status === 'done').length;
-
-  return (
-    <div
-      className="min-h-screen flex flex-col bg-[#080604] text-slate-200 selection:bg-amber-500/30 overflow-x-hidden font-sans"
-      onDragOver={e => { e.preventDefault(); setDragging(true); }}
-      onDragLeave={e => { if (e.currentTarget === e.target) setDragging(false); }}
-      onDrop={onDrop}
-    >
-      <Header
-        currentLang={lang}
-        onLanguageChange={newLang => { window.location.href = `/${newLang.toLowerCase()}/watermark-snap`; }}
-        onReset={resetAll}
-        t={t}
-      />
-
-      {/* Keep the workspace centered within its own maximum width. */}
-      <main className="flex-1 flex flex-col items-center pt-24 md:pt-28 pb-28 px-4 md:px-10 relative z-10 w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))]">
-
-        <div className="w-full space-y-16 md:space-y-24">
-          {/* Heading + workspace: compact so the tool is on screen at 375 px. */}
-          <div className="space-y-5">
-          <header className="space-y-2 max-w-3xl">
-            <h1 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white text-balance">
-              {t.seoH1 || t.title}
-            </h1>
-            <p className="text-slate-400 text-sm md:text-base leading-relaxed text-pretty">{t.description}</p>
-            <ul className="flex flex-wrap gap-1.5 pt-1">
-              {(t.seoHeroList || []).slice(0, 3).map((point: string, i: number) => (
-                <li key={i} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-slate-300">
-                  <Check className="w-3 h-3 text-amber-400 stroke-[3]" aria-hidden="true" />
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </header>
-
-          {/* ================================================================ */}
-          {/* Workspace                                                          */}
-          {/* ================================================================ */}
-          <section className="space-y-4">
-            {notice && (
-              <div
-                role="status"
-                className={`flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm font-medium ${
-                  notice.kind === 'error'
-                    ? 'border-red-500/25 bg-red-500/10 text-red-300'
-                    : 'border-amber-500/25 bg-amber-500/10 text-amber-200'
-                }`}
-              >
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span className="flex-1 break-words">{notice.text}</span>
-                <button onClick={() => setNotice(null)} className="p-0.5 bg-transparent border-none text-current opacity-60 hover:opacity-100 cursor-pointer">
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            )}
-
-            {items.length === 0 ? (
-              /* ---------------- Zona de carga ---------------- */
-              <div
-                onClick={() => fileInputRef.current?.click()}
-                className={`group relative border-2 border-dashed rounded-3xl p-10 md:p-20 flex flex-col items-center justify-center gap-6 cursor-pointer transition-all shadow-xl shadow-black/20 ${
-                  dragging ? 'border-amber-400 bg-amber-500/10 scale-[1.01]' : 'border-amber-950 hover:border-amber-500/40 bg-[#150e07]/40 hover:bg-[#1b1209]/50'
-                }`}
-              >
-                <div className="relative">
-                  <div className="absolute inset-0 bg-amber-500/10 blur-xl rounded-full scale-125 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="w-20 h-20 bg-[#1a1108] border border-white/5 rounded-2xl flex items-center justify-center text-amber-400 relative z-10 transition-transform group-hover:scale-105 group-hover:-translate-y-1 shadow-lg shadow-black/40">
-                    <Upload className="w-10 h-10" />
-                  </div>
-                </div>
-                <div className="space-y-2 text-center">
-                  <h2 className="text-lg md:text-xl font-bold text-white tracking-tight">
-                    {t.dropzonePrompt || 'Drop your images here'}
-                  </h2>
-                  <p className="text-slate-500 text-sm font-medium max-w-md">
-                    {t.dropzoneSubtitle || 'JPG, PNG, WebP, AVIF, GIF, SVG and HEIC. You can also paste from the clipboard.'}
-                  </p>
-                </div>
-              </div>
-            ) : (
-              /* ---------------- Editor ---------------- */
-              <div className="glass-card rounded-3xl p-3 sm:p-4 md:p-6 space-y-4 shadow-2xl border border-white/5">
-                {/* Tira de miniaturas */}
-                <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                  {items.map(item => {
-                    const active = item.id === activeId;
-                    return (
-                      <button
-                        key={item.id}
-                        onClick={() => setActiveId(item.id)}
-                        title={item.name}
-                        className={`group relative shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                          active ? 'border-amber-500 shadow-[0_0_14px_rgba(245,158,11,0.35)]' : 'border-white/10 hover:border-white/30 opacity-70 hover:opacity-100'
-                        }`}
-                      >
-                        <img src={item.url} alt={item.name} className="w-full h-full object-cover" />
-                        <span className="absolute bottom-0.5 right-0.5">
-                          {item.status === 'exporting' && <Loader2 className="w-3.5 h-3.5 text-amber-300 animate-spin drop-shadow" />}
-                          {item.status === 'done' && <Check className="w-3.5 h-3.5 text-amber-400 drop-shadow stroke-[3]" />}
-                          {item.status === 'error' && <AlertCircle className="w-3.5 h-3.5 text-red-400 drop-shadow" />}
-                        </span>
-                        <span
-                          onClick={e => removeItem(item.id, e)}
-                          className="absolute top-0.5 left-0.5 p-0.5 rounded-md bg-black/80 text-slate-400 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"
-                        >
-                          <Trash2 className="w-3 h-3" />
-                        </span>
-                      </button>
-                    );
-                  })}
-
-                  <button
-                    onClick={() => fileInputRef.current?.click()}
-                    title={t.btn_add_files || 'Add images'}
-                    className="shrink-0 w-16 h-16 rounded-xl border-2 border-dashed border-white/15 hover:border-amber-500/50 text-slate-500 hover:text-amber-400 flex items-center justify-center transition-all cursor-pointer bg-transparent"
-                  >
-                    <Plus className="w-5 h-5" />
-                  </button>
-
-                  <div className="ml-auto shrink-0 pl-3 flex items-center gap-2">
-                    <button
-                      onClick={clearAll}
-                      className="px-3 py-2 rounded-xl bg-red-500/5 hover:bg-red-500/15 border border-red-500/20 text-red-400 text-[10px] font-black tracking-widest uppercase transition-all cursor-pointer"
-                    >
-                      {t.btn_clear || 'Clear all'}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Lienzo + panel. flex-col en móvil, dos columnas a partir de lg:
-                    ojo, `lg:flex-1` y no `flex-1` a secas — en flex-col, flex-1
-                    pone flex-basis:0 sobre el eje vertical y colapsa el panel. */}
-                <div className="flex flex-col lg:flex-row gap-4">
-                  <div className="lg:flex-1 min-w-0 flex flex-col gap-3">
-                    <div className="relative h-[320px] sm:h-[420px] lg:h-[560px] rounded-2xl border border-white/5 bg-[#0b0704] overflow-hidden">
-                      {preview && activeItem ? (
-                        <Stage
-                          bitmap={preview.bitmap}
-                          redrawKey={redrawKey}
-                          width={preview.width}
-                          height={preview.height}
-                          layers={layers}
-                          assets={assets}
-                          selectedLayerId={selectedLayerId}
-                          onSelectLayer={setSelectedLayerId}
-                          onMoveLayer={moveLayer}
-                          compare={compare}
-                          onStats={setStats}
-                          t={t}
-                        />
-                      ) : (
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <Loader2 className="w-8 h-8 text-amber-400 animate-spin" />
-                        </div>
-                      )}
-
-                      {/* Nada arranca solo al subir: el usuario decide qué marca
-                          poner y cuándo. */}
-                      {layers.length === 0 && preview && (
-                        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-black via-black/85 to-transparent flex flex-col items-center gap-3">
-                          <div className="flex flex-wrap items-center justify-center gap-2.5">
-                            <button
-                              onClick={() => addTextLayer('anchor')}
-                              className="px-5 sm:px-7 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs sm:text-sm uppercase tracking-widest transition-all flex items-center gap-2 shadow-xl shadow-amber-600/30 hover:scale-[1.03] active:scale-95 cursor-pointer"
-                            >
-                              <Type className="w-4 h-4 stroke-[3]" />
-                              {t.addTextWatermark || 'Add text watermark'}
-                            </button>
-                            <button
-                              onClick={() => logoInputRef.current?.click()}
-                              className="px-5 py-3 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-black text-[11px] sm:text-xs uppercase tracking-widest transition-all flex items-center gap-2 cursor-pointer"
-                            >
-                              <ImageIcon className="w-4 h-4" />
-                              {t.addLogoWatermark || 'Use a logo'}
-                            </button>
-                            <button
-                              onClick={() => addTextLayer('free')}
-                              title={t.manualHint || 'Skip the presets: drop the watermark in the middle and place it yourself.'}
-                              className="px-5 py-3 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-black text-[11px] sm:text-xs uppercase tracking-widest transition-all flex items-center gap-2 cursor-pointer"
-                            >
-                              <Zap className="w-4 h-4" />
-                              {t.manualBtn || 'Place by hand'}
-                            </button>
-                          </div>
-                          <p className="text-[11px] text-slate-400 font-medium text-center max-w-md">
-                            {t.readyHint || 'Nothing has been processed yet. Your images are just queued up.'}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Barra de estado del lienzo */}
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 justify-between rounded-2xl border border-white/5 bg-black/30 px-3 py-2.5">
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          onClick={() => jumpHistory(-1)}
-                          disabled={!canUndo}
-                          title={`${t.undoBtn || 'Undo'} (Ctrl+Z)`}
-                          className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-amber-400 disabled:opacity-25 transition-colors cursor-pointer disabled:cursor-default"
-                        >
-                          <Undo2 className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          onClick={() => jumpHistory(1)}
-                          disabled={!canRedo}
-                          title={`${t.redoBtn || 'Redo'} (Ctrl+Shift+Z)`}
-                          className="p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-amber-400 disabled:opacity-25 transition-colors cursor-pointer disabled:cursor-default"
-                        >
-                          <Redo2 className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          onMouseDown={() => setCompare(true)}
-                          onMouseUp={() => setCompare(false)}
-                          onMouseLeave={() => setCompare(false)}
-                          onTouchStart={() => setCompare(true)}
-                          onTouchEnd={() => setCompare(false)}
-                          title={t.compareHint || 'Hold to see the original (or hold Alt anywhere)'}
-                          className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-[10px] font-black uppercase tracking-widest transition-colors cursor-pointer ${
-                            compare ? 'bg-amber-500 border-amber-500 text-black' : 'bg-white/5 border-white/10 text-slate-300 hover:text-amber-400'
-                          }`}
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          <span className="hidden sm:inline">{t.compareBtn || 'Compare'}</span>
-                        </button>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-bold text-slate-500 tabular-nums">
-                        <span className="truncate max-w-[180px] text-slate-300">{activeItem?.name}</span>
-                        <span>{activeItem?.width}×{activeItem?.height}</span>
-                        <span>{formatBytes(activeItem?.size || 0)}</span>
-                        {outputInfo && <span className="text-amber-400">→ {outputInfo}</span>}
-                        {stats && (
-                          <span title={t.statsHint || 'Draw calls and milliseconds of the last composite. Tiling uses one single fill.'}>
-                            {stats.drawCalls} {t.statsDraws || 'draws'} · {stats.ms.toFixed(1)} ms
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {doneCount > 0 && <NextStepBar lang={lang} t={t} getResult={getResult} />}
-                  </div>
-
-                  {/* Panel de control */}
-                  <div className="w-full lg:w-[340px] xl:w-[380px] shrink-0 flex flex-col gap-4 bg-black/25 border border-white/5 rounded-2xl p-4 lg:max-h-[680px] lg:overflow-y-auto">
-                    <LayerPanel
-                      layers={layers}
-                      assets={assets}
-                      selectedId={selectedLayerId}
-                      t={t}
-                      onSelect={setSelectedLayerId}
-                      onAddText={() => addTextLayer('anchor')}
-                      onAddLogo={() => logoInputRef.current?.click()}
-                      onRemove={removeLayer}
-                      onDuplicate={duplicate}
-                      onReorder={reorder}
-                      onPatch={patchLayer}
-                      onCommit={commit}
-                      onPreset={usePreset}
-                    />
-
-                    {/* ------------------ Exportación ------------------ */}
-                    <div className="flex flex-col gap-3 border-t border-white/5 pt-4">
-                      <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
-                        {t.sectionExport || 'Export'}
-                      </span>
-
-                      <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-white/5 border border-white/5">
-                        {OUTPUT_FORMATS.map(format => (
-                          <button
-                            key={format}
-                            onClick={() => setSettings(s => ({ ...s, format }))}
-                            className={`py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer border-none ${
-                              settings.format === format ? 'bg-amber-500 text-black' : 'bg-transparent text-slate-400 hover:text-white'
-                            }`}
-                          >
-                            {format}
-                          </button>
-                        ))}
-                      </div>
-
-                      {settings.format !== 'png' && (
-                        <div className="flex flex-col gap-1">
-                          <div className="flex justify-between items-baseline">
-                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">
-                              {t.labelQuality || 'Quality'}
-                            </span>
-                            <span className="text-[11px] text-amber-400 font-black tabular-nums">
-                              {Math.round(settings.quality * 100)}%
-                            </span>
-                          </div>
-                          <input
-                            type="range" min={0.4} max={1} step={0.01}
-                            value={settings.quality}
-                            onChange={e => setSettings(s => ({ ...s, quality: parseFloat(e.target.value) }))}
-                            className="w-full accent-amber-500 cursor-pointer"
-                          />
-                        </div>
-                      )}
-                      {settings.format === 'jpeg' && layers.length > 0 && (
-                        <p className="text-[10px] text-amber-500/80 leading-relaxed">
-                          {t.jpegWarning || 'JPEG has no transparency: a PNG with a transparent background will come out on black.'}
-                        </p>
-                      )}
-
-                      <div className="flex flex-col gap-1">
-                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">
-                          {t.labelMaxSize || 'Max size'}
-                        </span>
-                        <select
-                          value={settings.maxSize}
-                          onChange={e => setSettings(s => ({ ...s, maxSize: parseInt(e.target.value, 10) }))}
-                          className="w-full bg-black/40 border border-white/10 rounded-lg px-2 py-2 text-xs text-white outline-none focus:border-amber-500/60 cursor-pointer"
-                        >
-                          {SIZE_LIMITS.map(limit => (
-                            <option key={limit} value={limit}>
-                              {limit === 0 ? (t.sizeOriginal || 'Original resolution') : `${limit} px`}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div className="flex flex-col gap-1">
-                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">
-                          {t.labelSuffix || 'Filename suffix'}
-                        </span>
-                        <input
-                          type="text"
-                          value={settings.suffix}
-                          onChange={e => setSettings(s => ({ ...s, suffix: e.target.value.replace(/[\\/:*?"<>|]/g, '') }))}
-                          className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-amber-500/60 transition-colors"
-                        />
-                      </div>
-
-                      <div className="flex flex-col gap-2 pt-1">
-                        <button
-                          onClick={() => runExport('single')}
-                          disabled={!activeItem || !!progress}
-                          className="w-full py-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 disabled:from-white/10 disabled:to-white/10 disabled:text-slate-500 text-black font-black text-xs uppercase tracking-widest rounded-xl transition-all cursor-pointer disabled:cursor-default flex items-center justify-center gap-2 active:scale-95 shadow-lg shadow-amber-500/20 disabled:shadow-none"
-                        >
-                          <Download className="w-4 h-4" />
-                          {t.btnDownloadOne || 'Download this image'}
-                        </button>
-
-                        <button
-                          onClick={() => runExport('all')}
-                          disabled={items.length === 0 || !!progress}
-                          className="w-full py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-black text-[11px] uppercase tracking-widest rounded-xl transition-all cursor-pointer disabled:opacity-40 disabled:cursor-default flex items-center justify-center gap-2"
-                        >
-                          <Package className="w-3.5 h-3.5" />
-                          {(t.btnDownloadZip || 'All {n} as ZIP').replace('{n}', String(items.length))}
-                        </button>
-
-                        <button
-                          onClick={copyToClipboard}
-                          disabled={!activeItem || !!progress}
-                          className="w-full py-2.5 bg-transparent hover:bg-white/5 border border-white/10 text-slate-300 font-black text-[11px] uppercase tracking-widest rounded-xl transition-all cursor-pointer disabled:opacity-40 disabled:cursor-default flex items-center justify-center gap-2"
-                        >
-                          <Copy className="w-3.5 h-3.5" />
-                          {t.copyBtn || 'Copy to clipboard'}
-                        </button>
-                        {items.length > 1 && <HeavyTaskNote lang={lang} kind="images" />}
-                      </div>
-
-                      <div className="pt-1">
-                        <Toggle
-                          label={t.labelCompareToggle || 'Keep showing the original'}
-                          checked={compare}
-                          onChange={setCompare}
-                          hint={t.compareHint || 'Hold to see the original (or hold Alt anywhere)'}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <input
-              type="file"
-              ref={fileInputRef}
-              onChange={e => { void addFiles(e.target.files || []); e.target.value = ''; }}
-              accept={ACCEPT_ATTRIBUTE}
-              multiple
-              className="hidden"
-            />
-            <input
-              type="file"
-              ref={logoInputRef}
-              onChange={e => { void handleLogoFile(e.target.files?.[0]); e.target.value = ''; }}
-              accept={ACCEPT_ATTRIBUTE}
-              className="hidden"
-            />
-          </section>
-          </div>
-
-          {/* One manual ad, after the tool and never above it. */}
-          <AdBanner id="adsense-watermark-snap-top" />
-
-
-          {/* ================================================================ */}
-          {/* Cómo funciona                                                    */}
-          {/* ================================================================ */}
-          <section className="space-y-10">
-            <div className="text-center space-y-3">
-              <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight">
-                {t.howItWorksTitle || 'How it works'}
-              </h2>
-              <div className="h-1 w-16 bg-amber-500 mx-auto rounded-full" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {steps.map((step, i) => {
-                const Art = step.art;
-                return (
-                  <div key={i} className="relative glass-card rounded-3xl p-6 space-y-4 border border-white/5 hover:border-amber-500/20 transition-all group">
-                    <span className="absolute top-5 right-6 text-5xl font-black text-white/5 group-hover:text-amber-500/10 transition-colors">
-                      {i + 1}
-                    </span>
-                    <Art className="w-24 h-auto text-amber-400" />
-                    <h3 className="text-base font-bold text-white leading-snug">{step.title}</h3>
-                    <p className="text-slate-500 text-[13px] leading-relaxed font-medium">{step.text}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* ================================================================ */}
-          {/* Features                                                         */}
-          {/* ================================================================ */}
-          <motion.section
-            initial={prefersReduced ? false : 'hidden'}
-            whileInView={prefersReduced ? undefined : 'visible'}
-            viewport={{ once: true, amount: 0.15 }}
-            variants={fadeInUp}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
-          >
-            {features.map((feature: any, idx: number) => {
-              const Icon = featureIcons[idx] || IconLayers;
-              return (
-                <div key={idx} className="p-7 glass-card rounded-3xl text-left hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-amber-500/5 transition-all duration-300 group border border-white/5">
-                  <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-5 group-hover:scale-110 group-hover:border-amber-500/40 transition-all">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-white text-lg font-bold mb-2.5 group-hover:text-amber-400 transition-colors">{feature.title}</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed font-medium">{feature.text}</p>
-                </div>
-              );
-            })}
-          </motion.section>
-
-          {/* ================================================================ */}
-          {/* Contenido SEO                                                    */}
-          {/* ================================================================ */}
-          <section className="space-y-20 md:space-y-24 text-left">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              <div className="space-y-7">
-                <div className="inline-block px-4 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 text-[11px] font-black uppercase tracking-[0.2em] border border-amber-500/20">
-                  {t.badge}
-                </div>
-                <h2 className="text-3xl md:text-5xl font-black text-white leading-[1.05] tracking-tighter">
-                  {t.seoBrowserSpeedTitle}
-                </h2>
-                <p className="text-slate-400 text-base md:text-lg leading-relaxed font-medium">{t.seoBrowserSpeedText}</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {(t.seoHeroList || []).map((point: string, i: number) => (
-                    <div key={i} className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/5 group hover:bg-white/10 transition-all">
-                      <span className="w-7 h-7 shrink-0 bg-amber-500/20 text-amber-400 rounded-lg flex items-center justify-center group-hover:rotate-12 transition-transform">
-                        <Check className="w-3.5 h-3.5 stroke-[3]" />
-                      </span>
-                      <span className="text-slate-300 font-bold text-sm">{point}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="relative glass-card rounded-[3rem] p-8 md:p-10 py-14 min-h-[360px] flex flex-col items-center justify-center gap-7 text-center overflow-hidden">
-                <div className="absolute -top-16 -right-16 w-56 h-56 bg-amber-500/10 rounded-full blur-3xl" />
-                <IconLocal className="w-20 h-20 text-amber-400 relative" />
-                <div className="space-y-3 max-w-sm relative">
-                  <h3 className="text-2xl font-black text-white tracking-tight leading-tight">{t.seoPrivacyTitle}</h3>
-                  <p className="text-slate-400 font-medium text-sm leading-relaxed">{t.seoPrivacyText}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-7 md:p-14 rounded-3xl md:rounded-[2.5rem] bg-[#150e07] border border-white/5 space-y-10">
-              <div className="max-w-4xl space-y-4">
-                <h2 className="text-2xl md:text-4xl font-black text-white leading-tight">{t.seoSecondaryTitle}</h2>
-                <div className="h-1.5 w-20 bg-amber-500 rounded-full" />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div className="space-y-3">
-                  <div className="text-white text-[11px] font-black uppercase tracking-[0.3em] opacity-40 flex items-center gap-3">
-                    <span className="w-6 h-px bg-white/20" />
-                    {t.seoUseCaseTitle}
-                  </div>
-                  <p className="text-slate-400 text-base leading-relaxed font-medium">{t.seoUseCaseText}</p>
-                </div>
-                <div className="space-y-3">
-                  <div className="text-white text-[11px] font-black uppercase tracking-[0.3em] opacity-40 flex items-center gap-3">
-                    <span className="w-6 h-px bg-white/20" />
-                    {t.seoEngineTitle}
-                  </div>
-                  <p className="text-slate-400 text-base leading-relaxed font-medium">{t.seoEngineText}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* FAQ en acordeón */}
-            <div className="max-w-4xl mx-auto w-full space-y-10">
-              <div className="text-center space-y-3">
-                <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight">{t.faqTitle}</h2>
-                <div className="h-1 w-16 bg-amber-500 mx-auto rounded-full" />
-              </div>
-              <div className="grid gap-3">
-                {(t.faq || []).map((faq: any, idx: number) => (
-                  <details
-                    key={idx}
-                    className="glass-card rounded-2xl px-5 sm:px-6 py-5 text-left border border-white/5 hover:border-amber-500/20 transition-colors group [&_summary::-webkit-details-marker]:hidden"
-                  >
-                    <summary className="flex items-start gap-3 cursor-pointer list-none text-[15px] sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors">
-                      <span className="mt-0.5 shrink-0 w-6 h-6 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 text-[11px] font-black">Q</span>
-                      <span className="flex-1 min-w-0">{faq.question}</span>
-                      <span className="shrink-0 text-amber-400 transition-transform group-open:rotate-45 text-xl leading-none">+</span>
-                    </summary>
-                    <p className="text-slate-400 leading-relaxed pl-9 pt-3 text-sm">{faq.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </section>
-        </div>
-
-      </main>
-
-      {/* Progreso del lote */}
-      {progress && (
-        <div className="fixed inset-0 z-[400] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-          <div className="bg-[#150e07] border border-amber-500/20 p-8 rounded-3xl shadow-2xl w-full max-w-md flex flex-col items-center text-center gap-6">
-            <div className="p-4 rounded-full bg-amber-500/10 text-amber-500">
-              <LayersIcon className="w-8 h-8" />
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-lg font-black text-white uppercase tracking-wider">
-                {t.exportingTitle || 'Applying watermarks'}
-              </h3>
-              <p className="text-xs text-slate-400 font-medium">
-                {(t.progress_generating || 'Processing image {current} of {total}...')
-                  .replace('{current}', String(progress.current))
-                  .replace('{total}', String(progress.total))}
-              </p>
-            </div>
-            <div className="w-full flex flex-col gap-2">
-              <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden border border-white/5">
-                <div
-                  className="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-300"
-                  style={{ width: `${Math.round((progress.current / progress.total) * 100)}%` }}
-                />
-              </div>
-              <span className="text-[10px] text-amber-500 font-mono font-bold tracking-wider">
-                {Math.round((progress.current / progress.total) * 100)}%
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {showScrollTop && (
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label={t.scrollTopLabel || 'Back to top'}
-          className="fixed bottom-24 right-5 md:bottom-10 md:right-10 z-[200] w-12 h-12 bg-white text-black rounded-2xl shadow-2xl flex items-center justify-center transition-all hover:scale-110 active:scale-90 cursor-pointer"
-        >
-          <ArrowUp className="w-5 h-5 stroke-[3]" />
-        </button>
-      )}
-    </div>
-  );
-};
-
-export default WatermarkSnap;
+    let on = true; const paint = (i: HTMLImageElement) => { const c = ref.current; if (!c || !on) return; c.height = height * 2; c.width = Math.max(1, Math.round((c.height * i.naturalWidth) / i.naturalHeight)); renderComposite(c.getContext('2d')!, i, c.width, c.height, layers, assets); };
+    if (img.current?.src === thumb && img.current.complete) paint(img.current); else { const i = new Image(); i.onload = () => paint(i); i.src = thumb; img.current = i; }
+    return () => { on = false; };
+  }, [thumb, sign, assets, height]); // eslint-disable-line react-hooks/exhaustive-deps
+  return ref;
+}
+function Mini({ item, layers, assets }: { item: Item; layers: Layer[]; assets: Map<string, LogoAsset> }) { return <canvas ref={useDrawn(item.thumb, layers, assets, 80)} className="block h-20 w-auto" aria-hidden="true" />; }
+function StyleTile({ label, thumb, layers, assets, onClick }: { label: string; thumb: string; layers: Layer[]; assets: Map<string, LogoAsset>; onClick: () => void }) {
+  return <button type="button" onClick={onClick} className="ui-focus rounded-xl cursor-pointer text-xs text-ui-muted hover:text-ui-text"><canvas ref={useDrawn(thumb, layers, assets, 64)} aria-hidden="true" className="block w-full aspect-[4/3] object-cover rounded-xl mb-1.5" />{label}</button>;
+}

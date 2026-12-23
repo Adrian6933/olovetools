@@ -2,6 +2,7 @@
 // Fábricas de capas, presets rápidos y persistencia local.
 // ============================================================================
 
+import { fontStack } from '../../../lib/studioFonts';
 import type { Anchor, BlendMode, Layer, LogoLayer, TextLayer } from '../types';
 
 export const ANCHORS: Anchor[] = [
@@ -14,24 +15,6 @@ export const BLEND_MODES: BlendMode[] = [
   'normal', 'multiply', 'screen', 'overlay', 'soft-light', 'difference', 'luminosity',
 ];
 
-/**
- * Las dos primeras son las tipografías que la propia página ya carga de Google
- * Fonts; el resto salen de la máquina del usuario. `ensureFonts()` espera a las
- * web antes de dibujar, porque si no el canvas rasteriza Arial sin avisar.
- */
-export const FONT_OPTIONS: { value: string; label: string; web?: boolean }[] = [
-  { value: "'Outfit', sans-serif", label: 'Outfit', web: true },
-  { value: "'Plus Jakarta Sans', sans-serif", label: 'Plus Jakarta Sans', web: true },
-  { value: 'system-ui, sans-serif', label: 'System Sans' },
-  { value: 'Georgia, serif', label: 'Georgia' },
-  { value: "'Times New Roman', serif", label: 'Times New Roman' },
-  { value: "'Courier New', monospace", label: 'Courier New' },
-  { value: 'Impact, sans-serif', label: 'Impact' },
-  { value: 'Verdana, sans-serif', label: 'Verdana' },
-  { value: "'Trebuchet MS', sans-serif", label: 'Trebuchet MS' },
-];
-
-export const FONT_WEIGHTS = [300, 400, 500, 600, 700, 800, 900];
 
 let counter = 0;
 export function newId(prefix = 'l'): string {
@@ -58,7 +41,7 @@ export function createTextLayer(text: string, overrides: Partial<TextLayer> = {}
     placement: 'anchor',
     scale: 6,
     text,
-    fontFamily: "'Outfit', sans-serif",
+    fontFamily: fontStack('Inter'),
     fontWeight: 700,
     italic: false,
     letterSpacing: 0,
@@ -120,8 +103,8 @@ export function applyPreset(layer: TextLayer, preset: PresetId): TextLayer {
         placement: 'tile',
         scale: 4,
         rotation: 0,
-        opacity: 0.16,
-        blend: 'overlay',
+        opacity: 0.3,
+        blend: 'normal',
         color: '#ffffff',
         tile: { gapX: 70, gapY: 160, angle: -30, stagger: true },
         shadow: { ...base.shadow, enabled: false },
@@ -159,36 +142,5 @@ export function applyPreset(layer: TextLayer, preset: PresetId): TextLayer {
         shadow: { ...base.shadow, enabled: false },
         plate: { ...base.plate, enabled: false },
       };
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Persistencia
-// ---------------------------------------------------------------------------
-
-const STORE_KEY = 'olovetools:watermark-snap:presets';
-
-export interface SavedPreset {
-  name: string;
-  /** Solo capas de texto: un logo no se puede serializar en localStorage. */
-  layers: TextLayer[];
-}
-
-export function loadSavedPresets(): SavedPreset[] {
-  try {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.slice(0, 12) : [];
-  } catch {
-    return [];
-  }
-}
-
-export function storeSavedPresets(presets: SavedPreset[]): void {
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(presets.slice(0, 12)));
-  } catch {
-    /* modo privado o cuota llena: el preset simplemente no persiste */
   }
 }

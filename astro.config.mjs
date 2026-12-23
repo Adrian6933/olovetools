@@ -61,6 +61,10 @@ export default defineConfig({
     localFont('Fredoka', '--ff-fredoka', 'fredoka', ['latin', 'latin-ext']),
     localFont('Plus Jakarta Sans', '--ff-jakarta', 'plus-jakarta-sans', ['latin']),
     localFont('Outfit', '--ff-outfit', 'outfit', ['latin']),
+    // Solo para escribir sobre imágenes (marca de agua, memes, redes): se descargan al elegirlas.
+    localFont('Caveat', '--ff-caveat', 'caveat', ['latin', 'latin-ext', 'cyrillic']),
+    localFont('Oswald', '--ff-oswald', 'oswald', ['latin', 'latin-ext', 'cyrillic']),
+    localFont('Playfair Display', '--ff-playfair', 'playfair-display', ['latin', 'latin-ext', 'cyrillic'], ['serif']),
   ],
   site: 'https://olovetools.com',
   output: 'server',

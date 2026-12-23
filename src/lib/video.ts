@@ -1,6 +1,8 @@
 import type { FrameJob } from './encode';
 
 /** Cuts, resizes and converts media in the browser. Everything loads on first use. */
+import type { VideoSample } from 'mediabunny';
+
 export interface Cut { start: number; end: number }
 export type VideoFormat = 'mp4' | 'webm' | 'm4a' | 'wav';
 export interface MediaInfo { duration: number; width: number; height: number; fps: number; video: boolean; audio: boolean }
@@ -29,7 +31,7 @@ export async function convertVideo(blob: Blob, o: ConvertOptions): Promise<Blob>
   }
 }
 
-interface ConvertOptions { format: VideoFormat; cut?: Cut; width?: number; fps?: number; mute?: boolean; bitrate?: number; onProgress?: (fraction: number) => void; signal?: AbortSignal }
+interface ConvertOptions { format: VideoFormat; cut?: Cut; width?: number; fps?: number; mute?: boolean; bitrate?: number; /** Draws over every frame, already at its final size. */ paint?: (ctx: OffscreenCanvasRenderingContext2D, w: number, h: number, seconds: number) => void; onProgress?: (fraction: number) => void; signal?: AbortSignal }
 
 async function convertOnce(blob: Blob, o: ConvertOptions): Promise<Blob> {
   const { Output, BufferTarget, Mp4OutputFormat, WebMOutputFormat, WavOutputFormat, Conversion } = await lib();
@@ -37,13 +39,21 @@ async function convertOnce(blob: Blob, o: ConvertOptions): Promise<Blob> {
   const target = new BufferTarget();
   const soundOnly = o.format === 'm4a' || o.format === 'wav';
   const format = o.format === 'webm' ? new WebMOutputFormat() : o.format === 'wav' ? new WavOutputFormat() : new Mp4OutputFormat({ fastStart: 'in-memory' });
+  let sheet: OffscreenCanvas | null = null;
+  const process = o.paint && ((sample: VideoSample) => {
+    const w = sample.displayWidth, h = sample.displayHeight;
+    if (sheet?.width !== w || sheet.height !== h) sheet = new OffscreenCanvas(w, h);
+    const ctx = sheet.getContext('2d')!;
+    sample.draw(ctx, 0, 0, w, h); ctx.save(); o.paint!(ctx, w, h, sample.timestamp); ctx.restore();
+    return sheet;
+  });
   const job = await Conversion.init({
     input,
     output: new Output({ format, target }),
     tracks: 'primary',
     trim: o.cut,
     showWarnings: false,
-    video: soundOnly ? { discard: true } : { width: o.width ? Math.round(o.width / 2) * 2 : undefined, frameRate: o.fps, bitrate: o.bitrate },
+    video: soundOnly ? { discard: true } : { width: o.width ? Math.round(o.width / 2) * 2 : undefined, frameRate: o.fps, bitrate: o.bitrate, ...(process ? { process, forceTranscode: true } : {}) },
     audio: o.mute ? { discard: true } : {},
   });
   if (!job.isValid) throw new Error(job.discardedTracks.map((d) => d.reason).join(', ') || 'unsupported');
