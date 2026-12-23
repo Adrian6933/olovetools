@@ -55,6 +55,7 @@ import GraphFlow from '../tools/graph-flow/GraphFlow';
 import Codecard from '../tools/codecard/Codecard';
 import CssDesigner from '../tools/css-designer/CssDesigner';
 import TtsBolt from '../tools/tts-bolt/TtsBolt';
+import SubtitlesBolt from '../tools/subtitles-bolt/SubtitlesBolt';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -112,3 +113,4 @@ const p = { lang, t } as any;
 {tool === 'codecard' && <Codecard {...p} client:load />}
 {tool === 'css-designer' && <CssDesigner {...p} client:load />}
 {tool === 'tts-bolt' && <TtsBolt {...p} client:load />}
+{tool === 'subtitles-bolt' && <SubtitlesBolt {...p} client:load />}

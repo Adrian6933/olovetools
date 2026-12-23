@@ -7,7 +7,6 @@ import Kickbolt from '../tools/kickbolt/Kickbolt';
 import { SocialBolt } from '../tools/socialbolt/SocialBolt';
 import DeviceTest from '../tools/device-test/DeviceTest';
 import WhiteboardFlow from '../tools/whiteboard-flow/WhiteboardFlow';
-import SubtitlesBolt from '../tools/subtitles-bolt/SubtitlesBolt';
 import Klipy from '../tools/klipy/Klipy';
 import ClipFlow from '../tools/clip-flow/ClipFlow';
 import Framebolt from '../tools/framebolt/Framebolt';
@@ -2095,7 +2094,6 @@ const appSchema = {
         {tool === 'socialbolt' && <SocialBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'device-test' && <DeviceTest lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'whiteboard-flow' && <WhiteboardFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'subtitles-bolt' && <SubtitlesBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'klipy' && <Klipy lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'clip-flow' && <ClipFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'framebolt' && <Framebolt lang={castLang} dictionary={dictionary} client:load transition:persist />}

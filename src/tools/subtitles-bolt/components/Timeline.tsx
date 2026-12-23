@@ -1,102 +1,35 @@
-import React, { useMemo } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Minus, Plus } from 'lucide-react';
+import type { ToolProps } from '../../../sites/props';
+import { Button, cx } from '../../../components/ui';
 import type { Cue } from '../lib/model';
-import { toClock, totalDuration } from '../lib/model';
-import type { QcIssue } from '../lib/qc';
+import type { Deck } from '../lib/useDeck';
+import { PER_SECOND } from '../lib/wave';
 
-// ============================================================================
-// Track overview
-// ----------------------------------------------------------------------------
-// Subtitles are a shape in time and a list of rows hides it completely: a file
-// that is fine for forty minutes and then falls apart looks exactly like a
-// clean one until you scroll to cue 900. Each column is a slice of the running
-// time, its height is how much of that slice is covered, and its colour is the
-// worst issue inside it. Clicking a column jumps the editor there.
-// ============================================================================
-
-interface TimelineProps {
-  cues: Cue[];
-  issues: QcIssue[];
-  onSeek: (uid: number) => void;
-  t: any;
-}
-
-const COLUMNS = 80;
-
-export const Timeline: React.FC<TimelineProps> = ({ cues, issues, onSeek, t }) => {
-  const span = useMemo(() => totalDuration(cues), [cues]);
-
-  const columns = useMemo(() => {
-    if (cues.length === 0 || span <= 0) return [];
-    const slice = span / COLUMNS;
-    const buckets = Array.from({ length: COLUMNS }, () => ({
-      covered: 0,
-      severity: 'ok' as 'ok' | 'warning' | 'error',
-      uid: 0,
-    }));
-
-    for (const cue of cues) {
-      const from = Math.max(0, Math.floor(cue.start / slice));
-      const to = Math.min(COLUMNS - 1, Math.floor(Math.max(cue.start, cue.end - 1) / slice));
-      for (let i = from; i <= to; i++) {
-        const left = i * slice;
-        const right = left + slice;
-        buckets[i].covered += Math.max(0, Math.min(cue.end, right) - Math.max(cue.start, left));
-        if (buckets[i].uid === 0) buckets[i].uid = cue.uid;
-      }
-    }
-
-    const worstByUid = new Map<number, 'warning' | 'error'>();
-    for (const issue of issues) {
-      const current = worstByUid.get(issue.uid);
-      if (current !== 'error') worstByUid.set(issue.uid, issue.severity);
-    }
-    for (const cue of cues) {
-      const severity = worstByUid.get(cue.uid);
-      if (!severity) continue;
-      const at = Math.min(COLUMNS - 1, Math.floor(cue.start / slice));
-      if (severity === 'error' || buckets[at].severity === 'ok') {
-        buckets[at].severity = severity;
-        buckets[at].uid = cue.uid;
-      }
-    }
-
-    return buckets.map((bucket, i) => ({
-      ...bucket,
-      ratio: Math.min(1, bucket.covered / slice),
-      at: i * slice,
-    }));
-  }, [cues, issues, span]);
-
-  if (columns.length === 0) return null;
-
+const STEPS = [0.1, 0.2, 0.5, 1, 2, 5, 10, 30, 60, 300];
+/** Subtitles as blocks over the sound: drag them, or stretch them by the edges. */
+export default function Timeline({ t, cues, pick, deck, length, wave, bad, onPick, onTime }: { t: ToolProps['t']; cues: Cue[]; pick: number | null; deck: Deck; length: number; wave: { data: Float32Array; filled: number } | null; bad: Set<number>; onPick: (uid: number) => void; onTime: (uid: number, start: number, end: number) => void }) {
+  const box = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), needle = useRef<HTMLDivElement>(null), [pps, setPps] = useState(70), [view, setView] = useState({ x: 0, w: 800 }), full = Math.max(view.w, ((length + 1500) / 1000) * pps), X = (ms: number) => (ms / 1000) * pps;
+  useEffect(() => { const b = box.current!; let id = 0; const read = () => { cancelAnimationFrame(id); id = requestAnimationFrame(() => setView({ x: b.scrollLeft, w: b.clientWidth })); }; read(); b.addEventListener('scroll', read, { passive: true }); const o = new ResizeObserver(read); o.observe(b); return () => { cancelAnimationFrame(id); b.removeEventListener('scroll', read); o.disconnect(); }; }, []);
+  useEffect(() => deck.watch(ms => { const b = box.current!, x = (ms / 1000) * pps; needle.current!.style.transform = `translateX(${x}px)`; if (x < b.scrollLeft || x > b.scrollLeft + b.clientWidth * 0.86) b.scrollLeft = x - b.clientWidth * 0.18; }), [deck, pps]);
+  useEffect(() => {
+    const c = canvas.current!, k = Math.min(2, devicePixelRatio), h = 104, draw = () => { c.width = view.w * k; c.height = h * k; const g = c.getContext('2d')!, css = getComputedStyle(c), soft = css.getPropertyValue('--color-ui-border-strong'), ink = css.getPropertyValue('--color-ui-muted'); g.scale(k, k); g.fillStyle = soft; if (wave) for (let x = 0; x < view.w; x += 2) { const a = Math.floor(((view.x + x) / pps) * PER_SECOND), b = Math.max(a + 1, Math.floor(((view.x + x + 2) / pps) * PER_SECOND)); let m = 0; for (let i = a; i < b && i < wave.filled; i++) m = Math.max(m, wave.data[i]); const y = Math.max(1, m * 62); g.fillRect(x, 66 - y / 2, 1.4, y); }
+      const step = STEPS.find(s => s * pps > 64) ?? 600; g.fillStyle = ink; g.font = '11px system-ui'; g.textBaseline = 'top'; for (let s = Math.ceil(view.x / pps / step) * step; s * pps < view.x + view.w; s += step) { const x = s * pps - view.x, m = Math.floor(s / 60), r = s % 60; g.globalAlpha = 0.5; g.fillRect(x, 0, 1, 6); g.globalAlpha = 1; g.fillText(`${m}:${step < 1 ? r.toFixed(1).padStart(4, '0') : String(Math.round(r)).padStart(2, '0')}`, x + 4, 2); } }; draw(); const o = new MutationObserver(draw); o.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); return () => o.disconnect();
+  }, [view, pps, wave]);
+  const drag = (c: Cue, side: 'move' | 'start' | 'end') => (e: React.PointerEvent) => { if (e.button) return; e.stopPropagation(); onPick(c.uid); const el = e.currentTarget as HTMLElement, x0 = e.clientX, i = cues.indexOf(c), lo = cues[i - 1]?.end ?? 0, hi = cues[i + 1]?.start ?? Infinity; let moved = false; el.setPointerCapture(e.pointerId); const go = (q: PointerEvent) => { const by = Math.round(((q.clientX - x0) / pps) * 1000); if (!moved && Math.abs(q.clientX - x0) < 4) return; moved = true; const near = (v: number, w: number) => Math.abs(v - w) * pps / 1000 < 7 ? w : v; if (side === 'move') { const d = c.end - c.start; let s = near(Math.max(0, c.start + by), lo); if (Number.isFinite(hi)) s = near(s + d, hi) - d; if (hi - lo >= d) s = Math.max(lo, Math.min(hi - d, s)); onTime(c.uid, Math.max(0, s), Math.max(0, s) + d); } else if (side === 'start') onTime(c.uid, Math.max(0, Math.min(c.end - 200, near(c.start + by, lo))), c.end); else onTime(c.uid, c.start, Math.max(c.start + 200, Number.isFinite(hi) ? near(c.end + by, hi) : c.end + by)); }, end = () => { el.removeEventListener('pointermove', go); el.removeEventListener('pointerup', end); el.removeEventListener('pointercancel', end); if (!moved) deck.seek(c.start); }; el.addEventListener('pointermove', go); el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); };
+  const zoom = (k: number) => { const b = box.current!, mid = deck.now(); setPps(p => Math.max(8, Math.min(400, p * k))); requestAnimationFrame(() => { b.scrollLeft = (mid / 1000) * Math.max(8, Math.min(400, pps * k)) - b.clientWidth / 2; }); }, from = ((view.x - 80) / pps) * 1000, to = ((view.x + view.w + 80) / pps) * 1000;
   return (
-    <div className="space-y-1.5">
-      <div className="flex items-end gap-[2px] h-16" role="group" aria-label={t.timeline_label || 'Track overview'}>
-        {columns.map((column, i) => (
-          <button
-            key={i}
-            onClick={() => column.uid && onSeek(column.uid)}
-            title={`${toClock(column.at)} — ${Math.round(column.ratio * 100)}%`}
-            className={`flex-1 rounded-t-[2px] transition-opacity hover:opacity-100 cursor-pointer outline-none ${
-              column.severity === 'error'
-                ? 'bg-red-500/80'
-                : column.severity === 'warning'
-                  ? 'bg-amber-400/80'
-                  : column.ratio > 0
-                    ? 'bg-blue-500/70'
-                    : 'bg-white/5'
-            }`}
-            style={{ height: column.ratio > 0 ? `${Math.max(12, column.ratio * 100)}%` : '8%' }}
-          />
-        ))}
+    <div className="relative rounded-ui-xl bg-ui-surface shadow-ui-card overflow-hidden">
+      <div ref={box} role="group" aria-label={t.timeline} className="relative h-28 overflow-x-auto overflow-y-hidden [scrollbar-width:thin] cursor-text" onPointerDown={e => { const b = box.current!, r = b.getBoundingClientRect(); if (e.clientY < r.bottom - 12) deck.seek(((e.clientX - r.left + b.scrollLeft) / pps) * 1000); }}>
+        <div className="relative h-[104px]" style={{ width: full }}>
+          <canvas ref={canvas} aria-hidden="true" className="sticky left-0 block h-[104px]" style={{ width: view.w }} />
+          {cues.map((c, i) => c.end < from || c.start > to ? null : <div key={c.uid} onPointerDown={drag(c, 'move')} title={c.lines.join(' ')} className={cx('absolute top-6 h-[72px] rounded-ui-sm px-2.5 py-1.5 text-[12px] leading-snug overflow-hidden cursor-grab active:cursor-grabbing touch-none select-none backdrop-blur-[1px]', c.uid === pick ? 'bg-acc/45 ring-2 ring-[var(--ui-accent)] z-10' : 'bg-acc/20 ring-1 ring-[var(--ui-accent)]/50', bad.has(c.uid) && 'ring-[var(--color-ui-warning)]')} style={{ left: X(c.start), width: Math.max(4, X(c.end - c.start)), opacity: c.end <= c.start ? 0.5 : undefined }} data-n={i + 1}>
+            <span className="line-clamp-3 pointer-events-none">{c.lines.join(' ').replace(/<[^>]+>/g, '')}</span><i onPointerDown={drag(c, 'start')} className="absolute inset-y-0 left-0 w-2 cursor-ew-resize touch-none hover:bg-acc/60" /><i onPointerDown={drag(c, 'end')} className="absolute inset-y-0 right-0 w-2 cursor-ew-resize touch-none hover:bg-acc/60" />
+          </div>)}
+          <div ref={needle} aria-hidden="true" className="absolute top-0 left-0 h-full w-0.5 -ml-px bg-ui-danger pointer-events-none z-20 before:absolute before:-top-0 before:-left-1 before:w-2.5 before:h-2.5 before:rounded-full before:bg-ui-danger" />
+        </div>
       </div>
-      <div className="flex justify-between text-[9px] font-mono text-slate-600">
-        <span>0:00</span>
-        <span>{toClock(span / 2)}</span>
-        <span>{toClock(span)}</span>
-      </div>
+      <div className="absolute end-2 bottom-3 z-30 flex rounded-full bg-ui-raised shadow-ui-card"><Button size="icon" variant="ghost" icon={<Minus />} aria-label={t.zoomOut} title={t.zoomOut} onClick={() => zoom(1 / 1.6)} /><Button size="icon" variant="ghost" icon={<Plus />} aria-label={t.zoomIn} title={t.zoomIn} onClick={() => zoom(1.6)} /></div>
     </div>
   );
-};
-
-export default Timeline;
+}
