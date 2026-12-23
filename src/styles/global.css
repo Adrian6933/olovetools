@@ -564,3 +564,10 @@ html[data-theme="light"] { --tok-key: #0060b8; --tok-str: #12722f; --tok-num: #9
 .ui-code .token:is(.tag, .deleted, .important) { color: var(--tok-tag); }
 .ui-code .token:is(.keyword, .atrule, .builtin, .null) { color: var(--tok-kw); }
 .ui-code .token.tag .punctuation, .ui-code .token.attr-value .punctuation { color: var(--tok-dim); }
+
+/* Deslizador de color: la pista es el propio degradado que se está eligiendo. */
+@utility hue-range {
+  appearance: none; height: 1.75rem; border-radius: 999px; cursor: pointer; box-shadow: inset 0 0 0 1px rgb(128 128 128 / .25); outline-offset: 3px;
+  &::-webkit-slider-thumb { appearance: none; width: 1.75rem; height: 1.75rem; border-radius: 999px; background: transparent; border: 4px solid #fff; box-shadow: 0 1px 5px rgb(0 0 0 / .45), inset 0 0 0 1px rgb(0 0 0 / .15); }
+  &::-moz-range-thumb { width: 1.25rem; height: 1.25rem; border-radius: 999px; background: transparent; border: 4px solid #fff; box-shadow: 0 1px 5px rgb(0 0 0 / .45); }
+}

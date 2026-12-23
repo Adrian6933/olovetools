@@ -1,846 +1,199 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Check,
-  ClipboardPaste,
-  Copy,
-  ImagePlus,
-  Keyboard,
-  Pipette,
-  Plus,
-  Redo2,
-  RotateCcw,
-  Trash2,
-  Undo2,
-  X,
-} from 'lucide-react';
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
-import { LegalModal } from './components/LegalModal';
-import { AdBanner } from '../../components/shared/AdBanner';
-import { legalTranslations } from '../../locales/legal';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowLeftRight, Check, Copy, Pipette, Plus, Redo2, Undo2, X } from 'lucide-react';
+import type { ToolProps } from '../../sites/props';
+import { Button, Chip, Code, CopyButton, Group, Menu, MenuItem, NextSteps, Pane, Segmented, Slider, TextPane, Toaster, copyText, cx, downloadBlob, toast, useHashMode, useShortcuts } from '../../components/ui';
 import { useHandoffIntake } from '../../lib/useHandoff';
-import {
-  FORMATTERS,
-  formatHex,
-  formatRgb,
-  harmony,
-  parseColor,
-  parseColorList,
-  rgbToOklch,
-  type FormatId,
-  type Rgb,
-} from './lib/color';
+import { FORMATTERS, apcaUse, buildRamp, contrastApca, contrastWcag, formatHex, formatRgb, gamutMapOklch, harmony, hslToRgb, mixOklch, nearestCssName, nearestTailwind, parseColor, rgbToHsl, rgbToOklch, simulateCvd, wcagLevel, type CvdType, type FormatId, type HarmonyId, type Rgb } from './lib/color';
 import { serializePalette, type ExportFormat } from './lib/export';
 import { MAX_COLORS, useColorWorkspace } from './lib/useColorWorkspace';
-import { ImageStudio } from './components/ImageStudio';
-import { Tuner, RampPanel, HarmonyPanel } from './components/DerivedPanels';
-import { ContrastPanel, CvdPanel, NearestPanel } from './components/AnalysisPanels';
-import { ExportPanel } from './components/ExportPanel';
-import { NextStepBar } from './components/NextStepBar';
-import {
-  IconContrast,
-  IconCvd,
-  IconDropper,
-  IconExport,
-  IconHarmony,
-  IconLocal,
-  IconRamp,
-  IconSyntax,
-  StepCheckArt,
-  StepInputArt,
-  StepShipArt,
-  StepTuneArt,
-} from './components/Illustrations';
+import { rewriteColors } from './lib/stylesheet';
+import { ImagePick } from './components/ImagePick';
 
-interface HexToRgbProps {
-  lang: string;
-  dictionary: any;
+const MODES = ['color', 'shades', 'contrast', 'image', 'css'] as const;
+const FORMATS: Array<[FormatId, string]> = [['hex', 'HEX'], ['rgb', 'RGB'], ['hsl', 'HSL'], ['oklch', 'OKLCH'], ['hwb', 'HWB'], ['cmyk', 'CMYK'], ['oklab', 'OKLab'], ['swift', 'Swift'], ['android', 'Android']];
+const HARMONIES: HarmonyId[] = ['complementary', 'analogous', 'triadic', 'split', 'tetradic', 'monochrome'];
+const VISION: Array<'normal' | CvdType> = ['normal', 'protanopia', 'deuteranopia', 'tritanopia'];
+const EXPORTS: Array<[ExportFormat, string]> = [['css', 'CSS'], ['tailwind', 'Tailwind'], ['scss', 'SCSS'], ['json', 'JSON'], ['svg', 'SVG'], ['png', 'PNG'], ['gpl', 'GIMP'], ['txt', 'TXT']];
+const css = formatRgb;
+const inkOn = (c: Rgb) => (rgbToOklch({ ...c, a: 1 }).l > 0.64 ? '#000' : '#fff');
+const ring = 'shadow-[inset_0_0_0_1px_rgba(128,128,128,.22)]';
+
+/** A swatch that copies its hex and can take over as the working colour. */
+function Tile({ c, label, onUse, className, copied }: { c: Rgb; label?: React.ReactNode; onUse: (c: Rgb) => void; className?: string; copied: string }) {
+  return (
+    <button type="button" title={formatHex(c)} onClick={async () => { if (await copyText(formatHex(c))) toast.success(`${formatHex(c)} ${copied}`); onUse(c); }} className={cx('ui-focus relative flex flex-col justify-end items-start text-start min-w-0 p-2.5 cursor-pointer transition-transform hover:z-10 hover:scale-[1.04] rounded-lg', ring, className)} style={{ background: css(c), color: inkOn(c) }}>
+      {label && <span className="text-[13px] font-medium">{label}</span>}
+      <span className="font-mono text-[11px] opacity-80 truncate max-w-full">{formatHex(c)}</span>
+    </button>
+  );
 }
 
-declare global {
-  interface Window {
-    EyeDropper?: new () => { open: () => Promise<{ sRGBHex: string }> };
-  }
-}
+export default function HexToRgb({ lang, t }: ToolProps) {
+  const ui = t.ui;
+  const w = useColorWorkspace();
+  const c = w.active;
+  const [mode, setMode] = useHashMode(MODES, 'color');
+  const [draft, setDraft] = useState<string | null>(null);
+  const [bad, setBad] = useState(false);
+  const [space, setSpace] = useState<'hsl' | 'rgb' | 'oklch'>('hsl');
+  const [done, setDone] = useState<FormatId | null>(null);
+  const [mix, setMix] = useState('#0a84ff');
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [sheet, setSheet] = useState('');
+  const [to, setTo] = useState<FormatId>('oklch');
+  const [picker, setPicker] = useState(false);
+  // The server has no CSS engine to name colours with: wait for the browser.
+  const [live, setLive] = useState(false);
+  useEffect(() => { setLive(true); setPicker('EyeDropper' in window); }, []);
+  useHandoffIntake(async f => { if (f.type.startsWith('image/') && f.type !== 'image/svg+xml') { setPhoto(f); setMode('image'); } else { setSheet(await f.text()); setMode('css'); } });
 
-const FORMAT_ROWS: Array<{ id: FormatId; label: string }> = [
-  { id: 'hex', label: 'HEX' },
-  { id: 'rgb', label: 'RGB' },
-  { id: 'hsl', label: 'HSL' },
-  { id: 'hwb', label: 'HWB' },
-  { id: 'oklch', label: 'OKLCH' },
-  { id: 'oklab', label: 'OKLab' },
-  { id: 'srgb', label: 'color()' },
-  { id: 'cmyk', label: 'CMYK' },
-  { id: 'swift', label: 'SwiftUI' },
-  { id: 'android', label: 'Android' },
-];
-
-const STEP_ART = [StepInputArt, StepTuneArt, StepCheckArt, StepShipArt];
-const FEATURE_ICONS = [
-  IconSyntax,
-  IconRamp,
-  IconContrast,
-  IconCvd,
-  IconDropper,
-  IconHarmony,
-  IconExport,
-  IconLocal,
-];
-
-export default function HexToRgb({ lang, dictionary }: HexToRgbProps) {
-  const t = dictionary || {};
-  const workspace = useColorWorkspace();
-  const { active, colors, bg, activeIndex } = workspace;
-
-  const [draft, setDraft] = useState('');
-  const [draftTouched, setDraftTouched] = useState(false);
-  const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [clipboardError, setClipboardError] = useState<string | null>(null);
-  const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | 'cookies' | null>(null);
-  const [prefersReduced, setPrefersReduced] = useState(false);
-  const [altHeld, setAltHeld] = useState(false);
-  const [comparing, setComparing] = useState(false);
-  const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imageFrom, setImageFrom] = useState<string | null>(null);
-  const [hasEyeDropper, setHasEyeDropper] = useState(false);
-  const [showShortcuts, setShowShortcuts] = useState(false);
-
-  const fileInput = useRef<HTMLInputElement>(null);
-  const textInput = useRef<HTMLInputElement>(null);
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  // Un archivo que llega de otra herramienta NO se procesa solo: se queda
-  // esperando en el visor y el usuario decide qué hacer con él.
-  useHandoffIntake((file, from) => {
-    setImageFile(file);
-    setImageFrom(from);
-  });
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReduced(media.matches);
-    const onChange = (event: MediaQueryListEvent) => setPrefersReduced(event.matches);
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
-  }, []);
-
-  useEffect(() => setHasEyeDropper(typeof window !== 'undefined' && 'EyeDropper' in window), []);
-
-  useEffect(() => () => clearTimeout(copyTimer.current), []);
-
-  // El campo de texto refleja el color activo salvo mientras se está tecleando
-  // en él: sobrescribirlo a media palabra impide escribir `oklch(…)` entero.
-  useEffect(() => {
-    if (!draftTouched) setDraft(formatHex(active, true));
-  }, [active, draftTouched]);
-
-  const parsed = useMemo(() => parseColor(draft), [draft]);
-  const draftValid = parsed.rgb !== null;
-
-  // --- portapapeles ----------------------------------------------------------
-  /** Devuelve si de verdad se copió. El código anterior enseñaba "¡Copiado!"
-   *  aunque la promesa del portapapeles se rechazara. */
-  const copyText = useCallback(
-    async (text: string): Promise<boolean> => {
-      if (!text) return false;
-      setClipboardError(null);
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch {
-        setClipboardError(t.error_clipboard || 'The browser refused clipboard access.');
-        return false;
-      }
-    },
-    [t.error_clipboard]
-  );
-
-  const copyField = useCallback(
-    async (field: string, value: string) => {
-      const ok = await copyText(value);
-      if (!ok) return;
-      setCopiedField(field);
-      clearTimeout(copyTimer.current);
-      copyTimer.current = setTimeout(() => setCopiedField(null), 2000);
-    },
-    [copyText]
-  );
-
-  // --- entrada ---------------------------------------------------------------
-  const commitDraft = useCallback(
-    (value: string) => {
-      const { rgb } = parseColor(value);
-      if (rgb) workspace.setActiveColor(rgb, { baseline: true });
-    },
-    [workspace]
-  );
-
-  const onDraftChange = (value: string) => {
-    setDraft(value);
-    setDraftTouched(true);
-    commitDraft(value);
+  const type = (v: string) => {
+    setDraft(v);
+    const s = v.trim();
+    const { rgb } = parseColor(/^[\da-f]{3,8}$/i.test(s) ? `#${s}` : s);
+    setBad(!rgb && s.length > 0);
+    if (rgb) w.setActiveColor(rgb);
   };
+  const dropper = async () => { try { const { sRGBHex } = await new (window as any).EyeDropper().open(); const { rgb } = parseColor(sRGBHex); if (rgb) w.setActiveColor(rgb); } catch { /* cancelled */ } };
+  const use = (x: Rgb) => { setDraft(null); setBad(false); w.setActiveColor({ ...x }); };
+  const copy = async (id: FormatId) => { if (await copyText(FORMATTERS[id](c))) { setDone(id); setTimeout(() => setDone(null), 1400); } else toast.error(t.error_clipboard); };
+  useShortcuts({ 'mod+z': w.undo, 'shift+mod+z': w.redo, e: () => { if (picker) void dropper(); } });
 
-  const pickWithEyeDropper = useCallback(async () => {
-    if (!window.EyeDropper) return;
-    try {
-      const result = await new window.EyeDropper().open();
-      const { rgb } = parseColor(result.sRGBHex);
-      if (rgb) {
-        workspace.setActiveColor(rgb, { baseline: true });
-        setDraftTouched(false);
-      }
-    } catch {
-      // El usuario canceló con Escape: no es un error.
-    }
-  }, [workspace]);
+  const ink = inkOn(c);
+  const names = useMemo(() => ({ css: live ? nearestCssName(c) : null, tw: nearestTailwind(c) }), [c, live]);
+  const ramp = useMemo(() => buildRamp(c), [c]);
+  const lch = rgbToOklch(c), hsl = rgbToHsl(c);
+  const channels: Array<[string, number, number, (v: number) => Rgb, string]> = space === 'rgb'
+    ? (['r', 'g', 'b'] as const).map((k, i) => [[t.red, t.green, t.blue][i], c[k], 255, v => ({ ...c, [k]: v }), `linear-gradient(to right,${css({ ...c, a: 1, [k]: 0 })},${css({ ...c, a: 1, [k]: 255 })})`])
+    : space === 'hsl'
+      ? [[t.tuner_hue, hsl.h, 360, v => hslToRgb({ ...hsl, h: v }, c.a), 'linear-gradient(to right,red,#ff0,lime,cyan,blue,#f0f,red)'],
+        [t.saturation, hsl.s, 100, v => hslToRgb({ ...hsl, s: v }, c.a), `linear-gradient(to right,hsl(${hsl.h} 0% 50%),hsl(${hsl.h} 100% 50%))`],
+        [t.tuner_lightness, hsl.l, 100, v => hslToRgb({ ...hsl, l: v }, c.a), `linear-gradient(to right,#000,hsl(${hsl.h} 80% 50%),#fff)`]]
+      : [[t.tuner_lightness, lch.l * 100, 100, v => ({ ...gamutMapOklch({ ...lch, l: v / 100 }).rgb, a: c.a }), `linear-gradient(to right,#000,${css(c)},#fff)`],
+        [t.tuner_chroma, lch.c * 100, 37, v => ({ ...gamutMapOklch({ ...lch, c: v / 100 }).rgb, a: c.a }), `linear-gradient(to right,oklch(${lch.l} 0 ${lch.h}),oklch(${lch.l} .37 ${lch.h}))`],
+        [t.tuner_hue, lch.h, 360, v => ({ ...gamutMapOklch({ ...lch, h: v }).rgb, a: c.a }), `linear-gradient(to right,${[0, 60, 120, 180, 240, 300, 360].map(h => `oklch(.72 .15 ${h})`).join()})`]];
 
-  const pasteList = useCallback(async () => {
-    try {
-      const text = await navigator.clipboard.readText();
-      const list = parseColorList(text);
-      if (list.length) {
-        workspace.replaceAll(list);
-        setDraftTouched(false);
-      } else {
-        setClipboardError(t.error_no_colors || 'No colours found in the clipboard.');
-      }
-    } catch {
-      setClipboardError(t.error_clipboard_read || 'The browser refused to read the clipboard.');
-    }
-  }, [workspace, t.error_no_colors, t.error_clipboard_read]);
+  const ratio = contrastWcag(c, w.bg), lc = contrastApca(c, w.bg), level = wcagLevel(ratio);
+  const nearestPass = useMemo(() => {
+    if (ratio >= 4.5) return null;
+    const dark = rgbToOklch(w.bg).l > 0.55;
+    for (let i = 1; i <= 100; i++) { const l = lch.l + (dark ? -i : i) / 100; if (l < 0 || l > 1) break; const x = gamutMapOklch({ ...lch, l }).rgb; if (contrastWcag(x, w.bg) >= 4.5) return x; }
+    return null;
+  }, [ratio, w.bg, c]); // eslint-disable-line react-hooks/exhaustive-deps
+  const mixRgb = parseColor(mix).rgb ?? { r: 10, g: 132, b: 255, a: 1 };
+  const css2 = useMemo(() => rewriteColors(sheet, to), [sheet, to]);
+  const save = async (f: ExportFormat) => { const r = await serializePalette(w.colors, f); if (r) downloadBlob(r.blob, r.name); };
 
-  const onFile = (file: File | null) => {
-    if (!file) return;
-    setImageFile(file);
-    setImageFrom(null);
-  };
-
-  // --- atajos ----------------------------------------------------------------
-  useEffect(() => {
-    const isTyping = (target: EventTarget | null) => {
-      const el = target as HTMLElement | null;
-      return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
-    };
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Alt') setAltHeld(true);
-      const mod = event.ctrlKey || event.metaKey;
-      if (mod && event.key.toLowerCase() === 'z') {
-        event.preventDefault();
-        if (event.shiftKey) workspace.redo();
-        else workspace.undo();
-        return;
-      }
-      if (mod && event.key.toLowerCase() === 'y') {
-        event.preventDefault();
-        workspace.redo();
-        return;
-      }
-      if (isTyping(event.target) || mod) return;
-      if (event.key >= '1' && event.key <= '8') {
-        workspace.setActiveIndex(Number(event.key) - 1);
-        return;
-      }
-      if (event.key.toLowerCase() === 'c') copyField('hex', FORMATTERS.hex(active));
-      if (event.key.toLowerCase() === 'e') pickWithEyeDropper();
-      if (event.key === '?') setShowShortcuts((v) => !v);
-    };
-
-    const onKeyUp = (event: KeyboardEvent) => {
-      if (event.key === 'Alt') setAltHeld(false);
-    };
-    // Alt+Tab se lleva el foco sin soltar la tecla: sin esto el modo alterno
-    // se quedaría activo al volver a la pestaña.
-    const onBlur = () => setAltHeld(false);
-
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('keyup', onKeyUp);
-    window.addEventListener('blur', onBlur);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('keyup', onKeyUp);
-      window.removeEventListener('blur', onBlur);
-    };
-  }, [workspace, active, copyField, pickWithEyeDropper]);
-
-  // --- color mostrado --------------------------------------------------------
-  const complement = useMemo(() => harmony(active, 'complementary')[1], [active]);
-  /** Alt enseña el complementario sin tocar el estado; mantener pulsado sobre
-   *  la muestra enseña el color de partida. Ninguno de los dos escribe nada. */
-  const shown = comparing && workspace.baseline ? workspace.baseline : altHeld ? complement : active;
-  const shownLabel = comparing && workspace.baseline
-    ? t.preview_baseline || 'Starting colour'
-    : altHeld
-      ? t.preview_complement || 'Complement (Alt)'
-      : null;
-
-  const oklch = useMemo(() => rgbToOklch(shown), [shown]);
-
-  const getResult = useCallback(
-    (format: ExportFormat) => serializePalette(colors, format),
-    [colors]
+  const palette = (
+    <div className="flex flex-wrap items-center gap-2">
+      <div className="flex -space-x-1.5" role="group" aria-label={t.palette_title}>
+        {w.colors.map((x, i) => (
+          <button key={i} type="button" aria-label={formatHex(x)} aria-pressed={i === w.activeIndex} onClick={() => { setDraft(null); w.setActiveIndex(i); }} className={cx('ui-focus w-11 h-11 rounded-full cursor-pointer ring-[3px] ring-ui-bg transition-transform', ring, i === w.activeIndex ? 'z-10 scale-110' : 'hover:scale-105')} style={{ background: css(x) }} />
+        ))}
+      </div>
+      {w.colors.length < MAX_COLORS && <Button size="icon-sm" aria-label={t.palette_add} title={t.palette_add} icon={<Plus />} onClick={() => w.addColor(harmony(c, 'analogous')[2])} />}
+      {w.colors.length > 1 && <Button size="icon-sm" variant="ghost" aria-label={t.palette_remove} title={t.palette_remove} icon={<X />} onClick={() => w.removeColor(w.activeIndex)} />}
+      <span className="ms-auto flex items-center gap-1">
+        <Button size="icon-sm" variant="ghost" aria-label={t.tooltip_undo} title={t.tooltip_undo} disabled={!w.canUndo} icon={<Undo2 />} onClick={() => { setDraft(null); w.undo(); }} />
+        <Button size="icon-sm" variant="ghost" aria-label={t.tooltip_redo} title={t.tooltip_redo} disabled={!w.canRedo} icon={<Redo2 />} onClick={() => { setDraft(null); w.redo(); }} />
+        <Menu trigger={p => <Button {...p} size="sm">{ui.export}</Button>}>
+          <MenuItem onClick={async () => { if (await copyText(location.href)) toast.success(ui.linkCopied); }}>{ui.share}</MenuItem>
+          {EXPORTS.map(([f, l]) => <MenuItem key={f} onClick={() => void save(f)}>{l}</MenuItem>)}
+        </Menu>
+      </span>
+    </div>
   );
-
-  const resetWorkspace = useCallback(() => {
-    workspace.reset();
-    setImageFile(null);
-    setImageFrom(null);
-    setDraftTouched(false);
-    setClipboardError(null);
-  }, [workspace]);
-
-  const faqs: any[] = Array.isArray(t.faq) ? t.faq : [];
-  const features: any[] = Array.isArray(t.features) ? t.features : [];
-  const steps: any[] = Array.isArray(t.steps) ? t.steps : [];
-  const keywords: string[] = Array.isArray(t.seoKeywords) ? t.seoKeywords : [];
-  const shortcuts: any[] = Array.isArray(t.shortcuts) ? t.shortcuts : [];
-
-  const checkerStyle: React.CSSProperties = {
-    backgroundImage:
-      'linear-gradient(45deg, #0f1f1c 25%, transparent 25%), linear-gradient(-45deg, #0f1f1c 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #0f1f1c 75%), linear-gradient(-45deg, transparent 75%, #0f1f1c 75%)',
-    backgroundSize: '24px 24px',
-    backgroundPosition: '0 0, 0 12px, 12px -12px, -12px 0px',
-  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#020a08] text-slate-200 font-sans relative">
-      <Header
-        currentLang={lang}
-        onLanguageChange={(l) => (window.location.href = `/${l.toLowerCase()}/hex-to-rgb`)}
-        onReset={resetWorkspace}
-        t={t}
-      />
-
-      {/* Keep the workspace centered within its own maximum width. */}
-      <main className="flex-grow w-full max-w-6xl mx-auto min-[1400px]:max-w-[min(72rem,calc(100vw-440px))] px-4 md:px-10 pt-24 md:pt-28 pb-20 relative z-10 flex flex-col gap-10">
-
-        {/* Compact heading: the converter stays on the first phone screen. */}
-        <header className="space-y-2 max-w-3xl -mb-4">
-          <h1 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white text-balance">
-            {t.seoH1 || t.seoHeroTitle || 'HEX to RGB Converter'}
-          </h1>
-          <p className="text-slate-400 text-sm md:text-base leading-relaxed text-pretty">{t.description || t.seoHeroText}</p>
-        </header>
-
-        {/* -------------------------------------------------------- Banco de trabajo */}
-        <section className="glass-card rounded-3xl p-5 md:p-8 space-y-6 border border-white/5">
-          {/* Paleta */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-teal-400 w-full sm:w-auto">
-              {t.palette_title || 'Palette'}
-            </span>
-            {colors.map((color, index) => (
-              <div key={index} className="relative group">
-                <button
-                  onClick={() => {
-                    workspace.setActiveIndex(index);
-                    setDraftTouched(false);
-                  }}
-                  onContextMenu={(event) => {
-                    // Clic derecho = complementario en el sitio, sin menú.
-                    event.preventDefault();
-                    workspace.setActiveIndex(index);
-                    workspace.setActiveColor(harmony(color, 'complementary')[1]);
-                    setDraftTouched(false);
-                  }}
-                  title={`${formatHex(color, true)} · ${index + 1}`}
-                  className={`w-11 h-11 rounded-xl border-2 transition-transform hover:scale-105 cursor-pointer outline-none ${
-                    index === activeIndex ? 'border-teal-400 scale-105' : 'border-white/10'
-                  }`}
-                  style={{ backgroundColor: formatRgb(color) }}
-                />
-                {colors.length > 1 && (
-                  <button
-                    onClick={() => workspace.removeColor(index)}
-                    aria-label={t.palette_remove || 'Remove this colour'}
-                    className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-slate-900 border border-white/15 text-slate-400 hover:text-red-300 hover:border-red-500/40 opacity-0 group-hover:opacity-100 focus:opacity-100 flex items-center justify-center transition-all cursor-pointer outline-none"
-                  >
-                    <X className="w-3 h-3" />
-                  </button>
-                )}
-              </div>
-            ))}
-            {colors.length < MAX_COLORS && (
-              <button
-                onClick={() => workspace.addColor(active)}
-                title={t.palette_add || 'Add a slot'}
-                className="w-11 h-11 rounded-xl border-2 border-dashed border-white/15 hover:border-teal-500/50 text-slate-500 hover:text-teal-400 flex items-center justify-center transition-colors cursor-pointer outline-none"
-              >
-                <Plus className="w-4 h-4" />
-              </button>
-            )}
-            <span className="h-px flex-1 min-w-[1rem] bg-white/5 hidden sm:block" />
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={workspace.undo}
-                disabled={!workspace.canUndo}
-                title={t.tooltip_undo || 'Undo (Ctrl+Z)'}
-                className="w-9 h-9 rounded-lg bg-white/5 border border-white/5 hover:bg-teal-500/20 hover:border-teal-500/30 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer outline-none"
-              >
-                <Undo2 className="w-4 h-4" />
-              </button>
-              <button
-                onClick={workspace.redo}
-                disabled={!workspace.canRedo}
-                title={t.tooltip_redo || 'Redo (Ctrl+Shift+Z)'}
-                className="w-9 h-9 rounded-lg bg-white/5 border border-white/5 hover:bg-teal-500/20 hover:border-teal-500/30 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer outline-none"
-              >
-                <Redo2 className="w-4 h-4" />
-              </button>
-              <button
-                onClick={resetWorkspace}
-                title={t.button_reset || 'Reset'}
-                className="w-9 h-9 rounded-lg bg-white/5 border border-white/5 hover:bg-red-500/20 hover:border-red-500/30 text-slate-300 hover:text-red-300 flex items-center justify-center transition-colors cursor-pointer outline-none"
-              >
-                <RotateCcw className="w-4 h-4" />
-              </button>
+    <div className="space-y-6">
+      <Toaster closeLabel={ui.close} />
+      {mode !== 'css' && (
+        <section className={cx('relative rounded-[2rem] overflow-hidden ui-checker', ring)}>
+          <div className={cx('flex flex-col transition-[background-color] duration-150 p-6 sm:p-9', mode === 'color' ? 'min-h-[min(46vh,26rem)]' : 'min-h-36')} style={{ background: css(c), color: ink }}>
+            <div className="flex items-center gap-2 justify-end">
+              {picker && <button type="button" onClick={() => void dropper()} aria-label={t.tooltip_eyedropper} title={t.tooltip_eyedropper} className="ui-focus grid place-items-center w-11 h-11 rounded-full cursor-pointer bg-current/10"><Pipette className="w-[18px] h-[18px]" /></button>}
+              <label className="relative grid place-items-center w-11 h-11 rounded-full cursor-pointer bg-current/10" title={t.tooltip_picker}><span className="w-5 h-5 rounded-full bg-[conic-gradient(red,yellow,lime,aqua,blue,magenta,red)]" /><input type="color" aria-label={t.tooltip_picker} value={formatHex(c).toLowerCase()} onChange={e => use(parseColor(e.target.value).rgb!)} className="absolute inset-0 opacity-0 cursor-pointer" /></label>
             </div>
-          </div>
-
-          {/* Muestra grande */}
-          <div className="rounded-3xl overflow-hidden border border-white/10 relative" style={checkerStyle}>
-            <div
-              className="h-40 md:h-52 w-full flex items-end justify-between p-4 md:p-5 gap-3 select-none cursor-pointer"
-              style={{ backgroundColor: formatRgb(shown) }}
-              onPointerDown={() => workspace.baseline && setComparing(true)}
-              onPointerUp={() => setComparing(false)}
-              onPointerLeave={() => setComparing(false)}
-              title={t.preview_hold || 'Hold to compare with the starting colour'}
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1.5 rounded-xl bg-black/45 backdrop-blur-md border border-white/10 font-mono text-xs font-bold text-white">
-                  {formatHex(shown, true)}
-                </span>
-                <span className="px-3 py-1.5 rounded-xl bg-black/45 backdrop-blur-md border border-white/10 font-mono text-[11px] text-white/90">
-                  L {(oklch.l * 100).toFixed(1)}% · C {oklch.c.toFixed(3)} · H {oklch.h.toFixed(0)}°
-                </span>
-              </div>
-              {shownLabel && (
-                <span className="px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-teal-500/40 text-[10px] font-black uppercase tracking-[0.15em] text-teal-300">
-                  {shownLabel}
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Entrada */}
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <label
-                htmlFor="hex-to-rgb-input"
-                className="text-[10px] font-black uppercase tracking-[0.2em] text-teal-400"
-              >
-                {t.label_input || 'Any CSS colour'}
-              </label>
-              {draft.trim().length > 0 && (
-                <span
-                  className={`text-[10px] font-black uppercase px-2 py-0.5 rounded border ${
-                    draftValid
-                      ? 'bg-teal-500/15 border-teal-500/30 text-teal-300'
-                      : 'bg-red-500/15 border-red-500/30 text-red-300'
-                  }`}
-                >
-                  {draftValid ? parsed.syntax : t.error_invalid || 'not a colour'}
-                </span>
-              )}
-            </div>
-
-            <div className="flex flex-col md:flex-row gap-2">
-              <div className="relative flex-grow flex items-center">
-                <Pipette className="absolute left-4 w-5 h-5 text-teal-400 pointer-events-none" />
-                <input
-                  id="hex-to-rgb-input"
-                  ref={textInput}
-                  type="text"
-                  value={draft}
-                  onChange={(event) => onDraftChange(event.target.value)}
-                  onBlur={() => setDraftTouched(false)}
-                  placeholder={t.placeholder_input || '#FF6347, rebeccapurple, oklch(70% 0.15 30)…'}
-                  spellCheck={false}
-                  autoComplete="off"
-                  className={`w-full pl-12 pr-4 py-3.5 rounded-2xl bg-slate-950/60 border font-mono text-sm text-white placeholder-slate-600 transition-colors outline-none ${
-                    draftValid || !draft.trim()
-                      ? 'border-white/10 focus:border-teal-500/60'
-                      : 'border-red-500/40 focus:border-red-500/60'
-                  }`}
-                />
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                <label
-                  className="relative w-11 h-11 rounded-xl overflow-hidden border border-white/10 hover:border-teal-500/50 cursor-pointer transition-colors shrink-0"
-                  title={t.tooltip_picker || 'System colour picker'}
-                >
-                  <span className="absolute inset-0" style={{ backgroundColor: formatHex(active) }} />
-                  <input
-                    type="color"
-                    value={formatHex(active)}
-                    onChange={(event) => {
-                      const { rgb } = parseColor(event.target.value);
-                      if (rgb) {
-                        workspace.setActiveColor({ ...rgb, a: active.a }, { baseline: true });
-                        setDraftTouched(false);
-                      }
-                    }}
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                    aria-label={t.tooltip_picker || 'System colour picker'}
-                  />
-                </label>
-
-                {hasEyeDropper && (
-                  <button
-                    onClick={pickWithEyeDropper}
-                    title={t.tooltip_eyedropper || 'Pick a colour from anywhere on screen (E)'}
-                    className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 hover:bg-teal-500/20 hover:border-teal-500/40 text-teal-400 flex items-center justify-center transition-colors cursor-pointer outline-none"
-                  >
-                    <IconDropper className="w-5 h-5" />
-                  </button>
-                )}
-
-                <button
-                  onClick={pasteList}
-                  title={t.tooltip_paste || 'Paste a list of colours'}
-                  className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 hover:bg-teal-500/20 hover:border-teal-500/40 text-slate-300 flex items-center justify-center transition-colors cursor-pointer outline-none"
-                >
-                  <ClipboardPaste className="w-5 h-5" />
-                </button>
-
-                <button
-                  onClick={() => fileInput.current?.click()}
-                  title={t.tooltip_image || 'Pick colours from an image'}
-                  className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 hover:bg-teal-500/20 hover:border-teal-500/40 text-slate-300 flex items-center justify-center transition-colors cursor-pointer outline-none"
-                >
-                  <ImagePlus className="w-5 h-5" />
-                </button>
-                <input
-                  ref={fileInput}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(event) => {
-                    onFile(event.target.files?.[0] ?? null);
-                    event.target.value = '';
-                  }}
-                />
-
-                <button
-                  onClick={() => setShowShortcuts((v) => !v)}
-                  title={t.tooltip_shortcuts || 'Keyboard shortcuts (?)'}
-                  className={`w-11 h-11 rounded-xl border flex items-center justify-center transition-colors cursor-pointer outline-none ${
-                    showShortcuts
-                      ? 'bg-teal-500/20 border-teal-500/40 text-teal-300'
-                      : 'bg-white/5 border-white/10 hover:bg-teal-500/20 text-slate-300'
-                  }`}
-                >
-                  <Keyboard className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              {parsed.native
-                ? t.hint_native ||
-                  'Parsed by the browser itself, so named colours, hwb(), lab(), oklch() and color-mix() all work.'
-                : t.hint_fallback || 'Hex, rgb() and hsl() are understood without any browser help.'}
-            </p>
-
-            {clipboardError && (
-              <p className="flex items-center gap-2 text-[11px] font-bold text-red-400">
-                <Trash2 className="w-3.5 h-3.5" />
-                {clipboardError}
-              </p>
-            )}
-
-            {showShortcuts && shortcuts.length > 0 && (
-              <div className="rounded-2xl bg-black/40 border border-white/5 p-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
-                {shortcuts.map((entry: any, index: number) => (
-                  <div key={index} className="flex items-baseline justify-between gap-3 text-[11px]">
-                    <span className="text-slate-400">{entry.label}</span>
-                    <kbd className="font-mono font-bold text-teal-300 shrink-0">{entry.keys}</kbd>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <ImageStudio
-            t={t}
-            file={imageFile}
-            from={imageFrom}
-            onClear={() => {
-              setImageFile(null);
-              setImageFrom(null);
-            }}
-            onPick={(rgb) => {
-              workspace.setActiveColor(rgb, { baseline: true });
-              setDraftTouched(false);
-            }}
-            onPalette={(palette) => {
-              workspace.replaceAll(palette);
-              setDraftTouched(false);
-            }}
-          />
-
-          {/* Formatos */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {FORMAT_ROWS.map((row) => {
-              const value = FORMATTERS[row.id](shown);
-              const copied = copiedField === row.id;
-              return (
-                <div
-                  key={row.id}
-                  className="flex items-center gap-3 rounded-2xl bg-slate-950/50 border border-white/5 hover:border-teal-500/25 px-3.5 py-3 transition-colors"
-                >
-                  <span className="shrink-0 w-[68px] font-mono text-[10px] font-black uppercase tracking-wider text-teal-400/90">
-                    {row.label}
-                  </span>
-                  <span className="flex-1 min-w-0 font-mono text-[13px] text-white truncate select-all">
-                    {value}
-                  </span>
-                  <button
-                    onClick={() => copyField(row.id, value)}
-                    title={copied ? t.copied || 'Copied' : t.copy || 'Copy'}
-                    className={`shrink-0 w-8 h-8 rounded-lg border flex items-center justify-center transition-colors cursor-pointer outline-none ${
-                      copied
-                        ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
-                        : 'bg-white/5 border-white/5 hover:bg-teal-500/20 hover:border-teal-500/30 text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-
-          <p className="text-[11px] text-slate-500 leading-relaxed">
-            {t.cmyk_disclaimer ||
-              'CMYK here is the plain arithmetic conversion, not an ICC separation: a press-ready CMYK depends on paper, ink and output profile, and cannot be derived from an sRGB value alone.'}
-          </p>
-
-          <div className="border-t border-white/5 pt-6">
-            <Tuner
-              t={t}
-              color={active}
-              onChange={(rgb) => {
-                workspace.setActiveColor(rgb);
-                setDraftTouched(false);
-              }}
+            <input
+              value={draft ?? formatHex(c, c.a < 1)} onChange={e => type(e.target.value)} onFocus={e => e.target.select()} onBlur={() => { setDraft(null); setBad(false); }} spellCheck={false} autoCapitalize="off" autoCorrect="off"
+              aria-label={t.label_input} aria-invalid={bad} className={cx('mt-auto w-full bg-transparent outline-none font-semibold tracking-[-0.045em] leading-none caret-current', mode === 'color' ? 'text-[clamp(2.75rem,10.5vw,7.5rem)]' : 'text-[clamp(2.25rem,6vw,4rem)]')} style={{ color: ink }}
             />
+            <p className="mt-3 text-[15px] opacity-75">{bad ? t.error_invalid : names.css ? `${names.css.exact ? '' : '≈ '}${names.css.name}` : t.placeholder_input}{names.tw && !bad && <span className="ms-4">{names.tw.exact ? '' : '≈ '}Tailwind {names.tw.name}</span>}</p>
           </div>
-
-          <NextStepBar lang={lang} t={t} disabled={!colors.length} getResult={getResult} />
         </section>
+      )}
 
-        {/* -------------------------------------------------------------- Derivados */}
-        <RampPanel
-          t={t}
-          color={active}
-          onPick={(rgb) => {
-            workspace.setActiveColor(rgb);
-            setDraftTouched(false);
-          }}
-          onSendAll={(list) => workspace.replaceAll(list)}
-        />
-
-        <HarmonyPanel
-          t={t}
-          color={active}
-          palette={colors}
-          onPick={(rgb) => {
-            workspace.setActiveColor(rgb);
-            setDraftTouched(false);
-          }}
-          onSendAll={(list) => workspace.replaceAll(list)}
-        />
-
-        <ContrastPanel
-          t={t}
-          color={active}
-          bg={bg}
-          onBgChange={workspace.setBg}
-          onSwap={() => {
-            const previous = bg;
-            workspace.setBg(active);
-            workspace.setActiveColor(previous);
-            setDraftTouched(false);
-          }}
-        />
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-          <CvdPanel t={t} colors={colors} />
-          <NearestPanel
-            t={t}
-            color={active}
-            onPick={(hex) => {
-              const { rgb } = parseColor(hex);
-              if (rgb) {
-                workspace.setActiveColor({ ...rgb, a: active.a }, { baseline: true });
-                setDraftTouched(false);
-              }
-            }}
-          />
+      {mode === 'color' && <>
+        <div className="grid gap-x-10 gap-y-8 lg:grid-cols-2 items-start">
+          <div className="rounded-ui-xl bg-ui-surface shadow-ui-card divide-y divide-ui-border overflow-hidden">
+            {FORMATS.map(([id, label]) => (
+              <button key={id} type="button" onClick={() => void copy(id)} className="ui-focus outline-offset-[-3px]! group w-full grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-3 px-5 min-h-[3.1rem] text-start cursor-pointer hover:bg-ui-fill">
+                <span className="text-sm text-ui-muted">{label}</span>
+                <span className="font-mono text-[15px] truncate">{FORMATTERS[id](c)}</span>
+                {done === id ? <span className="flex items-center gap-1.5 text-[13px] text-ui-success"><Check className="w-4 h-4" />{t.copied}</span> : <Copy aria-hidden="true" className="w-4 h-4 text-ui-subtle opacity-50 group-hover:opacity-100" />}
+              </button>
+            ))}
+          </div>
+          <div className="space-y-6">
+            <Segmented fill label={t.tuner_title} value={space} onChange={setSpace} options={[{ value: 'hsl', label: 'HSL' }, { value: 'rgb', label: 'RGB' }, { value: 'oklch', label: 'OKLCH' }]} />
+            {channels.map(([label, value, max, make, track]) => (
+              <label key={label} className="block space-y-2"><span className="flex justify-between text-sm"><span className="text-ui-muted">{label}</span><span className="tabular-nums">{Math.round(value)}</span></span>
+                <input type="range" min={0} max={max} step={max === 37 ? 0.5 : 1} value={value} aria-label={label} onChange={e => use(make(Number(e.target.value)))} className="hue-range w-full" style={{ background: track }} />
+              </label>
+            ))}
+            <label className="block space-y-2"><span className="flex justify-between text-sm"><span className="text-ui-muted">{t.tuner_alpha}</span><span className="tabular-nums">{Math.round(c.a * 100)} %</span></span>
+              <span className="block rounded-full ui-checker"><input type="range" min={0} max={100} value={Math.round(c.a * 100)} aria-label={t.tuner_alpha} onChange={e => use({ ...c, a: Number(e.target.value) / 100 })} className="hue-range w-full" style={{ background: `linear-gradient(to right,transparent,${css({ ...c, a: 1 })})` }} /></span>
+            </label>
+          </div>
         </div>
+      </>}
 
-        <ExportPanel t={t} colors={colors} onCopy={copyText} />
+      {mode === 'shades' && <>
+        <Group title={t.ramp_title} action={<Button size="sm" variant="ghost" onClick={() => w.replaceAll(ramp.filter((_, i) => i % 2 === 1).map(r => r.rgb).slice(0, MAX_COLORS))}>{t.ramp_to_palette}</Button>}>
+          <div className="p-3 grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-11 gap-1.5">{ramp.map(r => <Tile key={r.step} c={r.rgb} label={r.step} onUse={() => undefined} copied={t.copied} className="h-24" />)}</div>
+        </Group>
+        <div className="grid gap-4 md:grid-cols-2">
+          {HARMONIES.map(h => { const list = harmony(c, h); return (
+            <Group key={h} title={t[`harmony_${h}`]} action={<Button size="sm" variant="ghost" onClick={() => w.replaceAll(list)}>{t.harmony_to_palette}</Button>}>
+              <div className="p-3 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${list.length},minmax(0,1fr))` }}>{list.map((x, i) => <Tile key={i} c={x} onUse={() => undefined} copied={t.copied} className="h-20" />)}</div>
+            </Group>); })}
+        </div>
+        <Group title={t.mix_title} action={<label className="flex items-center gap-2 text-[13px] text-ui-muted">{t.mix_with}<span className={cx('relative w-8 h-8 rounded-full', ring)} style={{ background: mix }}><input type="color" value={mix} aria-label={t.mix_with} onChange={e => setMix(e.target.value)} className="absolute inset-0 opacity-0 cursor-pointer" /></span></label>}>
+          <div className="p-3 grid grid-cols-3 sm:grid-cols-9 gap-1.5">{Array.from({ length: 9 }, (_, i) => <Tile key={i} c={mixOklch(c, mixRgb, i / 8)} onUse={() => undefined} copied={t.copied} className="h-20" />)}</div>
+        </Group>
+      </>}
 
-        {/* One manual ad, after the tool and never above it. */}
-        <AdBanner id="adsense-hex-to-rgb-top" />
-
-        {/* ------------------------------------------------------------ Cómo funciona */}
-        {steps.length > 0 && (
-          <section className="space-y-8">
-            <div className="text-center space-y-3">
-              <h2 className="text-2xl md:text-4xl font-black text-white tracking-tight">
-                {t.howItWorksTitle || 'How it works'}
-              </h2>
-              <div className="h-1 w-16 bg-teal-500 mx-auto rounded-full" />
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-              {steps.slice(0, 4).map((step: any, index: number) => {
-                const Art = STEP_ART[index] ?? StepInputArt;
-                return (
-                  <div
-                    key={index}
-                    className="glass-card rounded-3xl p-6 space-y-4 border border-white/5 hover:border-teal-500/20 transition-colors"
-                  >
-                    <Art className="w-full h-24" animated={!prefersReduced} />
-                    <div className="space-y-2">
-                      <span className="text-[10px] font-black uppercase tracking-[0.2em] text-teal-400">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <h3 className="text-base font-black text-white">{step.title}</h3>
-                      <p className="text-sm text-slate-400 leading-relaxed">{step.text}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {/* -------------------------------------------------------------- Features */}
-        {features.length > 0 && (
-          <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            {features.slice(0, 8).map((feature: any, index: number) => {
-              const Icon = FEATURE_ICONS[index] ?? IconSyntax;
-              return (
-                <div
-                  key={index}
-                  className="glass-card rounded-2xl p-5 space-y-3 border border-white/5 hover:border-teal-500/20 transition-colors"
-                >
-                  <Icon className="w-8 h-8 text-teal-400" />
-                  <h3 className="text-sm font-black text-white">{feature.title}</h3>
-                  <p className="text-[13px] text-slate-400 leading-relaxed">{feature.text}</p>
-                </div>
-              );
-            })}
-          </section>
-        )}
-
-        {/* ------------------------------------------------------------------ SEO */}
-        <section className="p-7 md:p-12 rounded-3xl bg-[#04130f] border border-white/5 space-y-9">
-          <div className="max-w-3xl space-y-3">
-            <h2 className="text-xl md:text-3xl font-black text-white leading-tight">
-              {t.seoBrowserSpeedTitle || 'Instant local processing'}
-            </h2>
-            <div className="h-1.5 w-20 bg-teal-500 rounded-full" />
-            <p className="text-slate-400 text-base leading-relaxed">{t.seoBrowserSpeedText}</p>
+      {mode === 'contrast' && (
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] items-start">
+          <div className={cx('rounded-ui-xl p-8 sm:p-12 space-y-5', ring)} style={{ background: css(w.bg), color: css(c) }}>
+            <p className="text-4xl sm:text-5xl font-semibold tracking-tight text-balance">{t.contrast_sample_large}</p>
+            <p className="text-xl font-medium">{t.contrast_sample_medium}</p>
+            <p className="text-[15px] leading-relaxed max-w-prose">{t.contrast_sample_body}</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-2.5">
-              <div className="text-white text-[11px] font-black uppercase tracking-[0.3em] opacity-40 flex items-center gap-3">
-                <span className="w-6 h-px bg-white/20" />
-                {t.seoUseCaseTitle}
-              </div>
-              <p className="text-slate-400 text-[15px] leading-relaxed">{t.seoUseCaseText}</p>
-            </div>
-            <div className="space-y-2.5">
-              <div className="text-white text-[11px] font-black uppercase tracking-[0.3em] opacity-40 flex items-center gap-3">
-                <span className="w-6 h-px bg-white/20" />
-                {t.seoPrivacyTitle}
-              </div>
-              <p className="text-slate-400 text-[15px] leading-relaxed">{t.seoPrivacyText}</p>
-            </div>
+          <div className="space-y-5">
+            <div><p className="text-6xl font-semibold tracking-[-0.05em] tabular-nums">{ratio.toFixed(2)}</p><p className={cx('mt-1 text-[15px]', level === 'fail' ? 'text-ui-danger' : level === 'AA-large' ? 'text-ui-warning' : 'text-ui-success')}>{String(t[`wcag_${level.toLowerCase().replace("-", "_")}`]).replace(" · ", ": ")}</p></div>
+            <p className="text-sm text-ui-muted">APCA Lc {Math.round(lc)}: {t[`apca_${apcaUse(lc)}`]}</p>
+            <div className="flex items-center gap-3"><label className={cx('relative w-11 h-11 rounded-full shrink-0', ring)} style={{ background: css(w.bg) }}><input type="color" aria-label={t.contrast_bg_custom} value={formatHex(w.bg).toLowerCase()} onChange={e => w.setBg(parseColor(e.target.value).rgb!)} className="absolute inset-0 opacity-0 cursor-pointer" /></label><span className="text-sm"><span className="block text-ui-muted">{t.contrast_bg}</span><span className="font-mono">{formatHex(w.bg)}</span></span><Button size="sm" className="ms-auto" icon={<ArrowLeftRight />} onClick={() => { const bg = w.bg; w.setBg({ ...c, a: 1 }); use(bg); }}>{t.contrast_swap}</Button></div>
+            <div className="flex flex-wrap gap-1.5">{['#FFFFFF', '#F5F5F7', '#1C1C1E', '#000000'].map(h => <Chip key={h} active={formatHex(w.bg) === h} onClick={() => w.setBg(parseColor(h).rgb!)}>{h}</Chip>)}</div>
+            {nearestPass && <div className="flex items-center gap-3 rounded-ui-lg bg-ui-surface shadow-ui-card p-3"><span className={cx('w-11 h-11 rounded-full', ring)} style={{ background: css(nearestPass) }} /><span className="text-sm flex-1"><span className="block text-ui-muted">{t.passesWith}</span><span className="font-mono">{formatHex(nearestPass)}</span></span><Button size="sm" variant="primary" onClick={() => use(nearestPass)}>{t.useIt}</Button></div>}
           </div>
-        </section>
+          <Group title={t.cvd_title} className="lg:col-span-2"><div className="p-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{VISION.map(v => <figure key={v} className="space-y-2"><div className="flex h-16 rounded-lg overflow-hidden">{[...w.colors, w.bg].map((x, i) => <span key={i} className="flex-1" style={{ background: css(v === 'normal' ? x : simulateCvd(x, v)) }} />)}</div><figcaption className="text-xs text-ui-muted">{String(t[`cvd_${v}`]).replace(' · ', ': ')}</figcaption></figure>)}</div></Group>
+        </div>
+      )}
 
-        {/* ------------------------------------------------------------------ FAQ */}
-        {faqs.length > 0 && (
-          <section className="max-w-4xl mx-auto w-full space-y-8">
-            <div className="text-center space-y-3">
-              <h2 className="text-2xl md:text-4xl font-black text-white tracking-tight">
-                {t.faqTitle || 'Frequently asked questions'}
-              </h2>
-              <div className="h-1 w-16 bg-teal-500 mx-auto rounded-full" />
-            </div>
-            <div className="grid gap-3">
-              {faqs.map((faq: any, index: number) => (
-                <details
-                  key={index}
-                  className="glass-card rounded-2xl px-5 md:px-6 py-5 text-left border border-white/5 hover:border-teal-500/20 transition-colors group [&_summary::-webkit-details-marker]:hidden"
-                >
-                  <summary className="flex items-start gap-3 cursor-pointer list-none text-[15px] font-bold text-white group-hover:text-teal-400 transition-colors">
-                    <span className="mt-0.5 shrink-0 w-6 h-6 rounded-lg bg-teal-500/10 flex items-center justify-center text-teal-400 text-[11px] font-black">
-                      Q
-                    </span>
-                    <span className="flex-1">{faq.question}</span>
-                    <span className="shrink-0 text-teal-400 transition-transform group-open:rotate-45 text-xl leading-none">
-                      +
-                    </span>
-                  </summary>
-                  <p className="text-slate-400 leading-relaxed pl-9 pt-3 text-sm">{faq.answer}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
+      {mode === 'image' && <ImagePick file={photo} onFile={setPhoto} onPick={use} onPalette={list => { w.replaceAll(list.slice(0, MAX_COLORS)); toast.success(t.palette_title); }} t={t} />}
 
-        {keywords.length > 0 && (
-          <div className="max-w-4xl mx-auto w-full space-y-5 opacity-55 text-center">
-            <h2 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">
-              {t.seoKeywordsTitle || 'Keywords'}
-            </h2>
-            <div className="flex flex-wrap justify-center gap-2">
-              {keywords.map((keyword: string, index: number) => (
-                <span
-                  key={index}
-                  className="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-400"
-                >
-                  {keyword}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
+      {mode === 'css' ? <>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <TextPane title={t.cssIn} ui={ui} value={sheet} onChange={setSheet} placeholder={t.cssPlaceholder} areaClass="h-80!" footer={!sheet && <button type="button" className="ui-focus text-acc-text font-medium cursor-pointer" onClick={() => setSheet(':root {\n  --brand: #ff6347;\n  --ink: rgb(29, 29, 31);\n  --soft: hsla(210, 60%, 92%, .8);\n}\n\n.button {\n  background: #ff6347;\n  border: 1px solid #0001;\n}')}>{ui.tryExample}</button>} />
+          <Pane title={t.cssOut} meta={css2.count ? t.cssCount.replace('{n}', String(css2.count)) : undefined} bodyClass="h-80 overflow-auto" actions={<CopyButton text={css2.text} disabled={!css2.count} size="sm" variant="ghost" label={t.copy} copiedLabel={t.copied} />}><Code code={css2.text} lang="css" className="px-5 py-4" /></Pane>
+        </div>
+        <div className="flex flex-wrap items-center gap-3"><span className="text-sm text-ui-muted">{t.cssTo}</span><Segmented label={t.cssTo} value={to} onChange={setTo} options={(['hex', 'rgb', 'hsl', 'oklch', 'oklab'] as FormatId[]).map(v => ({ value: v, label: FORMATS.find(f => f[0] === v)![1] }))} />
+          {css2.colors.length > 0 && <Button size="sm" className="ms-auto" onClick={() => { w.replaceAll(css2.colors.slice(0, MAX_COLORS).map(x => x.rgb)); setMode('color'); }}>{t.usePalette}</Button>}</div>
+        {css2.colors.length > 0 && <div className="flex flex-wrap gap-2">{css2.colors.map(x => <span key={x.hex} className="inline-flex items-center gap-2 rounded-full bg-ui-surface shadow-ui-card ps-1.5 pe-3 h-9 font-mono text-xs"><span className={cx('w-6 h-6 rounded-full', ring)} style={{ background: css(x.rgb) }} />{x.hex}{x.count > 1 && <span className="text-ui-subtle">×{x.count}</span>}</span>)}</div>}
+      </> : palette}
 
-      </main>
-
-      <Footer lang={lang} t={t} onOpenModal={(modal) => setLegalModal(modal)} />
-
-      <LegalModal
-        isOpen={legalModal === 'privacy'}
-        onClose={() => setLegalModal(null)}
-        title={legalTranslations[lang]?.privacy.title || 'Privacy Policy'}
-        content={legalTranslations[lang]?.privacy.content}
-        t={t}
-      />
-      <LegalModal
-        isOpen={legalModal === 'terms'}
-        onClose={() => setLegalModal(null)}
-        title={legalTranslations[lang]?.terms.title || 'Terms of Service'}
-        content={legalTranslations[lang]?.terms.content}
-        t={t}
-      />
-      <LegalModal
-        isOpen={legalModal === 'cookies'}
-        onClose={() => setLegalModal(null)}
-        title={legalTranslations[lang]?.cookies.title || 'Cookie Policy'}
-        content={legalTranslations[lang]?.cookies.content}
-        t={t}
-      />
+      <NextSteps t={t} lang={lang} from="hex-to-rgb" steps={[['css-designer', 'nextCss'], ['colorsnap', 'nextPalette'], ['json-flow', 'nextJson']]} getResult={async () => { const r = await serializePalette(w.colors, 'json'); return r ? { blob: r.blob, name: r.name } : null; }} />
     </div>
   );
 }

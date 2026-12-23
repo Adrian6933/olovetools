@@ -94,7 +94,7 @@ export const SITES: Record<string, Site> = {
   'hex-to-rgb': {
     name: 'Hex to RGB', palette: 'mono', font: 'geist', header: 'corner', hero: 'band', width: 'lg',
     glyph: '<path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><path d="M12 12v9.5M12 12l8.2-4.75M12 12L3.8 7.25"/>',
-    nav: [HOW, WHAT, FAQ],
+    nav: [['#color', 'tabColor'], ['#shades', 'tabShades'], ['#contrast', 'tabContrast'], ['#image', 'tabImage'], ['#css', 'tabCss']],
     story: { how: 'row', features: 'columns' },
   },
   'framesnap': {
@@ -387,7 +387,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap']);
+  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {
