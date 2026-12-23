@@ -30,7 +30,6 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "astro": "^6.4.8",
-    "cropperjs": "^2.1.1",
     "dompurify": "^3.3.3",
     "framer-motion": "^12.36.0",
     "gifenc": "^1.0.3",

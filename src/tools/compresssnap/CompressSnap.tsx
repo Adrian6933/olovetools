@@ -4,7 +4,7 @@ import type { ToolProps } from '../../sites/props';
 import { Button, Chip, Compare, DropZone, Group, NextSteps, NumberInput, Progress, Row, Segmented, Select, Slider, Switch, Toaster, cx, downloadBlob, formatBytes, toast, useDebounced, useFilePicker, usePersisted } from '../../components/ui';
 import { useHandoffIntake } from '../../lib/useHandoff';
 import { ssimBand } from './lib/metrics';
-import { ACCEPTED_TYPES, decodeFile, isSupportedImage } from './lib/decode';
+import { ACCEPTED_TYPES, decodeFile, isSupportedImage } from '../../lib/decodeImage';
 import { supportedFormats } from './lib/encode';
 import { EncoderPool } from './lib/pool';
 import type { SmartSettings } from './lib/smart';

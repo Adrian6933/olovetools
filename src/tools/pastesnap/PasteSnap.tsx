@@ -3,7 +3,7 @@ import { ClipboardPaste, Copy, Crop, Download, EyeOff, MoveUpRight, Plus, Square
 import type { ToolProps } from '../../sites/props';
 import { Button, Chip, DropZone, Group, Kbd, Menu, MenuItem, NextSteps, Row, Segmented, Select, Slider, Switch, Toaster, cx, downloadBlob, formatBytes, toast, useFilePicker, usePersisted, useShortcuts } from '../../components/ui';
 import { useHandoffIntake } from '../../lib/useHandoff';
-import { ACCEPTED_TYPES, decodeFile, isSupportedImage } from './lib/decode';
+import { ACCEPTED_TYPES, decodeFile, isSupportedImage } from '../../lib/decodeImage';
 import { encodeBitmap } from './lib/encode';
 import { FORMATS, getFormat, supportedFormats, type FormatId } from './lib/formats';
 import { BACKDROPS, PLAIN, backdropCss, drawFrame, layoutOf, stitch, toPdf, type Box, type Look, type Mark } from './lib/frame';

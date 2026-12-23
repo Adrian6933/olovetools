@@ -20,6 +20,7 @@ import PasteSnap from '../tools/pastesnap/PasteSnap';
 import ExifClear from '../tools/exif-clear/ExifClear';
 import BackgroundRemover from '../tools/backgroundremover/BackgroundRemover';
 import CompressSnap from '../tools/compresssnap/CompressSnap';
+import CropSnap from '../tools/cropsnap/CropSnap';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -42,3 +43,4 @@ const p = { lang, t } as any;
 {tool === 'exif-clear' && <ExifClear {...p} client:load />}
 {tool === 'backgroundremover' && <BackgroundRemover {...p} client:load />}
 {tool === 'compresssnap' && <CompressSnap {...p} client:load />}
+{tool === 'cropsnap' && <CropSnap {...p} client:load />}
