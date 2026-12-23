@@ -1,17 +1,4 @@
-// ============================================================================
-// Legacy filename decoding
-// ----------------------------------------------------------------------------
-// A ZIP entry either flags its name as UTF-8 (bit 11) or leaves it as raw
-// bytes, which by spec means IBM code page 437. JSZip's default
-// `decodeFileName` runs UTF-8 over those bytes regardless, so every archive
-// produced by the Windows Explorer "Send to > Compressed folder" of an
-// accented locale, by old WinRAR, or by any Japanese/Cyrillic packer, lists
-// its files as mojibake ("Ficha t�cnica.pdf").
-//
-// We only get here for entries WITHOUT the UTF-8 flag: JSZip decodes flagged
-// ones itself. Even so, plenty of packers write UTF-8 bytes and forget the
-// flag, so we try strict UTF-8 first and only fall back to CP437.
-// ============================================================================
+// Names written before UTF-8: by the ZIP standard they are in the alphabet of old MS-DOS.
 
 /** Upper half of code page 437 (0x80–0xFF). The lower half is ASCII. */
 const CP437_HIGH =
@@ -46,10 +33,7 @@ function decodeCp437(bytes: Uint8Array): string {
   return out;
 }
 
-/**
- * Drop-in `decodeFileName` for `JSZip.loadAsync`. Pure ASCII decodes the same
- * either way, so the only names this changes are the ones that were broken.
- */
+/** UTF-8 when it is valid, the old DOS table when it is not. */
 export function decodeFileName(input: string[] | Uint8Array | ArrayLike<number>): string {
   const bytes = toBytes(input);
   let ascii = true;

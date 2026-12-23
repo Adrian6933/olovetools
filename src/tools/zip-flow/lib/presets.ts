@@ -1,72 +1,16 @@
-// ============================================================================
-// Compression policy — deliberately free of JSZip so the UI can import it
-// without dragging the library into the main bundle (the worker owns that).
-// ============================================================================
+// Already compressed inside: squeezing them again only takes time.
+const PACKED = new Set('jpg jpeg png gif webp avif heic heif jxl mp4 m4v mov webm mkv avi mp3 m4a aac ogg oga opus flac wma zip gz tgz bz2 xz 7z rar zst jar apk crx docx xlsx pptx odt ods odp epub woff woff2'.split(' '));
+export const extensionOf = (path: string): string => { const name = path.split('/').pop() ?? '', dot = name.lastIndexOf('.'); return dot > 0 ? name.slice(dot + 1).toLowerCase() : ''; };
+export const isPacked = (path: string): boolean => PACKED.has(extensionOf(path));
+/** What macOS and Windows leave behind and nobody wants to receive. */
+export const isJunk = (path: string): boolean => /(^|\/)(__MACOSX(\/|$)|\.DS_Store$|\._[^/]+$|Thumbs\.db$|desktop\.ini$|\.Spotlight-V100(\/|$)|\.Trashes(\/|$))/i.test(path);
+const ARCHIVES = /\.(zip|rar|7z|tar|tgz|tbz2?|txz|gz|bz2|xz|cab|iso|cbz|cbr|jar|apk|epub|docx|xlsx|pptx|lzh|lha|ar|cpio)$/i;
+export const isArchive = (name: string): boolean => ARCHIVES.test(name);
+/** Archives that people drop to look inside, not to pack again. */
+export const opensAlone = (name: string): boolean => /\.(zip|rar|7z|tar|tgz|tbz2?|txz|gz|bz2|xz|cab|iso|cbz|cbr|lzh|lha|cpio)$/i.test(name);
 
-import type { Method, PackFile, Preset, QueueItem } from '../types';
-
-/**
- * Extensions whose bytes are already entropy-coded. Deflating them burns CPU
- * for a fraction of a percent — and occasionally makes the entry *bigger*.
- * "Smart" mode stores these verbatim and spends the effort on the rest.
- */
-export const PRECOMPRESSED = new Set([
-  // images
-  'jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'heic', 'heif', 'jxl',
-  // video / audio
-  'mp4', 'm4v', 'mov', 'webm', 'mkv', 'avi', 'mp3', 'm4a', 'aac', 'ogg', 'oga',
-  'opus', 'flac', 'wma',
-  // archives and packages (a .docx is a ZIP with a different extension)
-  'zip', 'gz', 'tgz', 'bz2', 'xz', '7z', 'rar', 'zst', 'jar', 'apk', 'crx',
-  'docx', 'xlsx', 'pptx', 'odt', 'ods', 'odp', 'epub',
-  // fonts and other already-compressed containers
-  'woff', 'woff2', 'pdf',
-]);
-
-export function extensionOf(path: string): string {
-  const name = path.split('/').pop() || path;
-  const dot = name.lastIndexOf('.');
-  return dot > 0 ? name.slice(dot + 1).toLowerCase() : '';
-}
-
-/** DEFLATE level per preset; `store` and `smart` are decided per file. */
-export const PRESET_LEVEL: Record<Preset, number> = {
-  store: 0,
-  fast: 1,
-  balanced: 6,
-  max: 9,
-  smart: 9,
-};
-
-export interface EntryOptions {
-  compression: 'STORE' | 'DEFLATE';
-  level: number;
-}
-
-/**
- * Resolves the per-entry compression. Setting this per file instead of
- * globally is the whole point of "smart": a folder of photos packs in a
- * fraction of the time, at the same size.
- */
-export function optionsFor(path: string, method: Method, preset: Preset): EntryOptions {
-  const store =
-    method === 'store' ||
-    (method === 'auto' &&
-      (preset === 'store' || (preset === 'smart' && PRECOMPRESSED.has(extensionOf(path)))));
-
-  if (store) return { compression: 'STORE', level: 0 };
-  const level = preset === 'store' ? 6 : PRESET_LEVEL[preset] || 6;
-  return { compression: 'DEFLATE', level: Math.max(1, level) };
-}
-
-/** How many entries the current settings would store raw. */
-export function countStored(files: Array<{ path: string; method: Method }>, preset: Preset): number {
-  let n = 0;
-  for (const f of files) if (optionsFor(f.path, f.method, preset).compression === 'STORE') n++;
-  return n;
-}
-
-/** Queue → the plain shape the worker receives (File is structured-cloneable). */
-export function toPackFiles(items: QueueItem[]): PackFile[] {
-  return items.map(item => ({ path: item.path, blob: item.file, method: item.method }));
-}
+export type Kind = 'image' | 'video' | 'audio' | 'pdf' | 'text' | 'archive' | 'other';
+const MIME: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', bmp: 'image/bmp', ico: 'image/x-icon', svg: 'image/svg+xml', mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', opus: 'audio/ogg', wav: 'audio/wav', flac: 'audio/flac', pdf: 'application/pdf' };
+const TEXT = new Set('txt md markdown csv tsv log json xml html htm css scss less js mjs cjs jsx ts tsx vue svelte astro py rb php go rs java kt swift c h cpp hpp cs sql sh bat ps1 yml yaml toml ini conf cfg env srt vtt gitignore editorconfig lock'.split(' '));
+export const mimeOf = (path: string): string => MIME[extensionOf(path)] ?? 'application/octet-stream';
+export const kindOf = (path: string): Kind => { const m = mimeOf(path); if (/^(image|video|audio)/.test(m)) return m.split('/')[0] as Kind; if (m === 'application/pdf') return 'pdf'; const e = extensionOf(path) || (path.split('/').pop() ?? '').replace(/^\./, '').toLowerCase(); return TEXT.has(e) || /^(readme|license|makefile|dockerfile)$/.test(e) ? 'text' : isArchive(path) ? 'archive' : 'other'; };

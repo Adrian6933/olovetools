@@ -1,46 +1,4 @@
-// ============================================================================
-// ZipFlow — file/DOM helpers kept out of the component
-// ============================================================================
-
-import type { EntryMeta, TreeNode } from '../types';
-
-export function formatBytes(bytes: number, decimals = 1): string {
-  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
-  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-  const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
-  const value = bytes / Math.pow(1024, i);
-  return `${value.toFixed(i === 0 ? 0 : decimals)} ${units[i]}`;
-}
-
-export function formatMs(ms: number): string {
-  return ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
-}
-
-export function formatDate(ms: number, locale: string): string {
-  if (!ms) return '—';
-  try {
-    return new Date(ms).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: '2-digit' });
-  } catch {
-    return new Date(ms).toISOString().slice(0, 10);
-  }
-}
-
-/**
- * Saves a Blob without the classic footgun: revoking the object URL in the
- * same tick as the click aborts the download in Firefox and Safari, which is
- * exactly what the old implementation did.
- */
-export function saveBlob(blob: Blob, filename: string): void {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.rel = 'noopener';
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
-}
+// Paths, folders and names: what an archive is made of besides bytes.
 
 /** `photo.png` → `photo (2).png`, so a duplicate never silently overwrites. */
 export function uniquePath(path: string, taken: Set<string>): string {
@@ -71,7 +29,7 @@ export function sanitizePath(path: string): string {
 // Dropping folders
 // ---------------------------------------------------------------------------
 
-interface DroppedFile {
+export interface DroppedFile {
   file: File;
   path: string;
 }
@@ -128,7 +86,7 @@ async function walk(entry: FsEntry, prefix: string, out: DroppedFile[], budget: 
  * keeps the directory structure. Falls back to the flat `dataTransfer.files`
  * when the browser has no entry API.
  */
-export async function filesFromDrop(dt: DataTransfer, maxFiles = 5000): Promise<DroppedFile[]> {
+export async function filesFromDrop(dt: DataTransfer, maxFiles = 50_000): Promise<DroppedFile[]> {
   // The item list is invalidated as soon as the handler yields, so grab every
   // entry synchronously before the first await.
   const entries: FsEntry[] = [];
@@ -157,88 +115,10 @@ export function pathOfInputFile(file: File): string {
 }
 
 // ---------------------------------------------------------------------------
-// Tree
-// ---------------------------------------------------------------------------
-
-/**
- * Folds the flat entry list into a tree, aggregating sizes upwards so a folder
- * row can show what it actually weighs.
- */
-export function buildTree(entries: EntryMeta[]): TreeNode {
-  const root: TreeNode = { name: '', path: '', dir: true, size: 0, packed: 0, entry: null, children: [] };
-  const index = new Map<string, TreeNode>([['', root]]);
-
-  const ensure = (path: string, name: string, parent: TreeNode): TreeNode => {
-    const existing = index.get(path);
-    if (existing) return existing;
-    const node: TreeNode = { name, path, dir: true, size: 0, packed: 0, entry: null, children: [] };
-    index.set(path, node);
-    parent.children.push(node);
-    return node;
-  };
-
-  for (const entry of entries) {
-    const parts = entry.path.split('/').filter(Boolean);
-    if (!parts.length) continue;
-    let parent = root;
-    let current = '';
-    parts.forEach((part, i) => {
-      current = current ? `${current}/${part}` : part;
-      const last = i === parts.length - 1;
-      if (last && !entry.dir) {
-        const leaf: TreeNode = {
-          name: part,
-          path: current,
-          dir: false,
-          size: entry.size,
-          packed: entry.packed,
-          entry,
-          children: [],
-        };
-        // A file can arrive after a folder of the same name in malformed
-        // archives; the file entry wins, but never duplicates the row.
-        const clash = index.get(current);
-        if (clash) {
-          clash.dir = false;
-          clash.entry = entry;
-          clash.size = entry.size;
-          clash.packed = entry.packed;
-        } else {
-          index.set(current, leaf);
-          parent.children.push(leaf);
-        }
-      } else {
-        parent = ensure(current, part, parent);
-        if (last) parent.entry = entry;
-      }
-    });
-  }
-
-  const sum = (node: TreeNode): { size: number; packed: number } => {
-    if (!node.dir) return { size: node.size, packed: node.packed };
-    let size = 0;
-    let packed = 0;
-    for (const child of node.children) {
-      const totals = sum(child);
-      size += totals.size;
-      packed += totals.packed;
-    }
-    node.size = size;
-    node.packed = packed;
-    // Folders first, then alphabetically — the order a file manager uses.
-    node.children.sort((a, b) => (a.dir === b.dir ? a.name.localeCompare(b.name) : a.dir ? -1 : 1));
-    return { size, packed };
-  };
-  sum(root);
-
-  return root;
-}
-
-// ---------------------------------------------------------------------------
 // File System Access API
 // ---------------------------------------------------------------------------
 
-interface DirectoryHandle {
+export interface DirectoryHandle {
   getDirectoryHandle: (name: string, opts?: { create?: boolean }) => Promise<DirectoryHandle>;
   getFileHandle: (name: string, opts?: { create?: boolean }) => Promise<{
     createWritable: () => Promise<{ write: (data: Blob) => Promise<void>; close: () => Promise<void> }>;

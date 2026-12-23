@@ -98,6 +98,8 @@ export default defineConfig({
   ],
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    // Its worker looks for the .wasm next to itself, and prebundling moves it.
+    optimizeDeps: { exclude: ['libarchive.js'] },
   }
 });
