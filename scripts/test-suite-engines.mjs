@@ -217,11 +217,12 @@ await test('markdown-live', async () => {
   assert.equal(r.safeUrl('javascript:alert(1)'), '');
 });
 await test('css-designer', async () => {
-  const p = await load('src/tools/css-designer/lib/parse.ts'), s = await load('src/tools/css-designer/lib/serialize.ts');
-  const parsed = p.parseCss('.card {box-shadow: 0 4px 8px rgba(0,0,0,.5), inset 0 1px 2px #fff; border-radius: 12px 24px;}');
-  assert.equal(parsed.patch.shadow.layers.length, 2); assert.equal(parsed.patch.radius.tl, 12);
-  assert.match(s.shadowValue(parsed.patch.shadow, 'hex'), /inset/);
-  assert.equal(p.parseGradient('linear-gradient(90deg, #ff0000 0%, #0000ff 100%)').stops.length, 2);
+  const r = await load('src/tools/css-designer/lib/read.ts'), c = await load('src/tools/css-designer/lib/css.ts'), y = await load('src/tools/css-designer/types.ts'), { IDEAS } = await load('src/tools/css-designer/lib/ideas.ts');
+  const d = r.readCss('.card { background: linear-gradient(90deg, #ff0000 0%, rgb(0 0 255 / 50%) 100%); box-shadow: 0 4px 8px rgba(0,0,0,.5), inset 0 1px 2px #fff; border-radius: 12px 24px; border: 2px dashed #123456; backdrop-filter: blur(8px) saturate(150%); filter: grayscale(40%) hue-rotate(90deg); clip-path: polygon(0% 0%, 100% 0%, 50% 100%) }');
+  assert.equal(d.shadow.layers.length, 2); assert.equal(d.shadow.layers[1].inset, true); assert.deepEqual(d.corners.px, [12, 24, 12, 24]); assert.equal(d.fill.gradient.angle, 90); assert.equal(d.fill.gradient.stops[1].alpha, 0.5); assert.equal(d.border.style, 'dashed'); assert.equal(d.glass.saturate, 150); assert.equal(d.filter.hue, 90); assert.equal(d.clip.points.length, 3);
+  assert.equal(r.readCss('hello world'), null); assert.equal(r.readCss('border-radius: 12px').shadow.on, true); assert.equal(r.readCss('0 2px 4px #000').shadow.layers[0].blur, 4); assert.equal(r.readGradient('linear-gradient(to right, red, blue)').angle, 90);
+  for (const { design, id } of IDEAS) { const css = c.write(design, 'css', 'hex', 'x'); assert.ok(!/NaN|undefined|null/.test(css), id); assert.deepEqual(r.revive(JSON.parse(JSON.stringify(design))), design, id); for (const as of ['tailwind', 'react']) for (const space of ['rgb', 'hsl', 'oklch']) assert.ok(!/NaN|undefined/.test(c.write(design, as, space))); if (design.subject === 'text') continue; const back = r.readCss(css.split('}')[0] + '}'); assert.deepEqual(back.shadow.layers.map(l => [l.x, l.y, l.blur, l.spread, l.color, l.inset]), c.layersOf(design).map(l => [l.x, l.y, l.blur, l.spread, l.color, l.inset]), id); assert.deepEqual(back.corners.mode === 'blob' ? back.corners.blob : back.corners.px, design.corners.mode === 'blob' ? design.corners.blob : design.corners.px, id); }
+  assert.ok(!/\s/.test(c.write({ ...y.PLAIN, border: { ...y.PLAIN.border, on: true } }, 'tailwind', 'oklch').replace(/ (?=[\w[-])/g, '')));
 });
 await test('drawsnap', async () => {
   const g = await load('src/tools/drawsnap/lib/geometry.ts'), s = await load('src/tools/drawsnap/lib/svg.ts');

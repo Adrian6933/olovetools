@@ -20,8 +20,8 @@ import { blankDoc, makeText } from '../src/tools/meme-bolt/lib/doc';
 import { renderToCanvas } from '../src/tools/meme-bolt/lib/render';
 import { renderComposite } from '../src/tools/watermark-snap/lib/render';
 import { createTextLayer } from '../src/tools/watermark-snap/lib/layers';
-import { renderDesign } from '../src/tools/css-designer/lib/render';
-import { DEFAULT_DESIGN } from '../src/tools/css-designer/lib/defaults';
+import { toPng as designImage } from '../src/tools/css-designer/lib/shot';
+import { IDEAS as CSS_IDEAS } from '../src/tools/css-designer/lib/ideas';
 import { blank as blankCard } from '../src/tools/codecard/types';
 import { dress, setCode } from '../src/tools/codecard/lib/layout';
 import { toImage as cardImage, toVector as cardVector } from '../src/tools/codecard/lib/out';
@@ -169,11 +169,8 @@ await test('watermark-snap: text layer compositing and export', async () => {
   check(stats.drawCalls > 1, 'Watermark layer not drawn');
   const blob = await crop.encode(target, 'image/png', 1); check(blob.size > 500, 'Watermark export empty');
 });
-await test('css-designer: all five canvas exports', async () => {
-  for (const tab of ['glass', 'shadow', 'gradient', 'radius', 'filter'] as const) {
-    const rendered = renderDesign(tab, DEFAULT_DESIGN, {width: 320, height: 240, backdrop: 'darkGrid'});
-    const blob = await crop.encode(rendered, 'image/png', 1); check(blob.size > 500, 'Empty CSS export ' + tab);
-  }
+await test('css-designer: every idea as a picture', async () => {
+  for (const {id, design} of CSS_IDEAS) { const bitmap = await createImageBitmap(await designImage(design, `<div class="x" style="width:${design.w}px;height:${design.h}px"></div>`, 1)); check(bitmap.width >= design.w, 'Empty export ' + id); bitmap.close(); }
 });
 await test('codecard: actual PNG and SVG export', async () => {
   const doc = {...blankCard('const saludo = "España 😀";'), name: 'hola.js', title: 'Título'}; await loadCodeFont(doc.style.font);

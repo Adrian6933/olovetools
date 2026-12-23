@@ -76,6 +76,11 @@ export function Slider({ value, min, max, step = 1, onChange, onCommit, label, c
 
 const FIELD = 'ui-focus bg-ui-fill text-ui-text placeholder:text-ui-subtle rounded-ui-sm text-[15px] transition-colors hover:bg-ui-fill-strong focus:bg-ui-fill disabled:opacity-40';
 
+/** A slider that says its name and how much it is. */
+export function Dial({ label, value, show, className, ...rest }: { label: string; value: number; /** What is read next to the name. */ show?: string; min: number; max: number; step?: number; onChange: (v: number) => void; className?: string }) {
+  return <label className={cx('block min-w-0', className)}><span className="flex justify-between gap-3 text-[13px] text-ui-muted"><span className="truncate">{label}</span>{show !== undefined && <span className="tabular-nums whitespace-nowrap text-ui-text">{show}</span>}</span><Slider label={label} value={value} {...rest} /></label>;
+}
+
 export function Select<T extends string>({ value, onChange, options, label, className, id, disabled }: { value: T; onChange: (v: NoInfer<T>) => void; options: Array<{ value: NoInfer<T>; label: string; disabled?: boolean } | { group: string; options: Array<{ value: NoInfer<T>; label: string }> }>; label: string; className?: string; id?: string; disabled?: boolean }) {
   return (
     <span className={cx('relative inline-flex min-w-0', className)}>

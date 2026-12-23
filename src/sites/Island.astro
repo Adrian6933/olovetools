@@ -53,6 +53,7 @@ import ZipFlow from '../tools/zip-flow/ZipFlow';
 import PdfFlow from '../tools/pdf-flow/PdfFlow';
 import GraphFlow from '../tools/graph-flow/GraphFlow';
 import Codecard from '../tools/codecard/Codecard';
+import CssDesigner from '../tools/css-designer/CssDesigner';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -108,3 +109,4 @@ const p = { lang, t } as any;
 {tool === 'pdf-flow' && <PdfFlow {...p} client:load />}
 {tool === 'graph-flow' && <GraphFlow {...p} client:load />}
 {tool === 'codecard' && <Codecard {...p} client:load />}
+{tool === 'css-designer' && <CssDesigner {...p} client:load />}
