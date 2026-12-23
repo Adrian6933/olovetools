@@ -28,6 +28,7 @@ import ColorSnap from '../tools/colorsnap/ColorSnap';
 import CleanSnap from '../tools/cleansnap/CleanSnap';
 import MemeBolt from '../tools/meme-bolt/MemeBolt';
 import GifBolt from '../tools/gif-bolt/GifBolt';
+import SvgOptimizer from '../tools/svg-optimizer/SvgOptimizer';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -58,3 +59,4 @@ const p = { lang, t } as any;
 {tool === 'cleansnap' && <CleanSnap {...p} client:load />}
 {tool === 'meme-bolt' && <MemeBolt {...p} client:load />}
 {tool === 'gif-bolt' && <GifBolt {...p} client:load />}
+{tool === 'svg-optimizer' && <SvgOptimizer {...p} client:load />}

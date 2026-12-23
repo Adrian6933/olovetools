@@ -181,21 +181,3 @@ export function toDataUri(svg: string, mode: 'url' | 'base64' = 'url'): string {
 
   return `url("data:image/svg+xml,${encoded}")`;
 }
-
-/**
- * Saves a string as a file.
- *
- * The object URL is revoked on a later tick, not immediately after `click()`:
- * Firefox has not started reading it yet at that point and revoking cancels the
- * download outright.
- */
-export function downloadText(text: string, fileName: string, mime = 'image/svg+xml'): void {
-  const url = URL.createObjectURL(new Blob([text], { type: mime }));
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = fileName;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30_000);
-}
