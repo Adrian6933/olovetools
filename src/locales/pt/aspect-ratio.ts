@@ -183,5 +183,15 @@ export default {
     }
   ],
   "privacyLine": "Tudo é calculado no seu navegador. Nenhuma imagem é enviada.",
-  "footerTagline": "Calculadora de proporção de tela grátis: descubra a proporção, redimensione sem distorcer e converta imagens."
+  "footerTagline": "Calculadora de proporção de tela grátis: descubra a proporção, redimensione sem distorcer e converta imagens.",
+  "tabCalc": "Calculadora",
+  "tabImage": "Converter imagens",
+  "tabSizes": "Medidas para redes",
+  "dragCorner": "Puxe o canto para mudar a forma",
+  "statMp": "Megapixels",
+  "statPrint": "Impresso a",
+  "statDrift": "Variação",
+  "barsLabel": "Barras",
+  "barColor": "Cor",
+  "siteLead": "Escreva um tamanho e veja a proporção, ou passe uma imagem para 9:16, 16:9 ou quadrada sem a deformar."
 };

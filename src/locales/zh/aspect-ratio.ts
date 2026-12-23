@@ -183,5 +183,15 @@ export default {
     }
   ],
   "privacyLine": "所有计算都在你的浏览器中完成，不上传任何图片。",
-  "footerTagline": "免费宽高比计算器：计算比例、不变形地调整尺寸，并转换图片比例。"
+  "footerTagline": "免费宽高比计算器：计算比例、不变形地调整尺寸，并转换图片比例。",
+  "tabCalc": "计算器",
+  "tabImage": "转换图片",
+  "tabSizes": "社交尺寸",
+  "dragCorner": "拖动角点改变形状",
+  "statMp": "百万像素",
+  "statPrint": "打印尺寸",
+  "statDrift": "比例偏差",
+  "barsLabel": "留边",
+  "barColor": "颜色",
+  "siteLead": "输入尺寸即可得到比例，或将图片无变形地转换为 9:16、16:9 或正方形。"
 };

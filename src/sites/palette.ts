@@ -29,7 +29,7 @@ export function paletteCss(name: PaletteName): string {
   const [fill, ink, dark, light, hover] = PALETTES[name];
   const l = name === 'mono' ? ['#1d1d1f', '#ffffff', '#1d1d1f', '#3a3a3d'] : [fill, ink, light, hover];
   return (
-    `:root{--ui-accent:${fill};--ui-accent-ink:${ink};--ui-accent-text:${dark};--ui-accent-hover:${hover}}` +
-    `html[data-theme=light]{--ui-accent:${l[0]};--ui-accent-ink:${l[1]};--ui-accent-text:${l[2]};--ui-accent-hover:${l[3]}}`
+    `html:root{--ui-accent:${fill};--ui-accent-ink:${ink};--ui-accent-text:${dark};--ui-accent-hover:${hover}}` +
+    `html:root[data-theme=light]{--ui-accent:${l[0]};--ui-accent-ink:${l[1]};--ui-accent-text:${l[2]};--ui-accent-hover:${l[3]}}`
   );
 }

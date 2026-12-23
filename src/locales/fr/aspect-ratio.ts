@@ -183,5 +183,15 @@ export default {
     }
   ],
   "privacyLine": "Tout est calculé dans votre navigateur. Aucune image n'est envoyée.",
-  "footerTagline": "Calculateur de rapport d'aspect gratuit : trouvez le ratio, redimensionnez sans déformer et convertissez vos images."
+  "footerTagline": "Calculateur de rapport d'aspect gratuit : trouvez le ratio, redimensionnez sans déformer et convertissez vos images.",
+  "tabCalc": "Calculatrice",
+  "tabImage": "Convertir des images",
+  "tabSizes": "Tailles réseaux",
+  "dragCorner": "Tirez le coin pour changer la forme",
+  "statMp": "Mégapixels",
+  "statPrint": "Imprimé à",
+  "statDrift": "Écart de ratio",
+  "barsLabel": "Bandes",
+  "barColor": "Couleur",
+  "siteLead": "Saisissez une taille pour obtenir son ratio, ou passez une image en 9:16, 16:9 ou carré sans la déformer."
 };

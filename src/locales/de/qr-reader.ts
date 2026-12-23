@@ -229,5 +229,8 @@ export default {
     }
   ],
   "footerTagline": "Kostenloser Online-Leser für QR-Codes und Barcodes, der dir den Inhalt zeigt, statt ihn zu öffnen.",
-  "privacyContent": "Deine Privatsphäre ist uns wichtig.\n\nDie gesamte Erkennung findet lokal in deinem Browser statt. Kein Bild, kein Kamerabild, kein PDF, kein dekodierter Text und kein Link wird an unsere Server gesendet, und wir speichern nicht, was du scannst.\n\nWenn der Verlauf eingeschaltet ist, werden deine Scans nur im lokalen Speicher dieses Browsers abgelegt. Du kannst sie jederzeit im Tool löschen oder den Verlauf ausschalten."
+  "privacyContent": "Deine Privatsphäre ist uns wichtig.\n\nDie gesamte Erkennung findet lokal in deinem Browser statt. Kein Bild, kein Kamerabild, kein PDF, kein dekodierter Text und kein Link wird an unsere Server gesendet, und wir speichern nicht, was du scannst.\n\nWenn der Verlauf eingeschaltet ist, werden deine Scans nur im lokalen Speicher dieses Browsers abgelegt. Du kannst sie jederzeit im Tool löschen oder den Verlauf ausschalten.",
+  "chooseFiles": "Dateien wählen",
+  "busyFile": "Datei {n} von {total} wird gelesen…",
+  "copyClean": "Ohne Tracker kopieren"
 };

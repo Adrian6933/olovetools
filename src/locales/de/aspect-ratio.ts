@@ -183,5 +183,15 @@ export default {
     }
   ],
   "privacyLine": "Alles wird in deinem Browser berechnet. Kein Bild wird hochgeladen.",
-  "footerTagline": "Kostenloser Seitenverhältnis-Rechner: Verhältnis berechnen, ohne Verzerren skalieren und Bilder umwandeln."
+  "footerTagline": "Kostenloser Seitenverhältnis-Rechner: Verhältnis berechnen, ohne Verzerren skalieren und Bilder umwandeln.",
+  "tabCalc": "Rechner",
+  "tabImage": "Bilder umwandeln",
+  "tabSizes": "Social-Media-Größen",
+  "dragCorner": "An der Ecke ziehen, um die Form zu ändern",
+  "statMp": "Megapixel",
+  "statPrint": "Gedruckt mit",
+  "statDrift": "Abweichung",
+  "barsLabel": "Balken",
+  "barColor": "Farbe",
+  "siteLead": "Größe eingeben und Seitenverhältnis ablesen, oder ein Bild ohne Verzerrung in 9:16, 16:9 oder quadratisch umwandeln."
 };

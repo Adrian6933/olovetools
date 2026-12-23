@@ -183,5 +183,15 @@ export default {
     }
   ],
   "privacyLine": "Everything is calculated in your browser. No image is uploaded.",
-  "footerTagline": "Free aspect ratio calculator: find the ratio, resize without distorting and convert images to any format."
+  "footerTagline": "Free aspect ratio calculator: find the ratio, resize without distorting and convert images to any format.",
+  "tabCalc": "Calculator",
+  "tabImage": "Convert images",
+  "tabSizes": "Social sizes",
+  "dragCorner": "Pull the corner to change the shape",
+  "statMp": "Megapixels",
+  "statPrint": "Printed at",
+  "statDrift": "Ratio change",
+  "barsLabel": "Bars",
+  "barColor": "Colour",
+  "siteLead": "Type a size and get its ratio, or change an image to 9:16, 16:9 or square without stretching it."
 };

@@ -23,8 +23,8 @@ const firstOf = (d: Dict, keys: string[]): string => keys.map((k) => str(d[k])).
 function items(v: unknown): StoryItem[] {
   if (!Array.isArray(v)) return [];
   return v
-    .map((x) => ({ title: str(x?.title ?? x?.name ?? x?.label ?? x?.t), text: str(x?.text ?? x?.desc ?? x?.description ?? x?.d) }))
-    .filter((x) => x.title && x.text);
+    .map((x) => (typeof x === 'string' ? { title: '', text: str(x) } : { title: str(x?.title ?? x?.name ?? x?.label ?? x?.t), text: str(x?.text ?? x?.desc ?? x?.description ?? x?.d) }))
+    .filter((x) => x.text);
 }
 /** step1Title/step1Text… , feat1Title/feat1Text… */
 function numbered(d: Dict, prefixes: string[]): StoryItem[] {
@@ -51,13 +51,14 @@ export function buildStory(d: Dict, ui: Dict, name: string): Story {
     [firstOf(d, ['seoPrivacyTitle']), firstOf(d, ['seoPrivacyText'])],
   ]
     .filter(([t, x]) => t && x)
-    .map(([title, text]) => ({ title, text }));
+    .map(([title, text]) => ({ title, text }))
+    .concat(items(d.sections));
   const seen = new Set<string>();
   return {
-    h1: firstOf(d, ['seoH1', 'heroTitle', 'hero_title', 'seoHeroTitle', 'title']) || name,
-    lead: firstOf(d, ['siteLead', 'description', 'seo_description', 'seoHeroText']),
-    howTitle: firstOf(d, ['howItWorksTitle', 'howTitle', 'how_title', 'stepsTitle']) || ui.how,
-    steps: firstList(items(d.howItWorks), items(d.steps), items(d.howSteps), numbered(d, ['step', 'how'])),
+    h1: firstOf(d, ['seoH1', 'h1', 'heroTitle', 'hero_title', 'seoHeroTitle', 'title']) || name,
+    lead: firstOf(d, ['siteLead', ...(d.h1 ? ['subtitle'] : []), 'description', 'seo_description', 'seoHeroText']),
+    howTitle: firstOf(d, ['howItWorksTitle', 'howTitle', 'how_title', 'stepsTitle', 'guideTitle']) || ui.how,
+    steps: firstList(items(d.howItWorks), items(d.steps), items(d.howSteps), items(d.guideSteps), numbered(d, ['step', 'how'])),
     featuresTitle: firstOf(d, ['featuresTitle', 'features_title', 'whatTitle']) || ui.features,
     features: firstList(items(d.features), items(d.featureList), numbered(d, ['feat', 'feature'])),
     aboutTitle: ui.about,

@@ -46,7 +46,7 @@ export const SITES: Record<string, Site> = {
   'aspect-ratio': {
     name: 'Aspect Ratio', palette: 'lime', font: 'geist', header: 'split', hero: 'band', ambient: 'grid', width: 'lg',
     glyph: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M2.5 18L21.5 6"/>',
-    nav: [HOW, FAQ],
+    nav: [['#calc', 'tabCalc'], ['#image', 'tabImage'], ['#sizes', 'tabSizes'], FAQ],
     story: { how: 'row', features: 'columns' },
   },
   'lottie-viewer': {
@@ -387,8 +387,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt',
-]);
+  'qr-bolt', 'qr-reader', 'aspect-ratio']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {

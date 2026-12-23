@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { EditState, FitMode, Size } from '../types';
-import { DropFrameArt } from './Illustrations';
 
 // ============================================================================
 // The visual editor.
@@ -11,7 +10,8 @@ import { DropFrameArt } from './Illustrations';
 // not a copy of the bitmap.
 // ============================================================================
 
-export type BarFill = 'black' | 'white' | 'transparent' | 'blur';
+/** Colour of the bars, or one of the two special fills. */
+export type BarFill = 'transparent' | 'blur' | `#${string}`;
 
 interface RatioCanvasProps {
   source: { bitmap: CanvasImageSource; natural: Size } | null;
@@ -68,7 +68,7 @@ export function paintFrame(
     ctx.drawImage(source, originX + cover.dx, originY + cover.dy, cover.dw, cover.dh);
     ctx.filter = 'none';
   } else if (barFill !== 'transparent') {
-    ctx.fillStyle = barFill === 'white' ? '#ffffff' : '#000000';
+    ctx.fillStyle = barFill;
     ctx.fillRect(originX, originY, frame.w, frame.h);
   }
   // 'transparent' deliberately paints nothing: the export canvas starts empty,
@@ -169,9 +169,9 @@ export const RatioCanvas: React.FC<RatioCanvasProps> = ({ source, edit, barFill,
     // Chequerboard behind, so a transparent letterbox reads as transparent.
     if (barFill === 'transparent') {
       const tile = 10;
-      ctx.fillStyle = '#12200a';
+      ctx.fillStyle = '#8a8a8a';
       ctx.fillRect(fx, fy, fw, fh);
-      ctx.fillStyle = '#1c3010';
+      ctx.fillStyle = '#a6a6a6';
       for (let y = 0; y < fh; y += tile) {
         for (let x = 0; x < fw; x += tile) {
           if (((x / tile) | 0) % 2 === ((y / tile) | 0) % 2) {
@@ -291,7 +291,7 @@ export const RatioCanvas: React.FC<RatioCanvasProps> = ({ source, edit, barFill,
       <div
         ref={boxRef}
         data-testid="ratio-canvas-box"
-        className={`relative w-full h-[300px] sm:h-[380px] lg:h-[460px] rounded-2xl bg-[#0a1303] border border-lime-500/15 overflow-hidden ${
+        className={`relative w-full h-[300px] sm:h-[380px] lg:h-[460px] rounded-ui-xl bg-ui-sunken overflow-hidden ${
           source ? 'cursor-grab active:cursor-grabbing touch-none' : ''
         }`}
         onPointerDown={onPointerDown}
@@ -306,18 +306,9 @@ export const RatioCanvas: React.FC<RatioCanvasProps> = ({ source, edit, barFill,
       >
         <canvas ref={canvasRef} className="block" />
 
-        {!source && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-lime-500/70 pointer-events-none">
-            <DropFrameArt className="w-40 h-32" animated={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} />
-            <p className="text-xs font-bold text-lime-600/80 px-6 text-center max-w-[18rem] leading-relaxed">
-              {t.canvasEmpty || 'Load an image to place it inside the frame. Nothing is uploaded, and nothing runs until you ask.'}
-            </p>
-          </div>
-        )}
-
         {source && inverted && (
-          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-lime-500/20 border border-lime-500/40 text-[10px] font-black uppercase tracking-widest text-lime-300 pointer-events-none">
-            {effectiveMode === 'cover' ? t.modeCover || 'Cover' : t.modeContain || 'Contain'}
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-ui-sm bg-acc/12 border border-acc/40 text-xs font-semibold text-acc-text pointer-events-none">
+            {effectiveMode === 'cover' ? t.modeCover : t.modeContain}
           </span>
         )}
       </div>
@@ -329,12 +320,12 @@ export const RatioCanvas: React.FC<RatioCanvasProps> = ({ source, edit, barFill,
             onPointerDown={() => setComparing(true)}
             onPointerUp={() => setComparing(false)}
             onPointerLeave={() => setComparing(false)}
-            className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300 hover:text-lime-300 hover:border-lime-500/30 transition-all cursor-pointer select-none"
+            className="ui-focus px-3.5 min-h-9 rounded-full bg-ui-fill hover:bg-ui-fill-strong text-[13px] font-medium cursor-pointer select-none"
           >
-            {t.holdCompare || 'Hold to see the original'}
+            {t.holdCompare}
           </button>
-          <span className="text-[11px] text-slate-500 font-medium">
-            {t.canvasHint || 'Drag to reposition · wheel to zoom · Alt or right-click flips cover/contain'}
+          <span className="text-xs text-ui-subtle font-medium">
+            {t.canvasHint}
           </span>
         </div>
       )}

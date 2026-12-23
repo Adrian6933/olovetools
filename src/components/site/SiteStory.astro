@@ -15,7 +15,7 @@ const w = site.width === 'sm' || site.width === 'md' ? 'site-w--md' : 'site-w--l
         <li>
           <span class="site-num" aria-hidden="true">{i + 1}</span>
           <div class:list={[how === 'row' && 'mt-2']}>
-            <h3 class="site-t">{x.title}</h3>
+            {x.title && <h3 class="site-t">{x.title}</h3>}
             <p class="site-p mt-1.5">{x.text}</p>
           </div>
         </li>
@@ -42,7 +42,7 @@ const w = site.width === 'sm' || site.width === 'md' ? 'site-w--md' : 'site-w--l
       {s.about.map((x) => (
         <article>
           <h2 class="site-h text-[1.375rem]! leading-tight!">{x.title}</h2>
-          <p class="site-p mt-3">{x.text}</p>
+          <p class="site-p mt-3 whitespace-pre-line">{x.text}</p>
         </article>
       ))}
     </div>

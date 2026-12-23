@@ -1,31 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  AlertTriangle,
-  Camera,
-  ClipboardPaste,
-  Download,
-  FileText,
-  History,
-  Image as ImageIcon,
-  Loader2,
-  MonitorUp,
-  QrCode,
-  RotateCcw,
-  ScanLine,
-  ShieldAlert,
-  Trash2,
-  Upload,
-  X,
-} from 'lucide-react';
-
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
-import { LegalModal } from './components/LegalModal';
+import { Camera, ClipboardPaste, Loader2, MonitorUp, ScanLine, ShieldAlert, Trash2, Type } from 'lucide-react';
+import type { ToolProps } from '../../sites/props';
+import { Button, Chip, Group, Progress, Row, Switch, TextArea, cx, useFilePicker } from '../../components/ui';
 import { CameraScanner } from './components/CameraScanner';
 import { ResultView, kindLabel } from './components/ResultView';
-import { SeoSections } from './components/SeoSections';
-import { legalTranslations } from '../../locales/legal';
-import { AdBanner } from '../../components/shared/AdBanner';
 import { useHandoffIntake } from '../../lib/useHandoff';
 import {
   cameraAlreadyAllowed,
@@ -53,11 +31,6 @@ import {
 } from './lib/history';
 import { downloadText } from './lib/actions';
 
-interface QrReaderProps {
-  lang: string;
-  dictionary: any;
-}
-
 type Source = 'camera' | 'image' | 'pdf' | 'screen' | 'text' | 'history';
 
 interface Scan {
@@ -75,10 +48,7 @@ interface Preview {
 
 const AUTO_CAMERA_KEY = 'olovetools_qr_autocam';
 
-export default function QrReader({ lang, dictionary }: QrReaderProps) {
-  const t = dictionary || {};
-
-  const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | 'cookies' | null>(null);
+export default function QrReader({ lang, t }: ToolProps) {
   const [scans, setScans] = useState<Scan[]>([]);
   const [selected, setSelected] = useState(0);
   const [preview, setPreview] = useState<Preview | null>(null);
@@ -95,7 +65,7 @@ export default function QrReader({ lang, dictionary }: QrReaderProps) {
   // universal layout so the server HTML and the first client render match.
   const [env, setEnv] = useState({ ready: false, touch: false, screen: false, camera: true });
 
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const pick = useFilePicker('image/*,.heic,.heif,.pdf,application/pdf', true);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const screenStopRef = useRef<(() => void) | null>(null);
   const prefsRef = useRef(prefs);
@@ -178,56 +148,65 @@ export default function QrReader({ lang, dictionary }: QrReaderProps) {
   // ==========================================================================
   // Files: images and PDFs
   // ==========================================================================
-  const readFile = useCallback(
-    async (file: File) => {
-      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-      if (!isPdf && !file.type.startsWith('image/') && !/\.(heic|heif|avif|webp|png|jpe?g|gif|bmp)$/i.test(file.name)) {
-        setError(t.errorBadImage || 'That file could not be read as an image.');
-        return;
-      }
+  // Several files are read one after another and their codes shown together.
+  const readFiles = useCallback(
+    async (files: File[]) => {
+      const list = files.slice(0, 60);
+      if (!list.length) return;
       setError(null);
       setNotice(null);
-      setBusy(t.busyReading || 'Looking for codes…');
-      try {
-        if (isPdf) {
-          const res = await decodePdfFile(file, (n, total) =>
-            setBusy((t.busyPdf || 'Reading page {n} of {total}…').replace('{n}', String(n)).replace('{total}', String(total)))
-          );
-          const found = res.pages.flatMap(p => p.detections.map(d => ({ ...d, page: p.page })));
-          if (res.truncated) setNotice((t.pdfTruncated || 'Only the first {n} pages were searched.').replace('{n}', '20'));
-          if (found.length) {
-            const first = res.pages[0];
-            accept(found, 'pdf', res.pages.length === 1 ? { url: first.previewUrl, width: first.width, height: first.height } : null);
-          } else setError(t.errorNoCodePdf || 'No QR code or barcode was found in that PDF.');
-        } else {
-          const res = await decodeImageFile(file);
-          if (res.detections.length) accept(res.detections, 'image', { url: res.previewUrl, width: res.width, height: res.height });
-          else setError(t.errorNoCode || 'No code was found in that image. Try a closer, sharper photo, or crop around the code.');
+      setBusy(t.busyReading);
+      const found: Array<{ text: string; format: string; corners?: { x: number; y: number }[]; page?: number }> = [];
+      let pic: Preview | null = null;
+      let problem = '';
+      for (const [n, file] of list.entries()) {
+        if (list.length > 1) setBusy(t.busyFile.replace('{n}', String(n + 1)).replace('{total}', String(list.length)));
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        try {
+          if (isPdf) {
+            const res = await decodePdfFile(file, (p, total) => setBusy(t.busyPdf.replace('{n}', String(p)).replace('{total}', String(total))));
+            const here = res.pages.flatMap(p => p.detections.map(d => ({ ...d, page: p.page })));
+            if (res.truncated) setNotice(t.pdfTruncated.replace('{n}', '20'));
+            if (here.length && list.length === 1 && res.pages.length === 1) pic = { url: res.pages[0].previewUrl, width: res.pages[0].width, height: res.pages[0].height };
+            if (!here.length) problem = t.errorNoCodePdf;
+            found.push(...here);
+          } else {
+            const res = await decodeImageFile(file);
+            if (res.detections.length && list.length === 1) pic = { url: res.previewUrl, width: res.width, height: res.height };
+            if (!res.detections.length) problem = t.errorNoCode;
+            found.push(...res.detections.map(d => (list.length > 1 ? { text: d.text, format: d.format } : d)));
+          }
+        } catch {
+          problem = isPdf ? t.errorPdf : t.errorBadImage;
         }
-      } catch {
-        setError(isPdf ? t.errorPdf || 'That PDF could not be opened.' : t.errorBadImage || 'That file could not be read as an image.');
-      } finally {
-        setBusy(null);
       }
+      setBusy(null);
+      if (found.length) accept(found, 'image', pic);
+      else setError(problem || t.errorNoCode);
     },
     [accept, t]
   );
+  const readFile = useCallback((file: File) => readFiles([file]), [readFiles]);
 
   // Another oLoveTools tool can hand an image straight over.
   useHandoffIntake(file => void readFile(file));
 
-  const onFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (file) void readFile(file);
-  };
-
-  const onDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setDragging(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file) void readFile(file);
-  };
+  // The whole page takes drops, so nobody has to aim at the frame.
+  useEffect(() => {
+    const files = (e: DragEvent) => Array.from(e.dataTransfer?.types ?? []).includes('Files');
+    const over = (e: DragEvent) => { if (files(e)) { e.preventDefault(); setDragging(true); } };
+    const leave = (e: DragEvent) => { if (!e.relatedTarget) setDragging(false); };
+    const drop = (e: DragEvent) => {
+      if (!files(e)) return;
+      e.preventDefault();
+      setDragging(false);
+      void readFiles(Array.from(e.dataTransfer?.files ?? []));
+    };
+    window.addEventListener('dragover', over);
+    window.addEventListener('dragleave', leave);
+    window.addEventListener('drop', drop);
+    return () => { window.removeEventListener('dragover', over); window.removeEventListener('dragleave', leave); window.removeEventListener('drop', drop); };
+  }, [readFiles]);
 
   // Ctrl+V anywhere: the usual way a screenshot arrives on a computer.
   useEffect(() => {
@@ -263,9 +242,9 @@ export default function QrReader({ lang, dictionary }: QrReaderProps) {
           return;
         }
       }
-      setError(t.errorNoClipboardImage || 'There is no image in your clipboard. Copy a screenshot of the code first.');
+      setError(t.errorNoClipboardImage);
     } catch {
-      setError(t.errorClipboardBlocked || 'Your browser blocked clipboard access. Press Ctrl+V on this page instead.');
+      setError(t.errorClipboardBlocked);
     }
   }, [readFile, t]);
 
@@ -277,14 +256,14 @@ export default function QrReader({ lang, dictionary }: QrReaderProps) {
     setNotice(null);
     let stream: MediaStream;
     try {
-      setBusy(t.busyScreen || 'Choose the window, tab or screen where the code is…');
+      setBusy(t.busyScreen);
       stream = await (navigator.mediaDevices as any).getDisplayMedia({ video: { frameRate: 5 }, audio: false });
     } catch {
       setBusy(null);
       return; // cancelled from the browser's picker: nothing to report
     }
 
-    setBusy(t.screenSearching || 'Searching your screen for a code…');
+    setBusy(t.screenSearching);
     const video = document.createElement('video');
     video.muted = true;
     video.playsInline = true;
@@ -330,7 +309,7 @@ export default function QrReader({ lang, dictionary }: QrReaderProps) {
     if (!stopped) {
       stop();
       setBusy(null);
-      setError(t.errorScreenNoCode || 'No code appeared on the shared screen. Make the code bigger or share the window where it is.');
+      setError(t.errorScreenNoCode);
     }
   }, [accept, t]);
 
@@ -347,9 +326,9 @@ export default function QrReader({ lang, dictionary }: QrReaderProps) {
     (reason?: 'denied' | 'missing' | 'insecure') => {
       setCameraOpen(false);
       if (reason === 'denied')
-        setError(t.errorCameraDenied || 'Camera access was blocked. Allow it from the padlock icon next to the address, or use a photo instead.');
-      else if (reason === 'missing') setError(t.errorCameraMissing || 'No camera was found on this device. Use a photo or screenshot instead.');
-      else if (reason === 'insecure') setError(t.errorInsecure || 'The camera only works over a secure (https) connection.');
+        setError(t.errorCameraDenied);
+      else if (reason === 'missing') setError(t.errorCameraMissing);
+      else if (reason === 'insecure') setError(t.errorInsecure);
     },
     [t]
   );
@@ -373,6 +352,7 @@ export default function QrReader({ lang, dictionary }: QrReaderProps) {
   };
 
   const exportHistory = () => downloadText(historyToCsv(history), 'qr-scans.csv', 'text/csv;charset=utf-8');
+  const exportScans = () => downloadText(historyToCsv(scans.map(s => ({ id: s.id, text: s.payload.raw, format: s.payload.format ?? '', source: 'image', at: Date.now() }))), 'qr-codes.csv', 'text/csv;charset=utf-8');
 
   const timeFmt = (at: number) => {
     try {
@@ -382,384 +362,138 @@ export default function QrReader({ lang, dictionary }: QrReaderProps) {
     }
   };
 
-  // ==========================================================================
-  // UI
-  // ==========================================================================
   const current = scans[selected];
-  const desktopFirst = env.ready && !env.touch;
-
-  const bigBtn =
-    'w-full flex items-center gap-3.5 p-4 rounded-2xl border text-left transition-all cursor-pointer active:scale-[0.99]';
-
-  const cameraButton = (
-    <button
-      onClick={openCamera}
-      disabled={!env.camera}
-      className={`${bigBtn} border-cyan-400/40 bg-gradient-to-br from-cyan-500 to-cyan-600 text-black hover:from-cyan-400 hover:to-cyan-500 disabled:opacity-40 shadow-[0_10px_40px_-10px_rgba(6,182,212,0.7)]`}
-    >
-      <span className="w-12 h-12 rounded-xl bg-black/15 flex items-center justify-center shrink-0">
-        <Camera className="w-6 h-6" />
-      </span>
-      <span className="min-w-0">
-        <span className="block text-base font-black">{desktopFirst ? t.srcWebcam || 'Use the webcam' : t.srcCamera || 'Scan with the camera'}</span>
-        <span className="block text-xs font-bold opacity-75">{t.srcCameraHint || 'Point it at the code. It reads on its own.'}</span>
-      </span>
+  const phone = env.ready && env.touch;
+  const choose = async () => { void readFiles(await pick()); };
+  const source = (icon: React.ReactNode, label: string, onClick: () => void, extra?: string) => (
+    <button type="button" onClick={onClick} className={cx('ui-focus flex-1 min-w-[8.5rem] flex flex-col items-center gap-2 rounded-ui-lg bg-ui-surface shadow-ui-card px-3 py-4 text-[13px] font-medium text-ui-text hover:bg-ui-raised transition-colors cursor-pointer text-center text-balance [&_svg]:w-5 [&_svg]:h-5 [&_svg]:text-acc-text', extra)}>
+      {icon}{label}
     </button>
   );
-
-  const dropZone = (
-    <div
-      onDragOver={e => {
-        e.preventDefault();
-        setDragging(true);
-      }}
-      onDragLeave={() => setDragging(false)}
-      onDrop={onDrop}
-      onClick={() => fileInputRef.current?.click()}
-      role="button"
-      tabIndex={0}
-      onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && fileInputRef.current?.click()}
-      className={`rounded-2xl border-2 border-dashed px-5 py-8 md:py-12 text-center flex flex-col items-center gap-3 cursor-pointer transition-all ${
-        dragging ? 'border-cyan-400 bg-cyan-500/10' : 'border-white/15 hover:border-cyan-500/50 bg-black/25 hover:bg-black/40'
-      }`}
-    >
-      <span className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-300">
-        <Upload className="w-6 h-6" />
-      </span>
-      <span className="block text-base md:text-lg font-black text-white">{t.dropTitle || 'Drop an image or PDF here'}</span>
-      <span className="block text-sm text-slate-400">
-        {t.dropHint || 'or press Ctrl+V to paste a screenshot'}
-      </span>
-      <span className="text-[11px] text-slate-500 font-bold uppercase tracking-wider">PNG · JPG · WEBP · HEIC · PDF</span>
-    </div>
-  );
+  const corner = 'absolute w-12 h-12 border-acc-text transition-all duration-300 ease-expo';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#04080a] text-slate-200 font-sans relative overflow-x-hidden">
-      <Header
-        currentLang={lang}
-        onLanguageChange={l => (window.location.href = `/${l.toLowerCase()}/qr-reader/`)}
-        onReset={reset}
-        t={t}
-      />
-
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*,application/pdf,.pdf,.heic,.heif"
-        onChange={onFileInput}
-        className="hidden"
-      />
-
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 md:px-8 pt-20 md:pt-28 pb-24 relative z-10">
-        {/* ================================================================ */}
-        {/* Tool: visible without scrolling on a phone                       */}
-        {/* ================================================================ */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
-          <div className="lg:col-span-7 space-y-4">
-            <div className="space-y-2 pt-1">
-              <h1 className="text-[1.7rem] leading-tight md:text-5xl font-black tracking-tight text-white">
-                {t.h1 || 'QR code reader online'}
-              </h1>
-              <p className="text-sm md:text-lg text-slate-400 leading-relaxed">
-                {t.subtitle || 'Scan QR codes and barcodes with your camera, from a photo, a screenshot, a PDF or your screen. Free, no app, nothing uploaded.'}
-              </p>
-            </div>
-
-            <div className="glass-card rounded-3xl p-3.5 md:p-5 space-y-3">
-              {/* Phones: camera first. Computers: drop/paste first. */}
-              {desktopFirst ? dropZone : cameraButton}
-
-              <div className="grid grid-cols-2 gap-2.5">
-                {desktopFirst ? (
-                  <>
-                    {env.screen && (
-                      <button
-                        onClick={scanScreen}
-                        className="col-span-2 flex items-center gap-3 p-3.5 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-left cursor-pointer transition-colors"
-                      >
-                        <MonitorUp className="w-5 h-5 text-cyan-300 shrink-0" />
-                        <span className="min-w-0">
-                          <span className="block text-sm font-black text-white">{t.srcScreen || 'Read a QR from my screen'}</span>
-                          <span className="block text-xs text-slate-400">{t.srcScreenHint || 'For a code in another window, a video call or a web page'}</span>
-                        </span>
-                      </button>
-                    )}
-                    <button onClick={openCamera} disabled={!env.camera} className="flex items-center justify-center gap-2 h-12 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-bold text-white cursor-pointer disabled:opacity-40">
-                      <Camera className="w-4 h-4" />
-                      {t.srcWebcam || 'Use the webcam'}
-                    </button>
-                  </>
-                ) : (
-                  <button onClick={() => fileInputRef.current?.click()} className="flex items-center justify-center gap-2 h-12 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-bold text-white cursor-pointer">
-                    <ImageIcon className="w-4 h-4" />
-                    {t.srcUpload || 'Photo or PDF'}
-                  </button>
-                )}
-                <button onClick={pasteFromClipboard} className="flex items-center justify-center gap-2 h-12 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-bold text-white cursor-pointer">
-                  <ClipboardPaste className="w-4 h-4" />
-                  {t.srcPaste || 'Paste image'}
-                </button>
-              </div>
-
-              <button
-                onClick={() => setShowText(v => !v)}
-                className="flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-slate-300 px-1 cursor-pointer"
-                aria-expanded={showText}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                {t.srcText || 'I already have the text of the code'}
-              </button>
-              {showText && (
-                <div className="space-y-2">
-                  <label className="sr-only" htmlFor="qr-manual">{t.manualLabel || 'Paste the raw content of a QR code'}</label>
-                  <textarea
-                    id="qr-manual"
-                    value={manualText}
-                    onChange={e => setManualText(e.target.value)}
-                    rows={4}
-                    placeholder="WIFI:T:WPA;S:MyNetwork;P:secret;;"
-                    className="w-full bg-[#050f14] border border-white/10 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none focus:border-cyan-500 font-mono resize-y"
-                  />
-                  <button
-                    onClick={() => manualText.trim() && accept([{ text: manualText.trim(), format: '' }], 'text')}
-                    disabled={!manualText.trim()}
-                    className="flex items-center gap-2 px-5 h-11 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 text-black text-sm font-black cursor-pointer"
-                  >
-                    <ScanLine className="w-4 h-4" />
-                    {t.analyseBtn || 'Analyse it'}
-                  </button>
+    <div className="space-y-6">
+      {!current && (
+        <>
+          <div className="relative">
+            <div className={cx('relative rounded-[36px] transition-colors min-h-[320px] sm:min-h-[380px] flex flex-col items-center justify-center gap-4 px-6 py-10 text-center', dragging ? 'bg-acc/12' : 'bg-ui-surface shadow-ui-card')}>
+              <span aria-hidden="true" className={cx('absolute transition-all duration-300 ease-expo pointer-events-none', dragging ? 'inset-9' : 'inset-5')}>
+                <span className={cx(corner, 'top-0 left-0 border-t-[3px] border-l-[3px] rounded-tl-[22px]')} />
+                <span className={cx(corner, 'top-0 right-0 border-t-[3px] border-r-[3px] rounded-tr-[22px]')} />
+                <span className={cx(corner, 'bottom-0 left-0 border-b-[3px] border-l-[3px] rounded-bl-[22px]')} />
+                <span className={cx(corner, 'bottom-0 right-0 border-b-[3px] border-r-[3px] rounded-br-[22px]')} />
+              </span>
+              {busy ? (
+                <div className="w-full max-w-xs space-y-4" role="status">
+                  <Loader2 className="w-8 h-8 mx-auto animate-spin text-acc-text" />
+                  <p className="text-[15px] text-ui-muted text-balance">{busy}</p>
+                  <Progress label={busy} />
                 </div>
-              )}
-
-              {busy && (
-                <div className="flex items-center gap-3 rounded-2xl border border-cyan-500/25 bg-cyan-500/10 px-4 py-3" role="status">
-                  <Loader2 className="w-5 h-5 text-cyan-300 animate-spin shrink-0" />
-                  <p className="text-sm font-bold text-cyan-100 flex-1">{busy}</p>
-                  {screenStopRef.current && (
-                    <button onClick={() => { screenStopRef.current?.(); setBusy(null); }} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 cursor-pointer" aria-label={t.closeBtn || 'Close'}>
-                      <X className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
-              )}
-              {error && (
-                <div className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3" role="alert">
-                  <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                  <p className="text-sm font-bold text-amber-200 leading-snug">{error}</p>
-                </div>
-              )}
-              {notice && !error && <p className="text-xs text-slate-400 px-1">{notice}</p>}
-            </div>
-
-            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 px-1">
-              {(Array.isArray(t.heroPoints) ? t.heroPoints : ['No app, no sign-up', 'Nothing is uploaded', 'Never opens links by itself']).map((p: string) => (
-                <li key={p} className="flex items-center gap-1.5 text-xs font-bold text-slate-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* ---------------------------------------------------- result */}
-          <div ref={resultRef} className="lg:col-span-5 lg:sticky lg:top-28 space-y-4 scroll-mt-20">
-            <div className="glass-card rounded-3xl p-4 md:p-6">
-              {!current ? (
-                <div className="flex flex-col items-center justify-center text-center gap-3 py-10 md:py-16">
-                  <QrCode className="w-12 h-12 text-slate-700" />
-                  <p className="text-sm text-slate-500 font-bold max-w-[260px] leading-relaxed">
-                    {t.emptyResult || 'What the code contains will appear here, in full, before anything is opened.'}
-                  </p>
-                </div>
+              ) : phone ? (
+                <>
+                  <Button variant="primary" className="min-h-16! px-8! text-lg!" icon={<Camera />} disabled={!env.camera} onClick={openCamera}>{t.srcCamera}</Button>
+                  <p className="text-sm text-ui-subtle max-w-xs">{t.srcCameraHint}</p>
+                  <Button variant="ghost" onClick={choose}>{t.srcUpload}</Button>
+                </>
               ) : (
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-lg font-black text-white">
-                      {scans.length > 1
-                        ? (t.foundCount || '{n} codes found').replace('{n}', String(scans.length))
-                        : t.resultTitle || 'Result'}
-                    </h2>
-                    <button
-                      onClick={reset}
-                      className="flex items-center gap-1.5 px-3 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-300 cursor-pointer"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      {t.scanAgainBtn || 'Scan another'}
-                    </button>
-                  </div>
-
-                  {preview && (
-                    <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-black/40">
-                      <img src={preview.url} alt="" className="w-full max-h-64 object-contain" />
-                      <svg viewBox={`0 0 ${preview.width} ${preview.height}`} className="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                        {scans.map((s, i) =>
-                          s.corners && s.corners.length === 4 ? (
-                            <g key={s.id} onClick={() => setSelected(i)} className="cursor-pointer">
-                              <polygon
-                                points={s.corners.map(p => `${p.x},${p.y}`).join(' ')}
-                                fill={i === selected ? 'rgba(34,211,238,0.25)' : 'rgba(255,255,255,0.12)'}
-                                stroke={i === selected ? '#22d3ee' : '#ffffff'}
-                                strokeWidth={Math.max(3, preview.width / 160)}
-                              />
-                              {scans.length > 1 && (
-                                <text x={s.corners[0].x} y={s.corners[0].y - preview.width / 80} fill="#22d3ee" fontSize={Math.max(18, preview.width / 28)} fontWeight="900">
-                                  {i + 1}
-                                </text>
-                              )}
-                            </g>
-                          ) : null
-                        )}
-                      </svg>
-                    </div>
-                  )}
-
-                  {scans.length > 1 && (
-                    <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
-                      {scans.map((s, i) => (
-                        <button
-                          key={s.id}
-                          onClick={() => setSelected(i)}
-                          className={`shrink-0 max-w-[12rem] text-left px-3 py-2 rounded-xl border text-xs cursor-pointer ${
-                            i === selected ? 'border-cyan-400 bg-cyan-500/15 text-white' : 'border-white/10 bg-white/5 text-slate-400'
-                          }`}
-                        >
-                          <span className="block font-black">
-                            {i + 1}. {kindLabel(t, s.payload.kind)}
-                            {s.page ? ` · ${(t.pageLabel || 'p. {n}').replace('{n}', String(s.page))}` : ''}
-                          </span>
-                          <span className="block truncate">{s.payload.raw}</span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  <ResultView t={t} payload={current.payload} />
-                </div>
+                <>
+                  <p className="text-2xl font-semibold tracking-tight text-balance">{t.dropTitle}</p>
+                  <p className="text-[15px] text-ui-muted">{t.dropHint}</p>
+                  <Button variant="primary" onClick={choose}>{t.chooseFiles}</Button>
+                </>
               )}
             </div>
-
-            <a
-              href={`/${lang.toLowerCase()}/qr-bolt/`}
-              className="glass-card rounded-3xl p-4 flex items-center gap-4 hover:border-cyan-500/30 transition-all group"
-            >
-              <span className="w-11 h-11 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
-                <QrCode className="w-5 h-5" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm font-bold text-white">{t.makerCardTitle || 'Need to create a QR code?'}</span>
-                <span className="block text-xs text-slate-500 leading-snug">
-                  {t.makerCardText || 'QRBolt builds styled QR codes and checks they scan before you print them.'}
-                </span>
-              </span>
-            </a>
           </div>
-        </section>
 
-        {/* ================================================================ */}
-        {/* History                                                          */}
-        {/* ================================================================ */}
-        {env.ready && (
-          <section className="mt-8 glass-card rounded-3xl p-4 md:p-6 space-y-4" aria-labelledby="qr-history-title">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 id="qr-history-title" className="flex items-center gap-2 text-base font-black text-white">
-                <History className="w-4 h-4 text-cyan-400" />
-                {t.historyTitle || 'Your scans'}
-                {history.length > 0 && <span className="text-slate-500 font-bold">({history.length})</span>}
-              </h2>
-              <div className="flex items-center gap-2">
-                {history.length > 0 && (
-                  <>
-                    <button onClick={exportHistory} className="flex items-center gap-1.5 px-3 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-300 cursor-pointer">
-                      <Download className="w-3.5 h-3.5" />
-                      {t.exportCsvBtn || 'Export CSV'}
-                    </button>
-                    <button onClick={clearHistory} className="flex items-center gap-1.5 px-3 h-9 rounded-xl bg-white/5 hover:bg-red-500/15 hover:text-red-300 text-xs font-bold text-slate-300 cursor-pointer">
-                      <Trash2 className="w-3.5 h-3.5" />
-                      {t.clearBtn || 'Clear'}
-                    </button>
-                  </>
-                )}
-              </div>
+          {error && <p role="alert" className="rounded-ui bg-ui-danger/12 text-ui-danger px-4 py-3 text-sm leading-relaxed">{error}</p>}
+
+          <div className="flex flex-wrap gap-2.5">
+            {!phone && source(<Camera />, t.srcWebcam, openCamera)}
+            {source(<ClipboardPaste />, t.srcPaste, pasteFromClipboard)}
+            {env.screen && source(<MonitorUp />, t.srcScreen, scanScreen)}
+            {source(<Type />, t.srcText, () => setShowText(v => !v))}
+          </div>
+
+          {showText && (
+            <div className="rounded-ui-lg bg-ui-surface shadow-ui-card overflow-hidden">
+              <TextArea code autoFocus rows={3} value={manualText} onChange={e => setManualText(e.target.value)} aria-label={t.manualLabel} placeholder="WIFI:T:WPA;S:Home;P:secret;;" />
+              <div className="flex justify-end p-3 pt-0"><Button variant="primary" size="sm" disabled={!manualText.trim()} onClick={() => accept([{ text: manualText.trim(), format: '' }], 'text')}>{t.analyseBtn}</Button></div>
             </div>
-
-            {history.length > 0 ? (
-              <ul className="divide-y divide-white/5 max-h-80 overflow-auto -mx-1">
-                {history.map(item => {
-                  const p = parseScan(item.text, item.format);
-                  return (
-                    <li key={item.id}>
-                      <button onClick={() => openHistory(item)} className="w-full flex items-center gap-3 px-1 py-2.5 text-left hover:bg-white/[0.03] rounded-lg cursor-pointer">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-cyan-400 w-20 shrink-0 truncate">{kindLabel(t, p.kind)}</span>
-                        <span className="flex-1 min-w-0 text-sm text-slate-300 truncate">{p.kind === 'wifi' ? p.fields[0]?.value : item.text}</span>
-                        {p.warnings.length > 0 && <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />}
-                        <span className="text-[11px] text-slate-600 shrink-0 hidden sm:block">{item.format ? prettyFormat(item.format) + ' · ' : ''}{timeFmt(item.at)}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p className="text-sm text-slate-500">{prefs.keepHistory ? t.historyEmpty || 'Codes you scan will be listed here.' : t.historyOff || 'History is off.'}</p>
-            )}
-
-            <label className="flex items-start gap-2.5 text-xs text-slate-400 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={prefs.keepHistory}
-                onChange={e => updatePrefs({ ...prefs, keepHistory: e.target.checked })}
-                className="mt-0.5 accent-cyan-500 w-4 h-4"
-              />
-              <span>
-                <span className="font-bold text-slate-300">{t.keepHistoryLabel || 'Keep a history on this device'}</span>
-                {' · '}
-                {t.historyPrivacy || 'It stays in this browser only and is never sent anywhere.'}
-              </span>
-            </label>
-          </section>
-        )}
-
-        <AdBanner id="adsense-qr-reader-top" className="mt-10" />
-
-        <SeoSections t={t} lang={lang} />
-      </main>
-
-      {cameraOpen && (
-        <CameraScanner
-          t={t}
-          prefs={prefs}
-          onPrefs={updatePrefs}
-          onResult={onCameraResult}
-          onBatch={found => {
-            setCameraOpen(false);
-            accept(found, 'camera');
-          }}
-          onClose={onCameraClose}
-        />
+          )}
+        </>
       )}
 
-      <Footer lang={lang} t={t} onOpenModal={modal => setLegalModal(modal)} />
-      <LegalModal
-        isOpen={legalModal === 'privacy'}
-        onClose={() => setLegalModal(null)}
-        title={legalTranslations[lang]?.privacy.title || 'Privacy Policy'}
-        content={legalTranslations[lang]?.privacy.content}
-        t={t}
-      />
-      <LegalModal
-        isOpen={legalModal === 'terms'}
-        onClose={() => setLegalModal(null)}
-        title={legalTranslations[lang]?.terms.title || 'Terms of Service'}
-        content={legalTranslations[lang]?.terms.content}
-        t={t}
-      />
-      <LegalModal
-        isOpen={legalModal === 'cookies'}
-        onClose={() => setLegalModal(null)}
-        title={legalTranslations[lang]?.cookies.title || 'Cookie Policy'}
-        content={legalTranslations[lang]?.cookies.content}
-        t={t}
-      />
+      {current && (
+        <div ref={resultRef} className="scroll-mt-24 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-2xl font-semibold tracking-tight">{scans.length > 1 ? t.foundCount.replace('{n}', String(scans.length)) : t.resultTitle}</h2>
+            <div className="flex gap-2">
+              {scans.length > 1 && <Button size="sm" onClick={exportScans}>{t.exportCsvBtn}</Button>}
+              <Button size="sm" variant="primary" icon={<ScanLine />} onClick={reset}>{t.scanAgainBtn}</Button>
+            </div>
+          </div>
+          {notice && <p className="text-[13px] text-ui-warning">{notice}</p>}
+
+          {scans.length > 1 && (
+            <div className="flex gap-2 overflow-x-auto no-scrollbar">
+              {scans.map((s, i) => (
+                <Chip key={s.id} active={i === selected} onClick={() => setSelected(i)} className="max-w-52">
+                  <span className="truncate">{i + 1}. {s.payload.host || s.payload.raw}{s.page ? ` (${t.pageLabel.replace('{n}', String(s.page))})` : ''}</span>
+                </Chip>
+              ))}
+            </div>
+          )}
+
+          <div className={cx('grid gap-5 items-start', preview && 'md:grid-cols-[minmax(0,1fr)_240px]')}>
+            <div className="rounded-ui-xl bg-ui-surface shadow-ui-card p-5 md:p-7"><ResultView t={t} payload={current.payload} /></div>
+            {preview && (
+              <div className="relative rounded-ui-lg overflow-hidden bg-ui-sunken max-md:order-first">
+                <img src={preview.url} alt="" className="w-full max-h-72 object-contain" />
+                <svg viewBox={`0 0 ${preview.width} ${preview.height}`} className="absolute inset-0 w-full h-full text-acc" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  {scans.map((s, i) => s.corners?.length === 4 && (
+                    <polygon key={s.id} onClick={() => setSelected(i)} className="cursor-pointer" points={s.corners.map(p => `${p.x},${p.y}`).join(' ')} fill="currentColor" fillOpacity={i === selected ? 0.3 : 0.08} stroke="currentColor" strokeOpacity={i === selected ? 1 : 0.5} strokeWidth={Math.max(3, preview.width / 130)} strokeLinejoin="round" />
+                  ))}
+                </svg>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {env.ready && (
+        <Group
+          title={t.historyTitle}
+          action={history.length > 0 && <span className="flex gap-1"><Button size="sm" variant="ghost" onClick={exportHistory}>{t.exportCsvBtn}</Button><Button size="icon-sm" variant="ghost" aria-label={t.clearBtn} title={t.clearBtn} icon={<Trash2 />} onClick={clearHistory} /></span>}
+        >
+          {history.length > 0 ? (
+            <ul className="max-h-80 overflow-auto divide-y divide-ui-border">
+              {history.map(item => {
+                const p = parseScan(item.text, item.format);
+                return (
+                  <li key={item.id}>
+                    <button type="button" onClick={() => openHistory(item)} className="ui-focus w-full flex items-center gap-3 px-4 min-h-12 py-2 text-start hover:bg-ui-fill cursor-pointer">
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-[15px] truncate">{p.kind === 'wifi' ? p.fields[0]?.value : p.host || item.text}</span>
+                        <span className="block text-xs text-ui-subtle">{kindLabel(t, p.kind)}{item.format && `, ${prettyFormat(item.format)}`}</span>
+                      </span>
+                      {p.warnings.length > 0 && <ShieldAlert className="w-4 h-4 text-ui-warning shrink-0" />}
+                      <span className="text-xs text-ui-subtle shrink-0 tabular-nums">{timeFmt(item.at)}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="px-4 py-5 text-sm text-ui-subtle">{prefs.keepHistory ? t.historyEmpty : t.historyOff}</p>
+          )}
+          <Row label={t.keepHistoryLabel} hint={t.historyPrivacy}><Switch label={t.keepHistoryLabel} checked={prefs.keepHistory} onChange={keepHistory => updatePrefs({ ...prefs, keepHistory })} /></Row>
+        </Group>
+      )}
+
+      <p className="text-center text-sm text-ui-muted">{t.makerCardTitle} <a href={`/${lang}/qr-bolt/`} className="ui-focus text-acc-text font-medium hover:underline underline-offset-4">QRBolt</a></p>
+
+      {cameraOpen && <CameraScanner t={t} prefs={prefs} onPrefs={updatePrefs} onResult={onCameraResult} onBatch={onCameraResult} onClose={onCameraClose} />}
     </div>
   );
 }

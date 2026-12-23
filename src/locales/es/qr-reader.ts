@@ -229,5 +229,8 @@ export default {
     }
   ],
   "footerTagline": "Lector de códigos QR y de barras online y gratis que te enseña el contenido en vez de abrirlo.",
-  "privacyContent": "Tu privacidad nos importa.\n\nToda la lectura ocurre localmente en tu navegador. Ninguna imagen, fotograma de cámara, PDF, texto descodificado ni enlace se envía a nuestros servidores, y no registramos lo que escaneas.\n\nSi el historial está activado, tus escaneos se guardan solo en el almacenamiento local de este navegador. Puedes borrarlos o desactivar el historial cuando quieras desde la herramienta."
+  "privacyContent": "Tu privacidad nos importa.\n\nToda la lectura ocurre localmente en tu navegador. Ninguna imagen, fotograma de cámara, PDF, texto descodificado ni enlace se envía a nuestros servidores, y no registramos lo que escaneas.\n\nSi el historial está activado, tus escaneos se guardan solo en el almacenamiento local de este navegador. Puedes borrarlos o desactivar el historial cuando quieras desde la herramienta.",
+  "chooseFiles": "Elegir archivos",
+  "busyFile": "Leyendo archivo {n} de {total}…",
+  "copyClean": "Copiar sin rastreadores"
 };

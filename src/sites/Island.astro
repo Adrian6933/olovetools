@@ -4,9 +4,13 @@
  * junto a client:load para crear su paquete, así que es una línea por web.
  */
 import QrBolt from '../tools/qr-bolt/QrBolt';
+import QrReader from '../tools/qr-reader/QrReader';
+import AspectRatio from '../tools/aspect-ratio/AspectRatio';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
 const p = { lang, t } as any;
 ---
 {tool === 'qr-bolt' && <QrBolt {...p} client:load />}
+{tool === 'qr-reader' && <QrReader {...p} client:load />}
+{tool === 'aspect-ratio' && <AspectRatio {...p} client:load />}

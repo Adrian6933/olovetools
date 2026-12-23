@@ -229,5 +229,8 @@ export default {
     }
   ],
   "footerTagline": "Free online QR code and barcode reader that shows you the content instead of opening it.",
-  "privacyContent": "Your privacy is important to us.\n\nAll decoding happens locally in your web browser. No image, camera frame, PDF, decoded text or link is ever sent to our servers, and we do not track what you scan.\n\nIf history is turned on, your scans are saved in this browser's local storage only. You can clear them or turn history off at any time from the tool."
+  "privacyContent": "Your privacy is important to us.\n\nAll decoding happens locally in your web browser. No image, camera frame, PDF, decoded text or link is ever sent to our servers, and we do not track what you scan.\n\nIf history is turned on, your scans are saved in this browser's local storage only. You can clear them or turn history off at any time from the tool.",
+  "chooseFiles": "Choose files",
+  "busyFile": "Reading file {n} of {total}…",
+  "copyClean": "Copy without trackers"
 };

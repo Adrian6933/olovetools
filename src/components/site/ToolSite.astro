@@ -70,7 +70,7 @@ const ld = [
       { '@type': 'ListItem', position: category ? 3 : 2, name: story.h1, item: url },
     ],
   },
-  ...(story.steps.length ? [{ '@context': 'https://schema.org', '@type': 'HowTo', name: story.h1, description, step: story.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })) }] : []),
+  ...(story.steps.length ? [{ '@context': 'https://schema.org', '@type': 'HowTo', name: story.h1, description, step: story.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title || s.text, text: s.text })) }] : []),
   ...(story.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: story.faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }] : []),
 ];
 const css = `${paletteCss(site.palette)}:root{--ff-display:var(${font.css}),var(--ff-inter);--display-weight:${font.weight};--display-tracking:${font.tracking}}`;

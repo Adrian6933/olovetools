@@ -220,7 +220,7 @@ export function CameraScanner({ t, prefs, onPrefs, onResult, onBatch, onClose }:
   };
 
   const roundBtn =
-    'w-12 h-12 rounded-full flex items-center justify-center bg-black/45 backdrop-blur-md border border-white/15 text-white active:scale-95 transition-transform cursor-pointer';
+    'w-12 h-12 rounded-full flex items-center justify-center bg-black/45 backdrop-blur-md text-white active:scale-95 transition-transform cursor-pointer';
 
   // Portalled to <body>: inside the tool, #root is its own stacking context
   // and the site's floating buttons would sit on top of the camera.
@@ -229,7 +229,7 @@ export function CameraScanner({ t, prefs, onPrefs, onResult, onBatch, onClose }:
       className="fixed inset-0 z-[10000] bg-black flex flex-col"
       role="dialog"
       aria-modal="true"
-      aria-label={t.cameraTitle || 'Camera scanner'}
+      aria-label={t.cameraTitle}
     >
       <video ref={videoRef} autoPlay muted playsInline className="absolute inset-0 w-full h-full object-cover" />
 
@@ -237,30 +237,30 @@ export function CameraScanner({ t, prefs, onPrefs, onResult, onBatch, onClose }:
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
         <div
           className={`relative w-[72vw] max-w-[340px] aspect-square rounded-[2rem] transition-colors duration-200 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] ${
-            flash ? 'border-4 border-emerald-400' : 'border-2 border-white/80'
+            flash ? 'border-4 border-white' : 'border-2 border-white/60'
           }`}
         >
-          {ready && !flash && <div className="qr-scanline absolute left-4 right-4 h-0.5 bg-cyan-400 shadow-[0_0_12px_2px_rgba(34,211,238,0.8)] rounded-full" />}
+          {ready && !flash && <div className="qr-scanline absolute left-4 right-4 h-0.5 bg-acc rounded-full" />}
         </div>
       </div>
 
       {!ready && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white/80">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white">
           <Loader2 className="w-9 h-9 animate-spin" />
-          <p className="text-sm font-bold">{t.cameraStarting || 'Starting the camera…'}</p>
+          <p className="text-sm font-medium">{t.cameraStarting}</p>
         </div>
       )}
 
       {/* Top bar */}
       <div className="relative z-10 flex items-center justify-between p-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <button onClick={close} className={roundBtn} aria-label={t.closeBtn || 'Close'}>
+        <button onClick={close} className={roundBtn} aria-label={t.closeBtn}>
           <X className="w-6 h-6" />
         </button>
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => onPrefs({ ...prefs, sound: !prefs.sound })}
             className={roundBtn}
-            aria-label={t.soundBtn || 'Sound'}
+            aria-label={t.soundBtn}
             aria-pressed={prefs.sound}
           >
             {prefs.sound ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5 opacity-70" />}
@@ -268,33 +268,33 @@ export function CameraScanner({ t, prefs, onPrefs, onResult, onBatch, onClose }:
           {torch !== null && (
             <button
               onClick={toggleTorch}
-              className={`${roundBtn} ${torch ? '!bg-amber-300 !text-black' : ''}`}
-              aria-label={t.torchBtn || 'Torch'}
+              className={`${roundBtn} ${torch ? 'bg-white! text-black!' : ''}`}
+              aria-label={t.torchBtn}
               aria-pressed={torch}
             >
               {torch ? <Zap className="w-5 h-5" /> : <ZapOff className="w-5 h-5" />}
             </button>
           )}
           {devices.length > 1 && (
-            <button onClick={switchCamera} className={roundBtn} aria-label={t.switchCameraBtn || 'Switch camera'}>
+            <button onClick={switchCamera} className={roundBtn} aria-label={t.switchCameraBtn}>
               <RefreshCcw className="w-5 h-5" />
             </button>
           )}
         </div>
       </div>
 
-      <p className="relative z-10 mt-auto mb-6 mx-auto px-4 py-2 rounded-full bg-black/50 backdrop-blur text-white text-sm font-bold text-center max-w-[90vw]">
+      <p className="relative z-10 mt-auto mb-6 mx-auto px-4 py-2 rounded-full bg-black/45 backdrop-blur text-white text-sm font-medium text-center max-w-[90vw]">
         {prefs.continuous
-          ? (t.cameraHintContinuous || 'Point at each code. They are collected as you go.')
-          : (t.cameraHint || 'Point at a QR code or barcode')}
+          ? (t.cameraHintContinuous)
+          : (t.cameraHint)}
       </p>
 
       {/* Bottom controls */}
       <div className="relative z-10 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4">
         {zoom && (
-          <label className="flex items-center gap-3 max-w-sm mx-auto px-4 py-2.5 rounded-full bg-black/50 backdrop-blur border border-white/10 text-white">
+          <label className="flex items-center gap-3 max-w-sm mx-auto px-4 py-2.5 rounded-full bg-black/45 backdrop-blur text-white">
             <ZoomIn className="w-4 h-4 shrink-0" />
-            <span className="sr-only">{t.zoomLabel || 'Zoom'}</span>
+            <span className="sr-only">{t.zoomLabel}</span>
             <input
               type="range"
               min={zoom.min}
@@ -302,9 +302,9 @@ export function CameraScanner({ t, prefs, onPrefs, onResult, onBatch, onClose }:
               step={zoom.step}
               value={zoomValue}
               onChange={e => applyZoom(Number(e.target.value))}
-              className="flex-1 accent-cyan-400"
+              className="flex-1 accent-acc"
             />
-            <span className="text-xs font-bold tabular-nums w-9 text-right">{zoomValue.toFixed(1)}×</span>
+            <span className="text-xs font-medium tabular-nums w-9 text-right">{zoomValue.toFixed(1)}×</span>
           </label>
         )}
 
@@ -312,20 +312,20 @@ export function CameraScanner({ t, prefs, onPrefs, onResult, onBatch, onClose }:
           <button
             onClick={() => onPrefs({ ...prefs, continuous: !prefs.continuous })}
             aria-pressed={prefs.continuous}
-            className={`flex items-center gap-2 px-4 h-12 rounded-full border text-sm font-bold backdrop-blur-md transition-colors cursor-pointer ${
-              prefs.continuous ? 'bg-cyan-400 text-black border-cyan-300' : 'bg-black/45 text-white border-white/15'
+            className={`flex items-center gap-2 px-4 h-12 rounded-full text-sm font-medium backdrop-blur-md transition-colors cursor-pointer ${
+              prefs.continuous ? 'bg-white text-black' : 'bg-black/45 text-white'
             }`}
           >
             <Layers className="w-4 h-4" />
-            {t.continuousBtn || 'Multiple codes'}
+            {t.continuousBtn}
           </button>
           {prefs.continuous && collected.length > 0 && (
             <button
               onClick={close}
-              className="flex items-center gap-2 px-5 h-12 rounded-full bg-emerald-400 text-black text-sm font-black cursor-pointer active:scale-95 transition-transform"
+              className="flex items-center gap-2 px-5 h-12 rounded-full bg-acc text-acc-ink text-sm font-semibold cursor-pointer active:scale-95 transition-transform"
             >
               <Check className="w-4 h-4" />
-              {(t.finishBtn || 'Done ({n})').replace('{n}', String(collected.length))}
+              {t.finishBtn.replace('{n}', String(collected.length))}
             </button>
           )}
         </div>
@@ -338,9 +338,9 @@ export function CameraScanner({ t, prefs, onPrefs, onResult, onBatch, onClose }:
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="absolute z-20 top-24 left-1/2 -translate-x-1/2 max-w-[86vw] px-4 py-2.5 rounded-2xl bg-emerald-400 text-black text-sm font-bold shadow-xl truncate"
+            className="absolute z-20 top-24 left-1/2 -translate-x-1/2 max-w-[86vw] px-4 py-2.5 rounded-ui-lg bg-white text-black text-sm font-medium truncate"
           >
-            {prettyFormat(collected[0]?.format || '')} · {lastCode}
+            {lastCode}
           </motion.div>
         )}
       </AnimatePresence>

@@ -183,5 +183,15 @@ export default {
     }
   ],
   "privacyLine": "Todo se calcula en tu navegador. No se sube ninguna imagen.",
-  "footerTagline": "Calculadora de relación de aspecto gratis: saca la proporción, cambia el tamaño sin deformar y convierte imágenes a cualquier formato."
+  "footerTagline": "Calculadora de relación de aspecto gratis: saca la proporción, cambia el tamaño sin deformar y convierte imágenes a cualquier formato.",
+  "tabCalc": "Calculadora",
+  "tabImage": "Convertir imágenes",
+  "tabSizes": "Medidas para redes",
+  "dragCorner": "Tira de la esquina para cambiar la forma",
+  "statMp": "Megapíxeles",
+  "statPrint": "Impreso a",
+  "statDrift": "Variación",
+  "barsLabel": "Bandas",
+  "barColor": "Color",
+  "siteLead": "Escribe un tamaño y obtén su proporción, o pasa una imagen a 9:16, 16:9 o cuadrada sin deformarla."
 };
