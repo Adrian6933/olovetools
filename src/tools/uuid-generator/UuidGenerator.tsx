@@ -22,7 +22,7 @@ function Big({ id, kind }: { id: string; kind: Kind }) {
   );
 }
 
-function Inspector({ t, value, onChange }: { t: ToolProps['t']; value: string; onChange: (v: string) => void }) {
+function Inspector({ t, lang, value, onChange }: { t: ToolProps['t']; lang: string; value: string; onChange: (v: string) => void }) {
   const info = useMemo(() => (value.trim() ? inspect(value) : null), [value]);
   const hex = info?.bytes ? bytesToHex(info.bytes) : '';
   const isUuid = info?.detected === 'uuid' && info.bytes;
@@ -30,7 +30,7 @@ function Inspector({ t, value, onChange }: { t: ToolProps['t']; value: string; o
   const local = (ms: number) => new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0, 23);
   const facts: Array<[string, string]> = info?.ok ? [
     [t.factKind, info.versionLabel ?? ''],
-    ...(info.timestampMs !== null ? [[t.field_timestamp, `${new Date(info.timestampMs).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'medium' })} (${new Date(info.timestampMs).toISOString()})`] as [string, string]] : []),
+    ...(info.timestampMs !== null ? [[t.field_timestamp, `${new Date(info.timestampMs).toLocaleString(lang, { dateStyle: 'long', timeStyle: 'medium' })} (${new Date(info.timestampMs).toISOString()})`] as [string, string]] : []),
     ...info.fields.map(f => [t[`field_${f.label}`] ?? f.label, f.value] as [string, string]),
     ...(info.variantLabel ? [[t.factVariant, info.variantLabel] as [string, string]] : []),
     ...(isUuid ? [[t.factInteger, BigInt(`0x${hex}`).toString()], ['Base64', btoa(String.fromCharCode(...info.bytes!))], ['C#/COM', `${[3, 2, 1, 0].map(i => hex.slice(i * 2, i * 2 + 2)).join('')}${hex.slice(10, 12)}${hex.slice(8, 10)}${hex.slice(14, 16)}${hex.slice(12, 14)}${hex.slice(16)}`]] as Array<[string, string]> : []),
@@ -112,7 +112,7 @@ export default function UuidGenerator({ lang, t }: ToolProps) {
   return (
     <div className="space-y-10">
       <Toaster closeLabel={ui.close} />
-      {mode === 'inspect' ? <Inspector t={t} value={probe} onChange={setProbe} /> : mode === 'code' ? (
+      {mode === 'inspect' ? <Inspector lang={lang} t={t} value={probe} onChange={setProbe} /> : mode === 'code' ? (
         <div className="space-y-5">
           <div className="flex flex-wrap gap-1.5">{SNIPPETS.map(x => <Chip key={x.id} active={snip === x.id} onClick={() => setSnip(x.id)}>{x.label}</Chip>)}</div>
           <div className="grid gap-4 lg:grid-cols-2">
@@ -162,7 +162,7 @@ export default function UuidGenerator({ lang, t }: ToolProps) {
                   title={<Segmented label={ui.format} value={out} onChange={setOut} options={[{ value: 'txt', label: ui.text }, { value: 'json', label: 'JSON' }, { value: 'csv', label: 'CSV' }, { value: 'sql', label: 'SQL' }]} />}
                   bodyClass="h-80 overflow-auto"
                   actions={<><CopyButton text={text} size="sm" variant="ghost" disabled={!batch} label={t.button_copy_all} copiedLabel={t.button_copied_all} /><Button size="sm" variant="ghost" disabled={!batch} onClick={() => downloadBlob(new Blob([text], { type: EXPORT_MIME[out] }), `${kind}-${batch!.count}.${out}`)}>{ui.download}</Button></>}
-                  footer={batch && <span className="flex flex-wrap gap-x-5 tabular-nums"><span>{batch.count.toLocaleString()} {t.label_uuids_generated}</span><span>{batch.ms.toFixed(1)} ms</span><span>{batch.duplicates} {t.stat_duplicates}</span></span>}
+                  footer={batch && <span className="flex flex-wrap gap-x-5 tabular-nums"><span>{batch.count.toLocaleString(lang)} {t.label_uuids_generated}</span><span>{batch.ms.toFixed(1)} ms</span><span>{batch.duplicates} {t.stat_duplicates}</span></span>}
                 >{batch ? <Code code={preview} lang={out === 'json' ? 'json' : out === 'sql' ? 'sql' : 'markup'} wrap={false} className="px-5 py-4" /> : <Empty className="h-full" title={t.empty_state} />}</Pane>
                 <div className="rounded-ui-xl bg-ui-surface shadow-ui-card p-4 space-y-3">
                   <Select className="w-full" label={t.label_format} value={fmt.wrap} onChange={v => patch({ wrap: v as Wrap })} options={[{ value: 'none', label: 'a1b2…' }, { value: 'braces', label: '{a1b2…}' }, { value: 'urn', label: 'urn:uuid:a1b2…' }, { value: 'single', label: "'a1b2…'" }, { value: 'double', label: '"a1b2…"' }]} />

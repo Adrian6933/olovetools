@@ -669,17 +669,6 @@ function readUInt48(bytes: Uint8Array, offset: number): number {
   );
 }
 
-const VERSION_LABELS: Record<number, string> = {
-  1: 'v1 · time + node',
-  2: 'v2 · DCE security',
-  3: 'v3 · name + MD5',
-  4: 'v4 · random',
-  5: 'v5 · name + SHA-1',
-  6: 'v6 · reordered time',
-  7: 'v7 · Unix time + random',
-  8: 'v8 · custom',
-};
-
 function variantLabel(byte: number): string {
   if ((byte & 0x80) === 0x00) return 'NCS (legacy)';
   if ((byte & 0xc0) === 0x80) return 'RFC 4122 / 9562';
@@ -752,7 +741,7 @@ export function inspect(input: string): Inspection {
       detected: 'uuid',
       bytes: uuidBytes,
       version: isNil || isMax ? null : version,
-      versionLabel: isNil ? 'Nil UUID' : isMax ? 'Max UUID' : VERSION_LABELS[version] || `v${version} · unknown`,
+      versionLabel: isNil ? 'Nil UUID' : isMax ? 'Max UUID' : `UUID v${version}`,
       variantLabel: isNil || isMax ? '—' : variantLabel(uuidBytes[8]),
       timestampMs,
       fields,
@@ -767,7 +756,7 @@ export function inspect(input: string): Inspection {
       detected: 'ulid',
       bytes: ulidBytes,
       version: null,
-      versionLabel: 'ULID · 48-bit time + 80-bit random',
+      versionLabel: 'ULID',
       variantLabel: 'Crockford base32',
       timestampMs: readUInt48(ulidBytes, 0),
       fields: [{ label: 'entropy', value: `${bytesToHex(ulidBytes, 6, 10)} (80 bits)` }],
@@ -800,7 +789,7 @@ export function inspect(input: string): Inspection {
       detected: 'nanoid',
       bytes: null,
       version: null,
-      versionLabel: `NanoID-shaped · ${text.length} characters`,
+      versionLabel: `NanoID (${text.length})`,
       variantLabel: 'URL-safe alphabet',
       timestampMs: null,
       fields: [{ label: 'entropy', value: `~${Math.round(text.length * 6)} bits` }],
