@@ -1,26 +1,8 @@
 export default {
-  "resetHint": "Start over",
   "title": "Device Test",
-  "seo_title": "Webcam and Mic Test Online – Check Camera, Microphone, Speakers | Device Test",
-  "seoH1": "Webcam, Microphone and Speaker Test",
-  "seo_description": "Check that your webcam, microphone, speakers, screen, keyboard and pointer actually work — with the real numbers: capture resolution, frame rate, input level in dBFS and the resolutions your camera really supports. Nothing is uploaded.",
-  "seoHeroTitle": "Device Test",
-  "seoHeroText": "Check your camera, microphone, speakers, screen, keyboard and pointer, and see the numbers behind each one instead of a green tick.",
-  "seoBrowserSpeedTitle": "Measured, not assumed",
-  "seoBrowserSpeedText": "The camera is asked for 4K, 1440p, 1080p, 720p and 480p in turn and we report what it actually delivered. The microphone is measured in dBFS with peak hold, clipping and silence detection. Asking is not the same as getting, so we look at the result.",
-  "seoUseCaseTitle": "Six tests, none of them automatic",
-  "seoUseCaseText": "Camera, microphone, speakers, screen, keyboard and pointer. Each has its own button and asks for permission only when you start it: opening the page never turns on your webcam.",
-  "seoPrivacyTitle": "Nothing leaves your device",
-  "seoPrivacyText": "The video preview, the audio meter and the five-second recording all stay in the tab. No upload, no account, no analytics on any of it, and everything disappears when you close the page.",
-  "hero": {
-    "badge": "Runs in your browser",
-    "title": "Check your camera, mic and screen —",
-    "titleHighlight": "with the actual numbers",
-    "subtitle": "Not a green tick that tells you nothing. The resolution and frame rate the camera really delivers, the input level in dBFS, which resolutions it supports, and tests for speakers, screen, keyboard and touch.",
-    "trust1": "No upload, no account",
-    "trust2": "Nothing starts on its own",
-    "trust3": "Six separate tests"
-  },
+  "seo_title": "Webcam and Mic Test Online: Sound, Screen, Mouse, Gamepad",
+  "seoH1": "Does everything work?",
+  "seo_description": "See your camera, hear your mic back, find dead pixels, check left and right speakers, mouse double clicks and controller drift. Free, nothing to install.",
   "ui": {
     "tabCamera": "Camera",
     "tabMic": "Microphone",
@@ -111,89 +93,25 @@ export default {
     "nextFormat": "Change format",
     "nextWatermark": "Add a watermark"
   },
-  "how": {
-    "title": "How it works",
-    "subtitle": "Three steps, and your webcam stays off until you say so.",
-    "steps": [
-      {
-        "title": "Pick a test",
-        "text": "Camera, microphone, speakers, screen, keyboard or pointer. Nothing runs until you choose."
-      },
-      {
-        "title": "Grant permission",
-        "text": "Only for the test you started, and only when you start it. Opening the page asks for nothing."
-      },
-      {
-        "title": "Read the numbers",
-        "text": "Capture resolution and frame rate, input level in dBFS, supported resolutions — not a tick that tells you nothing."
-      }
-    ]
-  },
-  "features": {
-    "title": "What it measures that a green tick does not",
-    "items": [
-      {
-        "title": "The resolutions your camera really does",
-        "desc": "4K, 1440p, 1080p, 720p and 480p are each requested in turn and we report what came back. Browsers give you the nearest thing they can instead of refusing, so the only way to know is to ask and look."
-      },
-      {
-        "title": "Input level in dBFS",
-        "desc": "RMS and peak with hold, plus clipping and silence detection — the numbers that answer \"is my mic picking anything up?\". A bar of anonymous height does not."
-      },
-      {
-        "title": "Left, right and both",
-        "desc": "A 440 Hz tone per channel, so you can tell a dead speaker from a swapped cable. Fading in and out, because a raw sine wave clicks louder than it plays."
-      },
-      {
-        "title": "Dead pixels and banding",
-        "desc": "Full-screen flat colours, a gradient and a fine grid. Real full screen, because you cannot judge black or backlight bleed with a browser bar in the way."
-      },
-      {
-        "title": "Keyboard and multi-touch",
-        "desc": "Which physical keys respond — captured so that Tab and F5 register instead of navigating away — and how many fingers the screen tracks at once."
-      },
-      {
-        "title": "Nothing leaves the tab",
-        "desc": "Preview, meter and recording all stay local. No upload, no account, and the device list refreshes on its own when you plug something in."
-      }
-    ]
-  },
   "faqTitle": "Frequently asked questions",
   "faq": [
     {
-      "question": "Is any of this uploaded?",
-      "answer": "No. The camera preview, the audio meter and the five-second recording all live in this tab and nowhere else. There is no account, no upload and no server involved; close the page and every trace is gone."
+      "question": "Can anyone else see my camera while I test it?",
+      "answer": "No. The picture and the sound go from your device to this page and nowhere else. The camera light goes off as soon as you turn it off or change part."
     },
     {
-      "question": "Why does the device list show no names before I start?",
-      "answer": "Because browsers hide device labels until a page has been granted access at least once — it stops any site from fingerprinting your hardware just by loading. Start any test and the real names appear. The previous version enumerated on load and showed \"Camera 1\" for everything as a result."
+      "question": "The camera or the mic does not start. What can I do?",
+      "answer": "Close other programs that may be using it, such as Zoom, Teams or OBS. Then press the padlock next to the address and allow access. On Windows and Mac, the system settings can also block it for the whole browser."
     },
     {
-      "question": "What does \"Probe resolutions\" actually do?",
-      "answer": "It asks your camera for 4K, 1440p, 1080p, 720p and 480p one at a time, and reports the frame size that actually came back. A constraint is a request, not a promise: browsers hand you the nearest thing they can rather than failing, so the only way to know what a webcam supports is to ask and measure."
+      "question": "How do I know if a pixel is dead?",
+      "answer": "Go through the plain colors. A dot that stays black on all of them is dead. One that is always red, green or blue is stuck, and sometimes recovers. Wipe the screen first: dust looks just the same."
     },
     {
-      "question": "What is a good microphone level?",
-      "answer": "Speaking normally should sit around −18 dBFS on RMS, with peaks below −6. If the bar reaches the red the input is clipping and the sound will distort, so lower the gain in your system settings. If it never leaves the far left, the mic is muted or the wrong device is selected."
-    },
-    {
-      "question": "Does the page turn my webcam on by itself?",
-      "answer": "Never. Each test has its own button and asks for permission only when you press it, so simply visiting this page requests nothing. Stopping a test releases the device immediately, and the indicator light on your camera goes out."
-    },
-    {
-      "question": "Why does the screen test need full screen?",
-      "answer": "Because you cannot judge black level, backlight bleed or the edges of the panel with a browser toolbar and a taskbar in shot. It uses the browser’s full-screen mode; press Esc, or leave full screen any other way, and it closes itself."
-    },
-    {
-      "question": "Why do keys not do their normal thing during the keyboard test?",
-      "answer": "While the test is listening, key presses are captured rather than acted on. Otherwise pressing Tab would move focus away, F5 would reload the page and F11 would toggle full screen — none of which would let you check whether the key works."
-    },
-    {
-      "question": "The system panel says my GPU is generic. Why?",
-      "answer": "The real model comes from a WebGL extension that some browsers deliberately hide to reduce fingerprinting, and Firefox in particular often masks it. When that happens the generic string is shown, which is itself a true answer: it is what the page is allowed to see."
+      "question": "What is stick drift?",
+      "answer": "The controller says the stick is moving when nobody touches it. Leave it on the table: a value under 0.10 is normal, and games ignore it. Above that you will see it warned here."
     }
   ],
-  "seoKeywordsTitle": "Keywords",
   "seoKeywords": [
     "webcam test",
     "microphone test",
@@ -208,12 +126,149 @@ export default {
     "browser device test",
     "system info online"
   ],
-  "footer_seo_title": "A device check that shows the numbers",
-  "footer_seo_paragraph1": "Device Test checks your webcam, microphone, speakers, screen, keyboard and pointer entirely inside your browser. Rather than a tick that tells you nothing, it reports the resolution and frame rate the camera is actually delivering, probes which resolutions it really supports by asking for each one and measuring the result, and meters your microphone in dBFS with peak hold, clipping and silence detection.",
-  "footer_seo_paragraph2": "Nothing runs on its own: every test has its own button and asks for permission only when you press it, so opening the page never turns on a camera. The preview, the meter and the five-second recording stay in the tab, the device list refreshes by itself when you plug something in, and the system panel re-reads when you resize the window or rotate the device instead of showing what was true when the page loaded.",
-  "footerCredit": "Part of the oLoveTools suite",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "emailCopied": "Copied!",
-  "contactForIdeas": "Contact for ideas and comments:",
-  "footerTagline": "Check your camera, microphone, speakers, screen, keyboard and pointer, with the real numbers behind each one. Everything stays in your browser."
+  "siteLead": "Camera, mic and sound before a call. Screen, mouse and controller before you buy or sell.",
+  "navCamera": "Camera",
+  "navMic": "Microphone",
+  "navScreen": "Screen",
+  "navPad": "Controller",
+  "step1Title": "Turn on a part",
+  "step1Text": "Your browser asks for permission for the camera or the mic, and only that one is used.",
+  "step2Title": "Read the answer",
+  "step2Text": "It says in plain words whether they can see and hear you, and what to change if not.",
+  "step3Title": "Keep the report",
+  "step3Text": "Copy the list of what works, with the details of your device, for support or for a buyer.",
+  "feat1Title": "How others see and hear you",
+  "feat1Text": "It notices a dark picture, a covered lens, a voice that is too low and a room with noise. Record a few seconds and listen to yourself.",
+  "feat2Title": "A screen without surprises",
+  "feat2Text": "Full-screen colors for dead pixels and stains, near blacks and whites, one-pixel lines and a moving bar, plus the real refresh rate.",
+  "feat3Title": "Faults that are hard to catch",
+  "feat3Text": "A mouse that clicks twice by itself, a stick that moves when nobody touches it, a strip of the touch screen that does not answer.",
+  "feat4Title": "Sound, side by side",
+  "feat4Text": "Play each speaker on its own, choose where it sounds and slide the pitch to find the highest note you can hear.",
+  "parts": "Parts to test",
+  "camera": "Camera",
+  "mic": "Microphone",
+  "sound": "Sound",
+  "screen": "Screen",
+  "mouse": "Mouse or touch",
+  "mouseWord": "Mouse",
+  "touchWord": "Touch",
+  "gamepad": "Controller",
+  "device": "This device",
+  "keyboard": "Keyboard",
+  "works": "Works",
+  "fails": "Has a problem",
+  "tested": "Tested",
+  "copyReport": "Copy the report",
+  "continueWith": "Next",
+  "retry": "Try again",
+  "bad_denied": "The browser has no permission. Press the padlock next to the address, allow it and try again.",
+  "bad_missing": "None is connected. Plug it in and try again.",
+  "bad_busy": "Another program is using it. Close Zoom, Teams, OBS or similar and try again.",
+  "bad_unsupported": "This browser cannot do this test. Try with another one.",
+  "cameraText": "See yourself as others will see you, with the size and the light of the picture.",
+  "cameraOn": "Turn on the camera",
+  "turnOff": "Turn off",
+  "light_wait": "Looking at the picture",
+  "light_good": "They can see you well",
+  "light_dark": "The picture is dark: put a light in front of you",
+  "light_bright": "Too much light: move away from the window or the lamp",
+  "light_black": "The picture is black: check the cover of the lens",
+  "mirror": "Mirror",
+  "photo": "Take a photo",
+  "sizes": "Find its sizes",
+  "sizesFound": "Sizes it can give",
+  "micText": "Talk normally and see whether your voice arrives. Then record a few seconds and listen to it.",
+  "micOn": "Turn on the microphone",
+  "level": "Sound of the microphone",
+  "heard_wait": "Say something",
+  "heard_good": "You are heard well",
+  "heard_low": "You are heard faintly: get closer or raise the level",
+  "heard_loud": "Too loud: it breaks up. Move away or lower the level",
+  "heard_silent": "Nothing is heard: it may be muted, or it is another microphone",
+  "noisy": "You are heard, but there is a lot of noise around",
+  "record": "Record",
+  "stopRec": "Stop",
+  "listenBack": "Listen to it",
+  "rawSound": "Sound without corrections",
+  "rawHint": "Without the noise and echo removal of the browser",
+  "left": "Left",
+  "right": "Right",
+  "bothSides": "Both at once",
+  "soundAsk": "Did each one sound on its side?",
+  "soundYes": "Yes, both",
+  "soundNo": "No",
+  "stereo": "Left and right",
+  "hearing": "How high can you hear?",
+  "hearingHint": "Play the tone and slide to the right until it goes away. Adults usually stop between 12,000 and 17,000 Hz. Keep the volume low.",
+  "playTone": "Play the tone",
+  "output": "Where it sounds",
+  "screenText": "Look for dots, stains or bands on each picture. Clean the screen first and turn the brightness up.",
+  "screenAll": "Go through all",
+  "screenKeys": "Press to go on. Esc to leave.",
+  "screenAsk": "Did you see anything odd?",
+  "screenYes": "No, it is fine",
+  "screenNo": "Yes, there is something",
+  "p_white": "White",
+  "p_black": "Black",
+  "p_red": "Red",
+  "p_green": "Green",
+  "p_blue": "Blue",
+  "p_grey": "Gray",
+  "p_ramp": "Smooth change",
+  "p_steps": "Nearly black and white",
+  "p_lines": "One-pixel lines",
+  "p_motion": "Movement",
+  "mouseText": "Click with every button and turn the wheel inside the box",
+  "mouseGood": "Every button and the wheel work",
+  "twice": "It clicks twice with one press: the switch is worn",
+  "twiceShort": "Clicks twice by itself",
+  "leftButton": "Left button",
+  "rightButton": "Right button",
+  "wheelButton": "Wheel pressed",
+  "backButton": "Back button",
+  "nextButton": "Forward button",
+  "wheel": "Wheel",
+  "up": "Up",
+  "down": "Down",
+  "polling": "Updates per second",
+  "moveIt": "Move it fast",
+  "touchText": "Paint the whole box with your finger, corners too",
+  "touchDone": "The screen answers everywhere",
+  "fingers": "Fingers at once",
+  "padText": "Connect the controller by cable or Bluetooth and press any button.",
+  "padGood": "The sticks rest where they should",
+  "drift": "A stick moves by itself",
+  "driftShort": "A stick drifts",
+  "leftStick": "Left stick",
+  "rightStick": "Right stick",
+  "shake": "Make it vibrate",
+  "tiltText": "Tilt the phone: the ball has to roll to that side.",
+  "tiltOn": "Try the motion sensor",
+  "noMotion": "No movement arrives from this device.",
+  "vibrate": "Vibrate",
+  "machine": "Device",
+  "browserWord": "Browser",
+  "battery": "Battery",
+  "charging": "charging",
+  "copyInfo": "Copy these details",
+  "unknown": "Not told by the browser",
+  "yes": "Yes",
+  "no": "No",
+  "i_os": "System",
+  "i_cpuCores": "Processor cores",
+  "i_memory": "Memory, at least",
+  "i_gpu": "Graphics card",
+  "i_touchPoints": "Touch points",
+  "i_screen": "Screen size",
+  "i_viewport": "Window size",
+  "i_pixelRatio": "Pixel density",
+  "i_colorDepth": "Color depth",
+  "i_colorGamut": "Color range",
+  "i_browser": "Browser",
+  "i_engine": "Engine",
+  "i_languages": "Languages",
+  "i_timezone": "Time zone",
+  "i_cookiesEnabled": "Cookies allowed",
+  "i_online": "Connected"
 };

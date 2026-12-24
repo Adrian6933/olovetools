@@ -1,26 +1,8 @@
 export default {
-  "resetHint": "Recommencer",
   "title": "Device Test",
-  "seo_title": "Tester webcam et micro en ligne – caméra, microphone, haut-parleurs | Device Test",
-  "seoH1": "Tester webcam, micro et haut-parleurs en ligne",
-  "seo_description": "Vérifiez que votre webcam, votre micro, vos haut-parleurs, votre écran, votre clavier et votre pointeur fonctionnent vraiment, avec les vrais chiffres : résolution de capture, images par seconde, niveau d'entrée en dBFS et résolutions réellement gérées. Rien n'est envoyé.",
-  "seoHeroTitle": "Device Test",
-  "seoHeroText": "Testez caméra, micro, haut-parleurs, écran, clavier et pointeur, et voyez les chiffres de chacun au lieu d'une coche verte.",
-  "seoBrowserSpeedTitle": "Mesuré, pas supposé",
-  "seoBrowserSpeedText": "On demande tour à tour 4K, 1440p, 1080p, 720p et 480p à la caméra et on rapporte ce qu'elle a réellement fourni. Le micro est mesuré en dBFS avec maintien de crête, détection de saturation et de silence. Demander n'est pas obtenir : on regarde le résultat.",
-  "seoUseCaseTitle": "Six tests, aucun automatique",
-  "seoUseCaseText": "Caméra, micro, haut-parleurs, écran, clavier et pointeur. Chacun a son bouton et ne demande l'autorisation qu'au lancement : ouvrir la page n'allume aucune webcam.",
-  "seoPrivacyTitle": "Rien ne quitte votre appareil",
-  "seoPrivacyText": "L'aperçu vidéo, le vumètre et l'enregistrement de cinq secondes restent dans l'onglet. Aucun envoi, aucun compte, aucune mesure d'audience là-dessus, et tout disparaît à la fermeture.",
-  "hero": {
-    "badge": "Fonctionne dans votre navigateur",
-    "title": "Testez caméra, micro et écran",
-    "titleHighlight": "avec les vrais chiffres",
-    "subtitle": "Pas une coche verte qui ne dit rien. La résolution et la cadence réellement fournies par la caméra, le niveau d'entrée en dBFS, les résolutions gérées, plus des tests d'enceintes, d'écran, de clavier et de tactile.",
-    "trust1": "Aucun envoi, aucun compte",
-    "trust2": "Rien ne démarre seul",
-    "trust3": "Six tests distincts"
-  },
+  "seo_title": "Test webcam et micro en ligne : son, écran, souris, manette",
+  "seoH1": "Tout fonctionne ?",
+  "seo_description": "Voyez votre caméra, réécoutez votre micro, repérez les pixels morts, testez haut-parleurs, doubles clics et dérive de la manette. Gratuit, sans installation.",
   "ui": {
     "tabCamera": "Caméra",
     "tabMic": "Micro",
@@ -111,89 +93,25 @@ export default {
     "nextFormat": "Changer de format",
     "nextWatermark": "Ajouter un filigrane"
   },
-  "how": {
-    "title": "Comment ça marche",
-    "subtitle": "Trois étapes, et votre webcam reste éteinte jusqu'à votre feu vert.",
-    "steps": [
-      {
-        "title": "Choisissez un test",
-        "text": "Caméra, micro, haut-parleurs, écran, clavier ou pointeur. Rien ne tourne avant votre choix."
-      },
-      {
-        "title": "Donnez l'autorisation",
-        "text": "Uniquement pour le test lancé, et uniquement au lancement. Ouvrir la page ne demande rien."
-      },
-      {
-        "title": "Lisez les chiffres",
-        "text": "Résolution et cadence de capture, niveau d'entrée en dBFS, résolutions gérées — pas une coche qui ne dit rien."
-      }
-    ]
-  },
-  "features": {
-    "title": "Ce qu'il mesure et qu'une coche verte ignore",
-    "items": [
-      {
-        "title": "Les résolutions que votre caméra fait vraiment",
-        "desc": "4K, 1440p, 1080p, 720p et 480p sont demandées tour à tour et on rapporte ce qui est revenu. Les navigateurs donnent ce qui s'en rapproche le plus au lieu de refuser : le seul moyen de savoir est de demander et de regarder."
-      },
-      {
-        "title": "Niveau d'entrée en dBFS",
-        "desc": "RMS et crête avec maintien, plus détection de saturation et de silence — les chiffres qui répondent à « mon micro capte-t-il quelque chose ? ». Une barre de hauteur anonyme, non."
-      },
-      {
-        "title": "Gauche, droite et les deux",
-        "desc": "Un son de 440 Hz par canal, pour distinguer une enceinte morte d'un câble inversé. En fondu, parce qu'une sinusoïde brute claque plus fort qu'elle ne sonne."
-      },
-      {
-        "title": "Pixels morts et banding",
-        "desc": "Aplats en plein écran, un dégradé et une trame fine. Vrai plein écran, car on ne juge ni le noir ni les fuites de rétroéclairage avec une barre de navigateur dans le champ."
-      },
-      {
-        "title": "Clavier et multitouch",
-        "desc": "Quelles touches physiques répondent — capturées pour que Tab et F5 s'enregistrent au lieu de vous faire quitter la page — et combien de doigts l'écran suit à la fois."
-      },
-      {
-        "title": "Rien ne quitte l'onglet",
-        "desc": "Aperçu, vumètre et enregistrement restent ici. Aucun envoi, aucun compte, et la liste des appareils se rafraîchit seule quand vous branchez quelque chose."
-      }
-    ]
-  },
   "faqTitle": "Questions fréquentes",
   "faq": [
     {
-      "question": "Est-ce que quoi que ce soit est envoyé ?",
-      "answer": "Non. L'aperçu de la caméra, le vumètre et l'enregistrement de cinq secondes vivent dans cet onglet et nulle part ailleurs. Pas de compte, pas d'envoi, aucun serveur ; fermez la page et il n'en reste rien."
+      "question": "Quelqu’un d’autre peut-il voir ma caméra pendant le test ?",
+      "answer": "Non. L’image et le son vont de votre appareil à cette page, nulle part ailleurs. Le voyant s’éteint dès que vous arrêtez ou changez d’élément."
     },
     {
-      "question": "Pourquoi la liste n'affiche-t-elle aucun nom avant de commencer ?",
-      "answer": "Parce que les navigateurs masquent les libellés des appareils tant qu'une page n'a pas obtenu l'accès au moins une fois : cela empêche n'importe quel site de recenser votre matériel au simple chargement. Lancez un test et les vrais noms apparaissent. La version précédente énumérait au chargement et affichait donc « Camera 1 » partout."
+      "question": "La caméra ou le micro ne démarre pas. Que faire ?",
+      "answer": "Fermez les programmes qui l’utilisent peut-être, comme Zoom, Teams ou OBS. Puis cliquez sur le cadenas près de l’adresse et autorisez l’accès. Sous Windows et Mac, les réglages du système peuvent aussi la bloquer pour tout le navigateur."
     },
     {
-      "question": "Que fait exactement « Sonder les résolutions » ?",
-      "answer": "Il demande à votre caméra 4K, 1440p, 1080p, 720p puis 480p, une à une, et rapporte la taille d'image réellement obtenue. Une contrainte est une demande, pas une promesse : les navigateurs donnent ce qui s'en rapproche le plus plutôt que d'échouer, donc le seul moyen de savoir ce qu'une webcam gère est de le lui demander et de mesurer."
+      "question": "Comment savoir si un pixel est mort ?",
+      "answer": "Passez les couleurs unies. Un point toujours noir est mort. S’il reste rouge, vert ou bleu, il est bloqué et revient parfois. Nettoyez d’abord l’écran : la poussière se ressemble."
     },
     {
-      "question": "Quel est un bon niveau de micro ?",
-      "answer": "En parlant normalement, visez environ −18 dBFS en RMS, avec des crêtes sous −6. Si la barre atteint le rouge, l'entrée sature et le son se déformera : baissez le gain dans les réglages système. Si elle ne quitte jamais l'extrême gauche, le micro est coupé ou vous avez choisi le mauvais appareil."
-    },
-    {
-      "question": "La page allume-t-elle ma webcam toute seule ?",
-      "answer": "Jamais. Chaque test a son bouton et ne demande l'autorisation qu'au moment où vous appuyez : visiter cette page ne demande rien. Arrêter un test libère l'appareil immédiatement et le voyant de la caméra s'éteint."
-    },
-    {
-      "question": "Pourquoi le test d'écran passe-t-il en plein écran ?",
-      "answer": "Parce qu'on ne peut juger ni le niveau de noir, ni les fuites de rétroéclairage, ni les bords de la dalle avec une barre de navigateur et une barre des tâches à l'image. Il utilise le mode plein écran du navigateur ; appuyez sur Échap, ou quittez le plein écran autrement, et il se ferme."
-    },
-    {
-      "question": "Pourquoi les touches ne font-elles pas leur travail habituel pendant le test ?",
-      "answer": "Tant que le test écoute, les frappes sont capturées au lieu d'être exécutées. Sinon Tab déplacerait le focus, F5 rechargerait la page et F11 basculerait en plein écran — rien de tout cela ne vous permettrait de vérifier si la touche fonctionne."
-    },
-    {
-      "question": "Le panneau système annonce un GPU générique. Pourquoi ?",
-      "answer": "Le vrai modèle provient d'une extension WebGL que certains navigateurs masquent délibérément pour limiter le pistage, Firefox en particulier. Dans ce cas la chaîne générique s'affiche, ce qui reste une réponse exacte : c'est ce que la page a le droit de voir."
+      "question": "Qu’est-ce que la dérive du stick ?",
+      "answer": "La manette indique un mouvement alors que personne n’y touche. Posez-la : moins de 0,10 est normal et les jeux l’ignorent. Au-delà, un avertissement s’affiche ici."
     }
   ],
-  "seoKeywordsTitle": "Mots-clés",
   "seoKeywords": [
     "tester webcam",
     "tester micro",
@@ -208,12 +126,149 @@ export default {
     "test des périphériques dans le navigateur",
     "infos système en ligne"
   ],
-  "footer_seo_title": "Un contrôle de périphériques qui montre les chiffres",
-  "footer_seo_paragraph1": "Device Test vérifie votre webcam, votre micro, vos haut-parleurs, votre écran, votre clavier et votre pointeur entièrement dans votre navigateur. Au lieu d'une coche qui ne dit rien, il rapporte la résolution et la cadence que la caméra fournit réellement, sonde les résolutions qu'elle gère vraiment en les demandant une à une et en mesurant le résultat, et mesure votre micro en dBFS avec maintien de crête, détection de saturation et de silence.",
-  "footer_seo_paragraph2": "Rien ne tourne tout seul : chaque test a son bouton et ne demande l'autorisation qu'au moment où vous appuyez, si bien qu'ouvrir la page n'allume aucune caméra. L'aperçu, le vumètre et l'enregistrement restent dans l'onglet, la liste des appareils se rafraîchit d'elle-même quand vous branchez quelque chose, et le panneau système se relit au redimensionnement de la fenêtre ou à la rotation de l'appareil au lieu d'afficher ce qui était vrai au chargement.",
-  "footerCredit": "Fait partie de la suite oLoveTools",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "emailCopied": "Copié !",
-  "contactForIdeas": "Contact pour idées et commentaires :",
-  "footerTagline": "Testez caméra, micro, haut-parleurs, écran, clavier et pointeur, avec les vrais chiffres de chacun. Tout reste dans votre navigateur."
+  "siteLead": "Caméra, micro et son avant un appel. Écran, souris et manette avant d’acheter ou de vendre.",
+  "navCamera": "Caméra",
+  "navMic": "Micro",
+  "navScreen": "Écran",
+  "navPad": "Manette",
+  "step1Title": "Activez un élément",
+  "step1Text": "Le navigateur demande l’accès à la caméra ou au micro, et seul celui-ci est utilisé.",
+  "step2Title": "Lisez la réponse",
+  "step2Text": "Il vous dit simplement si l’on vous voit et vous entend, et quoi changer sinon.",
+  "step3Title": "Gardez le rapport",
+  "step3Text": "Copiez la liste de ce qui marche, avec les détails de l’appareil, pour l’assistance ou un acheteur.",
+  "feat1Title": "Comment on vous voit et vous entend",
+  "feat1Text": "Il repère une image sombre, un objectif couvert, une voix trop faible et une pièce bruyante. Enregistrez quelques secondes et écoutez-vous.",
+  "feat2Title": "Un écran sans surprise",
+  "feat2Text": "Couleurs plein écran pour pixels morts et taches, presque noirs et presque blancs, lignes d’un pixel, barre mobile et fréquence réelle.",
+  "feat3Title": "Des pannes difficiles à repérer",
+  "feat3Text": "Une souris qui double-clique seule, un stick qui bouge sans qu’on y touche, une bande de l’écran tactile qui ne répond pas.",
+  "feat4Title": "Le son, côté par côté",
+  "feat4Text": "Testez chaque haut-parleur, choisissez la sortie et montez jusqu’à la note la plus aiguë que vous entendez.",
+  "parts": "Éléments à tester",
+  "camera": "Caméra",
+  "mic": "Micro",
+  "sound": "Son",
+  "screen": "Écran",
+  "mouse": "Souris ou tactile",
+  "mouseWord": "Souris",
+  "touchWord": "Tactile",
+  "gamepad": "Manette",
+  "device": "Cet appareil",
+  "keyboard": "Clavier",
+  "works": "Fonctionne",
+  "fails": "A un problème",
+  "tested": "Testé",
+  "copyReport": "Copier le rapport",
+  "continueWith": "Suivant",
+  "retry": "Réessayer",
+  "bad_denied": "Le navigateur n’a pas l’autorisation. Cliquez sur le cadenas près de l’adresse, autorisez puis réessayez.",
+  "bad_missing": "Aucun n’est branché. Branchez-le et réessayez.",
+  "bad_busy": "Un autre programme l’utilise. Fermez Zoom, Teams, OBS ou autre et réessayez.",
+  "bad_unsupported": "Ce navigateur ne permet pas ce test. Essayez-en un autre.",
+  "cameraText": "Voyez-vous comme les autres vous verront, avec la taille et la lumière de l’image.",
+  "cameraOn": "Allumer la caméra",
+  "turnOff": "Éteindre",
+  "light_wait": "Analyse de l’image",
+  "light_good": "On vous voit bien",
+  "light_dark": "L’image est sombre : mettez une lumière devant vous",
+  "light_bright": "Trop de lumière : éloignez-vous de la fenêtre ou de la lampe",
+  "light_black": "L’image est noire : vérifiez le cache de l’objectif",
+  "mirror": "Miroir",
+  "photo": "Prendre une photo",
+  "sizes": "Voir ses tailles",
+  "sizesFound": "Tailles possibles",
+  "micText": "Parlez normalement et voyez si votre voix arrive. Puis enregistrez quelques secondes et écoutez.",
+  "micOn": "Activer le micro",
+  "level": "Son du micro",
+  "heard_wait": "Dites quelque chose",
+  "heard_good": "On vous entend bien",
+  "heard_low": "On vous entend à peine : rapprochez-vous ou montez le niveau",
+  "heard_loud": "Trop fort : le son sature. Éloignez-vous ou baissez le niveau",
+  "heard_silent": "On n’entend rien : micro coupé, ou ce n’est pas le bon",
+  "noisy": "On vous entend, mais il y a beaucoup de bruit autour",
+  "record": "Enregistrer",
+  "stopRec": "Arrêter",
+  "listenBack": "Écouter",
+  "rawSound": "Son sans correction",
+  "rawHint": "Sans la réduction de bruit et d’écho du navigateur",
+  "left": "Gauche",
+  "right": "Droite",
+  "bothSides": "Les deux ensemble",
+  "soundAsk": "Chacun a-t-il sonné de son côté ?",
+  "soundYes": "Oui, les deux",
+  "soundNo": "Non",
+  "stereo": "Gauche et droite",
+  "hearing": "Jusqu’où entendez-vous dans les aigus ?",
+  "hearingHint": "Lancez le son et glissez vers la droite jusqu’à ne plus l’entendre. Un adulte s’arrête souvent entre 12 000 et 17 000 Hz. Gardez un volume bas.",
+  "playTone": "Lancer le son",
+  "output": "Sortie du son",
+  "screenText": "Cherchez des points, des taches ou des bandes sur chaque image. Nettoyez l’écran et montez la luminosité.",
+  "screenAll": "Tout parcourir",
+  "screenKeys": "Appuyez pour continuer. Échap pour quitter.",
+  "screenAsk": "Avez-vous vu quelque chose d’anormal ?",
+  "screenYes": "Non, tout va bien",
+  "screenNo": "Oui, quelque chose",
+  "p_white": "Blanc",
+  "p_black": "Noir",
+  "p_red": "Rouge",
+  "p_green": "Vert",
+  "p_blue": "Bleu",
+  "p_grey": "Gris",
+  "p_ramp": "Dégradé",
+  "p_steps": "Presque noirs et blancs",
+  "p_lines": "Lignes d’un pixel",
+  "p_motion": "Mouvement",
+  "mouseText": "Cliquez avec chaque bouton et tournez la molette dans le cadre",
+  "mouseGood": "Tous les boutons et la molette fonctionnent",
+  "twice": "Il double-clique en une pression : le contact est usé",
+  "twiceShort": "Double-clic tout seul",
+  "leftButton": "Bouton gauche",
+  "rightButton": "Bouton droit",
+  "wheelButton": "Clic molette",
+  "backButton": "Bouton précédent",
+  "nextButton": "Bouton suivant",
+  "wheel": "Molette",
+  "up": "Haut",
+  "down": "Bas",
+  "polling": "Mises à jour par seconde",
+  "moveIt": "Bougez-la vite",
+  "touchText": "Peignez tout le cadre du doigt, coins compris",
+  "touchDone": "L’écran répond partout",
+  "fingers": "Doigts en même temps",
+  "padText": "Branchez la manette par câble ou Bluetooth et appuyez sur un bouton.",
+  "padGood": "Les sticks reviennent bien au centre",
+  "drift": "Un stick bouge tout seul",
+  "driftShort": "Stick qui dérive",
+  "leftStick": "Stick gauche",
+  "rightStick": "Stick droit",
+  "shake": "Faire vibrer",
+  "tiltText": "Inclinez le téléphone : la bille doit rouler de ce côté.",
+  "tiltOn": "Tester le capteur",
+  "noMotion": "Aucun mouvement reçu de cet appareil.",
+  "vibrate": "Vibrer",
+  "machine": "Appareil",
+  "browserWord": "Navigateur",
+  "battery": "Batterie",
+  "charging": "en charge",
+  "copyInfo": "Copier ces détails",
+  "unknown": "Non communiqué par le navigateur",
+  "yes": "Oui",
+  "no": "Non",
+  "i_os": "Système",
+  "i_cpuCores": "Cœurs du processeur",
+  "i_memory": "Mémoire, au moins",
+  "i_gpu": "Carte graphique",
+  "i_touchPoints": "Points tactiles",
+  "i_screen": "Taille de l’écran",
+  "i_viewport": "Taille de la fenêtre",
+  "i_pixelRatio": "Densité de pixels",
+  "i_colorDepth": "Profondeur des couleurs",
+  "i_colorGamut": "Gamme de couleurs",
+  "i_browser": "Navigateur",
+  "i_engine": "Moteur",
+  "i_languages": "Langues",
+  "i_timezone": "Fuseau horaire",
+  "i_cookiesEnabled": "Cookies autorisés",
+  "i_online": "Connecté"
 };

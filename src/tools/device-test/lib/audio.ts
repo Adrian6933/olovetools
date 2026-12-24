@@ -180,3 +180,11 @@ export async function playTone(
 
   return { stop: shutdown };
 }
+
+/** Un tono que sigue sonando mientras se le cambia la altura, para saber hasta dónde se oye. */
+export async function steadyTone(frequency: number, deviceId?: string): Promise<{ set: (hz: number) => void; stop: () => void }> {
+  const context = new AudioContext(); if (context.state === 'suspended') await context.resume();
+  if (deviceId && 'setSinkId' in context) try { await (context as AudioContext & { setSinkId: (id: string) => Promise<void> }).setSinkId(deviceId); } catch { /* sin soporte */ }
+  const osc = context.createOscillator(), gain = context.createGain(); osc.frequency.value = frequency; gain.gain.setValueAtTime(0, context.currentTime); gain.gain.linearRampToValueAtTime(0.18, context.currentTime + 0.05); osc.connect(gain).connect(context.destination); osc.start();
+  return { set: hz => osc.frequency.setTargetAtTime(hz, context.currentTime, 0.02), stop: () => { gain.gain.setTargetAtTime(0, context.currentTime, 0.02); setTimeout(() => void context.close().catch(() => undefined), 120); } };
+}

@@ -56,6 +56,7 @@ import Codecard from '../tools/codecard/Codecard';
 import CssDesigner from '../tools/css-designer/CssDesigner';
 import TtsBolt from '../tools/tts-bolt/TtsBolt';
 import SubtitlesBolt from '../tools/subtitles-bolt/SubtitlesBolt';
+import DeviceTest from '../tools/device-test/DeviceTest';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -114,3 +115,4 @@ const p = { lang, t } as any;
 {tool === 'css-designer' && <CssDesigner {...p} client:load />}
 {tool === 'tts-bolt' && <TtsBolt {...p} client:load />}
 {tool === 'subtitles-bolt' && <SubtitlesBolt {...p} client:load />}
+{tool === 'device-test' && <DeviceTest {...p} client:load />}

@@ -1,26 +1,8 @@
 export default {
-  "resetHint": "Começar de novo",
   "title": "Device Test",
-  "seo_title": "Testar câmera e microfone online – webcam, micro e alto-falantes | Device Test",
-  "seoH1": "Testar câmera, microfone e alto-falantes online",
-  "seo_description": "Verifica se a tua webcam, o microfone, as colunas, o ecrã, o teclado e o ponteiro funcionam mesmo, com os números reais: resolução de captura, imagens por segundo, nível de entrada em dBFS e as resoluções que a câmara aguenta. Não é enviado nada.",
-  "seoHeroTitle": "Device Test",
-  "seoHeroText": "Testa a câmara, o microfone, as colunas, o ecrã, o teclado e o ponteiro, e vê os números de cada um em vez de um visto verde.",
-  "seoBrowserSpeedTitle": "Medido, não suposto",
-  "seoBrowserSpeedText": "À câmara pedem-se 4K, 1440p, 1080p, 720p e 480p à vez e diz-se o que ela entregou mesmo. O microfone é medido em dBFS com retenção de pico e deteção de saturação e de silêncio. Pedir não é obter, por isso olha-se para o resultado.",
-  "seoUseCaseTitle": "Seis testes, e nenhum automático",
-  "seoUseCaseText": "Câmara, microfone, colunas, ecrã, teclado e ponteiro. Cada um tem o seu botão e só pede permissão quando o arrancas: abrir a página não liga webcam nenhuma.",
-  "seoPrivacyTitle": "Nada sai do teu dispositivo",
-  "seoPrivacyText": "A pré-visualização da câmara, o medidor de áudio e a gravação de cinco segundos ficam no separador. Sem envios, sem conta, sem analítica disto, e tudo desaparece ao fechar a página.",
-  "hero": {
-    "badge": "Corre no teu navegador",
-    "title": "Testa a câmara, o micro e o ecrã",
-    "titleHighlight": "com os números a sério",
-    "subtitle": "Não um visto verde que não diz nada. A resolução e as imagens por segundo que a câmara entrega mesmo, o nível de entrada em dBFS, que resoluções aguenta, e testes de colunas, ecrã, teclado e toque.",
-    "trust1": "Sem envios nem conta",
-    "trust2": "Nada arranca sozinho",
-    "trust3": "Seis testes separados"
-  },
+  "seo_title": "Testar câmera e microfone online: som, tela, mouse e controle",
+  "seoH1": "Está tudo funcionando?",
+  "seo_description": "Veja sua câmera, ouça seu microfone, ache pixels mortos, teste alto-falantes, cliques duplos do mouse e drift do controle. Grátis, sem instalar nada.",
   "ui": {
     "tabCamera": "Câmara",
     "tabMic": "Microfone",
@@ -111,89 +93,25 @@ export default {
     "nextFormat": "Mudar de formato",
     "nextWatermark": "Pôr marca de água"
   },
-  "how": {
-    "title": "Como funciona",
-    "subtitle": "Três passos, e a tua webcam fica desligada até tu quereres.",
-    "steps": [
-      {
-        "title": "Escolhe um teste",
-        "text": "Câmara, microfone, colunas, ecrã, teclado ou ponteiro. Não corre nada até escolheres."
-      },
-      {
-        "title": "Dá a permissão",
-        "text": "Só para o teste que arrancaste, e só ao arrancá-lo. Abrir a página não pede nada."
-      },
-      {
-        "title": "Lê os números",
-        "text": "Resolução e imagens por segundo da captura, nível de entrada em dBFS, resoluções aguentadas — não um visto que não diz nada."
-      }
-    ]
-  },
-  "features": {
-    "title": "O que mede e um visto verde não",
-    "items": [
-      {
-        "title": "As resoluções que a tua câmara faz mesmo",
-        "desc": "Pedem-se 4K, 1440p, 1080p, 720p e 480p à vez e diz-se o que voltou. Os navegadores dão o mais parecido que conseguem em vez de recusar, por isso a única forma de saber é pedir e olhar."
-      },
-      {
-        "title": "Nível de entrada em dBFS",
-        "desc": "RMS e pico com retenção, mais deteção de saturação e de silêncio: os números que respondem a \"o microfone está a apanhar alguma coisa?\". Uma barra de altura anónima não responde."
-      },
-      {
-        "title": "Esquerdo, direito e ambos",
-        "desc": "Um tom de 440 Hz por canal, para distinguir uma coluna morta de um cabo trocado. Com desvanecimento, porque uma onda seca estala mais alto do que soa."
-      },
-      {
-        "title": "Pixéis mortos e escadeamento",
-        "desc": "Cores planas em ecrã inteiro, um degradê e uma grelha fina. Ecrã inteiro a sério, porque o preto e as fugas de luz não se julgam com a barra do navegador à frente."
-      },
-      {
-        "title": "Teclado e multitoque",
-        "desc": "Que teclas físicas respondem — apanhadas para que Tab e F5 fiquem registados em vez de te tirarem da página — e quantos dedos o ecrã segue ao mesmo tempo."
-      },
-      {
-        "title": "Nada sai do separador",
-        "desc": "Pré-visualização, medidor e gravação ficam aqui. Sem envios, sem conta, e a lista de aparelhos atualiza-se sozinha quando ligas alguma coisa."
-      }
-    ]
-  },
   "faqTitle": "Perguntas frequentes",
   "faq": [
     {
-      "question": "É enviado alguma coisa disto?",
-      "answer": "Não. A pré-visualização da câmara, o medidor de áudio e a gravação de cinco segundos vivem neste separador e em mais lado nenhum. Não há conta, nem envio, nem servidor pelo meio; fechas a página e não fica rasto."
+      "question": "Alguém mais pode ver minha câmera durante o teste?",
+      "answer": "Não. A imagem e o som vão do seu aparelho para esta página e mais nenhum lugar. A luz da câmera apaga assim que você desliga ou muda de parte."
     },
     {
-      "question": "Porque é que a lista não mostra nomes antes de começar?",
-      "answer": "Porque os navegadores escondem as etiquetas dos aparelhos até uma página ter obtido acesso pelo menos uma vez: assim nenhum site fica a conhecer o teu hardware só por carregar. Arranca qualquer teste e aparecem os nomes reais. A versão anterior enumerava ao carregar e por isso punha \"Camera 1\" em tudo."
+      "question": "A câmera ou o microfone não liga. O que faço?",
+      "answer": "Feche outros programas que possam estar usando, como Zoom, Teams ou OBS. Depois clique no cadeado ao lado do endereço e permita o acesso. No Windows e no Mac, os ajustes do sistema também podem bloquear o navegador inteiro."
     },
     {
-      "question": "O que faz exatamente \"Sondar resoluções\"?",
-      "answer": "Pede à tua câmara 4K, 1440p, 1080p, 720p e 480p uma de cada vez, e diz o tamanho de imagem que voltou mesmo. Uma restrição é um pedido, não uma promessa: os navegadores dão o mais parecido que conseguem em vez de falhar, por isso a única maneira de saber o que uma webcam aguenta é pedir-lhe e medir."
+      "question": "Como sei se um pixel está morto?",
+      "answer": "Passe pelas cores lisas. Um ponto preto em todas está morto. Se fica sempre vermelho, verde ou azul, está preso e às vezes volta. Limpe a tela antes: poeira parece igual."
     },
     {
-      "question": "Qual é um bom nível de microfone?",
-      "answer": "A falar normalmente deverias andar pelos −18 dBFS de RMS, com picos abaixo de −6. Se a barra chegar ao vermelho a entrada está a saturar e o som vai distorcer: baixa o ganho nas definições do sistema. Se nunca sair do extremo esquerdo, o micro está sem som ou escolheste o aparelho errado."
-    },
-    {
-      "question": "A página liga a webcam por conta própria?",
-      "answer": "Nunca. Cada teste tem o seu botão e só pede permissão quando carregas, por isso entrar nesta página não pede nada. Parar um teste larga o aparelho de imediato e a luz da câmara apaga-se."
-    },
-    {
-      "question": "Porque é que o teste de ecrã precisa de ecrã inteiro?",
-      "answer": "Porque o nível de preto, as fugas de retroiluminação e as margens do painel não se conseguem julgar com a barra do navegador e a do sistema pelo meio. Usa o modo de ecrã inteiro do navegador; carrega em Esc, ou sai do ecrã inteiro de outra forma, e fecha-se sozinho."
-    },
-    {
-      "question": "Porque é que as teclas não fazem o costume durante o teste?",
-      "answer": "Enquanto o teste ouve, as teclas são apanhadas em vez de executadas. Senão, carregar em Tab movia o foco, F5 recarregava a página e F11 mudava para ecrã inteiro — e nada disso te deixava confirmar se a tecla funciona."
-    },
-    {
-      "question": "O painel do sistema diz que a minha GPU é genérica. Porquê?",
-      "answer": "O modelo verdadeiro vem de uma extensão de WebGL que alguns navegadores escondem de propósito para dificultar a identificação, e o Firefox em particular costuma mascará-la. Quando isso acontece mostra-se a cadeia genérica, o que também é uma resposta verdadeira: é o que a página tem autorização para ver."
+      "question": "O que é drift do analógico?",
+      "answer": "O controle indica movimento sem ninguém tocar. Deixe na mesa: abaixo de 0,10 é normal e os jogos ignoram. Acima disso, aparece um aviso aqui."
     }
   ],
-  "seoKeywordsTitle": "Palavras-chave",
   "seoKeywords": [
     "testar webcam",
     "testar microfone",
@@ -208,12 +126,149 @@ export default {
     "teste de dispositivos no navegador",
     "informação do sistema online"
   ],
-  "footer_seo_title": "Uma verificação de dispositivos que mostra os números",
-  "footer_seo_paragraph1": "O Device Test verifica a tua webcam, o microfone, as colunas, o ecrã, o teclado e o ponteiro inteiramente dentro do teu navegador. Em vez de um visto que não diz nada, informa a resolução e as imagens por segundo que a câmara está mesmo a entregar, sonda que resoluções aguenta pedindo cada uma e medindo o resultado, e mede o teu microfone em dBFS com retenção de pico e deteção de saturação e de silêncio.",
-  "footer_seo_paragraph2": "Nada corre sozinho: cada teste tem o seu botão e só pede permissão quando carregas, por isso abrir a página não liga câmara nenhuma. A pré-visualização, o medidor e a gravação de cinco segundos ficam no separador, a lista de aparelhos atualiza-se sozinha quando ligas alguma coisa, e o painel do sistema é relido ao mudar o tamanho da janela ou ao rodar o dispositivo, em vez de mostrar o que era verdade ao carregar.",
-  "footerCredit": "Parte do conjunto oLoveTools",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "emailCopied": "Copiado!",
-  "contactForIdeas": "Contato para ideias e comentários:",
-  "footerTagline": "Testa a câmara, o microfone, as colunas, o ecrã, o teclado e o ponteiro, com os números reais de cada um. Fica tudo no teu navegador."
+  "siteLead": "Câmera, microfone e som antes de uma chamada. Tela, mouse e controle antes de comprar ou vender.",
+  "navCamera": "Câmera",
+  "navMic": "Microfone",
+  "navScreen": "Tela",
+  "navPad": "Controle",
+  "step1Title": "Ligue uma parte",
+  "step1Text": "O navegador pede permissão para a câmera ou o microfone, e só esse é usado.",
+  "step2Title": "Leia a resposta",
+  "step2Text": "Diz em palavras simples se dá para ver e ouvir você, e o que mudar se não der.",
+  "step3Title": "Guarde o relatório",
+  "step3Text": "Copie a lista do que funciona, com os dados do aparelho, para o suporte ou um comprador.",
+  "feat1Title": "Como os outros veem e ouvem você",
+  "feat1Text": "Percebe imagem escura, lente coberta, voz baixa demais e ambiente com ruído. Grave alguns segundos e escute.",
+  "feat2Title": "Uma tela sem surpresas",
+  "feat2Text": "Cores em tela cheia para pixels mortos e manchas, quase pretos e quase brancos, linhas de um pixel, barra em movimento e a taxa real.",
+  "feat3Title": "Defeitos difíceis de pegar",
+  "feat3Text": "Um mouse que clica duas vezes sozinho, um analógico que se move sem toque, uma faixa da tela que não responde.",
+  "feat4Title": "Som, lado a lado",
+  "feat4Text": "Teste cada alto-falante, escolha a saída e deslize o tom até a nota mais aguda que você ouve.",
+  "parts": "Partes para testar",
+  "camera": "Câmera",
+  "mic": "Microfone",
+  "sound": "Som",
+  "screen": "Tela",
+  "mouse": "Mouse ou toque",
+  "mouseWord": "Mouse",
+  "touchWord": "Toque",
+  "gamepad": "Controle",
+  "device": "Este aparelho",
+  "keyboard": "Teclado",
+  "works": "Funciona",
+  "fails": "Tem um problema",
+  "tested": "Testado",
+  "copyReport": "Copiar o relatório",
+  "continueWith": "Próximo",
+  "retry": "Tentar de novo",
+  "bad_denied": "O navegador não tem permissão. Clique no cadeado ao lado do endereço, permita e tente de novo.",
+  "bad_missing": "Nenhum conectado. Conecte e tente de novo.",
+  "bad_busy": "Outro programa está usando. Feche Zoom, Teams, OBS ou similar e tente de novo.",
+  "bad_unsupported": "Este navegador não faz este teste. Tente outro.",
+  "cameraText": "Veja-se como os outros verão, com o tamanho e a luz da imagem.",
+  "cameraOn": "Ligar a câmera",
+  "turnOff": "Desligar",
+  "light_wait": "Olhando a imagem",
+  "light_good": "Dá para ver você bem",
+  "light_dark": "A imagem está escura: coloque uma luz na sua frente",
+  "light_bright": "Luz demais: afaste-se da janela ou da lâmpada",
+  "light_black": "A imagem está preta: veja se a lente está coberta",
+  "mirror": "Espelho",
+  "photo": "Tirar uma foto",
+  "sizes": "Ver os tamanhos",
+  "sizesFound": "Tamanhos possíveis",
+  "micText": "Fale normalmente e veja se sua voz chega. Depois grave alguns segundos e escute.",
+  "micOn": "Ligar o microfone",
+  "level": "Som do microfone",
+  "heard_wait": "Diga algo",
+  "heard_good": "Dá para ouvir você bem",
+  "heard_low": "Sua voz está baixa: chegue perto ou aumente o nível",
+  "heard_loud": "Alto demais: distorce. Afaste-se ou baixe o nível",
+  "heard_silent": "Não se ouve nada: pode estar mudo ou ser outro microfone",
+  "noisy": "Dá para ouvir, mas há muito ruído em volta",
+  "record": "Gravar",
+  "stopRec": "Parar",
+  "listenBack": "Ouvir",
+  "rawSound": "Som sem correções",
+  "rawHint": "Sem a redução de ruído e eco do navegador",
+  "left": "Esquerdo",
+  "right": "Direito",
+  "bothSides": "Os dois juntos",
+  "soundAsk": "Cada um soou do seu lado?",
+  "soundYes": "Sim, os dois",
+  "soundNo": "Não",
+  "stereo": "Esquerdo e direito",
+  "hearing": "Até que agudo você ouve?",
+  "hearingHint": "Toque o som e deslize para a direita até sumir. Adultos costumam parar entre 12.000 e 17.000 Hz. Use volume baixo.",
+  "playTone": "Tocar o som",
+  "output": "Onde toca",
+  "screenText": "Procure pontos, manchas ou faixas em cada imagem. Limpe a tela antes e aumente o brilho.",
+  "screenAll": "Passar por todas",
+  "screenKeys": "Toque para continuar. Esc para sair.",
+  "screenAsk": "Viu algo estranho?",
+  "screenYes": "Não, está tudo bem",
+  "screenNo": "Sim, tem algo",
+  "p_white": "Branco",
+  "p_black": "Preto",
+  "p_red": "Vermelho",
+  "p_green": "Verde",
+  "p_blue": "Azul",
+  "p_grey": "Cinza",
+  "p_ramp": "Transição suave",
+  "p_steps": "Quase pretos e brancos",
+  "p_lines": "Linhas de um pixel",
+  "p_motion": "Movimento",
+  "mouseText": "Clique com todos os botões e gire a roda dentro do quadro",
+  "mouseGood": "Todos os botões e a roda funcionam",
+  "twice": "Clica duas vezes com um toque: o botão está gasto",
+  "twiceShort": "Clica duas vezes sozinho",
+  "leftButton": "Botão esquerdo",
+  "rightButton": "Botão direito",
+  "wheelButton": "Roda pressionada",
+  "backButton": "Botão voltar",
+  "nextButton": "Botão avançar",
+  "wheel": "Roda",
+  "up": "Para cima",
+  "down": "Para baixo",
+  "polling": "Atualizações por segundo",
+  "moveIt": "Mova rápido",
+  "touchText": "Pinte todo o quadro com o dedo, cantos também",
+  "touchDone": "A tela responde em todo lugar",
+  "fingers": "Dedos ao mesmo tempo",
+  "padText": "Conecte o controle por cabo ou Bluetooth e aperte qualquer botão.",
+  "padGood": "Os analógicos param no centro",
+  "drift": "Um analógico se move sozinho",
+  "driftShort": "Analógico com drift",
+  "leftStick": "Analógico esquerdo",
+  "rightStick": "Analógico direito",
+  "shake": "Fazer vibrar",
+  "tiltText": "Incline o celular: a bola deve rolar para esse lado.",
+  "tiltOn": "Testar o sensor de movimento",
+  "noMotion": "Nenhum movimento chega deste aparelho.",
+  "vibrate": "Vibrar",
+  "machine": "Aparelho",
+  "browserWord": "Navegador",
+  "battery": "Bateria",
+  "charging": "carregando",
+  "copyInfo": "Copiar estes dados",
+  "unknown": "O navegador não informa",
+  "yes": "Sim",
+  "no": "Não",
+  "i_os": "Sistema",
+  "i_cpuCores": "Núcleos do processador",
+  "i_memory": "Memória, pelo menos",
+  "i_gpu": "Placa de vídeo",
+  "i_touchPoints": "Pontos de toque",
+  "i_screen": "Tamanho da tela",
+  "i_viewport": "Tamanho da janela",
+  "i_pixelRatio": "Densidade de pixels",
+  "i_colorDepth": "Profundidade de cor",
+  "i_colorGamut": "Gama de cores",
+  "i_browser": "Navegador",
+  "i_engine": "Motor",
+  "i_languages": "Idiomas",
+  "i_timezone": "Fuso horário",
+  "i_cookiesEnabled": "Cookies permitidos",
+  "i_online": "Conectado"
 };
