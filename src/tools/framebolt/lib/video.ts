@@ -11,7 +11,6 @@
 // en la interfaz, porque ahí "todos los fotogramas" ya no se puede prometer.
 // ============================================================================
 
-import type { VideoInfo } from '../types';
 import { resolveVideoDuration } from '../../../lib/videoDuration';
 
 export interface FrameMeta {
@@ -139,49 +138,6 @@ export async function measureFps(video: HTMLVideoElement, samples = 16): Promise
   return near ?? Math.round(raw * 1000) / 1000;
 }
 
-/** Carga el fichero en el elemento y devuelve lo que el vídeo cuenta de sí mismo. */
-export async function probeVideo(video: HTMLVideoElement, file: File, url: string): Promise<VideoInfo> {
-  video.src = url;
-  video.muted = true;
-  video.playsInline = true;
-  video.preload = 'auto';
-
-  await new Promise<void>((resolve, reject) => {
-    const ok = () => {
-      cleanup();
-      resolve();
-    };
-    const ko = () => {
-      cleanup();
-      reject(new Error('decode'));
-    };
-    const cleanup = () => {
-      video.removeEventListener('loadedmetadata', ok);
-      video.removeEventListener('error', ko);
-    };
-    video.addEventListener('loadedmetadata', ok, { once: true });
-    video.addEventListener('error', ko, { once: true });
-  });
-
-  // WebM de MediaRecorder: duración Infinity hasta que se busca el final.
-  await resolveVideoDuration(video);
-  // Un primer fotograma en pantalla antes de medir nada: si no, el primer
-  // salto tiene que esperar además a que arranque la decodificación.
-  await seekExact(video, 0);
-  const fps = await measureFps(video);
-  await seekExact(video, 0);
-
-  return {
-    name: file.name,
-    width: video.videoWidth,
-    height: video.videoHeight,
-    duration: Number.isFinite(video.duration) ? video.duration : 0,
-    bytes: file.size,
-    fps,
-    exact: hasRvfc(video),
-  };
-}
-
 export function formatTimecode(seconds: number, withMillis = true): string {
   const safe = Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
   const pad = (n: number, size = 2) => String(Math.floor(n)).padStart(size, '0');
@@ -195,23 +151,6 @@ export function formatTimecode(seconds: number, withMillis = true): string {
 /** El mismo código de tiempo pero apto para un nombre de fichero. */
 export function timecodeSlug(seconds: number): string {
   return formatTimecode(seconds).replace(/:/g, '-');
-}
-
-export function formatBytes(bytes: number): string {
-  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
-  if (bytes < 1024) return `${Math.round(bytes)} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  if (bytes < 1024 * 1024 * 1024) return `${(bytes / 1048576).toFixed(1)} MB`;
-  return `${(bytes / 1073741824).toFixed(2)} GB`;
-}
-
-export function formatDuration(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return '—';
-  if (seconds < 60) return `${Math.round(seconds)}s`;
-  const mm = Math.floor(seconds / 60);
-  const ss = Math.round(seconds % 60);
-  if (mm < 60) return `${mm}m ${ss}s`;
-  return `${Math.floor(mm / 60)}h ${mm % 60}m`;
 }
 
 /** Nombre base del vídeo, apto para fichero. */
