@@ -58,7 +58,6 @@ export default {
     "表情符号图标",
     "png 转 ico"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "什么是 favicon?",

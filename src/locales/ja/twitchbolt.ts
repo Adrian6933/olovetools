@@ -17,7 +17,6 @@ export default {
   "ready": "完了",
   "howTitle": "使い方",
   "featuresTitle": "実際にできること",
-  "faqTitle": "よくある質問",
   "step1Title": "貼り付ける・選ぶ",
   "step1Text": "リンクを貼るか、チャンネル名を入れて、今日・今週・全期間の人気クリップから選びます。",
   "step2Title": "好みに整える",

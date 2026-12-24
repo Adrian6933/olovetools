@@ -20,7 +20,6 @@ export default {
     "Gerador HMAC",
     "Verificar integridade de ficheiros"
   ],
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "O que é um hash?",

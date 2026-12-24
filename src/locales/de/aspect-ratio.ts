@@ -56,7 +56,6 @@ export default {
   "nextFormat": "Format ändern",
   "nextWatermark": "Wasserzeichen hinzufügen",
   "nextSocial": "Für Social Media anpassen",
-  "faqTitle": "Häufige Fragen",
   "footerCredit": "Teil der oLoveTools-Suite",
   "privacyPolicy": "Datenschutzerklärung",
   "termsOfService": "Nutzungsbedingungen",

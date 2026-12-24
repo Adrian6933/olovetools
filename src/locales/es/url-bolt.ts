@@ -35,7 +35,6 @@ export default {
     "codificación rfc 3986",
     "limpiar enlaces de rastreo"
   ],
-  "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
       "question": "¿Qué son fbclid, gclid y utm?",

@@ -73,7 +73,6 @@ export default {
     "sql lesbar machen",
     "sql fehler finden"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Welche Datenbanken versteht es?",

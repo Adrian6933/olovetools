@@ -25,7 +25,6 @@ export default {
     "numéroter une liste",
     "dédupliquer"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Comment trier une liste par ordre alphabétique ?",

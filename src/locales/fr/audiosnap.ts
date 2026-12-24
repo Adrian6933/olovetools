@@ -33,7 +33,6 @@ export default {
   "seo_title": "Enregistreur vocal en ligne gratuit et couper un audio | AudioSnap",
   "seoH1": "Enregistreur vocal en ligne et couper un audio",
   "seo_description": "Enregistrez votre voix ou ouvrez un MP3, WAV, M4A, OGG ou FLAC. Coupez sur l'onde, retirez silences et bruit, assemblez et exportez en MP3 ou sonnerie. Gratuit, sans envoi.",
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Quels fichiers puis-je ouvrir ?",

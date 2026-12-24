@@ -25,7 +25,6 @@ export default {
     "有声书配音",
     "语音合成"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "我可以在视频里使用这些音频吗？",

@@ -12,7 +12,6 @@ export default {
     "comprobar dnssec",
     "dns inverso"
   ],
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "¿Puedo ver el nombre del dueño?",

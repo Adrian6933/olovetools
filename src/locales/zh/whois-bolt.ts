@@ -12,7 +12,6 @@ export default {
     "dnssec 检查",
     "反向 dns"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "能看到所有者姓名吗？",

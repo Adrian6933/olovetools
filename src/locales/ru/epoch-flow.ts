@@ -11,7 +11,6 @@ export default {
     "серийная дата excel",
     "смещение часового пояса"
   ],
-  "faqTitle": "Часто задаваемые вопросы",
   "faq": [
     {
       "question": "Что такое Unix timestamp?",

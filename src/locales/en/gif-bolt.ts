@@ -3,7 +3,6 @@ export default {
   "seo_title": "GIF maker: turn video and photos into a GIF, free",
   "seoH1": "Video to GIF Converter",
   "seo_description": "Make a GIF from a video, photos or another GIF. Trim, crop, change the speed, reverse, add text and fit it under 10 MB or 1 MB. No watermark, nothing uploaded.",
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "How long can the GIF be?",

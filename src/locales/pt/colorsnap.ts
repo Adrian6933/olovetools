@@ -72,7 +72,6 @@ export default {
     "paleta tailwind",
     "simulador de daltonismo"
   ],
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Quais imagens posso usar?",

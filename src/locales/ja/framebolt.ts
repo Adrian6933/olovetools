@@ -10,7 +10,6 @@ export default {
     "動画 jpg 変換",
     "フレーム抽出"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "動画の長さに制限はありますか？",

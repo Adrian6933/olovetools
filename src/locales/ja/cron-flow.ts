@@ -160,7 +160,6 @@ export default {
     "次回実行時刻",
     "cron 検証"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "5つの部分の意味は？",

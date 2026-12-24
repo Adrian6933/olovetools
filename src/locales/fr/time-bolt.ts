@@ -11,7 +11,6 @@ export default {
     "export réunion ics",
     "vérifier heure d'été"
   ],
-  "faqTitle": "Questions Fréquentes",
   "faq": [
     {
       "question": "Comment convertir une heure de New York ?",

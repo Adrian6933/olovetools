@@ -93,7 +93,6 @@ export default {
     "nextFormat": "Format wechseln",
     "nextWatermark": "Wasserzeichen setzen"
   },
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Kann jemand anderes meine Kamera sehen?",

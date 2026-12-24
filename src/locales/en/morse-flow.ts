@@ -1,6 +1,5 @@
 export default {
   "title": "MorseFlow",
-  "faqTitle": "Frequently Asked Questions",
   "listenIntro": "Bring Morse near the microphone and read what it says.",
   "nextStepTitle": "Keep going",
   "seo_description": "Translate text to Morse and back, hear it, flash it with the screen or download the sound. Learn by ear, decode with the microphone and draw it for a bracelet or tattoo. Free.",

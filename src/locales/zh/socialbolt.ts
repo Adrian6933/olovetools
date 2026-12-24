@@ -47,7 +47,6 @@ export default {
     "youtube 封面下载",
     "社交媒体下载工具"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "支持哪些平台？",

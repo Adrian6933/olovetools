@@ -11,7 +11,6 @@ export default {
     "exportar reunión ics",
     "comprobar cambio de hora"
   ],
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "¿Cómo paso una hora de Nueva York a la mía?",

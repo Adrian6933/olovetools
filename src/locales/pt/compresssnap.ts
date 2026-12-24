@@ -35,7 +35,6 @@ export default {
     "reduzir paleta png",
     "qualidade de imagem ssim"
   ],
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "Como deixo uma foto com menos de 200 KB?",

@@ -35,7 +35,6 @@ export default {
     "png パレット削減",
     "画像品質 ssim"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "写真を200KB以下にするには?",

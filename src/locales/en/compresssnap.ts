@@ -35,7 +35,6 @@ export default {
     "png palette reduction",
     "image quality ssim"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "How do I get a photo under 200 KB?",

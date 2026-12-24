@@ -25,7 +25,6 @@ export default {
     "number a list",
     "deduplicate"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "How do I sort a list alphabetically?",

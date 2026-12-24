@@ -1,11 +1,8 @@
 export default {
-  "resetHint": "Start over",
   "title": "RecordSnap",
-  "badge": "Local screen recorder",
-  "description": "Record your screen, your webcam or both at once, entirely inside your browser. Nothing is uploaded, and you choose the bitrate.",
   "seo_title": "Screen Recorder Online – Record Screen and Webcam Free | RecordSnap",
   "seoH1": "Free Online Screen Recorder",
-  "seo_description": "Record screen, window, or webcam directly in your browser. 100% local, safe, no server uploads or registration. Download high-quality recordings instantly.",
+  "seo_description": "Record your screen with webcam, microphone and system sound, straight from the browser. No time limit, no watermark. Trim it and save as MP4, GIF or M4A. Free.",
   "modeScreen": "Screen only",
   "modeScreenDesc": "A monitor, an application window or a browser tab.",
   "modeCamera": "Webcam only",
@@ -30,70 +27,35 @@ export default {
   "res1080p": "Full HD (1080p)",
   "res720p": "HD (720p)",
   "labelFps": "Frame rate",
-  "fps60": "60 fps · ultra smooth",
-  "fps30": "30 fps · standard",
-  "fps24": "24 fps · cinematic",
-  "fps15": "15 fps · light",
   "labelQuality": "Quality",
   "qualityEco": "Eco",
   "qualityBalanced": "Balanced",
   "qualityHigh": "High",
   "qualityMax": "Max",
   "labelFormat": "File format",
-  "labelCodec": "Codec",
   "labelCountdown": "Countdown",
   "countdownOff": "None",
-  "idleTitle": "Nothing is being recorded",
-  "idleText": "Pick your sources on the right, then grant access. You get a live preview first — recording only starts when you say so.",
   "armBtn": "Choose what to capture",
   "armingBtn": "Waiting for the browser permission dialog…",
-  "recordNowBtn": "Skip the preview and record straight away",
   "skipCountdownBtn": "Record now",
   "changeSourcesBtn": "Change sources",
-  "cancelBtn": "Cancel",
   "startBtn": "Start recording",
   "pauseBtn": "Pause",
   "resumeBtn": "Resume",
   "stopBtn": "Stop",
   "downloadBtn": "Download video",
-  "resetBtn": "Record again",
   "recordAgainBtn": "Record again",
-  "discardBtn": "Discard",
-  "retryBtn": "Try again",
-  "statusInit": "Configure your sources and press start when you are ready.",
-  "statusArmed": "Ready — nothing is being recorded yet",
-  "statusCountdown": "Starting in…",
-  "statusRecording": "Recording… press stop to finish",
-  "statusPaused": "Recording paused",
   "statusProcessing": "Assembling your recording…",
-  "statusDone": "Recording ready to download",
-  "statusError": "The recording could not be started",
-  "labelRecording": "Recording",
-  "labelPaused": "Paused",
-  "doneTitle": "Recording ready",
-  "errorTitle": "The recording could not be started",
   "errorDenied": "You dismissed the browser's share dialog, or permission was denied.",
   "errorNoDevice": "No camera or microphone matched the device you selected.",
   "errorNoTrack": "No video source came back from the browser.",
   "unsupportedText": "Your browser cannot record media. Screen capture needs a desktop browser such as Chrome, Edge, Firefox or Opera.",
-  "permissionRequired": "Permissions required",
-  "permissionMessage": "Grant screen sharing and camera permissions in your browser to use this tool.",
-  "surfaceMonitor": "Entire screen",
-  "surfaceWindow": "Application window",
-  "surfaceBrowser": "Browser tab",
   "monitorWarning": "You are sharing the whole screen, so the preview stays off — it would film itself.",
   "previewToggle": "Show preview anyway",
-  "previewHide": "Hide preview",
-  "levelLabel": "Input level",
   "micMuteBtn": "Mic on",
   "micUnmuteBtn": "Mic off",
   "sysMuteBtn": "System on",
   "sysUnmuteBtn": "System off",
-  "statLength": "Length",
-  "statSize": "Size",
-  "statBitrate": "Bitrate",
-  "statResolution": "Resolution",
-  "shortcutsTitle": "Shortcuts",
   "shortcutPause": "Space — pause / resume",
   "shortcutStop": "Esc — stop",
   "shortcutMute": "M — mute mic",
@@ -104,60 +66,15 @@ export default {
   "overlayMirror": "Mirror",
   "overlayRing": "Ring",
   "overlayDragHint": "Drag the webcam bubble on the preview to move it — even while recording.",
-  "howItWorksTitle": "How it works",
-  "step1Title": "Pick what to capture",
-  "step1Text": "Screen, webcam or both, plus the microphone and system audio you want in the mix.",
-  "step2Title": "Preview the sources",
-  "step2Text": "The browser asks for permission and you see the exact frame. Nothing is recorded yet.",
-  "step3Title": "Press record",
-  "step3Text": "Pause, resume, mute yourself and move the webcam bubble while it runs.",
-  "step4Title": "Save or keep going",
-  "step4Text": "Download the MP4 or WebM, or send it straight to another tool in the suite.",
+  "step1Title": "Choose what to record",
+  "step1Text": "The whole screen, a window or a tab, your camera, or the screen with you in a corner.",
+  "step2Title": "Record",
+  "step2Text": "Pause when you need to, mute the microphone and read your script on screen while you talk.",
+  "step3Title": "Trim and save",
+  "step3Text": "Cut the start and the end and download the video, a GIF or only the sound.",
   "nextStepTitle": "Keep going",
-  "nextStepHint": "Your recording travels with you — no re-upload",
   "nextGif": "Turn it into a GIF",
   "nextFrames": "Grab frames from it",
-  "scrollTopLabel": "Back to top",
-  "features": [
-    {
-      "title": "100% local recording",
-      "text": "Every frame is encoded in your browser's memory. Your recordings never touch a server."
-    },
-    {
-      "title": "Movable webcam bubble",
-      "text": "Drop your camera over the shared screen and drag it, resize it or reshape it while you record."
-    },
-    {
-      "title": "No limits, no watermark",
-      "text": "No time cap, no forced downscaling, no logo burnt into the corner. Free, all of it."
-    }
-  ],
-  "extraFeatures": [
-    {
-      "title": "A bitrate you control",
-      "text": "Four presets that set a real encoder bitrate instead of the flat browser default that turns 1080p into mush."
-    },
-    {
-      "title": "Live audio desk",
-      "text": "Choose the microphone, mix in system audio, and mute yourself mid-take without stopping the recording."
-    },
-    {
-      "title": "Chained with the suite",
-      "text": "Send the recording to the GIF maker or the frame grabber without downloading and re-uploading it."
-    }
-  ],
-  "footerCredit": "Part of oLoveTools suite",
-  "seoHeroTitle": "100% Local, Private & No-Install Screen Recording",
-  "seoHeroText": "Most online screen recorders make you upload huge video files to the cloud, or install a desktop app you did not ask for. RecordSnap captures your screen, your camera and your audio inside the browser sandbox and writes the file straight to your disk.",
-  "seoHeroList": [
-    "No registration or login",
-    "Completely free, no watermark",
-    "Works offline once loaded"
-  ],
-  "seoBrowserSpeedTitle": "MP4 or WebM, at the bitrate you pick",
-  "seoBrowserSpeedText": "The browser's recorder settles for roughly 2.5 Mbit/s whatever the resolution, which is why free recorders look blurry at 1080p. RecordSnap computes the bitrate from your resolution, frame rate and quality preset, and writes H.264 MP4 when your browser supports it.",
-  "seoSecondaryTitle": "A complete screen recorder that never leaves your device",
-  "seoKeywordsTitle": "Keywords",
   "seoKeywords": [
     "Record screen online",
     "Webcam recorder online",
@@ -169,52 +86,24 @@ export default {
     "Browser screen recorder",
     "Free video capture"
   ],
-  "seoUseCaseTitle": "Perfect for creators, teachers & professionals",
-  "seoUseCaseText": "Software tutorials, online classes, slide presentations, bug reports, feedback for a colleague: RecordSnap captures your screen and your face locally, and hands you a file you can edit anywhere.",
-  "seoPrivacyTitle": "Privacy first by design",
-  "seoPrivacyText": "The whole recording lives in memory until you download it. There is no upload endpoint, no account, and no analytics on the media itself. What you record is yours and stays on your machine.",
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
-      "question": "Is this tool secure?",
-      "answer": "Yes. The capture, the mixing and the encoding all happen in your browser. Nothing is uploaded, so your recordings stay entirely private."
+      "question": "Can I record the sound of the computer?",
+      "answer": "Yes, in Chrome, Edge and Opera: tick the option to share audio in the window where you choose the screen. On a Mac it usually works only when sharing a tab. Safari and Firefox don't allow it."
     },
     {
-      "question": "How long can I record?",
-      "answer": "There is no time limit imposed by us. The practical cap is your free disk space and the memory your browser can hold, since the file is assembled locally."
+      "question": "Can I record the screen of my phone?",
+      "answer": "Not from a website: phone browsers don't allow it. Use the recorder that iPhone and Android already have. Here on a phone you can record the camera and the microphone."
     },
     {
-      "question": "Can I record system audio?",
-      "answer": "Yes, on desktop Chrome, Edge and Opera: tick \"Share audio\" in the browser's share dialog. You can mix it with your microphone. Because of operating-system limits, system audio is unavailable in Safari and on mobile."
+      "question": "Does it keep recording if I change window?",
+      "answer": "Yes. Leave this tab open and go to whatever you want to show. The floating controls stay on top so you can pause or stop."
     },
     {
       "question": "What format do I get?",
-      "answer": "MP4 with H.264 when your browser can write it, which is the format editors and phones expect. Otherwise WebM with VP9. You choose the container in the quality panel, and the codec actually used is shown next to it."
-    },
-    {
-      "question": "Why do other browser recorders look blurry?",
-      "answer": "Because they leave the encoder at its default bitrate, roughly 2.5 Mbit/s, no matter the resolution. Text and thin lines are the first casualties. Here the bitrate is derived from your resolution, frame rate and quality preset, and it is printed in the panel before you start."
-    },
-    {
-      "question": "Does it keep recording if I switch to another window?",
-      "answer": "Yes. Compositing runs on a worker timer instead of the animation frame callback, which browsers freeze in a background tab. That is exactly the situation you are in while you present something else."
-    },
-    {
-      "question": "Can I record on my phone?",
-      "answer": "You can record the camera and the microphone. Screen capture is not offered by mobile browsers, so for a screen recording you need a desktop browser."
+      "answer": "MP4, which opens everywhere, when your browser can write it, and WebM otherwise. You can also turn it into a GIF or keep only the sound."
     }
   ],
-  "footerTagline": "Free web-based screen and webcam recorder running entirely on your own device.",
-  "privacyPolicy": "Privacy Policy",
-  "termsOfService": "Terms of Service",
-  "cookiePolicy": "Cookie Policy",
-  "contactForIdeas": "Contact for ideas and feedback:",
-  "emailCopied": "Email copied to clipboard!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "Your privacy is important to us.\n\nAll recording functions are performed locally in your web browser. No audio, video, or image data is ever sent to our servers. We only gather basic browser/technical configurations for rendering checks.\n\nYour recordings belong to you and remain entirely on your device.",
-  "termsContent": "By using RecordSnap, you agree to these terms.\n\n1. This tool is provided \"as-is\" without any warranties.\n2. We are not responsible for any data loss, corruption, or privacy issues arising from the use of this tool.\n3. You are responsible for the legal rights of the content you record.\n4. We reserve the right to modify these terms at any time.",
-  "cookiesContent": "We use cookies to improve your experience.\n\n1. Essential Cookies: Required for site operations.\n2. Preference Cookies: Used to save your language and cookie preferences.\n\nYou can configure your cookies in browser settings.",
-  "contact": "Contact",
   "cutStart": "Start of the cut",
   "cutEnd": "End of the cut",
   "downloadCut": "Download the cut",
@@ -226,5 +115,14 @@ export default {
   "scriptTitle": "Script to read",
   "scriptHint": "Scrolls next to the camera while you record. It never appears in the video.",
   "scriptPlaceholder": "Paste what you want to say…",
-  "nextSubs": "Add subtitles"
+  "nextSubs": "Add subtitles",
+  "siteLead": "Record your screen, your camera or both, with sound. No time limit, no watermark and nothing to install.",
+  "feat1Title": "You, in a bubble",
+  "feat1Text": "Put your camera in a circle or a rounded square, and move it or resize it even while recording.",
+  "feat2Title": "Sharp text",
+  "feat2Text": "The quality adapts to the size of your screen, so code and small letters can still be read.",
+  "feat3Title": "No limits, no watermark",
+  "feat3Text": "Record five minutes or two hours. There is no paid version hiding the good part.",
+  "feat4Title": "Only you have it",
+  "feat4Text": "The recording is made and saved on your computer. It never passes through a server."
 };

@@ -50,7 +50,6 @@ export default {
     "heic zu jpeg lokal umwandeln",
     "bild auf exakte pixel zuschneiden"
   ],
-  "faqTitle": "Häufig gestellte Fragen",
   "faq": [
     {
       "question": "Leidet die Qualität beim Zuschneiden?",

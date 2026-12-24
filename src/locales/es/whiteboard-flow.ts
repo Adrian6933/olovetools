@@ -12,7 +12,6 @@ export default {
     "lienzo online",
     "sin conexión"
   ],
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "¿Pueden dibujar varias personas a la vez?",

@@ -29,7 +29,6 @@ export default {
     "ローカルAI透過",
     "EC・ネットショップ用写真"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "本当に無料ですか?",

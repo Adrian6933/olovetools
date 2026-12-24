@@ -61,7 +61,6 @@ export default {
   "step2Text": "The right side shows the page as it will look. Tick tasks there, jump between headings and choose the paper.",
   "step3Title": "Take it with you",
   "step3Text": "Download Word, PDF, HTML or Markdown, or copy it with its formatting for an e-mail or a chat.",
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "How do I turn Markdown into a Word document?",

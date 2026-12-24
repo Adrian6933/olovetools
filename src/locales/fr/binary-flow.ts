@@ -11,7 +11,6 @@ export default {
     "convertisseur base 36",
     "calculateur bit à bit"
   ],
-  "faqTitle": "Questions Fréquentes",
   "faq": [
     {
       "question": "Comment convertir un nombre en binaire à la main ?",

@@ -11,7 +11,6 @@ export default {
     "capture de code de programmation",
     "partager code en image"
   ],
-  "faqTitle": "Foire Aux Questions",
   "faq": [
     {
       "question": "Comment transformer du code en image ?",

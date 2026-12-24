@@ -11,7 +11,6 @@ export default {
     "excel シリアル値 日付",
     "タイムゾーン オフセット"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "UNIXタイムスタンプとは？",

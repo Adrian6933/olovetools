@@ -11,7 +11,6 @@ export default {
     "36进制转换",
     "位运算计算器"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "如何手算转换为二进制？",

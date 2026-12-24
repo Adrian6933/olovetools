@@ -14,7 +14,6 @@ export default {
     "recortar vod de twitch",
     "editor de vídeo de twitch online"
   ],
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "¿Sirve cualquier canal?",

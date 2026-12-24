@@ -1,6 +1,5 @@
 export default {
   "title": "JWTBolt",
-  "faqTitle": "Frequently Asked Questions",
   "seo_title": "JWT decoder online: read, check and create tokens free",
   "seoH1": "JWT Decoder and Verifier Online",
   "seo_description": "Paste a JWT and see who it is for, when it expires and whether the signature is genuine. Create your own tokens and copy the code to check them. Nothing leaves your browser.",

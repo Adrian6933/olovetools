@@ -1,6 +1,5 @@
 export default {
   "title": "MorseFlow",
-  "faqTitle": "Questions Fréquentes",
   "listenIntro": "Approchez le morse du micro et lisez ce qu’il dit.",
   "nextStepTitle": "Continuez",
   "seo_description": "Traduisez du texte en morse et inversement, écoutez-le, envoyez-le avec la lumière de l’écran ou téléchargez le son. Apprenez à l’oreille, décodez au micro et dessinez-le pour un bracelet ou un tatouage. Gratuit.",

@@ -93,7 +93,6 @@ export default {
     "nextFormat": "换个格式",
     "nextWatermark": "加水印"
   },
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "测试时别人能看到我的摄像头吗？",

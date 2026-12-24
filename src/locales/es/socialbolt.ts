@@ -47,7 +47,6 @@ export default {
     "descargar miniatura de youtube",
     "descargador de redes sociales"
   ],
-  "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
       "question": "¿Con qué redes funciona?",

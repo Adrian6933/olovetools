@@ -33,7 +33,6 @@ export default {
   "seo_title": "オンライン録音・音声カット（無料）| AudioSnap",
   "seoH1": "オンラインで録音して音声をカット",
   "seo_description": "声を録音するか、MP3・WAV・M4A・OGG・FLACを開いて波形の上でカット。無音や雑音を取り除き、つなげてMP3や着信音で保存。無料、アップロードなし。",
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "どんなファイルを開けますか?",

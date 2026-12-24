@@ -58,7 +58,6 @@ export default {
     "favicon emoji",
     "png vers ico"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Qu'est-ce qu'un favicon ?",

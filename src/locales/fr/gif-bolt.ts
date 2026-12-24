@@ -3,7 +3,6 @@ export default {
   "seo_title": "Créer un GIF : convertir une vidéo ou des photos en GIF",
   "seoH1": "Convertir une vidéo en GIF en ligne",
   "seo_description": "Créez un GIF à partir d’une vidéo, de photos ou d’un autre GIF. Coupez, recadrez, changez la vitesse, inversez, ajoutez du texte et limitez le poids. Sans filigrane.",
-  "faqTitle": "Foire Aux Questions",
   "faq": [
     {
       "question": "Quelle peut être la durée du GIF ?",

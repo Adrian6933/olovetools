@@ -41,7 +41,6 @@ export default {
     "éditeur de sous-titres en ligne",
     "éditeur srt"
   ],
-  "faqTitle": "Questions Fréquentes",
   "faq": [
     {
       "question": "Mes sous-titres commencent bien puis se décalent. Pourquoi ?",

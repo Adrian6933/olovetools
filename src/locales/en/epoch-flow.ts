@@ -11,7 +11,6 @@ export default {
     "excel serial date",
     "timezone offset lookup"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "What is a Unix timestamp?",

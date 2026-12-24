@@ -179,7 +179,6 @@ export default {
   "u_rem": "Rem (16-px-Basis)",
   "close": "Schließen",
   "nextStepTitle": "Weitermachen",
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Wie rechne ich Zentimeter in Zoll um?",

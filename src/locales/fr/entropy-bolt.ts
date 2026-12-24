@@ -15,7 +15,6 @@ export default {
     "diceware",
     "hors ligne"
   ],
-  "faqTitle": "Questions Fréquentes",
   "faq": [
     {
       "question": "Les mots de passe sont-ils enregistrés ?",

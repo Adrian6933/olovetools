@@ -41,7 +41,6 @@ export default {
     "subtitle editor online",
     "srt editor"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "My subtitles start right and drift later. Why?",

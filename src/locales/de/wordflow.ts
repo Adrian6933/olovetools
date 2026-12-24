@@ -42,7 +42,6 @@ export default {
     "Silben zählen",
     "kostenlose Textanalyse"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Wie viele Seiten hat mein Text?",

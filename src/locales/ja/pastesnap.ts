@@ -1,60 +1,10 @@
 export default {
-  "resetHint": "最初からやり直す",
   "pasteBtn": "貼り付け",
-  "selectImage": "画像を選択",
   "dropPrompt": "ドラッグ＆ドロップ、貼り付け、または画像を選択",
-  "copyBtn": "コピー",
-  "copiedBtn": "コピーしました！",
   "title": "PasteSnap",
-  "description": "クリップボードから画像を保存する最も速い方法。",
-  "pastePrompt": "Ctrl + V を押して貼り付け",
-  "downloadBtn": "ダウンロード",
-  "moreFormats": "形式を選んで保存…",
-  "dropHere": "画像をドロップして追加",
-  "downloadAllBtn": "すべてダウンロード",
-  "clearBtn": "すべてクリア",
-  "convertBtn": "形式を変更",
-  "noImageFound": "画像が見つかりません。",
-  "pastedAt": "貼り付け時刻",
-  "onlineClipboardUtility": "オンラインクリップボードユーティリティ",
-  "autoPasteActive": "自動貼り付け有効",
-  "windowInactive": "ウィンドウ非アクティブ",
-  "waitingForImage": "画像を待機中...",
-  "imagesInCollection": "コレクション内の画像",
-  "pasteMore": "さらに画像を貼り付けて追加",
-  "features": [
-    {
-      "title": "貼り付けは求めたときだけ",
-      "text": "Ctrl+V、ドロップ、または貼り付けボタン。以前は読み込み時と、タブに戻るたびにクリップボードを読んでいました。今はあなたが操作するまで何も読みません。"
-    },
-    {
-      "title": "本当に書き出せる形式だけ",
-      "text": "PNG・JPG・WebP・AVIF。それぞれ実際に1ピクセル書き出して確認します。AVIF エンコーダーのないブラウザーは失敗せず、ラベルだけ違う PNG を返すため、この確認でしか見抜けません。"
-    },
-    {
-      "title": "固まらずにまとめて変換",
-      "text": "エンコードは転送したビットマップ上の Web Worker で動くので、ページは操作でき、進捗の数字も本物です。数枚だけでも、全部選んでも。"
-    },
-    {
-      "title": "スマホが実際に撮る形式を読む",
-      "text": "iPhone の HEIC / HEIF、TIFF、SVG、GIF、AVIF に対応。EXIF の回転を適用するので、縦写真が横倒しのまま変換されることはありません。"
-    }
-  ],
-  "footerCredit": "oLoveToolsスイートの一部",
-  "seoHeroTitle": "クリップボードから数秒で貼り付けて保存。",
   "seo_title": "クリップボードの画像を貼り付けてPNG・JPG・WebPで保存 | PasteSnap",
   "seoH1": "クリップボードの画像を貼り付けて保存",
-  "seoHeroText": "Ctrl+Vを押すだけで、すぐに画像をダウンロードできます。",
-  "seo_description": "Ctrl+Vでスクリーンショットを貼り付け、数秒でPNG・JPG・WebPとしてダウンロード。無料・登録不要、画像はブラウザ内で処理され外部に送信されません。",
-  "seoHeroList": [
-    "PNG・JPG・WebP・AVIF を、選んだ画質で",
-    "HEIC・TIFF・SVG・GIF は取り込み時に読み取り",
-    "アップロードなし。断りなくクリップボードを読むこともなし"
-  ],
-  "seoBrowserSpeedTitle": "ブラウザ内処理の速さ",
-  "seoBrowserSpeedText": "すべてローカルで処理されるため、データは送信されません。",
-  "seoSecondaryTitle": "デザイナーと開発者のための究極のツール。",
-  "seoKeywordsTitle": "キーワード",
+  "seo_description": "Ctrl+Vでスクリーンショットを PNG・JPG・WebP に。個人情報を隠し、矢印や背景を付け、複数枚をつなげられます。無料、アップロードなし。",
   "seoKeywords": [
     "画像貼り付け",
     "クリップボード保存",
@@ -71,86 +21,36 @@ export default {
     "クリップボード画像セーバー",
     "瞬時のPNGダウンローダー"
   ],
-  "seoUseCaseTitle": "活用例",
-  "seoUseCaseText": "SlackやTeamsのキャプチャを直接PNGで保存。",
-  "seoPrivacyTitle": "プライバシー",
-  "seoPrivacyText": "画像はあなたのものです。保存・追跡はしません。",
-  "faqTitle": "よくある質問",
   "faq": [
     {
-      "question": "PasteSnap は勝手にクリップボードを読みますか?",
-      "answer": "もう読みません。以前は読み込み時と、ウィンドウがフォーカスを得るたびに Clipboard API を呼んでいたため、タブに戻るとコピー内容が取り込まれていました。今は貼り付けボタンを押したとき、または自分で Ctrl+V を押したときだけ読みます。"
+      "question": "クリップボードの画像を保存するには?",
+      "answer": "このページでCtrl+Vを押してダウンロードします。自動ダウンロードをオンにすれば、貼った瞬間に保存されます。"
     },
     {
-      "question": "どの形式に変換できますか?",
-      "answer": "PNG・JPG・WebP、そしてブラウザーが対応していれば AVIF。対応の判定は1ピクセルの画像を実際に書き出し、返ってきた型を確認して行います。AVIF エンコーダーのないブラウザーはエラーではなく、AVIF と名乗る PNG を返すからです。"
+      "question": "スクリーンショットの撮り方は?",
+      "answer": "WindowsはWindows+Shift+S、MacはCtrl+Cmd+Shift+4。どちらもクリップボードに入り、ここに貼れます。"
     },
     {
-      "question": "なぜ以前は iPhone の写真が使えなかったのですか?",
-      "answer": "HEIC は素朴な `image/*` の判定を通過しますが、デスクトップのブラウザーは復号できません。そのため以前は説明もなく壊れた項目が追加されていました。今は HEIC と HEIF は取り込み時に変換器を通ります。TIFF や SVG も同様です。"
+      "question": "隠した部分は復元できますか?",
+      "answer": "いいえ。覆っているブロックはランダムに描かれ、下の内容を含みません。保存したファイルから復元できるものはありません。"
     },
     {
-      "question": "画像はどこかへアップロードされますか?",
-      "answer": "いいえ。復号も変換も ZIP のまとめも、すべてブラウザー内で行われます。サーバーへの通信は一切なく、タブを閉じればすべて消えます。"
-    },
-    {
-      "question": "大量に変換するとページは固まりますか?",
-      "answer": "固まりません。エンコードは Web Worker で動き、各画像は転送されたビットマップとして渡されるため、スレッド間で画素はコピーされず、カウンターが進む間もページは操作できます。"
-    },
-    {
-      "question": "画質はどれを選べばいいですか?",
-      "answer": "共有用のスクリーンショットなら、WebP の80%前後が同等の JPEG のわずかな容量で、見た目の差もほぼありません。正確な画素や透明が必要なときは PNG のままで。"
+      "question": "スマホでも使えますか?",
+      "answer": "はい。画像をコピーして貼り付けボタンをタップし許可するか、写真から選んでください。"
     }
   ],
-  "footerTagline": "シンプルで強力なツールで、制作・設計・創造を支援します。",
-  "privacyPolicy": "プライバシーポリシー",
-  "termsOfService": "利用規約",
-  "cookiePolicy": "クッキーポリシー",
-  "cookieConsentMessage": "お客様の体験を向上させるためにクッキーを使用しています。",
-  "acceptCookies": "同意する",
-  "contactForIdeas": "アイデアやフィードバックのための連絡先:",
-  "emailCopied": "メールアドレスをクリップボードにコピーしました！",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "お客様のプライバシーは私たちにとって重要です。\n\nサービスを提供するために必要な情報のみを収集します。これには、ツールが正しく動作することを確認するためのブラウザとデバイスに関する技術データが含まれます。\n\n画像を保存、追跡、分析することはありません。すべての処理はブラウザ内でローカルに行われ、データがデバイスから外部へ出ることはありません。",
-  "termsContent": "PasteSnapを使用することで、これらの利用規約に同意したものとみなされます。\n\n1. このツールは、いかなる保証もなしに「現状有姿」で提供されます。\n2. このツールの使用から生じるデータの損失や問題について、私たちは責任を負いません。\n3. このツールを使用して処理するコンテンツについては、お客様が責任を負います。\n4. 当社は、いつでもこれらの規約を変更する権利を留保します。",
-  "cookiesContent": "お客様の体験を向上させるためにクッキーを使用しています。\n\n1. 必須クッキー: サイトの基本的な機能に必要です。\n2. 設定クッキー: 言語やクッキーの同意設定を記憶するために使用されます。\n\nブラウザの設定からいつでもクッキーを管理または無効にできます。",
-  "contact": "お問い合わせ",
-  "heroBadge": "クリップボードから画像ファイルへ",
-  "acceptedHint": "PNG · JPG · WebP · AVIF · GIF · HEIC · TIFF · SVG",
-  "clipboardUnsupported": "このブラウザーはクリップボードを読めません。Ctrl+V を使ってください。",
   "clipboardEmpty": "クリップボードに画像がありません。",
   "clipboardDenied": "ブラウザーがクリップボードへのアクセスを拒否しました。Ctrl+V を使ってください。",
-  "rejectedTitle": "追加されませんでした",
   "rejectUnsupported": "は画像ではありません",
   "rejectDecode": "をデコードできませんでした",
-  "rejectTooBig": "は40MBを超えています",
-  "selectAll": "すべて選択",
   "removeBtn": "削除",
-  "expand": "拡大",
   "close": "閉じる",
-  "decodedNote": "取り込み時に変換",
   "copyFail": "ブラウザーがクリップボードを拒否しました。",
-  "backToTop": "ページ先頭へ",
-  "labelFormat": "出力形式",
-  "formatUnavailable": "このブラウザーはこの形式を書き出せません",
   "labelQuality": "画質",
-  "qualityHint": "85%を下回っても違いはほぼ分からず、容量は大きく減ります。",
   "labelMaxSize": "長辺",
   "sizeOriginal": "原寸",
-  "labelFlatten": "透明部分の下地色",
-  "flattenHint": "JPEG にはアルファチャンネルがないため、透明部分には色が必要です。",
-  "convertedLabel": "変換済み",
-  "howTitle": "使い方",
-  "howStep1Title": "貼る・ドロップ・選ぶ",
-  "howStep1Text": "スクリーンショットは Ctrl+V、ファイルはドロップ、あるいは貼り付けボタンから。あなたが求めるまでクリップボードは読みません。タブに戻るたびに勝手に取り込むことはなくなりました。",
-  "howStep2Title": "形式と画質を選ぶ",
-  "howStep2Text": "PNG・JPG・WebP、そしてブラウザーが本当に書き出せる場合は AVIF も。判定は1ピクセルを実際に書き出して行います。AVIF エンコーダーのないブラウザーは失敗せず黙って PNG を返すからです。画質と長辺を決めれば、前後の容量が見えます。",
-  "howStep3Title": "書き出すか次のツールへ送る",
-  "howStep3Text": "1枚でも、選んだ分でも、ギャラリー全体を ZIP でも。クリップボードへ直接コピーするか、ダウンロードして上げ直すことなく CompressSnap・CropSnap・CleanSnap へ渡せます。",
   "nextStepTitle": "次のステップ",
-  "nextStepHint": "画像はそのまま引き継がれます — 再アップロード不要",
   "nextCompress": "圧縮する",
-  "nextCrop": "トリミング",
   "nextClean": "写り込みを消す",
   "nextWatermark": "ウォーターマークを追加",
   "nextMeme": "ミームを作る",
@@ -176,5 +76,19 @@ export default {
   "backdrop": "背景",
   "margin": "余白",
   "corners": "角の丸み",
-  "shadow": "影"
+  "shadow": "影",
+  "step1Title": "スクリーンショットを貼る",
+  "step1Text": "Ctrl+V(MacはCmd+V)。続けて何枚でも貼れます。",
+  "step2Title": "必要なら手直し",
+  "step2Text": "個人情報を隠す、切り抜く、矢印を描く、角丸の背景を付けるなどができます。",
+  "step3Title": "ファイルとして保存",
+  "step3Text": "または再度コピーして、手直し済みの画像をチャットに貼り付けます。",
+  "feat1Title": "見せたくない部分を隠す",
+  "feat1Text": "名前、顔、カード番号などを四角で囲めば、保存したファイルから完全に消えます。",
+  "feat2Title": "見せられる仕上がり",
+  "feat2Text": "色の背景、余白、やわらかな影で、そのまま投稿できる見栄えになります。",
+  "feat3Title": "複数を1枚に",
+  "feat3Text": "長い会話や手順を、縦または横に並べて1枚にまとめられます。",
+  "feat4Title": "貼り付けたときだけ",
+  "feat4Text": "ページが勝手にクリップボードを読むことはなく、貼った画像もブラウザ内に留まります。"
 };

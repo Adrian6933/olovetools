@@ -14,7 +14,6 @@ export default {
     "twitch vod काटें",
     "twitch वीडियो एडिटर ऑनलाइन"
   ],
-  "faqTitle": "अक्सर पूछे जाने वाले सवाल",
   "faq": [
     {
       "question": "क्या कोई भी चैनल चलेगा?",

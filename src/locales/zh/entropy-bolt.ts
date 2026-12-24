@@ -15,7 +15,6 @@ export default {
     "diceware",
     "离线"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "密码会被保存吗？",

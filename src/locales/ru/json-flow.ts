@@ -57,7 +57,6 @@ export default {
     "починка JSON",
     "JSON Lines"
   ],
-  "faqTitle": "Частые вопросы",
   "faq": [
     {
       "question": "Мои данные куда-то отправляются?",

@@ -42,7 +42,6 @@ export default {
     "syllable counter",
     "free writing analyser"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "How many pages is my text?",

@@ -144,7 +144,6 @@ export default {
     "javascript 正規表現テスター",
     "名前つきキャプチャグループ"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "正規表現とは何ですか？",

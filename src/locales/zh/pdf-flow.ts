@@ -14,7 +14,6 @@ export default {
     "提取PDF页面",
     "免上传PDF转换器"
   ],
-  "faqTitle": "常见问题解答",
   "faq": [
     {
       "question": "怎样在 PDF 上签名？",

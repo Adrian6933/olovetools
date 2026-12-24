@@ -47,7 +47,6 @@ export default {
     "youtube vorschaubild herunterladen",
     "downloader für soziale netzwerke"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Welche Netzwerke gehen?",

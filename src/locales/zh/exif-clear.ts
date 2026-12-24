@@ -49,7 +49,6 @@ export default {
     "WebP 元数据清理",
     "HEIC EXIF 清除"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "怎么知道照片在哪里拍的?",

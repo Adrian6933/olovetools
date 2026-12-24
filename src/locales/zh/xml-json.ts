@@ -1,6 +1,5 @@
 export default {
   "title": "XML to JSON",
-  "faqTitle": "常见问题",
   "sample_bookstore": "书店（基础）",
   "sample_rss": "含 CDATA 的 RSS 源",
   "sample_mixed": "混合内容",

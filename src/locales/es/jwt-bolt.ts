@@ -1,6 +1,5 @@
 export default {
   "title": "JWTBolt",
-  "faqTitle": "Preguntas frecuentes",
   "seo_title": "Decodificar JWT online: lee, comprueba y crea tokens gratis",
   "seoH1": "Decodificar y verificar JWT online",
   "seo_description": "Pega un JWT y mira para quién es, cuándo caduca y si la firma es auténtica. Crea tus tokens y copia el código para comprobarlos. Nada sale de tu navegador.",

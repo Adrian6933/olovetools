@@ -56,7 +56,6 @@ export default {
   "nextFormat": "Change format",
   "nextWatermark": "Add a watermark",
   "nextSocial": "Size it for social",
-  "faqTitle": "Frequently asked questions",
   "footerCredit": "Part of the oLoveTools suite",
   "privacyPolicy": "Privacy Policy",
   "termsOfService": "Terms of Service",

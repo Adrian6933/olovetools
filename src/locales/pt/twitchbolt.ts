@@ -17,7 +17,6 @@ export default {
   "ready": "PRONTO",
   "howTitle": "Como funciona",
   "featuresTitle": "O que faz mesmo",
-  "faqTitle": "Perguntas frequentes",
   "step1Title": "Cole ou escolha",
   "step1Text": "Cole os links ou escreva o nome de um canal para ver os clipes mais vistos do dia, da semana ou de sempre.",
   "step2Title": "Deixe do seu jeito",

@@ -1,6 +1,5 @@
 export default {
   "title": "XML to JSON",
-  "faqTitle": "Часто задаваемые вопросы",
   "sample_bookstore": "Книжный магазин (базовый)",
   "sample_rss": "RSS-лента с CDATA",
   "sample_mixed": "Смешанное содержимое",

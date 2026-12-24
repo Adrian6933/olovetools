@@ -21,7 +21,6 @@ export default {
     "Diseñador de Estilos",
     "Editor de CSS"
   ],
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "¿Cómo hago el efecto cristal en CSS?",

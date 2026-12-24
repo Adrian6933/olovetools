@@ -11,7 +11,6 @@ export default {
     "excel 序列日期",
     "时区偏移查询"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "什么是 Unix 时间戳？",

@@ -10,7 +10,6 @@ export default {
     "透かしなし 無料 動画編集",
     "CapCut 代わり"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "動画に透かしは入りますか?",

@@ -77,7 +77,6 @@ export default {
   "step3Text": "PNG(透過も可)、SVG、または絵が描かれていく様子の動画で。",
   "seo_title": "オンラインでお絵かき 無料｜お絵かきボード・ホワイトボード（PNG・SVG）",
   "seo_description": "マウス、指、ペンで無料でオンラインお絵かき。鉛筆、マーカー、図形、テキスト、方眼紙。写真をなぞって編集できる線にし、PNGや本物のSVGでダウンロード。登録不要、スマホ・タブレット・PCで使えます。",
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "スマホやタブレットでも描けますか?",
@@ -160,5 +159,6 @@ export default {
       "keys": "Ctrl+V",
       "label": "画像を貼り付ける"
     }
-  ]
+  ],
+  "seo_title_exact": true
 };

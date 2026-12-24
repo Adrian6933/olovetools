@@ -50,7 +50,6 @@ export default {
     "heic 转 jpeg 本地转换",
     "按精确像素裁剪图片"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "裁剪会降低画质吗?",

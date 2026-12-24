@@ -77,7 +77,6 @@ export default {
     "décoder base64 en ligne",
     "visionneuse hexadécimale base64"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Pourquoi mon jeton échoue ailleurs et marche ici ?",

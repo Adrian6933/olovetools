@@ -41,7 +41,6 @@ export default {
     "在线字幕编辑器",
     "srt 编辑器"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "字幕开头对得上，后面越来越偏，为什么？",

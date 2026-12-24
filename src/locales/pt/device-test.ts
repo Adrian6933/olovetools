@@ -93,7 +93,6 @@ export default {
     "nextFormat": "Mudar de formato",
     "nextWatermark": "Pôr marca de água"
   },
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Alguém mais pode ver minha câmera durante o teste?",

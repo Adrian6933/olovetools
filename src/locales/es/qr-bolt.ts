@@ -1,13 +1,9 @@
 export default {
-  "resetHint": "Empezar de nuevo",
   "title": "QRBolt",
-  "badge": "Generador de códigos QR",
-  "description": "Diseña códigos QR con degradados, formas propias y tu logo, y comprueba que se escanean de verdad antes de imprimirlos. Nada sale de tu navegador.",
   "seo_title": "Generador de códigos QR gratis – QR personalizado con logo | QRBolt",
   "seoH1": "Generador de códigos QR gratis con logo",
-  "seo_description": "Crea códigos QR personalizados con logos, colores en degradado y formas de puntos únicas. 100% local, gratis y seguro. Descarga en alta calidad PNG o SVG.",
+  "seo_description": "Crea códigos QR para enlaces, WiFi, WhatsApp, contactos, eventos o pagos, con tus colores, tu logo y un marco. No caducan. Uno o cientos, en PNG o SVG para imprimir. Gratis.",
   "tabContent": "Contenido",
-  "tabDesign": "Diseño",
   "tabLogo": "Logo",
   "labelMode": "Tipo de código QR",
   "modeUrl": "Enlace",
@@ -18,14 +14,9 @@ export default {
   "modeTel": "Teléfono",
   "modeVcard": "Contacto",
   "modeGeo": "Ubicación",
-  "placeholderUrl": "https://ejemplo.com",
   "placeholderText": "Escribe aquí tu mensaje…",
   "placeholderWifiSsid": "Mi red de casa",
   "placeholderEmail": "contacto@ejemplo.com",
-  "placeholderSubject": "Asunto",
-  "placeholderBody": "Cuerpo del mensaje…",
-  "placeholderPhone": "+34600111222",
-  "placeholderSms": "Mensaje de texto…",
   "labelWifiSsid": "Nombre de la red (SSID)",
   "labelWifiPassword": "Contraseña",
   "labelWifiSecurity": "Seguridad",
@@ -44,8 +35,6 @@ export default {
   "labelJobTitle": "Cargo",
   "labelWebsite": "Sitio web",
   "labelAddress": "Dirección",
-  "labelCapacity": "Carga",
-  "unitBytes": "bytes",
   "capacityOverflow": "Eso es más datos de los que cabe en un código QR con este nivel de corrección de errores. Acórtalo o baja de nivel.",
   "labelDotType": "Forma del módulo",
   "labelCornerType": "Marco de las esquinas",
@@ -57,8 +46,6 @@ export default {
   "shapeClassy": "Elegante",
   "shapeClassyRounded": "Elegante redondeado",
   "shapeExtraRounded": "Muy redondeado",
-  "labelColorType": "Relleno",
-  "colorSolid": "Sólido",
   "colorGradient": "Degradado",
   "labelMainColor": "Color del módulo",
   "labelBgColor": "Fondo",
@@ -66,103 +53,41 @@ export default {
   "labelGradientType": "Tipo de degradado",
   "gradLinear": "Lineal",
   "gradRadial": "Radial",
-  "labelGradientColor1": "Color inicial",
   "labelGradientColor2": "Color final",
   "labelGradientRotation": "Ángulo",
   "labelCustomCorners": "Colorear las tres esquinas por separado",
   "labelCornerColor": "Color de las esquinas",
   "labelUploadLogo": "Tu propia imagen",
-  "labelPresetLogo": "Logo de marca",
   "logoPresetNone": "Ninguno",
-  "browseBtn": "Examinar…",
-  "removeBtn": "Quitar",
   "logoTooLarge": "Esa imagen supera los 2 MB. Usa una más pequeña.",
   "labelLogoSize": "Tamaño del logo",
-  "labelLogoMargin": "Margen del logo",
   "labelClearDots": "Vaciar los módulos que hay detrás del logo",
   "logoOverEcc": "Este logo tapa más patrón del que la corrección de errores puede reconstruir. Sube el nivel a H o reduce el logo.",
-  "encoderTitle": "Codificación",
   "labelEcc": "Corrección de errores",
   "eccAuto": "Auto",
   "labelExportSize": "Tamaño de exportación",
   "labelQuietZone": "Zona de silencio",
   "unitModules": "módulos",
-  "statVersion": "Versión",
-  "statContrast": "Contraste",
-  "statInverted": "invertido",
   "previewTitle": "Vista previa en vivo",
-  "checkScanBtn": "Comprobar que se escanea",
   "scanPass": "Se ha vuelto a leer correctamente",
-  "scanFail": "No se escanea",
   "scanLowContrast": "Los colores están demasiado próximos. Los escáneres binarizan la imagen, así que lo que funciona es patrón oscuro sobre fondo claro.",
   "scanInverted": "El código es claro sobre oscuro. Muchos lectores rechazan los códigos invertidos: intercambia los dos colores.",
   "scanMismatch": "Se ha decodificado algo distinto de lo que has escrito.",
   "scanUndecodable": "Ningún lector ha encontrado un código en la exportación. Reduce el logo, sube la corrección de errores o aumenta el contraste.",
-  "downloadBtnPng": "PNG",
-  "downloadBtnSvg": "SVG",
-  "downloadBtnJpg": "Descargar JPEG",
   "resetBtn": "Restablecer todo",
   "localNote": "Creado en tu navegador. Sin seguimiento de escaneos ni servicio de redirección.",
-  "readerCta": "¿Necesitas leer un QR? Abre el lector de QR",
   "readerCtaLong": "Leer un código QR",
   "nextStepTitle": "Sigue trabajando",
-  "nextCompress": "Comprimirlo",
-  "nextCrop": "Recortarlo",
   "nextFormat": "Cambiar formato",
   "nextWatermark": "Ponerle marca de agua",
-  "howItWorksTitle": "Cómo funciona",
-  "step1Title": "Elige el contenido",
-  "step1Text": "Enlace, texto, WiFi, tarjeta de contacto, teléfono, SMS, correo o ubicación.",
-  "step2Title": "Dale estilo",
-  "step2Text": "Formas, degradados, fondo transparente y tu propio logo en el centro.",
-  "step3Title": "Demuestra que escanea",
-  "step3Text": "La exportación se vuelve a decodificar con un lector real y se compara con lo que escribiste.",
-  "step4Title": "Exporta en grande",
-  "step4Text": "PNG de hasta 2048 px o SVG de resolución infinita, o directo a otra herramienta.",
-  "scrollTopLabel": "Volver arriba",
+  "step1Title": "Di qué abre",
+  "step1Text": "Una web, una red WiFi, WhatsApp, un contacto, un evento o una transferencia.",
+  "step2Title": "Hazlo tuyo",
+  "step2Text": "Colores, forma, logo y un marco con un texto como Escanéame.",
+  "step3Title": "Descarga e imprime",
+  "step3Text": "SVG para imprimir a cualquier tamaño y PNG para pantallas. Se prueba solo, para que sepas que se lee.",
   "statusInit": "Escribe tus datos y el código aparece mientras tecleas.",
-  "statusDone": "Tu código QR está listo.",
   "statusError": "No se ha podido cargar el motor de QR. Recarga la página e inténtalo otra vez.",
-  "features": [
-    {
-      "title": "Estilo que sobrevive a un escáner",
-      "text": "Formas de módulo, degradados, esquinas con color propio y un logo en el centro, con la corrección de errores ajustada en consecuencia."
-    },
-    {
-      "title": "100 % local y privado",
-      "text": "Tus enlaces, contraseñas WiFi y logos se procesan en la memoria de tu navegador. No se sube nada ni se registra ningún escaneo."
-    },
-    {
-      "title": "Lo bastante grande para imprimir",
-      "text": "Exporta hasta 2048 px, o en SVG que se mantiene nítido en una valla publicitaria. Con la zona de silencio ISO alrededor."
-    }
-  ],
-  "extraFeatures": [
-    {
-      "title": "Una comprobación de lectura de verdad",
-      "text": "La imagen exportada se vuelve a decodificar con un lector de QR real, así que «se escanea» es una medición y no una esperanza."
-    },
-    {
-      "title": "Todos los contenidos que se piden",
-      "text": "Contactos vCard, números de teléfono, coordenadas, WiFi, SMS y correo, cada uno escapado exactamente según su norma."
-    },
-    {
-      "title": "Encadenado con la suite",
-      "text": "Manda el código directo a comprimir, recortar, convertir o marcar al agua, y trae un recorte como logo."
-    }
-  ],
-  "footerCredit": "Parte de la suite oLoveTools",
-  "seoHeroTitle": "Códigos QR personalizados con el escaneo demostrado",
-  "seoHeroText": "Un QR bonito no vale nada si un móvil no lo lee, y la mayoría de los generadores te dejan crearlo sin decírtelo nunca. QRBolt ajusta la corrección de errores al tamaño de tu logo, mantiene la zona de silencio ISO, te avisa cuando el contraste es bajo y luego vuelve a decodificar la imagen final para demostrar que todo funciona.",
-  "seoHeroList": [
-    "Sin registro ni límites",
-    "Gratis y sin marca de agua",
-    "Códigos estáticos que no caducan"
-  ],
-  "seoBrowserSpeedTitle": "La única comprobación que cuenta",
-  "seoBrowserSpeedText": "Pulsa un botón y el PNG exportado pasa por un decodificador de QR real. Si devuelve exactamente el texto que escribiste, se escanea. Si no, te decimos por qué: poco contraste, código invertido o un logo mayor de lo que la corrección de errores puede reconstruir.",
-  "seoSecondaryTitle": "Un generador de QR completo que nunca sale de tu dispositivo",
-  "seoKeywordsTitle": "Palabras clave",
   "seoKeywords": [
     "generador qr personalizado",
     "codigo qr con logotipo",
@@ -173,52 +98,24 @@ export default {
     "codigo qr con degradados",
     "Generador de código QR con degradado"
   ],
-  "seoUseCaseTitle": "Cartas, embalajes, tarjetas y carteles",
-  "seoUseCaseText": "Pon tu código en la carta de un restaurante, en una caja de producto, en una tarjeta de visita o en un cartel. Como exportas a resolución de imprenta y con zona de silencio real, sigue funcionando después de reducirlo, plastificarlo y pegarlo.",
-  "seoPrivacyTitle": "Códigos estáticos, sin intermediarios",
-  "seoPrivacyText": "Muchos servicios de QR te dan un código que apunta a su propio dominio para contar tus escaneos y seguir cobrándote. QRBolt escribe tus datos dentro del código. Funciona para siempre, sin conexión, y nadie se interpone entre tu código y quien lo escanea.",
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
-      "question": "¿Estos códigos QR son estáticos o dinámicos?",
-      "answer": "Estáticos. Los datos viven dentro del propio código, así que no caducan, no necesitan suscripción y no pasan por el servidor de redirección de nadie. La contrapartida es honesta: no puedes cambiar su destino una vez impreso."
+      "question": "¿Puedo cambiar a dónde lleva una vez impreso?",
+      "answer": "No, el contenido queda fijo dentro del código. Si puede que lo cambies, haz que lleve a una página tuya y cambia esa página."
     },
     {
-      "question": "¿Cómo sé que se va a escanear de verdad?",
-      "answer": "Pulsa «Comprobar que se escanea». El PNG exportado pasa por un decodificador de QR real en tu navegador y se compara con lo que escribiste. Si pasa, una cámara puede leerlo; si falla, te dice cuál de los tres factores lo ha causado: contraste, inversión o tamaño del logo."
+      "question": "¿Cómo hago un QR de WiFi?",
+      "answer": "Elige WiFi, escribe el nombre de la red y la contraseña tal cual e imprímelo. Las visitas lo escanean con la cámara y se conectan. Quien tenga el código tiene también la contraseña."
     },
     {
-      "question": "¿Por qué mi logo rompe el código?",
-      "answer": "Un logo tapa parte del patrón, y solo los bloques de corrección de errores pueden reconstruirlo. El nivel H recupera un 30 % del código y el Q un 25 %. Deja el nivel en Auto y cambiará a H en cuanto el logo lo necesite; la herramienta además te avisa cuando el logo crece por encima de lo recuperable."
+      "question": "¿A qué tamaño lo imprimo?",
+      "answer": "Al menos 2 cm en una tarjeta. En un cartel, la décima parte de la distancia: si se escanea a 2 metros, hazlo de 20 cm. Deja el margen blanco de alrededor."
     },
     {
-      "question": "¿Qué es la zona de silencio y por qué está en 4?",
-      "answer": "Es el margen vacío alrededor del código. La norma ISO pide cuatro módulos, porque los escáneres necesitan ese borde en blanco para localizar dónde empieza el código. Los códigos exportados sin margen fallan a menudo sobre fondos con textura o color."
-    },
-    {
-      "question": "¿Qué formato debería descargar?",
-      "answer": "SVG para todo lo que se vaya a imprimir o redimensionar: es vectorial y se mantiene nítido a cualquier tamaño. PNG a 1024 o 2048 px para web y para aplicaciones que no aceptan SVG. JPEG solo si algo te obliga: tiene pérdidas y no admite fondo transparente."
-    },
-    {
-      "question": "¿Puedo usar cualquier formato de logo?",
-      "answer": "PNG, JPEG, WebP y SVG, hasta 2 MB. También puedes elegir un logo de marca, o mandar un recorte desde el quitafondos sin guardarlo antes."
-    },
-    {
-      "question": "¿Cómo funciona el QR de WiFi?",
-      "answer": "Las cámaras de iOS y Android reconocen el formato WIFI: y ofrecen conectarse a la red con las credenciales del código, sin teclear nada. Ten en cuenta que quien fotografíe el código tiene tu contraseña: trata uno impreso como una llave escrita en un papel."
+      "question": "¿Puedo usarlo en mi negocio gratis?",
+      "answer": "Sí, sin límite de códigos ni de escaneos, sin cuenta y sin marca de agua."
     }
   ],
-  "footerTagline": "Generador de códigos QR personalizados gratis, procesado 100% en local en tu dispositivo.",
-  "privacyPolicy": "Política de Privacidad",
-  "termsOfService": "Términos del Servicio",
-  "cookiePolicy": "Política de Cookies",
-  "contactForIdeas": "Contáctanos para sugerencias e ideas:",
-  "emailCopied": "¡Correo copiado al portapapeles!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "Tu privacidad es nuestra prioridad.\n\nTodo el procesamiento se realiza localmente en tu navegador. Ningún dato introducido ni logotipo subido sale de tu dispositivo. No registramos lecturas de códigos ni guardamos archivos.\n\nTus códigos QR son de tu propiedad exclusiva.",
-  "termsContent": "Al usar QRBolt, aceptas los siguientes términos:\n\n1. Esta herramienta se proporciona \"tal cual\", sin garantías de ningún tipo.\n2. No nos hacemos responsables de fallos de lectura, errores en datos o problemas derivados de su uso.\n3. Eres responsable de la legalidad de los datos que decidas codificar.\n4. Nos reservamos el derecho de modificar estos términos en cualquier momento.",
-  "cookiesContent": "Utilizamos cookies para optimizar tu experiencia.\n\n1. Cookies esenciales: Requeridas para el funcionamiento técnico.\n2. Cookies de preferencia: Almacenan el idioma y estado de cookies.\n\nPuedes desactivarlas en los ajustes de tu navegador.",
-  "contact": "Contacto",
   "oneTab": "Un código",
   "bulkTab": "Muchos a la vez",
   "bulkHint": "Un código por línea, hasta 500. Añade una coma y un nombre para elegir el nombre del archivo.",
@@ -251,5 +148,14 @@ export default {
   "qualityTitle": "Calidad y tamaño",
   "copyImage": "Copiar imagen",
   "svgHint": "para imprenta",
-  "scanChecking": "Comprobando que se escanea…"
+  "scanChecking": "Comprobando que se escanea…",
+  "siteLead": "Haz un QR para un enlace, tu WiFi, tu contacto o un pago. Ponle tus colores y tu logo; no caduca nunca.",
+  "feat1Title": "No caduca nunca",
+  "feat1Text": "Lo que escribes va dentro del propio código. No hay un intermediario que pueda apagarlo o pedirte dinero después.",
+  "feat2Title": "Probado antes de imprimir",
+  "feat2Text": "Un lector de verdad lo comprueba mientras diseñas. Si un color o un logo grande impide leerlo, lo sabes ahora y no tras imprimir 500 folletos.",
+  "feat3Title": "Cientos de una vez",
+  "feat3Text": "Pega una lista, uno por línea, y descarga todos los códigos en un ZIP con el mismo estilo. Va bien para mesas, productos o invitados.",
+  "feat4Title": "Tus datos se quedan aquí",
+  "feat4Text": "La contraseña del WiFi o el teléfono no se envían nunca: el código se dibuja en tu navegador."
 };

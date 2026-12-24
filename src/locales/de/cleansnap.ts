@@ -4,7 +4,6 @@ export default {
   "seo_title": "Wasserzeichen und Objekte aus Fotos entfernen – online | CleanSnap",
   "seoH1": "Wasserzeichen und Objekte aus Fotos entfernen",
   "seo_description": "Entferne Wasserzeichen, Personen, Text und Objekte online aus Fotos. Einfach übermalen, der Hintergrund wird in einer Sekunde ergänzt. Kostenlos, ohne Anmeldung, ohne Upload.",
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Wird mein Foto irgendwohin hochgeladen?",

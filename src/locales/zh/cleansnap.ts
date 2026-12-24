@@ -4,7 +4,6 @@ export default {
   "seo_title": "在线去除照片水印和杂物 – 免费 | CleanSnap",
   "seoH1": "去除照片中的水印和杂物",
   "seo_description": "在线去除照片中的水印、人物、文字和物体。涂抹一下，背景一秒内自动补全。免费、无需注册、不上传。",
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "我的照片会被上传吗？",

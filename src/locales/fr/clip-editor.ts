@@ -10,7 +10,6 @@ export default {
     "éditeur vidéo gratuit sans filigrane",
     "alternative à CapCut"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Y a-t-il un filigrane sur ma vidéo ?",

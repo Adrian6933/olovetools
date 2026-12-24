@@ -73,7 +73,6 @@ export default {
     "sql pretty print",
     "sql linter"
   ],
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "Which databases does it understand?",

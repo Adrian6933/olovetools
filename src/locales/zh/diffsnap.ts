@@ -29,7 +29,6 @@ export default {
     "文件比对",
     "版本核对"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "可以对比两个 Word 或 PDF 文件吗？",

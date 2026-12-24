@@ -77,7 +77,6 @@ export default {
   "step3Text": "Als PNG, auf Wunsch transparent, als SVG oder als Video, in dem sich die Zeichnung selbst malt.",
   "seo_title": "Online zeichnen kostenlos: Zeichenbrett und Whiteboard (PNG & SVG)",
   "seo_description": "Kostenlos online zeichnen mit Maus, Finger oder Stift: Bleistift, Marker, Formen, Text und Karopapier. Jedes Foto in bearbeitbare Linien nachzeichnen und als PNG oder echtes SVG herunterladen. Ohne Anmeldung, auf Handy, Tablet und PC.",
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Kann ich auf Handy oder Tablet zeichnen?",
@@ -160,5 +159,6 @@ export default {
       "keys": "Ctrl+V",
       "label": "Bild einfügen"
     }
-  ]
+  ],
+  "seo_title_exact": true
 };

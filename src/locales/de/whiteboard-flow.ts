@@ -12,7 +12,6 @@ export default {
     "online-leinwand",
     "offline"
   ],
-  "faqTitle": "Häufig Gestellte Fragen",
   "faq": [
     {
       "question": "Können mehrere gleichzeitig zeichnen?",

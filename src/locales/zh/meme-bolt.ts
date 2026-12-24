@@ -26,7 +26,6 @@ export default {
     "照片加字",
     "梗图文字描边"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "有水印吗？",

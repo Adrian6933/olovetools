@@ -41,7 +41,6 @@ export default {
     "Untertitel Editor online",
     "SRT Editor"
   ],
-  "faqTitle": "Häufig Gestellte Fragen",
   "faq": [
     {
       "question": "Meine Untertitel stimmen am Anfang und laufen dann weg. Warum?",

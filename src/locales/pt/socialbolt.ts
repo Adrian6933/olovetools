@@ -47,7 +47,6 @@ export default {
     "baixar miniatura do youtube",
     "baixador de redes sociais"
   ],
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Com quais redes funciona?",

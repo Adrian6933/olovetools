@@ -29,7 +29,6 @@ export default {
     "Browser AI cutouts",
     "E-commerce photo tool"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "Is it really free?",

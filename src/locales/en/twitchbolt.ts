@@ -17,7 +17,6 @@ export default {
   "ready": "READY",
   "howTitle": "How it works",
   "featuresTitle": "What it actually does",
-  "faqTitle": "Frequently Asked Questions",
   "step1Title": "Paste or pick",
   "step1Text": "Paste the links, or type a channel's name to see its most watched clips of the day, the week or ever.",
   "step2Title": "Leave it as you like",

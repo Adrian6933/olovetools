@@ -14,7 +14,6 @@ export default {
     "twitch vod zuschneiden",
     "twitch video editor online"
   ],
-  "faqTitle": "Häufig Gestellte Fragen",
   "faq": [
     {
       "question": "Geht jeder Kanal?",

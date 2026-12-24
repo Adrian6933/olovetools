@@ -11,7 +11,6 @@ export default {
     "data serial do excel",
     "desvio de fuso horário"
   ],
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "O que é um timestamp Unix?",

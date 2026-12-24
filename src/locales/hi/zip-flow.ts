@@ -19,7 +19,6 @@ export default {
     "स्थानीय ZIP औज़ार",
     "बिना अपलोड ZIP"
   ],
-  "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
   "faq": [
     {
       "question": "क्या WinRAR के बिना RAR खोल सकते हैं?",

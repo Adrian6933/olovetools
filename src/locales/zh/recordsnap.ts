@@ -1,11 +1,8 @@
 export default {
-  "resetHint": "重新开始",
   "title": "RecordSnap",
-  "badge": "本地屏幕录制器",
-  "description": "在浏览器里录制屏幕、摄像头，或两者同时录。任何内容都不会上传，码率也由你来定。",
   "seo_title": "在线录屏 – 免费录制屏幕和摄像头 | RecordSnap",
   "seoH1": "免费在线录屏",
-  "seo_description": "直接在浏览器中录制屏幕、窗口或摄像头。100% 本地运行，安全，无需下载软件或注册。即时下载高质量的录像。",
+  "seo_description": "直接在浏览器中录屏,可加摄像头、麦克风和系统声音。不限时,无水印。剪辑后存为 MP4、GIF 或 M4A。免费。",
   "modeScreen": "仅屏幕",
   "modeScreenDesc": "一台显示器、一个应用窗口或一个浏览器标签页。",
   "modeCamera": "仅摄像头",
@@ -30,70 +27,35 @@ export default {
   "res1080p": "全高清（1080p）",
   "res720p": "高清（720p）",
   "labelFps": "每秒帧数",
-  "fps60": "60 fps · 极其流畅",
-  "fps30": "30 fps · 标准",
-  "fps24": "24 fps · 电影感",
-  "fps15": "15 fps · 轻量",
   "labelQuality": "质量",
   "qualityEco": "节能",
   "qualityBalanced": "均衡",
   "qualityHigh": "高",
   "qualityMax": "最高",
   "labelFormat": "文件格式",
-  "labelCodec": "编解码器",
   "labelCountdown": "倒计时",
   "countdownOff": "不倒计时",
-  "idleTitle": "当前没有在录制",
-  "idleText": "在右侧选好来源并授权。你会先看到实时预览，录制只在你下令时才开始。",
   "armBtn": "选择要录制的内容",
   "armingBtn": "正在等待浏览器的权限对话框…",
-  "recordNowBtn": "跳过预览，直接开录",
   "skipCountdownBtn": "立即录制",
   "changeSourcesBtn": "更换来源",
-  "cancelBtn": "取消",
   "startBtn": "开始录制",
   "pauseBtn": "暂停",
   "resumeBtn": "继续",
   "stopBtn": "停止",
   "downloadBtn": "下载视频",
-  "resetBtn": "重新录制",
   "recordAgainBtn": "重新录制",
-  "discardBtn": "丢弃",
-  "retryBtn": "重试",
-  "statusInit": "设置好来源，准备好后再开始。",
-  "statusArmed": "就绪 — 还没有开始录制",
-  "statusCountdown": "即将开始…",
-  "statusRecording": "录制中… 按停止即可结束",
-  "statusPaused": "录制已暂停",
   "statusProcessing": "正在合成你的录像…",
-  "statusDone": "录像已可下载",
-  "statusError": "无法开始录制",
-  "labelRecording": "录制中",
-  "labelPaused": "已暂停",
-  "doneTitle": "录像已就绪",
-  "errorTitle": "无法开始录制",
   "errorDenied": "你关闭了浏览器的共享对话框，或者权限被拒绝。",
   "errorNoDevice": "没有摄像头或麦克风与你选择的设备匹配。",
   "errorNoTrack": "浏览器没有返回任何视频来源。",
   "unsupportedText": "当前浏览器无法录制媒体。屏幕录制需要 Chrome、Edge、Firefox 或 Opera 这类桌面浏览器。",
-  "permissionRequired": "需要权限",
-  "permissionMessage": "请在浏览器中授予屏幕共享和摄像头权限，以便使用此工具。",
-  "surfaceMonitor": "整个屏幕",
-  "surfaceWindow": "应用窗口",
-  "surfaceBrowser": "浏览器标签页",
   "monitorWarning": "你正在共享整个屏幕，所以预览保持关闭——否则它会拍到自己。",
   "previewToggle": "仍然显示预览",
-  "previewHide": "隐藏预览",
-  "levelLabel": "输入电平",
   "micMuteBtn": "麦克风开",
   "micUnmuteBtn": "麦克风静音",
   "sysMuteBtn": "系统声音开",
   "sysUnmuteBtn": "系统声音静音",
-  "statLength": "时长",
-  "statSize": "大小",
-  "statBitrate": "码率",
-  "statResolution": "分辨率",
-  "shortcutsTitle": "快捷键",
   "shortcutPause": "空格 — 暂停 / 继续",
   "shortcutStop": "Esc — 停止",
   "shortcutMute": "M — 麦克风静音",
@@ -104,60 +66,15 @@ export default {
   "overlayMirror": "镜像",
   "overlayRing": "描边",
   "overlayDragHint": "在预览上拖动摄像头气泡即可移动，录制过程中也可以。",
-  "howItWorksTitle": "工作原理",
-  "step1Title": "选择录制内容",
-  "step1Text": "屏幕、摄像头或两者兼有，再加上你想混入的麦克风和系统声音。",
-  "step2Title": "检查来源",
-  "step2Text": "浏览器请求权限，你会看到确切的画面。此时还没有开始录制。",
-  "step3Title": "按下录制",
-  "step3Text": "录制途中可以暂停、继续、把自己静音，还能移动摄像头气泡。",
-  "step4Title": "保存或继续处理",
-  "step4Text": "下载 MP4 或 WebM，或者直接送到套件里的另一个工具。",
+  "step1Title": "选择录什么",
+  "step1Text": "整个屏幕、窗口或标签页、摄像头,或角落带你头像的屏幕。",
+  "step2Title": "开始录制",
+  "step2Text": "随时暂停、静音麦克风,还能边讲边看屏幕上的稿子。",
+  "step3Title": "剪好保存",
+  "step3Text": "剪掉头尾,下载视频、GIF 或仅声音。",
   "nextStepTitle": "继续处理",
-  "nextStepHint": "录像会跟着你走——不用重新上传",
   "nextGif": "转成 GIF",
   "nextFrames": "提取帧画面",
-  "scrollTopLabel": "回到顶部",
-  "features": [
-    {
-      "title": "100% 本地录制",
-      "text": "每一帧都在浏览器内存中编码，你的录像根本不会接触服务器。"
-    },
-    {
-      "title": "可移动的摄像头气泡",
-      "text": "把摄像头放到共享屏幕上，录制时也能拖动、缩放或切换形状。"
-    },
-    {
-      "title": "没有限制，没有水印",
-      "text": "不限时长、不强制降分辨率、角落里没有烙上的标志。全部免费。"
-    }
-  ],
-  "extraFeatures": [
-    {
-      "title": "码率由你掌控",
-      "text": "四档预设会设定真正的编码码率，而不是浏览器那个把 1080p 变糊的统一默认值。"
-    },
-    {
-      "title": "实时调音台",
-      "text": "挑选麦克风、混入系统声音，并在录制途中把自己静音而不必停下来。"
-    },
-    {
-      "title": "与整套工具串联",
-      "text": "把录像送进 GIF 制作或帧提取工具，不必先下载再上传。"
-    }
-  ],
-  "footerCredit": "oLoveTools 实用套件的一部分",
-  "seoHeroTitle": "100% 本地、私密、免安装的屏幕录制",
-  "seoHeroText": "大多数在线屏幕录制工具会让你把庞大的视频上传到云端，或者装一个你根本没要的桌面程序。RecordSnap 在浏览器沙箱内采集屏幕、摄像头和声音，并把文件直接写到你的磁盘上。",
-  "seoHeroList": [
-    "无需注册或登录",
-    "完全免费，没有水印",
-    "加载后可离线使用"
-  ],
-  "seoBrowserSpeedTitle": "MP4 或 WebM，用你选的码率",
-  "seoBrowserSpeedText": "浏览器自带的录制器无论分辨率多高都只给约 2.5 Mbit/s，这正是免费录制工具在 1080p 下发糊的原因。RecordSnap 根据分辨率、帧率和质量预设计算码率，并在浏览器支持时写出 H.264 的 MP4。",
-  "seoSecondaryTitle": "一个完整的屏幕录制器，永远不离开你的设备",
-  "seoKeywordsTitle": "关键词",
   "seoKeywords": [
     "在线录屏",
     "免费录制摄像头",
@@ -169,52 +86,24 @@ export default {
     "免费视频录像",
     "在线录制桌面"
   ],
-  "seoUseCaseTitle": "适合创作者、教师和专业人士",
-  "seoUseCaseText": "软件教程、线上课程、幻灯片演示、缺陷报告、给同事的反馈：RecordSnap 在本地录下你的屏幕和面孔，交给你一个随处可编辑的文件。",
-  "seoPrivacyTitle": "从设计之初就保护隐私",
-  "seoPrivacyText": "整段录像在你下载之前都只存在于内存中。没有上传接口，没有账号，也没有针对媒体本身的分析。你录下的内容属于你，并留在你的机器上。",
-  "faqTitle": "常见问题解答",
   "faq": [
     {
-      "question": "这个工具安全吗？",
-      "answer": "安全。采集、混音和编码全都在你的浏览器里完成。没有任何上传，所以录像完全私密。"
+      "question": "能录电脑的声音吗?",
+      "answer": "可以,在 Chrome、Edge、Opera 中选择屏幕时勾选共享音频。Mac 上通常只有共享标签页时有效。Safari 和 Firefox 不支持。"
     },
     {
-      "question": "我可以录多久？",
-      "answer": "我们不设时长限制。由于文件是在本地组装的，实际上限取决于你的可用磁盘空间和浏览器能承受的内存。"
+      "question": "能录手机屏幕吗?",
+      "answer": "网页无法做到,手机浏览器不允许。请用 iPhone 或安卓自带的录屏。在手机上这里可录制摄像头和麦克风。"
     },
     {
-      "question": "可以录系统声音吗？",
-      "answer": "在桌面版 Chrome、Edge 和 Opera 上可以：在浏览器的共享对话框里勾选「共享音频」。它还能与麦克风混音。受操作系统限制，Safari 和手机上无法获取系统声音。"
+      "question": "切换窗口后还会继续录吗?",
+      "answer": "会。保持此标签页打开,切到要展示的内容即可。悬浮控制会留在最上层,可暂停或停止。"
     },
     {
-      "question": "我会得到什么格式？",
-      "answer": "浏览器支持时是 H.264 的 MP4，也就是剪辑软件和手机所期待的格式；否则是 VP9 的 WebM。容器在质量面板里选择，旁边会显示实际使用的编解码器。"
-    },
-    {
-      "question": "为什么别的浏览器录制工具发糊？",
-      "answer": "因为它们把编码器留在默认码率上，无论分辨率多高都是大约 2.5 Mbit/s。文字和细线条最先牺牲。这里的码率由分辨率、帧率和质量预设推导而来，并在开始前就显示在面板上。"
-    },
-    {
-      "question": "切换到别的窗口后还会继续录吗？",
-      "answer": "会。合成走的是 worker 定时器，而不是浏览器在后台标签页里会冻结的动画回调——而你在演示别的东西时，正处于这种状态。"
-    },
-    {
-      "question": "手机上能录吗？",
-      "answer": "摄像头和麦克风可以录。手机浏览器不提供屏幕采集，所以屏幕录制需要桌面浏览器。"
+      "question": "保存成什么格式?",
+      "answer": "浏览器支持时为通用的 MP4,否则为 WebM。也可转成 GIF 或只保留声音。"
     }
   ],
-  "footerTagline": "完全在您自己设备上运行的免费浏览器端屏幕与摄像头录制工具。",
-  "privacyPolicy": "隐私政策",
-  "termsOfService": "服务条款",
-  "cookiePolicy": "Cookie 政策",
-  "contactForIdeas": "想法与反馈建议联系：",
-  "emailCopied": "电子邮件已复制到剪贴板！",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "您的隐私对我们至关重要。\n\n所有录制功能都在您的浏览器本地执行。绝对不会向我们的服务器传输任何音频、视频或图像数据。我们仅收集某些基础技术配置，用于渲染与功能兼容性检查。\n\n您的录像文件属于您，且仅保存在您的设备中。",
-  "termsContent": "使用 RecordSnap 即表示您同意以下条款。\n\n1. 本工具按“原样”提供，不提供任何形式的明示或暗示保证。\n2. 我们不对因使用本工具而造成的任何数据丢失、损坏或隐私问题承担任何责任。\n3. 您对您录制的视频内容的版权合规性独立承担全部责任。\n4. 我们保留随时修改这些条款的权利。",
-  "cookiesContent": "我们使用 Cookie 来提升您的体验。\n\n1. 必需 Cookie：网站正常运行所必需。\n2. 偏好 Cookie：用于记住您的语言和 Cookie 同意状态设置。\n\n您可以在浏览器设置中管理或禁用 Cookie。",
-  "contact": "联系我们",
   "cutStart": "剪辑起点",
   "cutEnd": "剪辑终点",
   "downloadCut": "下载片段",
@@ -226,5 +115,14 @@ export default {
   "scriptTitle": "提词稿",
   "scriptHint": "录制时在摄像头旁滚动，不会出现在视频里。",
   "scriptPlaceholder": "粘贴你要说的内容…",
-  "nextSubs": "添加字幕"
+  "nextSubs": "添加字幕",
+  "siteLead": "录制屏幕、摄像头或两者,带声音。不限时长,无水印,无需安装。",
+  "feat1Title": "圆框里的你",
+  "feat1Text": "摄像头可放在圆形或圆角方框中,录制时也能移动和缩放。",
+  "feat2Title": "文字清晰",
+  "feat2Text": "画质会根据屏幕大小调整,代码和小字依然清楚。",
+  "feat3Title": "无限制,无水印",
+  "feat3Text": "五分钟或两小时都行,没有把好功能藏起来的付费版。",
+  "feat4Title": "只在你手里",
+  "feat4Text": "录像在你的电脑上生成并保存,不经过任何服务器。"
 };

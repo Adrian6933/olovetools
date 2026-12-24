@@ -72,7 +72,6 @@ export default {
     "tailwindパレット",
     "色覚シミュレーター"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "どんな画像が使えますか?",

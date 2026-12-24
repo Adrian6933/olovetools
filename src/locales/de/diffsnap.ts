@@ -29,7 +29,6 @@ export default {
     "Dateivergleich",
     "Versionsvergleich"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Kann ich zwei Word- oder PDF-Dateien vergleichen?",

@@ -33,7 +33,6 @@ export default {
   "seo_title": "在线录音机与音频剪辑 – 免费 | AudioSnap",
   "seoH1": "在线录音与音频剪辑",
   "seo_description": "录音或打开 MP3、WAV、M4A、OGG、FLAC,在波形上剪切,去掉停顿和噪音,拼接后存为 MP3 或手机铃声。免费,不上传文件。",
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "能打开哪些文件?",

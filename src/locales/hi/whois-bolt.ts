@@ -12,7 +12,6 @@ export default {
     "dnssec जाँच",
     "रिवर्स dns"
   ],
-  "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
   "faq": [
     {
       "question": "क्या मालिक का नाम दिखेगा?",

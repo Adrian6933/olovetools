@@ -14,7 +14,6 @@ export default {
     "PDF Seiten extrahieren",
     "PDF Konverter ohne Upload"
   ],
-  "faqTitle": "Häufig gestellte Fragen",
   "faq": [
     {
       "question": "Wie unterschreibe ich ein PDF?",

@@ -31,7 +31,6 @@ export default {
   "feat3Text": "裁切、模糊背景完整显示，或摄像头放在游戏上方，保存前即可预览。",
   "feat4Title": "只要声音",
   "feat4Text": "做铃声、梗或音效板：打开后每个片段都会以自己的名字存为 MP3。",
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "如何下载 Kick 片段？",

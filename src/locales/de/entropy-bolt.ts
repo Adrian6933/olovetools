@@ -15,7 +15,6 @@ export default {
     "diceware",
     "offline"
   ],
-  "faqTitle": "Häufig Gestellte Fragen",
   "faq": [
     {
       "question": "Werden die Passwörter irgendwo gespeichert?",

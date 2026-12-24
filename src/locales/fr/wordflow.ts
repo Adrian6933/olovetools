@@ -42,7 +42,6 @@ export default {
     "compteur de syllabes",
     "analyseur de texte gratuit"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Combien de pages fait mon texte ?",

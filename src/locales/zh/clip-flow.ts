@@ -14,7 +14,6 @@ export default {
     "剪切twitch vod",
     "twitch在线视频编辑器"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "任何频道都可以吗？",

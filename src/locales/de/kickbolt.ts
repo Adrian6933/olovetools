@@ -31,7 +31,6 @@ export default {
   "feat3Text": "Zuschneiden, ganz vor unscharfem Hintergrund oder Kamera über dem Spiel. Du siehst es vor dem Speichern.",
   "feat4Title": "Nur der Ton",
   "feat4Text": "Für Klingelton, Meme oder Soundboard: einschalten, und jeder Clip kommt als MP3 mit seinem Namen heraus.",
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Wie lade ich einen Kick-Clip herunter?",

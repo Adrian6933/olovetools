@@ -11,7 +11,6 @@ export default {
     "fecha serial de excel",
     "consultar desfase horario"
   ],
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "¿Qué es un timestamp Unix?",

@@ -11,7 +11,6 @@ export default {
     "ics 会议导出",
     "夏令时查询"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "如何把纽约时间换算成我的时间？",

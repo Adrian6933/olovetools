@@ -50,7 +50,6 @@ export default {
     "heic to jpeg local converter",
     "crop image to exact pixels"
   ],
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "Does cropping lower the quality?",

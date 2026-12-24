@@ -29,7 +29,6 @@ export default {
     "本地 AI 抠图",
     "电商商品图处理"
   ],
-  "faqTitle": "常见问题解答",
   "faq": [
     {
       "question": "真的免费吗?",

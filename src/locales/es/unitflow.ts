@@ -179,7 +179,6 @@ export default {
   "u_rem": "Rem (raíz de 16 px)",
   "close": "Cerrar",
   "nextStepTitle": "Sigue adelante",
-  "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
       "question": "¿Cómo paso centímetros a pulgadas?",

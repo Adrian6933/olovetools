@@ -10,7 +10,6 @@ export default {
     "免费无水印视频编辑器",
     "CapCut 替代"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "视频会有水印吗?",

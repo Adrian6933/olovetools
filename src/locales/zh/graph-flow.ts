@@ -13,7 +13,6 @@ export default {
     "本地图表工具",
     "无需上传的图表"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "该用哪种图表？",

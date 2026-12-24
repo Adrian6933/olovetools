@@ -57,7 +57,6 @@ export default {
     "JSON reparieren",
     "JSON Lines"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Werden meine Daten gesendet?",

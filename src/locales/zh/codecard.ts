@@ -11,7 +11,6 @@ export default {
     "代码截图生成器",
     "程序员代码图片分享"
   ],
-  "faqTitle": "常见问题解答",
   "faq": [
     {
       "question": "怎样把代码变成图片？",

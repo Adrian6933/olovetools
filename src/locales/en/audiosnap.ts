@@ -33,7 +33,6 @@ export default {
   "seo_title": "Online Voice Recorder and Audio Trimmer – Free | AudioSnap",
   "seoH1": "Online Voice Recorder and Audio Cutter",
   "seo_description": "Record your voice or open an MP3, WAV, M4A, OGG or FLAC. Cut it on the wave, remove silences and noise, join files and save as MP3 or ringtone. Free, nothing uploaded.",
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "Which files can I open?",

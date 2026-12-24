@@ -56,7 +56,6 @@ export default {
   "nextFormat": "换个格式",
   "nextWatermark": "加水印",
   "nextSocial": "按社交平台调整尺寸",
-  "faqTitle": "常见问题",
   "footerCredit": "oLoveTools 套件的一部分",
   "privacyPolicy": "隐私政策",
   "termsOfService": "服务条款",

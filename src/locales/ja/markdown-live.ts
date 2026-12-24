@@ -61,7 +61,6 @@ export default {
   "step2Text": "右側に仕上がりのページが表示されます。その場でタスクにチェックし、見出しへ移動し、用紙を選べます。",
   "step3Title": "持ち出す",
   "step3Text": "Word、PDF、HTML、Markdownで保存するか、メールやチャット用に書式付きでコピーします。",
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "MarkdownをWord文書にするには？",

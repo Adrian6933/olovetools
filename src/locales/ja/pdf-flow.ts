@@ -14,7 +14,6 @@ export default {
     "PDFページ抽出",
     "アップロードなし PDF変換"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "PDFに署名するには？",

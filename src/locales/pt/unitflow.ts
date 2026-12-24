@@ -179,7 +179,6 @@ export default {
   "u_rem": "Rem (raiz de 16 px)",
   "close": "Fechar",
   "nextStepTitle": "Continuar",
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Como passo centímetros para polegadas?",

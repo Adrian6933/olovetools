@@ -49,7 +49,6 @@ export default {
     "WebP metadata cleaner",
     "HEIC EXIF remover"
   ],
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "How do I know where a photo was taken?",

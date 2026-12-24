@@ -11,7 +11,6 @@ export default {
     "quellcode bild generator",
     "programmcode teilen"
   ],
-  "faqTitle": "Häufig gestellte Fragen",
   "faq": [
     {
       "question": "Wie mache ich aus Code ein Bild?",

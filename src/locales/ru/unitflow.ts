@@ -179,7 +179,6 @@ export default {
   "u_rem": "Rem (основа 16 px)",
   "close": "Закрыть",
   "nextStepTitle": "Двигаемся дальше",
-  "faqTitle": "Частые вопросы",
   "faq": [
     {
       "question": "Как перевести сантиметры в дюймы?",

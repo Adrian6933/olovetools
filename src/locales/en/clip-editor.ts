@@ -10,7 +10,6 @@ export default {
     "free video editor no watermark",
     "CapCut alternative"
   ],
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "Does it put a watermark on my video?",

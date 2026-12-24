@@ -93,7 +93,6 @@ export default {
     "nextFormat": "Сменить формат",
     "nextWatermark": "Поставить водяной знак"
   },
-  "faqTitle": "Частые вопросы",
   "faq": [
     {
       "question": "Видит ли кто-то ещё мою камеру?",

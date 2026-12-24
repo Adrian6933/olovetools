@@ -10,7 +10,6 @@ export default {
     "video zu jpg",
     "frame-extraktor"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Gibt es eine Längenbegrenzung?",

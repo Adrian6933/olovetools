@@ -21,7 +21,6 @@ export default {
     "おしゃれなボーダー半径",
     "オンラインCSSエディター"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "CSS でガラス効果を作るには？",

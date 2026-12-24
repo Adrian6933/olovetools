@@ -35,7 +35,6 @@ export default {
     "réduction de palette png",
     "qualité d'image ssim"
   ],
-  "faqTitle": "Foire aux questions",
   "faq": [
     {
       "question": "Comment passer une photo sous 200 Ko ?",

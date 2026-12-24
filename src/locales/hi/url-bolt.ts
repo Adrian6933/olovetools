@@ -35,7 +35,6 @@ export default {
     "rfc 3986 एनकोडिंग",
     "ट्रैकिंग लिंक साफ़ करें"
   ],
-  "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
   "faq": [
     {
       "question": "fbclid, gclid और utm क्या हैं?",

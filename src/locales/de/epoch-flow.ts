@@ -11,7 +11,6 @@ export default {
     "excel serielles datum",
     "zeitzonen offset"
   ],
-  "faqTitle": "Häufig Gestellte Fragen",
   "faq": [
     {
       "question": "Was ist ein Unix-Timestamp?",

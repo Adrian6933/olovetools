@@ -72,7 +72,6 @@ export default {
     "tailwind-palette",
     "farbenblindheits-simulator"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Welche Bilder gehen?",

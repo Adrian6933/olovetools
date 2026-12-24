@@ -10,7 +10,6 @@ export default {
     "视频转jpg",
     "帧提取工具"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "视频长度有限制吗？",

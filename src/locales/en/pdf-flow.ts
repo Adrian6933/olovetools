@@ -14,7 +14,6 @@ export default {
     "Extract PDF pages",
     "No upload PDF converter"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "How do I sign a PDF?",

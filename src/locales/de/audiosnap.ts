@@ -33,7 +33,6 @@ export default {
   "seo_title": "Online-Diktiergerät und Audio schneiden – kostenlos | AudioSnap",
   "seoH1": "Sprachaufnahme online und Audio schneiden",
   "seo_description": "Stimme aufnehmen oder MP3, WAV, M4A, OGG, FLAC öffnen. Auf der Welle schneiden, Pausen und Rauschen entfernen, verbinden, als MP3 oder Klingelton sichern. Gratis, ohne Upload.",
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Welche Dateien kann ich öffnen?",

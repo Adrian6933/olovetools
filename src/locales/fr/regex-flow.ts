@@ -144,7 +144,6 @@ export default {
     "testeur regex javascript",
     "groupes de capture nommés"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Qu’est-ce qu’une expression régulière ?",

@@ -31,7 +31,6 @@ export default {
   "feat3Text": "Recórtalo, déjalo entero sobre un fondo borroso o pon la cámara encima del juego. Lo ves antes de guardar.",
   "feat4Title": "Solo el sonido",
   "feat4Text": "Para un tono, un meme o una botonera de sonidos: actívalo y cada clip sale en MP3 con su nombre.",
-  "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
       "question": "¿Cómo descargo un clip de Kick?",

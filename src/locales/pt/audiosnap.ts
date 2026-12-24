@@ -33,7 +33,6 @@ export default {
   "seo_title": "Gravador de voz online grátis e cortar áudio | AudioSnap",
   "seoH1": "Gravador de voz online e cortar áudio",
   "seo_description": "Grave sua voz ou abra MP3, WAV, M4A, OGG ou FLAC. Corte na onda, tire silêncios e ruído, junte arquivos e salve em MP3 ou como toque. Grátis e sem enviar nada.",
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Quais arquivos posso abrir?",

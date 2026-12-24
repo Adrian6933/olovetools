@@ -13,7 +13,6 @@ export default {
     "lokales diagramm tool",
     "diagramme ohne upload"
   ],
-  "faqTitle": "Häufig Gestellte Fragen",
   "faq": [
     {
       "question": "Welches Diagramm passt?",

@@ -11,7 +11,6 @@ export default {
     "base 36 converter",
     "bitwise calculator"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "How do I convert a number to binary by hand?",

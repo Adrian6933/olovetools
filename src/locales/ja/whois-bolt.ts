@@ -12,7 +12,6 @@ export default {
     "dnssec 確認",
     "逆引き dns"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "所有者の名前は分かりますか？",

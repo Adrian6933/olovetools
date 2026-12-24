@@ -26,7 +26,6 @@ export default {
     "écrire sur une photo",
     "contour de texte pour mème"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Y a-t-il un filigrane ?",

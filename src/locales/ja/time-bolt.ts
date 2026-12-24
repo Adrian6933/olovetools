@@ -11,7 +11,6 @@ export default {
     "ics 会議 書き出し",
     "夏時間 確認"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "ニューヨーク時間を自分の時間に直すには？",

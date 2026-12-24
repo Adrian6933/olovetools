@@ -77,7 +77,6 @@ export default {
   "step3Text": "En PNG, transparent si vous voulez, en SVG ou en vidéo du dessin qui se fait tout seul.",
   "seo_title": "Dessiner en ligne gratuitement : tableau de dessin (PNG et SVG)",
   "seo_description": "Dessinez en ligne gratuitement à la souris, au doigt ou au stylet : crayon, marqueur, formes, texte et papier quadrillé. Décalquez une photo en traits modifiables et téléchargez en PNG ou vrai SVG. Sans inscription, sur téléphone, tablette et PC.",
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Puis-je dessiner sur téléphone ou tablette ?",
@@ -160,5 +159,6 @@ export default {
       "keys": "Ctrl+V",
       "label": "Coller une image"
     }
-  ]
+  ],
+  "seo_title_exact": true
 };

@@ -25,7 +25,6 @@ export default {
     "给列表编号",
     "去除重复"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "如何按字母顺序排列列表？",

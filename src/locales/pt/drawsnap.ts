@@ -77,7 +77,6 @@ export default {
   "step3Text": "Em PNG, transparente se quiser, em SVG ou como vídeo do desenho se fazendo sozinho.",
   "seo_title": "Desenhar online grátis: quadro para desenhar (PNG e SVG)",
   "seo_description": "Desenhe online grátis com o mouse, o dedo ou uma caneta: lápis, marcador, formas, texto e papel quadriculado. Decalque qualquer foto em linhas editáveis e baixe em PNG ou SVG de verdade. Sem cadastro, no celular, tablet e PC.",
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Posso desenhar no celular ou tablet?",
@@ -160,5 +159,6 @@ export default {
       "keys": "Ctrl+V",
       "label": "Colar uma imagem"
     }
-  ]
+  ],
+  "seo_title_exact": true
 };

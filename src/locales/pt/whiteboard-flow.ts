@@ -12,7 +12,6 @@ export default {
     "tela online",
     "offline"
   ],
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "Várias pessoas podem desenhar juntas?",

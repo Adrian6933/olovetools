@@ -11,7 +11,6 @@ export default {
     "code screenshot generator",
     "programming code image sharing"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "How do I turn code into an image?",

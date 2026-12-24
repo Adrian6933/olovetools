@@ -47,7 +47,6 @@ export default {
     "ユーチューブ サムネイル 保存",
     "ソーシャル 動画 保存"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "対応しているSNSは？",

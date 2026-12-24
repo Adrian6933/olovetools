@@ -1,23 +1,13 @@
 export default {
-  "emailCopied": "Copied!",
-  "contactForIdeas": "Contact for ideas and comments:",
-  "resetHint": "Start over",
   "title": "Lottie Viewer",
-  "drop_active": "Drop it here",
-  "drop_inactive": "Drag & drop a Lottie file, or click to browse",
-  "label_lottie_file": "Lottie file",
   "btn_paste": "Paste the JSON by hand",
   "paste_placeholder": "{\"v\":\"5.5.2\",\"fr\":30,\"w\":200,\"h\":200,\"layers\":[…]}",
   "btn_open_pasted": "Open it straight away",
   "label_presets": "Sample animations",
   "preset_bars": "Bouncing Bars",
-  "preset_bars_desc": "Three-colour loader, 60 frames",
   "preset_square": "Rotating Square",
-  "preset_square_desc": "A single animated rotation property",
   "preset_circle": "Pulsing Circle",
-  "preset_circle_desc": "Elastic scale loop",
   "preset_gradient": "Gradient Sweep",
-  "preset_gradient_desc": "Gradient fill with three editable stops",
   "label_timeline": "Timeline",
   "label_speed": "Speed",
   "label_loop": "Loop",
@@ -39,13 +29,9 @@ export default {
   "btn_rewind": "Back to the start",
   "btn_prev_frame": "Previous frame",
   "btn_next_frame": "Next frame",
-  "shortcuts_hint": "Space play/pause · ← → step one frame (Shift for ten) · L loop · R reverse · +/− zoom · 0 fit · wheel to zoom, drag to pan",
-  "status_playing": "Playing",
-  "status_paused": "Paused",
   "btn_undo": "Undo",
   "btn_redo": "Redo",
   "btn_close": "Close the animation",
-  "btn_dismiss": "Dismiss",
   "label_layers_colors": "Colours",
   "btn_reset_colors": "Reset colours",
   "kind_fill": "fill",
@@ -53,15 +39,11 @@ export default {
   "kind_gradient": "gradient",
   "kind_solid": "solid",
   "kind_animated": "animated",
-  "palette_hint": "Fills, strokes, gradient stops, animated colour keyframes and solid layers are all editable. Hold Compare on the player to see the original.",
   "palette_empty": "This animation carries no editable colour values — its visuals probably come from embedded images or effects rather than vector fills.",
   "label_layers_tree": "Layers",
   "btn_show_layer": "Show this layer",
   "btn_hide_layer": "Hide this layer",
   "layers_hint": "Hidden layers stay inside the file until you export with “drop hidden layers” enabled in the optimizer.",
-  "label_metadata": "Inspector",
-  "inspector_empty": "Open an animation to see its structure.",
-  "meta_version": "Version",
   "meta_dimensions": "Dimensions",
   "meta_framerate": "Framerate",
   "meta_duration": "Duration",
@@ -88,37 +70,25 @@ export default {
   "opt_drop_names": "Drop layer names (breaks keypaths and dynamic text in apps)",
   "opt_drop_expressions": "Drop expressions",
   "btn_optimize": "Optimize",
-  "opt_removed_layers": "{n} hidden layer(s) removed",
   "label_export": "Export",
   "export_width": "Raster width",
   "export_transparent": "Transparent background",
   "export_bg": "Export background",
-  "export_sequence": "PNG sequence (ZIP)",
-  "export_webm": "Video (WebM)",
-  "export_hint": "The PNG, the sequence and the video are rasterised frame by frame on a canvas in this tab. WebM has no alpha channel, so a transparent export falls back to a solid colour.",
-  "btn_copy_json": "Copy the JSON",
   "copied": "Copied",
   "label_embed": "Embed",
   "embed_wc": "Web",
   "embed_react": "React",
   "embed_vanilla": "JS",
-  "embed_hint": "The player script comes from a CDN; the animation file itself stays on your own server.",
   "btn_copy_embed": "Copy the snippet",
   "nextStepTitle": "Keep going",
-  "nextStepHint": "The result travels with you — no re-upload",
-  "nextSvgOptimize": "Optimize the SVG",
-  "nextJson": "Inspect the JSON",
   "nextCompress": "Compress the frame",
-  "nextCrop": "Crop the frame",
   "nextFavicon": "Make a favicon",
   "error_invalid_json": "That is not valid JSON.",
   "error_no_lottie": "That file does not contain a Lottie animation.",
   "error_too_large": "That file is {n} MB. Anything above 12 MB will lock up the tab while it parses.",
   "error_render": "The animation parsed, but it failed while rendering.",
   "error_no_svg": "Nothing is rendered yet, so there is no SVG to export.",
-  "error_clipboard": "The browser blocked clipboard access.",
   "error_no_gzip": "This browser cannot decompress gzip files.",
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "How do I open a Lottie JSON file?",
@@ -157,13 +127,9 @@ export default {
       "answer": "Once the page has loaded, local files keep working without a connection. Opening a link obviously needs the internet."
     }
   ],
-  "footerTagline": "Free online Lottie viewer: play, check, recolour and export .json, .lottie and .tgs animations.",
-  "footerCredit": "Part of the oLoveTools suite",
   "seo_title": "Lottie Viewer Online: Play and Preview Lottie JSON, .lottie and TGS",
   "seo_description": "Free online Lottie player: drop a .json, .lottie or Telegram .tgs file, or paste a link, and it plays at once. Preview whole packs, change colours, check compatibility and export to GIF-style WebM, PNG, SVG or JSON. Nothing is uploaded.",
-  "seo_title_exact": true,
   "h1": "Lottie viewer and player online",
-  "subtitle": "Play .json, .lottie and .tgs animations online, check them, change their colours and export them. Free, in your browser, nothing uploaded.",
   "galleryTitle": "{n} animations",
   "galleryHint": "Click one to open it in the player and editor.",
   "galleryLight": "Light background",
@@ -174,35 +140,8 @@ export default {
   "urlOpen": "Open link",
   "urlInvalid": "Paste a link that starts with https://",
   "urlFailed": "That link could not be loaded. The server may not allow it to be opened from another site: download the file and drop it here instead.",
-  "shareLink": "Copy a link that plays this animation",
   "shareLinkShort": "Share link",
   "howTitle": "How to play a Lottie file online",
-  "howIntro": "Lottie animations are JSON files exported from After Effects with Bodymovin, or made in LottieFiles, Figma plugins and other tools. A browser cannot open them by double-clicking: you need a player like this one.",
-  "howSteps": [
-    "Drop your .json, .lottie or .tgs file in the box, or click it to choose one. You can select several at once to see them all.",
-    "Or paste a link to the file (LottieFiles, GitHub, your own server) and press “Open link”.",
-    "It plays straight away. Change the speed, loop it, scrub frame by frame and switch the background to check transparency.",
-    "Optionally recolour it, hide layers, shrink it or export it to WebM, PNG frames, SVG, JSON or .lottie."
-  ],
-  "formatsTitle": "Formats it opens",
-  "formatsList": [
-    {
-      "ext": ".json",
-      "text": "The standard Lottie / Bodymovin file, exported from After Effects or downloaded from LottieFiles as “Lottie JSON”."
-    },
-    {
-      "ext": ".lottie",
-      "text": "dotLottie: a zip with one or more animations and their images. Smaller than JSON and used by the newer LottieFiles players."
-    },
-    {
-      "ext": ".tgs",
-      "text": "Telegram animated stickers. They are gzipped Lottie JSON at 512×512 and 60 fps, so you can preview and check a sticker before uploading it."
-    },
-    {
-      "ext": ".json.gz",
-      "text": "Any gzipped Lottie JSON. It is unpacked in the browser."
-    }
-  ],
   "sections": [
     {
       "title": "Preview a whole pack at once",
@@ -233,5 +172,13 @@ export default {
   "hintEverywhere": "works anywhere",
   "hintSocial": "for social media",
   "hintVideo": "with transparency",
-  "hintFrame": "this frame"
+  "hintFrame": "this frame",
+  "siteLead": "Drop a Lottie animation and watch it play. Change its colours and save it as a video, a GIF or a link.",
+  "howSteps": [
+    "Drop your .json, .lottie or .tgs file in the box, or click it to choose one. You can select several at once to see them all.",
+    "Or paste a link to the file (LottieFiles, GitHub, your own server) and press “Open link”.",
+    "It plays straight away. Change the speed, loop it, scrub frame by frame and switch the background to check transparency.",
+    "Optionally recolour it, hide layers, shrink it or export it to WebM, PNG frames, SVG, JSON or .lottie."
+  ],
+  "seo_title_exact": true
 };

@@ -1,6 +1,5 @@
 export default {
   "title": "XML to JSON",
-  "faqTitle": "よくある質問",
   "sample_bookstore": "書店（基本）",
   "sample_rss": "CDATA 付き RSS フィード",
   "sample_mixed": "混在コンテンツ",

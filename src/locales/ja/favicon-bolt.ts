@@ -58,7 +58,6 @@ export default {
     "絵文字 ファビコン",
     "png を ico に"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "ファビコンとは?",

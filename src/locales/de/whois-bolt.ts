@@ -12,7 +12,6 @@ export default {
     "dnssec prüfen",
     "reverse dns"
   ],
-  "faqTitle": "Häufig Gestellte Fragen",
   "faq": [
     {
       "question": "Sehe ich den Namen des Inhabers?",

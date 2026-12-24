@@ -1,6 +1,5 @@
 export default {
   "title": "JWTBolt",
-  "faqTitle": "よくある質問",
   "seo_title": "JWTデコーダー：トークンを読む・検証する・作る",
   "seoH1": "JWTをオンラインでデコード・検証",
   "seo_description": "JWTを貼ると、誰のものか、いつ切れるか、署名が本物かが分かります。トークンの作成や検証コードのコピーも。ブラウザの外には出ません。",

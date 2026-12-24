@@ -15,7 +15,6 @@ export default {
     "diceware",
     "sin conexión"
   ],
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "¿Se guardan las contraseñas en algún sitio?",

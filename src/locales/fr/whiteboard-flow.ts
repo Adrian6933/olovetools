@@ -12,7 +12,6 @@ export default {
     "canevas en ligne",
     "hors ligne"
   ],
-  "faqTitle": "Questions Fréquentes",
   "faq": [
     {
       "question": "Peut-on dessiner à plusieurs en même temps ?",

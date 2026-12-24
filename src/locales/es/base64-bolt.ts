@@ -77,7 +77,6 @@ export default {
     "decodificar base64 online",
     "visor hexadecimal base64"
   ],
-  "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
       "question": "¿Por qué mi token falla en otros sitios y aquí funciona?",

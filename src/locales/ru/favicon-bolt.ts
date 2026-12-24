@@ -58,7 +58,6 @@ export default {
     "фавикон из эмодзи",
     "png в ico"
   ],
-  "faqTitle": "Частые вопросы",
   "faq": [
     {
       "question": "Что такое favicon?",

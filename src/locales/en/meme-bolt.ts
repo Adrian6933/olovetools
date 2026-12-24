@@ -26,7 +26,6 @@ export default {
     "add text to image",
     "meme text outline"
   ],
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "Is there a watermark?",

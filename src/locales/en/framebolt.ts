@@ -10,7 +10,6 @@ export default {
     "video to jpg",
     "frame extractor"
   ],
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "Is there a limit on the length of the video?",

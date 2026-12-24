@@ -11,7 +11,6 @@ export default {
     "ics meeting export",
     "daylight saving check"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "How do I turn New York time into mine?",

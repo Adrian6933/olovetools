@@ -49,7 +49,6 @@ export default {
     "Nettoyeur de métadonnées WebP",
     "Suppresseur EXIF pour HEIC"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Comment savoir où une photo a été prise ?",

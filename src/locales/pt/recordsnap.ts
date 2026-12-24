@@ -1,11 +1,8 @@
 export default {
-  "resetHint": "Começar de novo",
   "title": "RecordSnap",
-  "badge": "Gravador de ecrã local",
-  "description": "Grave o seu ecrã, a sua webcam ou ambos ao mesmo tempo, inteiramente no navegador. Nada é enviado para a nuvem e o bitrate é escolhido por si.",
   "seo_title": "Gravar tela online grátis, com webcam e áudio | RecordSnap",
   "seoH1": "Gravar tela online grátis",
-  "seo_description": "Grave sua tela, janela ou webcam diretamente no seu navegador. 100% local, seguro, sem download de programas ou registros. Baixe suas gravações em alta qualidade instantaneamente.",
+  "seo_description": "Grave a tela com webcam, microfone e som do sistema, direto no navegador. Sem limite nem marca d'água. Corte e salve em MP4, GIF ou M4A. Grátis.",
   "modeScreen": "Apenas ecrã",
   "modeScreenDesc": "Um monitor, a janela de uma aplicação ou um separador.",
   "modeCamera": "Apenas webcam",
@@ -30,70 +27,35 @@ export default {
   "res1080p": "Full HD (1080p)",
   "res720p": "HD (720p)",
   "labelFps": "Imagens por segundo",
-  "fps60": "60 fps · ultrafluido",
-  "fps30": "30 fps · padrão",
-  "fps24": "24 fps · cinema",
-  "fps15": "15 fps · leve",
   "labelQuality": "Qualidade",
   "qualityEco": "Eco",
   "qualityBalanced": "Equilibrada",
   "qualityHigh": "Alta",
   "qualityMax": "Máxima",
   "labelFormat": "Formato do ficheiro",
-  "labelCodec": "Códec",
   "labelCountdown": "Contagem decrescente",
   "countdownOff": "Nenhuma",
-  "idleTitle": "Não está a ser gravado nada",
-  "idleText": "Escolha as fontes à direita e conceda o acesso. Primeiro vê uma pré-visualização em direto: a gravação só começa quando quiser.",
   "armBtn": "Escolher o que capturar",
   "armingBtn": "À espera da autorização do navegador…",
-  "recordNowBtn": "Saltar a pré-visualização e gravar já",
   "skipCountdownBtn": "Gravar já",
   "changeSourcesBtn": "Mudar de fontes",
-  "cancelBtn": "Cancelar",
   "startBtn": "Começar a gravar",
   "pauseBtn": "Pausar",
   "resumeBtn": "Retomar",
   "stopBtn": "Parar",
   "downloadBtn": "Descarregar vídeo",
-  "resetBtn": "Gravar de novo",
   "recordAgainBtn": "Gravar de novo",
-  "discardBtn": "Descartar",
-  "retryBtn": "Tentar de novo",
-  "statusInit": "Configure as fontes e comece quando estiver pronto.",
-  "statusArmed": "Pronto — ainda não está a gravar",
-  "statusCountdown": "Começa em…",
-  "statusRecording": "A gravar… carregue em parar para terminar",
-  "statusPaused": "Gravação em pausa",
   "statusProcessing": "A montar a sua gravação…",
-  "statusDone": "Gravação pronta a descarregar",
-  "statusError": "Não foi possível iniciar a gravação",
-  "labelRecording": "A gravar",
-  "labelPaused": "Em pausa",
-  "doneTitle": "Gravação pronta",
-  "errorTitle": "Não foi possível iniciar a gravação",
   "errorDenied": "Fechou a caixa de partilha do navegador, ou a permissão foi negada.",
   "errorNoDevice": "Nenhuma câmara ou microfone corresponde ao dispositivo escolhido.",
   "errorNoTrack": "O navegador não devolveu nenhuma fonte de vídeo.",
   "unsupportedText": "O seu navegador não consegue gravar multimédia. A captura de ecrã exige um navegador de computador como o Chrome, Edge, Firefox ou Opera.",
-  "permissionRequired": "Permissões necessárias",
-  "permissionMessage": "Conceda as permissões de partilha de ecrã e de câmara no navegador para usar esta ferramenta.",
-  "surfaceMonitor": "Ecrã inteiro",
-  "surfaceWindow": "Janela de aplicação",
-  "surfaceBrowser": "Separador do navegador",
   "monitorWarning": "Está a partilhar o ecrã inteiro, por isso a pré-visualização fica desligada: filmaria a si própria.",
   "previewToggle": "Mostrar pré-visualização mesmo assim",
-  "previewHide": "Ocultar pré-visualização",
-  "levelLabel": "Nível de entrada",
   "micMuteBtn": "Micro ligado",
   "micUnmuteBtn": "Micro sem som",
   "sysMuteBtn": "Sistema ligado",
   "sysUnmuteBtn": "Sistema sem som",
-  "statLength": "Duração",
-  "statSize": "Tamanho",
-  "statBitrate": "Taxa de bits",
-  "statResolution": "Resolução",
-  "shortcutsTitle": "Atalhos",
   "shortcutPause": "Espaço — pausar / retomar",
   "shortcutStop": "Esc — parar",
   "shortcutMute": "M — silenciar micro",
@@ -104,60 +66,15 @@ export default {
   "overlayMirror": "Espelhar",
   "overlayRing": "Anel",
   "overlayDragHint": "Arraste a bolha na pré-visualização para a mover, mesmo durante a gravação.",
-  "howItWorksTitle": "Como funciona",
-  "step1Title": "Escolha o que capturar",
-  "step1Text": "Ecrã, webcam ou ambos, mais o microfone e o áudio do sistema que quiser na mistura.",
-  "step2Title": "Reveja as fontes",
-  "step2Text": "O navegador pede autorização e vê o enquadramento exato. Ainda não se grava nada.",
-  "step3Title": "Carregue em gravar",
-  "step3Text": "Pause, retome, silencie-se e mova a bolha da webcam durante a gravação.",
-  "step4Title": "Guarde ou continue",
-  "step4Text": "Descarregue o MP4 ou o WebM, ou envie-o diretamente para outra ferramenta da suite.",
+  "step1Title": "Escolha o que gravar",
+  "step1Text": "A tela inteira, uma janela ou aba, sua câmera, ou a tela com você em um canto.",
+  "step2Title": "Grave",
+  "step2Text": "Pause quando precisar, silencie o microfone e leia seu roteiro na tela enquanto fala.",
+  "step3Title": "Corte e salve",
+  "step3Text": "Tire o começo e o fim e baixe o vídeo, um GIF ou só o som.",
   "nextStepTitle": "Continue",
-  "nextStepHint": "A sua gravação viaja consigo — sem voltar a carregar o ficheiro",
   "nextGif": "Transformar em GIF",
   "nextFrames": "Extrair fotogramas",
-  "scrollTopLabel": "Voltar ao topo",
-  "features": [
-    {
-      "title": "Gravação 100 % local",
-      "text": "Cada fotograma é codificado na memória do navegador. As suas gravações nunca tocam num servidor."
-    },
-    {
-      "title": "Bolha de webcam móvel",
-      "text": "Ponha a câmara sobre o ecrã partilhado e arraste-a, redimensione-a ou mude-lhe a forma enquanto grava."
-    },
-    {
-      "title": "Sem limites nem marca de água",
-      "text": "Sem limite de tempo, sem reduções de resolução forçadas e sem logótipo no canto. Tudo gratuito."
-    }
-  ],
-  "extraFeatures": [
-    {
-      "title": "Um bitrate que controla",
-      "text": "Quatro predefinições que fixam um bitrate real no codificador, em vez do valor único do navegador que transforma o 1080p em papa."
-    },
-    {
-      "title": "Mesa de áudio em direto",
-      "text": "Escolha o microfone, misture o áudio do sistema e silencie-se a meio da gravação sem a parar."
-    },
-    {
-      "title": "Encadeado com a suite",
-      "text": "Envie a gravação para o criador de GIF ou para o extrator de fotogramas sem a descarregar e voltar a carregar."
-    }
-  ],
-  "footerCredit": "Parte da suíte oLoveTools",
-  "seoHeroTitle": "Gravação de ecrã 100 % local, privada e sem instalação",
-  "seoHeroText": "A maioria dos gravadores de ecrã online obriga-o a enviar ficheiros de vídeo enormes para a nuvem, ou a instalar uma aplicação de computador que nunca pediu. O RecordSnap capta o ecrã, a câmara e o áudio dentro da sandbox do navegador e escreve o ficheiro diretamente no seu disco.",
-  "seoHeroList": [
-    "Sem registo nem início de sessão",
-    "Totalmente gratuito, sem marca de água",
-    "Funciona offline depois de carregado"
-  ],
-  "seoBrowserSpeedTitle": "MP4 ou WebM, no bitrate que escolher",
-  "seoBrowserSpeedText": "O gravador do navegador contenta-se com cerca de 2,5 Mbit/s seja qual for a resolução, e é por isso que os gravadores gratuitos ficam desfocados em 1080p. O RecordSnap calcula o bitrate a partir da resolução, dos fotogramas por segundo e da predefinição de qualidade, e escreve MP4 com H.264 quando o navegador o permite.",
-  "seoSecondaryTitle": "Um gravador de ecrã completo que nunca sai do seu dispositivo",
-  "seoKeywordsTitle": "Palavras-chave",
   "seoKeywords": [
     "Gravar tela online",
     "Gravar webcam gratis",
@@ -169,52 +86,24 @@ export default {
     "Gravador de tela gratuito",
     "Gravar desktop online"
   ],
-  "seoUseCaseTitle": "Perfeito para criadores, professores e profissionais",
-  "seoUseCaseText": "Tutoriais de software, aulas online, apresentações de diapositivos, relatórios de erros, comentários para um colega: o RecordSnap capta o ecrã e o rosto localmente e devolve-lhe um ficheiro que pode editar em qualquer lado.",
-  "seoPrivacyTitle": "Privacidade desde a raiz",
-  "seoPrivacyText": "A gravação inteira vive em memória até a descarregar. Não há nenhum ponto de envio, nenhuma conta e nenhuma análise sobre o próprio conteúdo. O que grava é seu e fica na sua máquina.",
-  "faqTitle": "Perguntas Frecuentes",
   "faq": [
     {
-      "question": "Esta ferramenta é segura?",
-      "answer": "Sim. A captura, a mistura e a codificação acontecem todas no seu navegador. Nada é enviado, por isso as suas gravações são totalmente privadas."
+      "question": "Posso gravar o som do computador?",
+      "answer": "Sim, no Chrome, Edge e Opera: marque compartilhar áudio na janela em que escolhe a tela. No Mac costuma funcionar só ao compartilhar uma aba. Safari e Firefox não permitem."
     },
     {
-      "question": "Durante quanto tempo posso gravar?",
-      "answer": "Não impomos qualquer limite de tempo. O limite prático é o espaço livre em disco e a memória que o navegador aguenta, já que o ficheiro é montado localmente."
+      "question": "Posso gravar a tela do celular?",
+      "answer": "Por um site, não: os navegadores do celular não permitem. Use o gravador que iPhone e Android já têm. Aqui, no celular, dá para gravar câmera e microfone."
     },
     {
-      "question": "Posso gravar o áudio do sistema?",
-      "answer": "Sim, no Chrome, Edge e Opera para computador: marque «Partilhar áudio» na caixa de diálogo do navegador. Pode misturá-lo com o microfone. Por limites do sistema operativo, o áudio do sistema não está disponível no Safari nem em telemóveis."
+      "question": "Continua gravando se eu trocar de janela?",
+      "answer": "Sim. Deixe esta aba aberta e vá ao que quer mostrar. Os controles flutuantes ficam por cima para pausar ou parar."
     },
     {
-      "question": "Que formato vou obter?",
-      "answer": "MP4 com H.264 quando o navegador o consegue escrever, que é o formato esperado pelos editores e pelos telemóveis. Caso contrário, WebM com VP9. Escolhe o contentor no painel de qualidade, e o códec realmente usado aparece ao lado."
-    },
-    {
-      "question": "Porque é que outros gravadores de navegador ficam desfocados?",
-      "answer": "Porque deixam o codificador no bitrate por omissão, cerca de 2,5 Mbit/s, independentemente da resolução. O texto e as linhas finas são as primeiras vítimas. Aqui o bitrate deriva da resolução, dos fotogramas por segundo e da predefinição de qualidade, e é mostrado no painel antes de começar."
-    },
-    {
-      "question": "Continua a gravar se eu mudar de janela?",
-      "answer": "Sim. A composição corre sobre um temporizador num worker em vez do callback de animação, que os navegadores congelam num separador em segundo plano. É exatamente onde está enquanto apresenta outra coisa."
-    },
-    {
-      "question": "Posso gravar no telemóvel?",
-      "answer": "Pode gravar a câmara e o microfone. Os navegadores móveis não oferecem captura de ecrã, por isso para gravar o ecrã precisa de um navegador de computador."
+      "question": "Em que formato sai?",
+      "answer": "MP4, que abre em qualquer lugar, se o navegador souber gravar, ou WebM. Também dá para virar GIF ou ficar só com o som."
     }
   ],
-  "footerTagline": "Gravador de tela e webcam gratuito baseado em navegador, rodando inteiramente no seu próprio dispositivo.",
-  "privacyPolicy": "Política de Privacidade",
-  "termsOfService": "Termos de Serviço",
-  "cookiePolicy": "Política de Cookies",
-  "contactForIdeas": "Contato para ideias e feedback:",
-  "emailCopied": "E-mail copiado para a área de transferência!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "Sua privacidade é muito importante para nós.\n\nTodas as funções de gravação são executadas localmente no seu navegador. Nenhum dado de áudio, vídeo ou imagem é enviado para nossos servidores. Apenas coletamos configurações técnicas básicas do navegador para checagem de funcionamento.\n\nSuas gravações pertencem a você e permanecem inteiramente no seu dispositivo.",
-  "termsContent": "Ao usar o RecordSnap, você concorda com estes termos.\n\n1. Esta ferramenta é fornecida \"no estado em que se encontra\", sem garantias.\n2. Não nos responsabilizamos por perdas de dados, falhas ou problemas de privacidade decorrentes do uso desta ferramenta.\n3. Você é responsável pelos direitos legais do conteúdo que gravar.\n4. Reservamo-nos o direito de modificar estes termos a qualquer momento.",
-  "cookiesContent": "Utilizamos cookies para melhorar sua experiência.\n\n1. Cookies Essenciais: Necessários para o funcionamento básico do site.\n2. Cookies de Preferência: Usados para lembrar seu idioma e definições de consentimento.\n\nVocê pode gerenciar os cookies nas configurações do seu navegador.",
-  "contact": "Contato",
   "cutStart": "Início do corte",
   "cutEnd": "Fim do corte",
   "downloadCut": "Descarregar o corte",
@@ -226,5 +115,14 @@ export default {
   "scriptTitle": "Guião para ler",
   "scriptHint": "Desliza junto à câmara enquanto grava. Não aparece no vídeo.",
   "scriptPlaceholder": "Cole aqui o que quer dizer…",
-  "nextSubs": "Adicionar legendas"
+  "nextSubs": "Adicionar legendas",
+  "siteLead": "Grave a tela, a câmera ou as duas, com som. Sem limite de tempo, sem marca d'água e sem instalar nada.",
+  "feat1Title": "Você em uma bolha",
+  "feat1Text": "Coloque a câmera em um círculo ou quadrado arredondado e mova ou redimensione até durante a gravação.",
+  "feat2Title": "Texto nítido",
+  "feat2Text": "A qualidade se ajusta ao tamanho da tela, então código e letra pequena continuam legíveis.",
+  "feat3Title": "Sem limites nem marca",
+  "feat3Text": "Grave cinco minutos ou duas horas. Não há versão paga escondendo a parte boa.",
+  "feat4Title": "Só você tem",
+  "feat4Text": "A gravação é feita e guardada no seu computador. Não passa por nenhum servidor."
 };

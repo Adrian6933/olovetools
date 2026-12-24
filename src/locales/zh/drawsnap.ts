@@ -77,7 +77,6 @@ export default {
   "step3Text": "存为 PNG(可透明)、SVG,或作画过程的视频。",
   "seo_title": "免费在线画画：在线画板和白板（PNG 和 SVG）",
   "seo_description": "用鼠标、手指或触控笔免费在线画画：铅笔、马克笔、形状、文字和方格纸。把任意照片描成可编辑的线条，并下载 PNG 或真正的 SVG。无需注册，手机、平板和电脑都能用。",
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "手机或平板能画吗?",
@@ -160,5 +159,6 @@ export default {
       "keys": "Ctrl+V",
       "label": "粘贴图片"
     }
-  ]
+  ],
+  "seo_title_exact": true
 };

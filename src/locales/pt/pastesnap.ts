@@ -1,60 +1,10 @@
 export default {
-  "resetHint": "Começar de novo",
   "pasteBtn": "Colar",
-  "selectImage": "Selecionar imagem",
   "dropPrompt": "Arraste e solte, cole ou selecione uma imagem",
-  "copyBtn": "Copiar",
-  "copiedBtn": "Copiado!",
   "title": "PasteSnap",
-  "description": "A maneira mais rápida de salvar imagens da área de transferência.",
-  "pastePrompt": "Pressione Ctrl + V para colar uma imagem",
-  "downloadBtn": "Baixar",
-  "moreFormats": "Baixar como…",
-  "dropHere": "Solte as imagens para adicioná-las",
-  "downloadAllBtn": "Baixar Todas",
-  "clearBtn": "Limpar Tudo",
-  "convertBtn": "Mudar Formato",
-  "noImageFound": "Nenhuma imagem encontrada.",
-  "pastedAt": "Colado às",
-  "onlineClipboardUtility": "Utilitário de Área de Transferência Online",
-  "autoPasteActive": "Auto-Colar Ativo",
-  "windowInactive": "Janela Inativa",
-  "waitingForImage": "Esperando imagem...",
-  "imagesInCollection": "Imagens na sua coleção",
-  "pasteMore": "Cole mais imagens para adicioná-las",
-  "features": [
-    {
-      "title": "Cola só quando você pede",
-      "text": "Ctrl+V, soltar ou o botão Colar. A versão anterior lia sua área de transferência ao carregar e de novo a cada volta para a aba; agora nada e lido até você apertar algo."
-    },
-    {
-      "title": "Formatos que ele realmente sabe escrever",
-      "text": "PNG, JPG, WebP e AVIF, cada um verificado codificando um pixel de verdade: um navegador sem codificador AVIF devolve um PNG com o rótulo errado em vez de falhar, e essa checagem e a única forma de pegar isso."
-    },
-    {
-      "title": "Converte o lote sem travar",
-      "text": "A codificação roda num Web Worker sobre bitmaps transferidos, então a página continua respondendo e o contador de progresso e real. Escolha algumas ou selecione todas."
-    },
-    {
-      "title": "Le o que o seu celular realmente tira",
-      "text": "HEIC e HEIF de iPhone, TIFF, SVG, GIF e AVIF, com a rotação EXIF aplicada para que fotos em pe não sejam convertidas deitadas."
-    }
-  ],
-  "footerCredit": "Parte da suíte oLoveTools",
-  "seoHeroTitle": "Cole e salve da sua área de transferência em segundos.",
   "seo_title": "Colar imagem da área de transferência e salvar em PNG, JPG ou WebP | PasteSnap",
   "seoH1": "Colar imagem da área de transferência e salvar",
-  "seoHeroText": "Basta pressionar Ctrl+V e baixar sua imagem instantaneamente.",
-  "seo_description": "Cole uma captura com Ctrl+V e baixe como PNG, JPG ou WebP em segundos. Salve imagens da área de transferência: grátis, privado e sem cadastro.",
-  "seoHeroList": [
-    "PNG, JPG, WebP e AVIF, com a qualidade que você escolher",
-    "HEIC, TIFF, SVG e GIF lidos na entrada",
-    "Nada e enviado, e nada e lido da área de transferência sem pedir"
-  ],
-  "seoBrowserSpeedTitle": "Velocidade no Navegador",
-  "seoBrowserSpeedText": "Tudo é processado localmente, seus dados nunca são enviados.",
-  "seoSecondaryTitle": "A ferramenta definitiva para designers e desenvolvedores.",
-  "seoKeywordsTitle": "Palavras-chave",
+  "seo_description": "Aperte Ctrl+V e sua captura vira um arquivo PNG, JPG ou WebP. Cubra dados privados, ponha setas e um fundo bonito e junte várias. Grátis, sem enviar.",
   "seoKeywords": [
     "Colar Imagem",
     "Salvar Área de Transferência",
@@ -71,86 +21,36 @@ export default {
     "Salvador de imagem da área de transferência",
     "Download instantâneo de PNG"
   ],
-  "seoUseCaseTitle": "Casos de Uso",
-  "seoUseCaseText": "Baixe capturas do Slack ou Teams diretamente como PNG.",
-  "seoPrivacyTitle": "Privacidade",
-  "seoPrivacyText": "Suas imagens são suas. Não armazenamos nada.",
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
-      "question": "O PasteSnap le minha área de transferência sozinho?",
-      "answer": "Não mais. A versão anterior chamava a Clipboard API ao carregar e de novo a cada foco da janela, então voltar para a aba puxava o que você tivesse copiado. Agora a área de transferência só e lida quando você aperta Colar, ou quando você mesmo faz Ctrl+V."
+      "question": "Como salvo uma imagem da área de transferência?",
+      "answer": "Abra esta página, aperte Ctrl+V e depois baixe. Com o download automático ligado, o arquivo é salvo assim que você cola."
     },
     {
-      "question": "Para quais formatos posso converter?",
-      "answer": "PNG, JPG, WebP e, onde o navegador suportar, AVIF. O suporte e testado codificando de verdade uma imagem de um pixel e conferindo o tipo que volta, porque um navegador sem codificador AVIF devolve um PNG rotulado como AVIF em vez de dar erro."
+      "question": "Como faço uma captura de tela?",
+      "answer": "Windows: Windows + Shift + S. Mac: Ctrl + Cmd + Shift + 4. Os dois deixam na área de transferência, pronta para colar."
     },
     {
-      "question": "Por que minha foto de iPhone não funcionava antes?",
-      "answer": "Um HEIC passa por um teste ingênuo de `image/*`, mas nenhum navegador de desktop o decodifica, então a versão anterior adicionava uma entrada quebrada sem explicar nada. HEIC e HEIF agora passam por um conversor na importação, assim como TIFF e SVG."
+      "question": "Dá para recuperar o que foi coberto?",
+      "answer": "Não. Os blocos que cobrem são desenhados ao acaso e não contêm o que havia embaixo, então no arquivo baixado não há nada para recuperar."
     },
     {
-      "question": "Minhas imagens são enviadas para algum lugar?",
-      "answer": "Não. Decodificação, conversão e empacotamento em ZIP acontecem no seu navegador. Não há chamada a servidor em momento algum, e fechar a aba descarta tudo."
-    },
-    {
-      "question": "Converter um lote grande trava a página?",
-      "answer": "Não. A codificação roda num Web Worker e cada imagem é entregue como bitmap transferido, então nenhum pixel e copiado entre as threads e a página continua respondendo enquanto o contador avança."
-    },
-    {
-      "question": "Que qualidade devo escolher?",
-      "answer": "Para capturas que você vai compartilhar, WebP em torno de 80% costuma pesar uma fração do JPEG equivalente sem diferença visível. Fique no PNG quando precisar de pixels exatos ou transparência."
+      "question": "Funciona no celular?",
+      "answer": "Sim. Copie uma imagem, toque em Colar e permita, ou escolha a captura da galeria."
     }
   ],
-  "footerTagline": "Ajudando você a construir, projetar e criar.",
-  "privacyPolicy": "Política de Privacidade",
-  "termsOfService": "Termos de Serviço",
-  "cookiePolicy": "Política de Cookies",
-  "cookieConsentMessage": "Usamos cookies para melhorar sua experiência.",
-  "acceptCookies": "Aceitar",
-  "contactForIdeas": "Contato para ideias e feedback:",
-  "emailCopied": "E-mail copiado para a área de transferência!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "Sua privacidade é importante para nós.\n\nColetamos apenas as informações necessárias para fornecer nosso serviço. Isso inclui dados técnicos sobre seu navegador e dispositivo para garantir que a ferramenta funcione corretamente.\n\nNunca armazenamos, rastreamos ou analisamos suas imagens. Todo o processamento ocorre localmente em seu navegador, garantindo que seus dados nunca saiam do seu dispositivo.",
-  "termsContent": "Ao usar o PasteSnap, você concorda com estes termos.\n\n1. Esta ferramenta é fornecida \"como está\" sem qualquer garantia.\n2. Não nos responsabilizamos por qualquer perda de dados ou problemas decorrentes do uso desta ferramenta.\n3. Você é responsável pelo conteúdo que processa usando esta ferramenta.\n4. Reservamo-nos o direito de modificar estes termos a qualquer momento.",
-  "cookiesContent": "Usamos cookies para melhorar sua experiência.\n\n1. Cookies essenciais: Necessários para a funcionalidade básica do site.\n2. Cookies de preferência: Usados para lembrar suas configurações de idioma e consentimento de cookies.\n\nVocê pode gerenciar ou desativar os cookies através das configurações do seu navegador a qualquer momento.",
-  "contact": "Contato",
-  "heroBadge": "Da área de transferência a um arquivo",
-  "acceptedHint": "PNG · JPG · WebP · AVIF · GIF · HEIC · TIFF · SVG",
-  "clipboardUnsupported": "Este navegador não consegue ler a área de transferência. Use Ctrl+V.",
   "clipboardEmpty": "Nenhuma imagem na área de transferência.",
   "clipboardDenied": "Seu navegador bloqueou a área de transferência. Use Ctrl+V.",
-  "rejectedTitle": "Não adicionadas",
   "rejectUnsupported": "não é uma imagem",
   "rejectDecode": "não pode ser decodificada",
-  "rejectTooBig": "passa de 40 MB",
-  "selectAll": "Selecionar tudo",
   "removeBtn": "Remover",
-  "expand": "Ampliar",
   "close": "Fechar",
-  "decodedNote": "Convertida ao importar",
   "copyFail": "Seu navegador bloqueou a área de transferência.",
-  "backToTop": "Voltar ao topo",
-  "labelFormat": "Formato de saída",
-  "formatUnavailable": "Seu navegador não sabe codificar este formato",
   "labelQuality": "Qualidade",
-  "qualityHint": "Abaixo de 85% não costuma se notar e pesa bem menos.",
   "labelMaxSize": "Lado maior",
   "sizeOriginal": "Original",
-  "labelFlatten": "Achatar a transparência sobre",
-  "flattenHint": "JPEG não tem canal alfa, então os pixels transparentes precisam de uma cor.",
-  "convertedLabel": "convertidas",
-  "howTitle": "Como funciona",
-  "howStep1Title": "Cole, solte ou escolha",
-  "howStep1Text": "Ctrl+V com uma captura, solte arquivos ou use o botão Colar. Nada e lido da sua área de transferência até você pedir: o PasteSnap não se serve mais sozinho a cada volta para a aba.",
-  "howStep2Title": "Escolha formato e qualidade",
-  "howStep2Text": "PNG, JPG, WebP e AVIF quando o seu navegador realmente souber codificar — isso se verifica codificando um pixel, porque um navegador sem codificador AVIF devolve um PNG em silêncio em vez de falhar. Ajuste a qualidade e o lado maior, e veja o peso antes e depois.",
-  "howStep3Title": "Baixe ou mande adiante",
-  "howStep3Text": "Uma imagem, uma seleção ou a galeria inteira em ZIP. Copie para a área de transferência, ou passe o resultado para CompressSnap, CropSnap ou CleanSnap sem baixar e subir de novo.",
   "nextStepTitle": "Continue",
-  "nextStepHint": "A imagem vai junto, sem novo upload",
   "nextCompress": "Comprima",
-  "nextCrop": "Recorte",
   "nextClean": "Apague objetos",
   "nextWatermark": "Adicione marca d’água",
   "nextMeme": "Faça um meme",
@@ -176,5 +76,19 @@ export default {
   "backdrop": "Fundo",
   "margin": "Margem",
   "corners": "Cantos",
-  "shadow": "Sombra"
+  "shadow": "Sombra",
+  "step1Title": "Cole sua captura",
+  "step1Text": "Ctrl+V, ou Cmd+V no Mac. Dá para colar várias, uma atrás da outra.",
+  "step2Title": "Retoque se quiser",
+  "step2Text": "Cubra dados privados, recorte, desenhe uma seta ou ponha um fundo com cantos arredondados.",
+  "step3Title": "Salve como arquivo",
+  "step3Text": "Ou copie de novo para colar em um chat, já retocada.",
+  "feat1Title": "Cubra o que é privado",
+  "feat1Text": "Nomes, rostos, números de cartão: desenhe uma caixa por cima e eles somem de vez do arquivo salvo.",
+  "feat2Title": "Pronta para mostrar",
+  "feat2Text": "Um fundo colorido, uma margem e uma sombra suave transformam uma captura sem graça em algo para postar.",
+  "feat3Title": "Várias em uma",
+  "feat3Text": "Junte uma conversa longa ou alguns passos em uma só imagem, uma embaixo da outra ou lado a lado.",
+  "feat4Title": "Só quando você cola",
+  "feat4Text": "A página nunca olha sua área de transferência sozinha, e o que você cola fica no navegador."
 };

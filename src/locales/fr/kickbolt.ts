@@ -31,7 +31,6 @@ export default {
   "feat3Text": "Recadre-le, garde-le entier sur un fond flou ou mets la caméra au-dessus du jeu. Tu vois le résultat avant.",
   "feat4Title": "Juste le son",
   "feat4Text": "Pour une sonnerie, un mème ou une boîte à sons : active-le et chaque clip sort en MP3 avec son nom.",
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Comment télécharger un clip Kick ?",

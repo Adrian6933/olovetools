@@ -25,7 +25,6 @@ export default {
     "audiobook voice",
     "speech synthesis"
   ],
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "Can I use the audio in my videos?",

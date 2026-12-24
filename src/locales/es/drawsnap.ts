@@ -77,7 +77,6 @@ export default {
   "step3Text": "En PNG, transparente si quieres, en SVG o como un vídeo del dibujo haciéndose solo.",
   "seo_title": "Dibujar online gratis: pizarra para dibujar (PNG y SVG)",
   "seo_description": "Dibuja online gratis con el ratón, el dedo o un lápiz: lápiz, rotulador, formas, texto y papel cuadriculado. Calca cualquier foto en líneas editables y descarga PNG o SVG de verdad. Sin registro, en móvil, tablet y PC.",
-  "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
       "question": "¿Puedo dibujar en el móvil o la tablet?",
@@ -160,5 +159,6 @@ export default {
       "keys": "Ctrl+V",
       "label": "Pegar una imagen"
     }
-  ]
+  ],
+  "seo_title_exact": true
 };

@@ -25,7 +25,6 @@ export default {
     "numerar uma lista",
     "remover duplicados"
   ],
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Como ordeno uma lista em ordem alfabética?",

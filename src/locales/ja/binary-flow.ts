@@ -11,7 +11,6 @@ export default {
     "36進数 変換",
     "ビット演算 計算"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "手計算で2進数に直すには？",

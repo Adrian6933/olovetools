@@ -72,7 +72,6 @@ export default {
     "tailwind palette",
     "colour blindness simulator"
   ],
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "Which images can I use?",

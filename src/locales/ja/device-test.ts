@@ -93,7 +93,6 @@ export default {
     "nextFormat": "形式を変える",
     "nextWatermark": "透かしを入れる"
   },
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "テスト中のカメラを他の人が見ることはありますか？",

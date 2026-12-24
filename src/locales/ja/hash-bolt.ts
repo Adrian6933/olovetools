@@ -20,7 +20,6 @@ export default {
     "HMAC 生成",
     "ファイル整合性チェック"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "ハッシュとは何ですか？",

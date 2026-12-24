@@ -4,7 +4,6 @@ export default {
   "seo_title": "Quitar marca de agua y objetos de fotos online gratis | CleanSnap",
   "seoH1": "Quitar marcas de agua y objetos de fotos",
   "seo_description": "Quita marcas de agua, personas, textos y objetos de tus fotos online. Pinta encima y el fondo se reconstruye en un segundo. Gratis, sin registro y sin subir nada.",
-  "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
       "question": "¿Se sube mi foto a algún sitio?",

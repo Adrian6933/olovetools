@@ -73,7 +73,6 @@ export default {
     "sql 检查器",
     "sql 可读性"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "支持哪些数据库？",

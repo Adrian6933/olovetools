@@ -21,7 +21,6 @@ export default {
     "花式圆角边框",
     "在线CSS编辑器"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "怎样用 CSS 做玻璃效果？",

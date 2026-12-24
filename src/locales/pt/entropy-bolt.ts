@@ -15,7 +15,6 @@ export default {
     "diceware",
     "offline"
   ],
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "As senhas ficam salvas em algum lugar?",

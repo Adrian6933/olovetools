@@ -49,7 +49,6 @@ export default {
     "WebP-Metadaten-Reiniger",
     "HEIC-EXIF-Entferner"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Wie sehe ich, wo ein Foto entstand?",

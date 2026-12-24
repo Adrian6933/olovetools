@@ -14,7 +14,6 @@ export default {
     "twitch vod 切り抜き",
     "twitch 動画編集 オンライン"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "どのチャンネルでも使える？",

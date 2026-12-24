@@ -77,7 +77,6 @@ export default {
   "step3Text": "As a PNG, transparent if you want, as an SVG or as a video of the drawing making itself.",
   "seo_title": "Draw Online Free: Drawing Board and Whiteboard (PNG & SVG)",
   "seo_description": "Draw online for free with your mouse, finger or stylus: pencil, marker, shapes, text and grid paper. Trace any photo into editable lines and download PNG or real SVG. No sign-up, works on phone, tablet and PC.",
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "Can I draw on a phone or tablet?",
@@ -160,5 +159,6 @@ export default {
       "keys": "Ctrl+V",
       "label": "Paste an image"
     }
-  ]
+  ],
+  "seo_title_exact": true
 };

@@ -57,7 +57,6 @@ export default {
     "JSON 修復",
     "JSON Lines"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "データは送信されますか？",

@@ -1,11 +1,8 @@
 export default {
-  "resetHint": "Recommencer",
   "title": "RecordSnap",
-  "badge": "Enregistreur d'écran local",
-  "description": "Enregistrez votre écran, votre webcam ou les deux à la fois, entièrement dans votre navigateur. Rien n'est envoyé en ligne et vous choisissez le débit.",
   "seo_title": "Enregistreur d'écran en ligne gratuit, avec webcam | RecordSnap",
   "seoH1": "Enregistrer son écran en ligne gratuitement",
-  "seo_description": "Enregistrez votre écran, une fenêtre ou votre webcam directement dans votre navigateur. 100% local, sécurisé, sans logiciel ni inscription. Téléchargez vos vidéos instantanément.",
+  "seo_description": "Enregistrez l'écran avec webcam, micro et son du système, dans le navigateur. Sans limite ni filigrane. Coupez et exportez en MP4, GIF ou M4A. Gratuit.",
   "modeScreen": "Écran seul",
   "modeScreenDesc": "Un moniteur, une fenêtre d'application ou un onglet.",
   "modeCamera": "Webcam seule",
@@ -30,70 +27,35 @@ export default {
   "res1080p": "Full HD (1080p)",
   "res720p": "HD (720p)",
   "labelFps": "Images par seconde",
-  "fps60": "60 ips · ultra fluide",
-  "fps30": "30 ips · standard",
-  "fps24": "24 ips · cinéma",
-  "fps15": "15 ips · léger",
   "labelQuality": "Qualité",
   "qualityEco": "Éco",
   "qualityBalanced": "Équilibrée",
   "qualityHigh": "Élevée",
   "qualityMax": "Maximale",
   "labelFormat": "Format de fichier",
-  "labelCodec": "Codec",
   "labelCountdown": "Compte à rebours",
   "countdownOff": "Aucun",
-  "idleTitle": "Rien n'est en cours d'enregistrement",
-  "idleText": "Choisissez vos sources à droite, puis accordez l'accès. Vous obtenez d'abord un aperçu en direct : l'enregistrement ne démarre que sur votre ordre.",
   "armBtn": "Choisir quoi capturer",
   "armingBtn": "En attente de l'autorisation du navigateur…",
-  "recordNowBtn": "Sauter l'aperçu et enregistrer tout de suite",
   "skipCountdownBtn": "Enregistrer maintenant",
   "changeSourcesBtn": "Changer de sources",
-  "cancelBtn": "Annuler",
   "startBtn": "Démarrer l'enregistrement",
   "pauseBtn": "Pause",
   "resumeBtn": "Reprendre",
   "stopBtn": "Arrêter",
   "downloadBtn": "Télécharger la vidéo",
-  "resetBtn": "Réenregistrer",
   "recordAgainBtn": "Réenregistrer",
-  "discardBtn": "Supprimer",
-  "retryBtn": "Réessayer",
-  "statusInit": "Configurez vos sources et lancez quand vous êtes prêt.",
-  "statusArmed": "Prêt — rien n'est encore enregistré",
-  "statusCountdown": "Départ dans…",
-  "statusRecording": "Enregistrement… appuyez sur arrêter pour terminer",
-  "statusPaused": "Enregistrement en pause",
   "statusProcessing": "Assemblage de votre enregistrement…",
-  "statusDone": "Enregistrement prêt à télécharger",
-  "statusError": "L'enregistrement n'a pas pu démarrer",
-  "labelRecording": "Enregistrement",
-  "labelPaused": "En pause",
-  "doneTitle": "Enregistrement prêt",
-  "errorTitle": "L'enregistrement n'a pas pu démarrer",
   "errorDenied": "Vous avez fermé la boîte de partage du navigateur, ou l'autorisation a été refusée.",
   "errorNoDevice": "Aucune caméra ni aucun micro ne correspond à l'appareil sélectionné.",
   "errorNoTrack": "Le navigateur n'a renvoyé aucune source vidéo.",
   "unsupportedText": "Votre navigateur ne sait pas enregistrer de médias. La capture d'écran nécessite un navigateur de bureau comme Chrome, Edge, Firefox ou Opera.",
-  "permissionRequired": "Autorisations requises",
-  "permissionMessage": "Accordez les autorisations de partage d'écran et de caméra dans votre navigateur pour utiliser cet outil.",
-  "surfaceMonitor": "Écran entier",
-  "surfaceWindow": "Fenêtre d'application",
-  "surfaceBrowser": "Onglet du navigateur",
   "monitorWarning": "Vous partagez tout l'écran : l'aperçu reste éteint, sinon il se filmerait lui-même.",
   "previewToggle": "Afficher l'aperçu quand même",
-  "previewHide": "Masquer l'aperçu",
-  "levelLabel": "Niveau d'entrée",
   "micMuteBtn": "Micro actif",
   "micUnmuteBtn": "Micro coupé",
   "sysMuteBtn": "Système actif",
   "sysUnmuteBtn": "Système coupé",
-  "statLength": "Durée",
-  "statSize": "Taille",
-  "statBitrate": "Débit",
-  "statResolution": "Résolution",
-  "shortcutsTitle": "Raccourcis",
   "shortcutPause": "Espace — pause / reprise",
   "shortcutStop": "Échap — arrêter",
   "shortcutMute": "M — couper le micro",
@@ -104,60 +66,15 @@ export default {
   "overlayMirror": "Miroir",
   "overlayRing": "Anneau",
   "overlayDragHint": "Faites glisser la bulle sur l'aperçu pour la déplacer, même pendant l'enregistrement.",
-  "howItWorksTitle": "Comment ça marche",
-  "step1Title": "Choisissez quoi capturer",
-  "step1Text": "Écran, webcam ou les deux, plus le micro et l'audio système que vous voulez dans le mixage.",
-  "step2Title": "Vérifiez les sources",
-  "step2Text": "Le navigateur demande l'autorisation et vous voyez le cadrage exact. Rien n'est encore enregistré.",
-  "step3Title": "Appuyez sur enregistrer",
-  "step3Text": "Mettez en pause, reprenez, coupez votre micro et déplacez la bulle webcam en cours de route.",
-  "step4Title": "Enregistrez ou continuez",
-  "step4Text": "Téléchargez le MP4 ou le WebM, ou envoyez-le directement à un autre outil de la suite.",
+  "step1Title": "Choisissez quoi enregistrer",
+  "step1Text": "Tout l'écran, une fenêtre ou un onglet, la caméra, ou l'écran avec vous dans un coin.",
+  "step2Title": "Enregistrez",
+  "step2Text": "Faites une pause, coupez le micro et lisez votre texte à l'écran en parlant.",
+  "step3Title": "Coupez et enregistrez",
+  "step3Text": "Retirez le début et la fin, puis téléchargez la vidéo, un GIF ou seulement le son.",
   "nextStepTitle": "Continuez",
-  "nextStepHint": "Votre enregistrement vous suit — pas besoin de le réimporter",
   "nextGif": "En faire un GIF",
   "nextFrames": "En extraire des images",
-  "scrollTopLabel": "Retour en haut",
-  "features": [
-    {
-      "title": "Enregistrement 100 % local",
-      "text": "Chaque image est encodée dans la mémoire de votre navigateur. Vos enregistrements ne touchent aucun serveur."
-    },
-    {
-      "title": "Bulle webcam déplaçable",
-      "text": "Posez votre caméra sur l'écran partagé, puis déplacez-la, redimensionnez-la ou changez sa forme pendant l'enregistrement."
-    },
-    {
-      "title": "Sans limite ni filigrane",
-      "text": "Pas de limite de durée, pas de réduction forcée de résolution, pas de logo incrusté dans un coin. Tout est gratuit."
-    }
-  ],
-  "extraFeatures": [
-    {
-      "title": "Un débit que vous maîtrisez",
-      "text": "Quatre préréglages qui fixent un vrai débit d'encodage, au lieu de la valeur unique du navigateur qui transforme le 1080p en bouillie."
-    },
-    {
-      "title": "Table de mixage en direct",
-      "text": "Choisissez le micro, ajoutez l'audio système et coupez-vous en pleine prise sans arrêter l'enregistrement."
-    },
-    {
-      "title": "Chaîné avec la suite",
-      "text": "Envoyez l'enregistrement au créateur de GIF ou à l'extracteur d'images sans le télécharger puis le réimporter."
-    }
-  ],
-  "footerCredit": "Fait partie de la suite oLoveTools",
-  "seoHeroTitle": "Enregistrement d'écran 100 % local, privé et sans installation",
-  "seoHeroText": "La plupart des enregistreurs d'écran en ligne vous obligent à envoyer d'énormes fichiers vidéo dans le cloud, ou à installer une application de bureau que vous n'avez pas demandée. RecordSnap capture votre écran, votre caméra et votre audio dans le bac à sable du navigateur et écrit le fichier directement sur votre disque.",
-  "seoHeroList": [
-    "Sans inscription ni connexion",
-    "Entièrement gratuit, sans filigrane",
-    "Fonctionne hors ligne une fois chargé"
-  ],
-  "seoBrowserSpeedTitle": "MP4 ou WebM, au débit que vous choisissez",
-  "seoBrowserSpeedText": "L'enregistreur du navigateur se contente d'environ 2,5 Mbit/s quelle que soit la résolution : voilà pourquoi les enregistreurs gratuits sont flous en 1080p. RecordSnap calcule le débit à partir de votre résolution, de votre cadence et du préréglage de qualité, et écrit du MP4 H.264 quand votre navigateur le permet.",
-  "seoSecondaryTitle": "Un enregistreur d'écran complet qui ne quitte jamais votre appareil",
-  "seoKeywordsTitle": "Mots-clés",
   "seoKeywords": [
     "Enregistrer ecran en ligne",
     "Enregistrer webcam gratuit",
@@ -169,52 +86,24 @@ export default {
     "Enregistreur ecran gratuit",
     "Enregistrer bureau en ligne"
   ],
-  "seoUseCaseTitle": "Parfait pour les créateurs, les enseignants et les pros",
-  "seoUseCaseText": "Tutoriels logiciels, cours en ligne, présentations de diapositives, rapports de bug, retours à un collègue : RecordSnap capture votre écran et votre visage en local et vous rend un fichier éditable partout.",
-  "seoPrivacyTitle": "La confidentialité par construction",
-  "seoPrivacyText": "Tout l'enregistrement reste en mémoire jusqu'à ce que vous le téléchargiez. Aucun point d'envoi, aucun compte, aucune analytique sur le média lui-même. Ce que vous enregistrez vous appartient et reste sur votre machine.",
-  "faqTitle": "Foire Aux Questions",
   "faq": [
     {
-      "question": "Cet outil est-il sûr ?",
-      "answer": "Oui. La capture, le mixage et l'encodage se font dans votre navigateur. Rien n'est envoyé en ligne, vos enregistrements restent donc totalement privés."
+      "question": "Puis-je enregistrer le son de l'ordinateur ?",
+      "answer": "Oui, dans Chrome, Edge et Opera : cochez le partage audio dans la fenêtre de choix. Sur Mac, en général seulement pour un onglet. Safari et Firefox ne le permettent pas."
     },
     {
-      "question": "Combien de temps puis-je enregistrer ?",
-      "answer": "Nous n'imposons aucune limite de durée. La vraie limite, c'est votre espace disque libre et la mémoire que votre navigateur peut tenir, puisque le fichier est assemblé en local."
+      "question": "Puis-je enregistrer l'écran du téléphone ?",
+      "answer": "Pas depuis un site : les navigateurs mobiles l'interdisent. Utilisez l'outil intégré d'iPhone ou d'Android. Ici, sur téléphone, vous pouvez filmer avec la caméra et le micro."
     },
     {
-      "question": "Puis-je enregistrer l'audio du système ?",
-      "answer": "Oui, sur Chrome, Edge et Opera de bureau : cochez « Partager l'audio » dans la boîte de dialogue du navigateur. Vous pouvez le mixer avec votre micro. À cause des limites du système d'exploitation, l'audio système n'est pas disponible dans Safari ni sur mobile."
+      "question": "L'enregistrement continue-t-il si je change de fenêtre ?",
+      "answer": "Oui. Gardez cet onglet ouvert et allez où vous voulez. Les commandes flottantes restent au-dessus pour mettre en pause ou arrêter."
     },
     {
-      "question": "Quel format vais-je obtenir ?",
-      "answer": "Du MP4 en H.264 quand votre navigateur sait l'écrire, c'est-à-dire le format attendu par les logiciels de montage et les téléphones. Sinon du WebM en VP9. Vous choisissez le conteneur dans le panneau de qualité, et le codec réellement utilisé est affiché juste à côté."
-    },
-    {
-      "question": "Pourquoi les autres enregistreurs de navigateur sont-ils flous ?",
-      "answer": "Parce qu'ils laissent l'encodeur à son débit par défaut, environ 2,5 Mbit/s, quelle que soit la résolution. Le texte et les traits fins en sont les premières victimes. Ici, le débit découle de votre résolution, de votre cadence et du préréglage de qualité, et il est affiché avant même de commencer."
-    },
-    {
-      "question": "L'enregistrement continue-t-il si je passe à une autre fenêtre ?",
-      "answer": "Oui. La composition tourne sur un minuteur dans un worker plutôt que sur le callback d'animation, que les navigateurs gèlent dans un onglet en arrière-plan. C'est précisément votre situation quand vous présentez autre chose."
-    },
-    {
-      "question": "Puis-je enregistrer depuis mon téléphone ?",
-      "answer": "Vous pouvez enregistrer la caméra et le micro. Les navigateurs mobiles ne proposent pas la capture d'écran : pour filmer un écran, il vous faut un navigateur de bureau."
+      "question": "Quel format obtient-on ?",
+      "answer": "En MP4, lisible partout, si votre navigateur sait l'écrire, sinon en WebM. Vous pouvez aussi en faire un GIF ou garder seulement le son."
     }
   ],
-  "footerTagline": "Enregistreur d'écran et webcam gratuit basé sur navigateur fonctionnant entièrement sur votre propre appareil.",
-  "privacyPolicy": "Politique de Confidentialité",
-  "termsOfService": "Conditions d'Utilisation",
-  "cookiePolicy": "Politique relative aux Cookies",
-  "contactForIdeas": "Contact pour des suggestions et des retours :",
-  "emailCopied": "E-mail copié dans le presse-papiers !",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "Votre vie privée est importante pour nous.\n\nToutes les fonctions d'enregistrement sont effectuées localement dans votre navigateur. Aucune donnée audio, vidéo ou image n'est envoyée à nos serveurs. Nous collectons uniquement les configurations techniques de base pour les vérifications de rendu.\n\nVos enregistrements vous appartiennent et restent sur votre appareil.",
-  "termsContent": "En utilisant RecordSnap, vous acceptez ces conditions.\n\n1. Cet outil est fourni \"en l'état\", sans aucune garantie.\n2. Nous ne sommes pas responsables des pertes de données, pannes ou problèmes de confidentialité découlant de l'utilisation de cet outil.\n3. Vous êtes responsable des droits légaux du contenu que vous enregistrez.\n4. Nous nous réservons le droit de modifier ces conditions à tout moment.",
-  "cookiesContent": "Nous utilisons des cookies pour améliorer votre expérience.\n\n1. Cookies essentiels : Nécessaires pour le fonctionnement du site.\n2. Cookies de préférence : Utilisés pour mémoriser votre langue et vos choix de consentement.\n\nVous pouvez gérer vos cookies dans les paramètres du navigateur.",
-  "contact": "Contact",
   "cutStart": "Début de la coupe",
   "cutEnd": "Fin de la coupe",
   "downloadCut": "Télécharger l’extrait",
@@ -226,5 +115,14 @@ export default {
   "scriptTitle": "Texte à lire",
   "scriptHint": "Défile près de la caméra pendant l’enregistrement. N’apparaît pas dans la vidéo.",
   "scriptPlaceholder": "Collez ici ce que vous voulez dire…",
-  "nextSubs": "Ajouter des sous-titres"
+  "nextSubs": "Ajouter des sous-titres",
+  "siteLead": "Enregistrez l'écran, la caméra ou les deux, avec le son. Sans limite de durée, sans filigrane, sans installation.",
+  "feat1Title": "Vous, dans une bulle",
+  "feat1Text": "Placez la caméra dans un cercle ou un carré arrondi, déplacez-la et redimensionnez-la même en cours d'enregistrement.",
+  "feat2Title": "Un texte net",
+  "feat2Text": "La qualité s'adapte à la taille de l'écran : code et petites lettres restent lisibles.",
+  "feat3Title": "Sans limite ni filigrane",
+  "feat3Text": "Cinq minutes ou deux heures : aucune version payante ne cache le meilleur.",
+  "feat4Title": "Vous seul l'avez",
+  "feat4Text": "L'enregistrement est fait et gardé sur votre ordinateur, sans passer par un serveur."
 };

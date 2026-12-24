@@ -56,7 +56,6 @@ export default {
   "nextFormat": "形式を変える",
   "nextWatermark": "透かしを入れる",
   "nextSocial": "SNS向けに整える",
-  "faqTitle": "よくある質問",
   "footerCredit": "oLoveToolsスイートの一部",
   "privacyPolicy": "プライバシーポリシー",
   "termsOfService": "利用規約",

@@ -1,5 +1,4 @@
 export default {
-  "resetHint": "Start over",
   "title": "QR Reader",
   "manualLabel": "Paste the raw content of a QR code",
   "analyseBtn": "Analyse it",
@@ -47,46 +46,18 @@ export default {
   "verdictCleanHint": "We still never open anything on your behalf — that stays your call.",
   "verdictCaution": "Worth a second look",
   "verdictSevere": "Treat this one with suspicion",
-  "warnInsecure": "This link is plain http, so anything you send over it travels unencrypted.",
-  "warnPunycode": "The domain uses punycode. It may be a legitimate accented name, or a lookalike of one you trust.",
-  "warnMixedScript": "The domain mixes alphabets — a classic trick for impersonating a real site.",
-  "warnShortener": "This is a link shortener: the real destination is hidden behind a redirect.",
-  "warnIpHost": "The link points at a raw IP address rather than a domain name.",
-  "warnCredentials": "The link carries a username and password inside it.",
-  "warnLongUrl": "The link is unusually long, which is often used to bury the real destination.",
-  "warnOpenWifi": "This network has no password, so traffic on it is not encrypted.",
-  "warnExecutable": "The link points straight at an installable file.",
   "errorBadImage": "That file could not be read as an image.",
   "errorClipboardBlocked": "Your browser blocked clipboard access. Press Ctrl+V over the page instead.",
-  "makerCtaLong": "Create a QR code instead",
-  "footerCredit": "Part of oLoveTools suite",
-  "faqTitle": "Frequently asked questions",
-  "privacyPolicy": "Privacy Policy",
-  "termsOfService": "Terms of Service",
-  "cookiePolicy": "Cookie Policy",
-  "contactForIdeas": "Contact for ideas and feedback:",
-  "emailCopied": "Email copied to clipboard!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "termsContent": "By using QR Reader, you agree to these terms.\n\n1. This tool is provided \"as-is\" without any warranties.\n2. The safety warnings are heuristics, not a guarantee: a code without warnings can still be malicious.\n3. You are responsible for what you choose to open.\n4. We reserve the right to modify these terms at any time.",
-  "cookiesContent": "We use cookies to improve your experience.\n\n1. Essential Cookies: Required for site operations.\n2. Preference Cookies: Used to save your language and cookie preferences.\n\nYou can configure cookies in your browser settings.",
   "contact": "Contact",
   "seo_title": "Free QR Reader Online: Scan from Camera, Image, Screen or PDF",
-  "seo_title_exact": true,
   "seo_description": "Scan QR codes and barcodes online for free: with your phone camera or webcam, from a photo, a screenshot, a PDF or straight from your screen. Reads WiFi passwords, contacts and links, flags scams. Nothing is uploaded.",
   "h1": "QR code reader online",
-  "subtitle": "Scan QR codes and barcodes with your camera, from a photo, a screenshot, a PDF or your own screen. Free, no app, nothing uploaded.",
-  "heroPoints": [
-    "No app, no sign-up",
-    "Nothing leaves your device",
-    "Never opens links on its own"
-  ],
   "srcCamera": "Scan with the camera",
   "srcCameraHint": "Point it at the code. It reads on its own.",
   "srcWebcam": "Use the webcam",
   "srcUpload": "Photo or PDF",
   "srcPaste": "Paste image",
   "srcScreen": "Read a QR from my screen",
-  "srcScreenHint": "For a code in another window, a video call or a web page",
   "srcText": "I already have the text of the code",
   "dropTitle": "Drop an image or PDF here",
   "dropHint": "or press Ctrl+V to paste a screenshot",
@@ -103,7 +74,6 @@ export default {
   "errorCameraMissing": "No camera was found on this device. Use a photo or screenshot instead.",
   "errorInsecure": "The camera only works over a secure (https) connection.",
   "errorNoClipboardImage": "There is no image in your clipboard. Copy a screenshot of the code first.",
-  "emptyResult": "What the code contains will appear here, in full, before anything is opened.",
   "resultTitle": "Result",
   "foundCount": "{n} codes found",
   "pageLabel": "p. {n}",
@@ -147,27 +117,6 @@ export default {
   "keepHistoryLabel": "Keep a history on this device",
   "historyPrivacy": "It stays in this browser only and is never sent anywhere.",
   "makerCardTitle": "Need to create a QR code?",
-  "makerCardText": "QRBolt builds styled QR codes and checks they scan before you print them.",
-  "guideTitle": "How to scan a QR code online",
-  "guideIntro": "There are four ways in, depending on where the code is. All of them work in the browser, on Android, iPhone, Windows and Mac, without installing anything.",
-  "guideSteps": [
-    {
-      "title": "On your phone: use the camera",
-      "text": "Tap “Scan with the camera”, allow access the first time and point it at the code. It reads on its own, vibrates and shows the content. Use the torch in dim light and the zoom for small or distant codes."
-    },
-    {
-      "title": "On a computer: drop or paste an image",
-      "text": "Got the QR in an email, a chat or a photo? Drag the file into the box, or take a screenshot and press Ctrl+V on this page. It also finds codes that are small, rotated or inverted."
-    },
-    {
-      "title": "A code on your screen",
-      "text": "For a QR shown in a video call, a web page or another program, press “Read a QR from my screen”, pick the window and it is read straight from there. No phone needed."
-    },
-    {
-      "title": "Inside a PDF",
-      "text": "Tickets, invoices and boarding passes often come as PDF. Drop the file and every page is searched; if there are several codes, each one is listed with its page."
-    }
-  ],
   "sections": [
     {
       "title": "See the password of a WiFi QR code",
@@ -186,10 +135,6 @@ export default {
       "text": "Decoding happens inside your browser with an engine that runs on your device. Photos, camera frames, PDFs and the codes' contents are never sent to any server, and once the page has loaded it even works without a connection.\n\nThe history is kept in this browser only. You can switch it off or clear it at any time."
     }
   ],
-  "formatsTitle": "Codes it can read",
-  "formatsText": "Every common 2D code and barcode, from any angle and in light-on-dark or dark-on-light.",
-  "formats2d": "2D codes",
-  "formats1d": "Barcodes",
   "faq": [
     {
       "question": "How do I scan a QR code on my computer?",
@@ -228,9 +173,28 @@ export default {
       "answer": "No. It works in any modern browser, on any phone or computer, for free and without signing up. You can add the page to your home screen to open it like an app."
     }
   ],
-  "footerTagline": "Free online QR code and barcode reader that shows you the content instead of opening it.",
-  "privacyContent": "Your privacy is important to us.\n\nAll decoding happens locally in your web browser. No image, camera frame, PDF, decoded text or link is ever sent to our servers, and we do not track what you scan.\n\nIf history is turned on, your scans are saved in this browser's local storage only. You can clear them or turn history off at any time from the tool.",
   "chooseFiles": "Choose files",
   "busyFile": "Reading file {n} of {total}…",
-  "copyClean": "Copy without trackers"
+  "copyClean": "Copy without trackers",
+  "siteLead": "Read any QR or barcode with your camera, from a photo or from your own screen, and see what it hides before opening it.",
+  "guideTitle": "How to scan a QR code online",
+  "guideSteps": [
+    {
+      "title": "On your phone: use the camera",
+      "text": "Tap “Scan with the camera”, allow access the first time and point it at the code. It reads on its own, vibrates and shows the content. Use the torch in dim light and the zoom for small or distant codes."
+    },
+    {
+      "title": "On a computer: drop or paste an image",
+      "text": "Got the QR in an email, a chat or a photo? Drag the file into the box, or take a screenshot and press Ctrl+V on this page. It also finds codes that are small, rotated or inverted."
+    },
+    {
+      "title": "A code on your screen",
+      "text": "For a QR shown in a video call, a web page or another program, press “Read a QR from my screen”, pick the window and it is read straight from there. No phone needed."
+    },
+    {
+      "title": "Inside a PDF",
+      "text": "Tickets, invoices and boarding passes often come as PDF. Drop the file and every page is searched; if there are several codes, each one is listed with its page."
+    }
+  ],
+  "seo_title_exact": true
 };

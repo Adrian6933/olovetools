@@ -35,7 +35,6 @@ export default {
     "rfc 3986 编码",
     "清理跟踪链接"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "fbclid、gclid 和 utm 是什么？",

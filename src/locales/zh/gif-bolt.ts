@@ -3,7 +3,6 @@ export default {
   "seo_title": "GIF 制作：视频和照片转 GIF，免费",
   "seoH1": "在线视频转 GIF",
   "seo_description": "用视频、照片或其他 GIF 制作 GIF。剪辑、裁剪、变速、倒放、加文字，并可限制大小。无水印，不上传。",
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "GIF 最长多久？",

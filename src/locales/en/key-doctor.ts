@@ -14,7 +14,6 @@ export default {
     "event.code lookup",
     "keyboard layout map"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "Why doesn’t the Fn key light up?",

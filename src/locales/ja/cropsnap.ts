@@ -50,7 +50,6 @@ export default {
     "heic jpeg 変換 ローカル",
     "画像を正確なピクセルで切り抜く"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "切り抜くと画質は落ちますか?",

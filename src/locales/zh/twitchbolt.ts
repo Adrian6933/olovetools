@@ -17,7 +17,6 @@ export default {
   "ready": "准备好",
   "howTitle": "使用方法",
   "featuresTitle": "它到底能做什么",
-  "faqTitle": "常见问题",
   "step1Title": "粘贴或挑选",
   "step1Text": "粘贴链接，或输入频道名查看当天、本周或历来最热门的片段。",
   "step2Title": "按需调整",

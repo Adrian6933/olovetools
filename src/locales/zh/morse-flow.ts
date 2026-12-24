@@ -1,6 +1,5 @@
 export default {
   "title": "MorseFlow",
-  "faqTitle": "常见问题",
   "listenIntro": "把摩尔斯信号靠近麦克风，即可读出内容。",
   "nextStepTitle": "继续处理",
   "seo_description": "文字与摩尔斯电码互译，可播放声音、用屏幕闪光发送或下载音频。听音学习、麦克风解码，还能绘制手链或纹身图案。免费。",

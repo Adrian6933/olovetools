@@ -1,60 +1,10 @@
 export default {
-  "resetHint": "Start over",
   "pasteBtn": "Paste",
-  "selectImage": "Select image",
   "dropPrompt": "Drag & drop, paste or select an image",
-  "copyBtn": "Copy",
-  "copiedBtn": "Copied!",
   "title": "PasteSnap",
-  "description": "The fastest way to save images from your clipboard.",
-  "pastePrompt": "Press Ctrl + V to paste an image",
-  "downloadBtn": "Download",
-  "moreFormats": "Download as…",
-  "dropHere": "Drop images to add them",
-  "downloadAllBtn": "Download All",
-  "clearBtn": "Clear All",
-  "convertBtn": "Convert Format",
-  "noImageFound": "No image found in clipboard.",
-  "pastedAt": "Pasted at",
-  "onlineClipboardUtility": "Online Clipboard Utility",
-  "autoPasteActive": "Auto-Paste Active",
-  "windowInactive": "Window Inactive",
-  "waitingForImage": "Waiting for image...",
-  "imagesInCollection": "Images in your collection",
-  "pasteMore": "Paste more images to add them",
-  "features": [
-    {
-      "title": "Paste only when you ask",
-      "text": "Ctrl+V, drop or the Paste button. The old build read your clipboard on load and again every time the tab regained focus; now nothing is read until you press something."
-    },
-    {
-      "title": "Formats it can actually write",
-      "text": "PNG, JPG, WebP and AVIF, each verified by encoding a real pixel first — a browser without an AVIF encoder returns a PNG with the wrong label instead of failing, and that check is the only way to catch it."
-    },
-    {
-      "title": "Convert the batch without freezing",
-      "text": "Encoding runs in a Web Worker on transferred bitmaps, so the page stays responsive and the progress counter is real. Pick a few or select them all."
-    },
-    {
-      "title": "Reads what your phone actually takes",
-      "text": "HEIC and HEIF from iPhone, TIFF, SVG, GIF and AVIF, with EXIF rotation applied so portrait photos are not converted lying on their side."
-    }
-  ],
-  "footerCredit": "Part of oLoveTools suite",
-  "seoHeroTitle": "Paste and save from your Clipboard in seconds.",
   "seo_title": "Paste Image From Clipboard and Save as PNG, JPG or WebP | PasteSnap",
   "seoH1": "Paste an Image From Your Clipboard and Save It",
-  "seoHeroText": "Ever taken a screenshot and needed the image file instantly? With PasteSnap, just hit Ctrl+V and get your image ready for download.",
-  "seo_description": "Paste a screenshot with Ctrl+V and download it as PNG, JPG or WebP in seconds. Free online clipboard image saver — private, no uploads, no sign-up.",
-  "seoHeroList": [
-    "PNG, JPG, WebP and AVIF, with the quality you choose",
-    "HEIC, TIFF, SVG and GIF read on the way in",
-    "Nothing uploaded, nothing read from your clipboard unasked"
-  ],
-  "seoBrowserSpeedTitle": "Browser-Based Speed",
-  "seoBrowserSpeedText": "Everything is processed locally, your data is never uploaded. It is safe, fast, and free.",
-  "seoSecondaryTitle": "The ultimate tool for designers and developers.",
-  "seoKeywordsTitle": "Keywords",
+  "seo_description": "Press Ctrl+V and your screenshot becomes a PNG, JPG or WebP file. Blur private data, add arrows, put it on a nice background and join several. Free, no upload.",
   "seoKeywords": [
     "Paste Image",
     "Save Clipboard",
@@ -71,86 +21,36 @@ export default {
     "Clipboard image saver",
     "Instant PNG downloader"
   ],
-  "seoUseCaseTitle": "Use Case",
-  "seoUseCaseText": "Download screenshots from Slack, Teams, or your OS directly as PNG files. Perfect for designers, developers, and anyone needing quick image extraction.",
-  "seoPrivacyTitle": "Privacy",
-  "seoPrivacyText": "Your images are yours. We don't store, track, or analyze your content. Everything happens in your browser.",
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
-      "question": "Does PasteSnap read my clipboard on its own?",
-      "answer": "No, not any more. The previous build called the Clipboard API on load and again on every window focus, so returning to the tab pulled in whatever you had copied. Now the clipboard is only read when you press Paste, or when you press Ctrl+V yourself."
+      "question": "How do I save an image from the clipboard?",
+      "answer": "Open this page, press Ctrl+V and then Download. If you turn on the automatic download, the file is saved as soon as you paste."
     },
     {
-      "question": "Which formats can I convert to?",
-      "answer": "PNG, JPG, WebP and, where the browser supports it, AVIF. Support is tested by actually encoding a one-pixel image and checking the type that comes back, because a browser without an AVIF encoder returns a PNG labelled as AVIF rather than raising an error."
+      "question": "How do I take a screenshot?",
+      "answer": "Windows: Windows + Shift + S. Mac: Ctrl + Cmd + Shift + 4. Both leave it on the clipboard, ready to paste here."
     },
     {
-      "question": "Why did my iPhone photo not work before?",
-      "answer": "HEIC passes a naive `image/*` check but no desktop browser decodes it, so the old build added a broken entry with no explanation. HEIC and HEIF now go through a converter on import, as do TIFF and SVG."
+      "question": "Can the hidden part be recovered?",
+      "answer": "No. The blocks that cover it are drawn at random and don't contain what was underneath, so the file you download has nothing to recover."
     },
     {
-      "question": "Are my images uploaded anywhere?",
-      "answer": "No. Decoding, conversion and ZIP packaging all happen in your browser. There is no server call at any point, and closing the tab discards everything."
-    },
-    {
-      "question": "Will converting a big batch freeze the page?",
-      "answer": "No. Encoding runs in a Web Worker and each image is handed over as a transferred bitmap, so no pixels are copied between threads and the page keeps responding while the counter advances."
-    },
-    {
-      "question": "What quality should I pick?",
-      "answer": "For screenshots to share, WebP at around 80% is usually a fraction of the size of the equivalent JPEG with no visible difference. Keep PNG when you need exact pixels or transparency."
+      "question": "Does it work on a phone?",
+      "answer": "Yes. Copy a picture, tap Paste and allow it, or choose the screenshot from your gallery."
     }
   ],
-  "footerTagline": "Helping you build, design, and create with simple, powerful utilities.",
-  "privacyPolicy": "Privacy Policy",
-  "termsOfService": "Terms of Service",
-  "cookiePolicy": "Cookie Policy",
-  "cookieConsentMessage": "We use cookies to improve your experience.",
-  "acceptCookies": "Accept",
-  "contactForIdeas": "Contact for ideas and feedback:",
-  "emailCopied": "Email copied to clipboard!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "Your privacy is important to us.\n\nWe only collect information necessary to provide our service. This includes technical data about your browser and device to ensure the tool works correctly.\n\nWe never store, track, or analyze your images. All processing happens locally in your browser, ensuring your data never leaves your device.",
-  "termsContent": "By using PasteSnap, you agree to these terms.\n\n1. This tool is provided \"as-is\" without any warranties.\n2. We are not responsible for any data loss or issues arising from the use of this tool.\n3. You are responsible for the content you process using this tool.\n4. We reserve the right to modify these terms at any time.",
-  "cookiesContent": "We use cookies to improve your experience.\n\n1. Essential Cookies: Required for the basic functionality of the site.\n2. Preference Cookies: Used to remember your language and cookie consent settings.\n\nYou can manage or disable cookies through your browser settings at any time.",
-  "contact": "Contact",
-  "heroBadge": "Clipboard to image file",
-  "acceptedHint": "PNG · JPG · WebP · AVIF · GIF · HEIC · TIFF · SVG",
-  "clipboardUnsupported": "This browser cannot read the clipboard. Use Ctrl+V instead.",
   "clipboardEmpty": "No image found in the clipboard.",
   "clipboardDenied": "Your browser blocked clipboard access. Use Ctrl+V instead.",
-  "rejectedTitle": "Not added",
   "rejectUnsupported": "is not an image",
   "rejectDecode": "could not be decoded",
-  "rejectTooBig": "is over 40 MB",
-  "selectAll": "Select all",
   "removeBtn": "Remove",
-  "expand": "Expand",
   "close": "Close",
-  "decodedNote": "Converted on import",
   "copyFail": "Your browser blocked the clipboard.",
-  "backToTop": "Back to top",
-  "labelFormat": "Output format",
-  "formatUnavailable": "Your browser cannot encode this format",
   "labelQuality": "Quality",
-  "qualityHint": "Below 85% is usually invisible and much smaller.",
   "labelMaxSize": "Longest side",
   "sizeOriginal": "Original",
-  "labelFlatten": "Flatten transparency onto",
-  "flattenHint": "JPEG has no alpha channel, so transparent pixels need a colour.",
-  "convertedLabel": "converted",
-  "howTitle": "How it works",
-  "howStep1Title": "Paste, drop or pick",
-  "howStep1Text": "Ctrl+V a screenshot, drop files, or use the Paste button. Nothing is read from your clipboard until you ask: PasteSnap no longer helps itself every time the tab regains focus.",
-  "howStep2Title": "Choose format and quality",
-  "howStep2Text": "PNG, JPG, WebP and AVIF when your browser can really encode it — that is checked by encoding a pixel, because a browser without an AVIF encoder quietly returns a PNG instead of failing. Set the quality and the longest side, and see the weight before and after.",
-  "howStep3Title": "Download or send it onward",
-  "howStep3Text": "One image, a selection, or the whole gallery as a ZIP. Copy straight to the clipboard, or hand the result to CompressSnap, CropSnap or CleanSnap without downloading and re-uploading it.",
   "nextStepTitle": "Keep going",
-  "nextStepHint": "The image travels with you — no re-upload",
   "nextCompress": "Compress it",
-  "nextCrop": "Crop it",
   "nextClean": "Erase objects",
   "nextWatermark": "Add a watermark",
   "nextMeme": "Make a meme",
@@ -176,5 +76,19 @@ export default {
   "backdrop": "Backdrop",
   "margin": "Margin",
   "corners": "Corners",
-  "shadow": "Shadow"
+  "shadow": "Shadow",
+  "step1Title": "Paste your screenshot",
+  "step1Text": "Ctrl+V, or Cmd+V on a Mac. You can paste several, one after another.",
+  "step2Title": "Touch it up if you want",
+  "step2Text": "Cover private data, crop, draw an arrow or give it a background with rounded corners.",
+  "step3Title": "Save it as a file",
+  "step3Text": "Or copy it again to paste it into a chat, already touched up.",
+  "feat1Title": "Hide what's private",
+  "feat1Text": "Names, faces, card numbers: draw a box over them and they are gone for good in the saved file.",
+  "feat2Title": "Ready to show",
+  "feat2Text": "A coloured background, a margin and a soft shadow turn a dull screenshot into something you can post.",
+  "feat3Title": "Several in one",
+  "feat3Text": "Join a long conversation or a set of steps into a single picture, one below the other or side by side.",
+  "feat4Title": "Only when you paste",
+  "feat4Text": "The page never looks at your clipboard by itself, and what you paste stays in your browser."
 };

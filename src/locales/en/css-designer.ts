@@ -21,7 +21,6 @@ export default {
     "Fancy Border Radius",
     "CSS Editor Online"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "How do I make a glass effect in CSS?",

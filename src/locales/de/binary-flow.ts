@@ -11,7 +11,6 @@ export default {
     "basis 36 umrechner",
     "bitweise rechner"
   ],
-  "faqTitle": "Häufig gestellte Fragen",
   "faq": [
     {
       "question": "Wie rechne ich eine Zahl von Hand in Binär um?",

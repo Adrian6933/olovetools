@@ -14,7 +14,6 @@ export default {
     "event.code 調べる",
     "キーボード配列マップ"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "Fnキーが光らないのはなぜ？",

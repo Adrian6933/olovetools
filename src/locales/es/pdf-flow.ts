@@ -14,7 +14,6 @@ export default {
     "Extraer páginas PDF",
     "Convertidor PDF sin servidor"
   ],
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "¿Cómo firmo un PDF?",

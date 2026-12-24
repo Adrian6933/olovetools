@@ -160,7 +160,6 @@ export default {
     "下次执行时间",
     "cron 校验"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "五个部分分别是什么意思？",

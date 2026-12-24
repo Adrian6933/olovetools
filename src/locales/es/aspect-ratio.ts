@@ -56,7 +56,6 @@ export default {
   "nextFormat": "Cambiar de formato",
   "nextWatermark": "Añadir marca de agua",
   "nextSocial": "Ajustarla a redes sociales",
-  "faqTitle": "Preguntas frecuentes",
   "footerCredit": "Parte de la suite oLoveTools",
   "privacyPolicy": "Política de privacidad",
   "termsOfService": "Términos del servicio",

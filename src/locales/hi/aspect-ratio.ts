@@ -56,7 +56,6 @@ export default {
   "nextFormat": "फ़ॉर्मैट बदलें",
   "nextWatermark": "वॉटरमार्क जोड़ें",
   "nextSocial": "सोशल के लिए आकार दें",
-  "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
   "footerCredit": "oLoveTools सुइट का हिस्सा",
   "privacyPolicy": "गोपनीयता नीति",
   "termsOfService": "सेवा की शर्तें",

@@ -26,7 +26,6 @@ export default {
     "escrever numa foto",
     "contorno de texto para memes"
   ],
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Tem marca d’água?",

@@ -4,7 +4,6 @@ export default {
   "seo_title": "Remove Watermark and Objects From Photos Online – Free | CleanSnap",
   "seoH1": "Remove Watermarks and Objects From Photos",
   "seo_description": "Remove watermarks, people, text and objects from your photos online. Paint over them and the background is rebuilt in a second. Free, no sign-up, nothing is uploaded.",
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "Is my photo uploaded anywhere?",

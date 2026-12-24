@@ -29,7 +29,6 @@ export default {
     "relecture des modifications",
     "comparaison de fichiers"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Puis-je comparer deux fichiers Word ou PDF ?",

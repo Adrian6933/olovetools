@@ -25,7 +25,6 @@ export default {
     "voix pour livre audio",
     "lecture vocale"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Puis-je utiliser l’audio dans mes vidéos ?",

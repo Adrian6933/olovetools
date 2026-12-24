@@ -3,7 +3,6 @@ export default {
   "seo_title": "GIF erstellen: Video und Fotos in GIF umwandeln, kostenlos",
   "seoH1": "Video in GIF umwandeln",
   "seo_description": "Erstelle ein GIF aus Video, Fotos oder einem anderen GIF. Schneiden, zuschneiden, Tempo ändern, rückwärts, Text und Maximalgröße. Ohne Wasserzeichen.",
-  "faqTitle": "Häufig gestellte Fragen (FAQ)",
   "faq": [
     {
       "question": "Wie lang darf das GIF sein?",

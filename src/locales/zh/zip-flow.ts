@@ -19,7 +19,6 @@ export default {
     "本地 ZIP 工具",
     "免上传 ZIP"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "没有 WinRAR 能打开 RAR 吗？",

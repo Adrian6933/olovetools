@@ -13,7 +13,6 @@ export default {
     "local chart tool",
     "no upload charts"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "Which chart should I use?",

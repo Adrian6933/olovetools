@@ -26,7 +26,6 @@ export default {
     "写真に文字入れ",
     "ミームの文字縁取り"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "透かしは入りますか？",

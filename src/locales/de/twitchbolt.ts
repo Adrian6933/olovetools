@@ -17,7 +17,6 @@ export default {
   "ready": "BEREIT",
   "howTitle": "So funktioniert es",
   "featuresTitle": "Was es wirklich kann",
-  "faqTitle": "Häufige Fragen",
   "step1Title": "Einfügen oder aussuchen",
   "step1Text": "Füge die Links ein oder schreib einen Kanalnamen und sieh seine meistgesehenen Clips des Tages, der Woche oder überhaupt.",
   "step2Title": "So, wie du es willst",

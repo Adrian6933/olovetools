@@ -61,7 +61,6 @@ export default {
   "step2Text": "右侧显示页面的最终样子。可直接勾选任务、跳转标题并选择纸张。",
   "step3Title": "带走它",
   "step3Text": "下载为 Word、PDF、HTML 或 Markdown，或带格式复制到邮件或聊天中。",
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "怎样把 Markdown 转成 Word 文档？",

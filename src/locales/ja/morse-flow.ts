@@ -1,6 +1,5 @@
 export default {
   "title": "MorseFlow",
-  "faqTitle": "よくある質問",
   "listenIntro": "モールス信号にマイクを近づけると、内容が文字になります。",
   "nextStepTitle": "この続きは",
   "seo_description": "文字とモールス信号を相互に変換し、音や画面の光で再生、音声を保存。耳で覚える練習、マイクでの解読、ブレスレットやタトゥー用の図案作成も。和文対応、無料。",

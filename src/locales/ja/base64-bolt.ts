@@ -77,7 +77,6 @@ export default {
     "base64 オンライン デコード",
     "base64 16進ビューア"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "他では失敗するトークンがここで読めるのはなぜ?",

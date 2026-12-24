@@ -14,7 +14,6 @@ export default {
     "recadrer vod twitch",
     "éditeur vidéo twitch en ligne"
   ],
-  "faqTitle": "Questions Fréquentes",
   "faq": [
     {
       "question": "N’importe quelle chaîne ?",

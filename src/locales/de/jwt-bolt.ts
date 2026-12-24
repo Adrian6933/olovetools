@@ -1,6 +1,5 @@
 export default {
   "title": "JWTBolt",
-  "faqTitle": "Häufig gestellte Fragen",
   "seo_title": "JWT dekodieren online: Tokens lesen, prüfen und erstellen",
   "seoH1": "JWT online dekodieren und prüfen",
   "seo_description": "JWT einfügen und sehen, für wen er ist, wann er abläuft und ob die Signatur echt ist. Eigene Tokens erstellen und Prüfcode kopieren. Nichts verlässt deinen Browser.",

@@ -50,7 +50,6 @@ export default {
     "convertir heic en jpeg en local",
     "recadrer une image aux pixels exacts"
   ],
-  "faqTitle": "Foire Aux Questions",
   "faq": [
     {
       "question": "Recadrer réduit-il la qualité ?",

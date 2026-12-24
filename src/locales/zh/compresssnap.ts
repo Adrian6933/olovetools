@@ -35,7 +35,6 @@ export default {
     "png 调色板削减",
     "图片质量 ssim"
   ],
-  "faqTitle": "常见问题解答",
   "faq": [
     {
       "question": "怎么把照片压到 200 KB 以下?",

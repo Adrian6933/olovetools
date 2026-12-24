@@ -35,7 +35,6 @@ export default {
     "кодирование rfc 3986",
     "очистка ссылок от трекеров"
   ],
-  "faqTitle": "Частые вопросы",
   "faq": [
     {
       "question": "Что такое fbclid, gclid и utm?",

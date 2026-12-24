@@ -19,7 +19,6 @@ export default {
     "outil ZIP local",
     "ZIP sans envoi"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Puis-je ouvrir un RAR sans WinRAR ?",

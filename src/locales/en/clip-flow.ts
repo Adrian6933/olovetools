@@ -14,7 +14,6 @@ export default {
     "cut twitch vod",
     "twitch video editor online"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "Can I use any channel?",

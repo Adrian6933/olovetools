@@ -31,7 +31,6 @@ export default {
   "feat3Text": "Recorte, deixe inteiro sobre um fundo desfocado ou ponha a câmera acima do jogo. Você vê antes de salvar.",
   "feat4Title": "Só o som",
   "feat4Text": "Para toque, meme ou mesa de sons: ative e cada clipe sai em MP3 com seu nome.",
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Como baixo um clipe da Kick?",

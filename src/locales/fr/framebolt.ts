@@ -10,7 +10,6 @@ export default {
     "vidéo en jpg",
     "extracteur d'images"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Y a-t-il une limite de durée ?",

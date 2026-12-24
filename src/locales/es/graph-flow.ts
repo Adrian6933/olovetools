@@ -13,7 +13,6 @@ export default {
     "herramienta de gráficos local",
     "gráficos sin subida"
   ],
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "¿Qué gráfico me conviene?",

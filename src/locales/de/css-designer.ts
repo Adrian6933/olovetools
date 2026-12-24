@@ -21,7 +21,6 @@ export default {
     "Ausgefallener Border-Radius",
     "CSS-Editor Online"
   ],
-  "faqTitle": "Häufig gestellte Fragen",
   "faq": [
     {
       "question": "Wie mache ich einen Glaseffekt in CSS?",

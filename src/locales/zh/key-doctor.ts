@@ -14,7 +14,6 @@ export default {
     "查询 event.code",
     "键盘布局映射"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "为什么 Fn 键不亮？",

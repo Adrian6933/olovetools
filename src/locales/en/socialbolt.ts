@@ -47,7 +47,6 @@ export default {
     "youtube thumbnail download",
     "social media downloader"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "Which networks does it work with?",

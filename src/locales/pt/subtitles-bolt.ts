@@ -41,7 +41,6 @@ export default {
     "editor de legendas online",
     "editor srt"
   ],
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "Minhas legendas começam certas e vão se desajustando. Por quê?",

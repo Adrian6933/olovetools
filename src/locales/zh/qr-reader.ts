@@ -1,5 +1,4 @@
 export default {
-  "resetHint": "重新开始",
   "title": "QR Reader",
   "manualLabel": "粘贴二维码的原始内容",
   "analyseBtn": "解析它",
@@ -47,46 +46,18 @@ export default {
   "verdictCleanHint": "我们依然不会替你打开任何东西——那始终由你决定。",
   "verdictCaution": "值得再看一眼",
   "verdictSevere": "请带着怀疑对待它",
-  "warnInsecure": "这是普通的 http 链接，你在上面发送的一切都不加密传输。",
-  "warnPunycode": "该域名使用了 punycode。它可能是合法的带重音名称，也可能是你信任的名称的仿冒品。",
-  "warnMixedScript": "域名里混用了不同字母系统——这是冒充真实网站的经典手法。",
-  "warnShortener": "这是短链接服务：真正的目的地被藏在一次跳转后面。",
-  "warnIpHost": "链接指向的是一个裸 IP 地址，而不是域名。",
-  "warnCredentials": "链接里带着用户名和密码。",
-  "warnLongUrl": "这个链接异常地长，这种做法常被用来把真实目的地埋起来。",
-  "warnOpenWifi": "这个网络没有密码，所以上面的流量不加密。",
-  "warnExecutable": "链接直接指向一个可安装的文件。",
   "errorBadImage": "这个文件无法作为图片读取。",
   "errorClipboardBlocked": "浏览器阻止了剪贴板访问。请改为在页面上按 Ctrl+V。",
-  "makerCtaLong": "改为生成二维码",
-  "footerCredit": "oLoveTools 工具集的一部分",
-  "faqTitle": "常见问题",
-  "privacyPolicy": "隐私政策",
-  "termsOfService": "服务条款",
-  "cookiePolicy": "Cookie 政策",
-  "contactForIdeas": "欢迎来信提出想法和意见：",
-  "emailCopied": "Copied!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "termsContent": "使用 QR Reader 即表示你接受以下条款。\n\n1. 本工具按「现状」提供，不作任何担保。\n2. 安全提示是启发式判断而非保证：没有提示的码同样可能是恶意的。\n3. 你要为自己选择打开的内容负责。\n4. 我们保留随时修改本条款的权利。",
-  "cookiesContent": "我们使用 Cookie 来改善你的体验。\n\n1. 必要 Cookie：网站运行所必需。\n2. 偏好 Cookie：保存你的语言和 Cookie 偏好。\n\n你可以在浏览器设置中进行配置。",
   "contact": "联系我们",
   "seo_title": "在线二维码识别：用摄像头、图片、屏幕或PDF免费扫码",
-  "seo_title_exact": true,
   "seo_description": "免费在线识别二维码和条形码：用手机摄像头或网络摄像头，从照片、截图、PDF或直接从屏幕识别。显示WiFi二维码的密码、联系人和链接，并提示诈骗风险。不上传任何内容。",
   "h1": "在线二维码识别",
-  "subtitle": "用摄像头、照片、截图、PDF或你自己的屏幕识别二维码和条形码。免费、无需应用、不上传任何内容。",
-  "heroPoints": [
-    "无需应用和注册",
-    "数据不离开你的设备",
-    "绝不自动打开链接"
-  ],
   "srcCamera": "用摄像头扫码",
   "srcCameraHint": "对准二维码即可自动识别。",
   "srcWebcam": "使用网络摄像头",
   "srcUpload": "照片或PDF",
   "srcPaste": "粘贴图片",
   "srcScreen": "识别屏幕上的二维码",
-  "srcScreenHint": "适用于其他窗口、视频会议或网页中的二维码",
   "srcText": "我已经有二维码的文字内容",
   "dropTitle": "把图片或PDF拖到这里",
   "dropHint": "或按 Ctrl+V 粘贴截图",
@@ -103,7 +74,6 @@ export default {
   "errorCameraMissing": "此设备没有摄像头。请改用照片或截图。",
   "errorInsecure": "摄像头只能在安全连接（https）下使用。",
   "errorNoClipboardImage": "剪贴板里没有图片。请先复制二维码的截图。",
-  "emptyResult": "二维码的完整内容会显示在这里，打开任何东西之前你都能先看到。",
   "resultTitle": "结果",
   "foundCount": "找到 {n} 个码",
   "pageLabel": "第 {n} 页",
@@ -147,27 +117,6 @@ export default {
   "keepHistoryLabel": "在此设备上保存记录",
   "historyPrivacy": "只保存在这个浏览器里，绝不会发送到任何地方。",
   "makerCardTitle": "需要生成二维码？",
-  "makerCardText": "QRBolt 可以生成带样式的二维码，并在打印前检查能否识别。",
-  "guideTitle": "如何在线识别二维码",
-  "guideIntro": "根据二维码所在位置，有四种方法。全部在浏览器中运行，支持安卓、iPhone、Windows 和 Mac，无需安装。",
-  "guideSteps": [
-    {
-      "title": "在手机上：用摄像头",
-      "text": "点“用摄像头扫码”，第一次允许访问后对准二维码。会自动识别、震动并显示内容。光线暗时打开手电筒，二维码小或远时使用缩放。"
-    },
-    {
-      "title": "在电脑上：拖入或粘贴图片",
-      "text": "二维码在邮件、聊天或照片里？把文件拖进框里，或截图后在本页按 Ctrl+V。小的、旋转的或反色的二维码也能找到。"
-    },
-    {
-      "title": "屏幕上显示的二维码",
-      "text": "视频会议、网页或其他软件里显示的二维码，点“识别屏幕上的二维码”，选择窗口即可直接识别，不需要手机。"
-    },
-    {
-      "title": "PDF 中的二维码",
-      "text": "门票、发票和登机牌常以 PDF 形式发送。拖入文件即可检查所有页面；如果有多个码，会按页码逐一列出。"
-    }
-  ],
   "sections": [
     {
       "title": "查看 WiFi 二维码的密码",
@@ -186,10 +135,6 @@ export default {
       "text": "识别在你的浏览器中完成，引擎运行在你自己的设备上。照片、摄像头画面、PDF 和码的内容都不会发送到任何服务器，页面加载后甚至可以离线使用。\n\n记录只保存在这个浏览器里，你可以随时关闭或清除。"
     }
   ],
-  "formatsTitle": "支持的码制",
-  "formatsText": "支持所有常见的二维码和条形码，任意角度，深色底或浅色底均可。",
-  "formats2d": "二维码",
-  "formats1d": "条形码",
   "faq": [
     {
       "question": "如何在电脑上识别二维码？",
@@ -228,9 +173,28 @@ export default {
       "answer": "不需要。它在手机或电脑上的任何现代浏览器中都能免费使用，无需注册。你可以把页面添加到主屏幕，像应用一样打开。"
     }
   ],
-  "footerTagline": "免费在线二维码和条形码识别器，只显示内容，不替你打开。",
-  "privacyContent": "我们重视你的隐私。\n\n所有识别都在你的浏览器本地完成。任何图片、摄像头画面、PDF、解码出的文字或链接都不会发送到我们的服务器，我们也不记录你扫描的内容。\n\n如果开启了记录，你的扫码结果只保存在这个浏览器的本地存储中。你可以随时在工具中清除它们或关闭记录。",
   "chooseFiles": "选择文件",
   "busyFile": "正在读取第 {n}/{total} 个文件…",
-  "copyClean": "复制（去除跟踪参数）"
+  "copyClean": "复制（去除跟踪参数）",
+  "siteLead": "用相机、照片或屏幕读取二维码和条形码,打开前先看清内容。",
+  "guideTitle": "如何在线识别二维码",
+  "guideSteps": [
+    {
+      "title": "在手机上：用摄像头",
+      "text": "点“用摄像头扫码”，第一次允许访问后对准二维码。会自动识别、震动并显示内容。光线暗时打开手电筒，二维码小或远时使用缩放。"
+    },
+    {
+      "title": "在电脑上：拖入或粘贴图片",
+      "text": "二维码在邮件、聊天或照片里？把文件拖进框里，或截图后在本页按 Ctrl+V。小的、旋转的或反色的二维码也能找到。"
+    },
+    {
+      "title": "屏幕上显示的二维码",
+      "text": "视频会议、网页或其他软件里显示的二维码，点“识别屏幕上的二维码”，选择窗口即可直接识别，不需要手机。"
+    },
+    {
+      "title": "PDF 中的二维码",
+      "text": "门票、发票和登机牌常以 PDF 形式发送。拖入文件即可检查所有页面；如果有多个码，会按页码逐一列出。"
+    }
+  ],
+  "seo_title_exact": true
 };

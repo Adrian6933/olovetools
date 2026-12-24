@@ -14,7 +14,6 @@ export default {
     "Extrair páginas de PDF",
     "Conversor de PDF sem upload"
   ],
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "Como assino um PDF?",

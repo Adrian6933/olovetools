@@ -1,6 +1,5 @@
 export default {
   "title": "JWTBolt",
-  "faqTitle": "Questions fréquentes",
   "seo_title": "Décoder un JWT en ligne : lire, vérifier et créer des jetons",
   "seoH1": "Décoder et vérifier un JWT en ligne",
   "seo_description": "Collez un JWT et voyez pour qui il est, quand il expire et si la signature est authentique. Créez vos jetons et copiez le code pour les vérifier. Rien ne quitte votre navigateur.",

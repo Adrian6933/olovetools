@@ -144,7 +144,6 @@ export default {
     "javascript 正则测试",
     "命名捕获组"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "什么是正则表达式？",

@@ -93,7 +93,6 @@ export default {
     "nextFormat": "Change format",
     "nextWatermark": "Add a watermark"
   },
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "Can anyone else see my camera while I test it?",

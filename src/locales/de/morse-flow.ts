@@ -1,6 +1,5 @@
 export default {
   "title": "MorseFlow",
-  "faqTitle": "Häufig gestellte Fragen",
   "listenIntro": "Halte das Mikrofon an den Morseton und lies mit.",
   "nextStepTitle": "Weitermachen",
   "seo_description": "Text in Morse und zurück übersetzen, anhören, mit dem Bildschirm blinken oder den Ton laden. Nach Gehör lernen, per Mikrofon entschlüsseln und für Armband oder Tattoo zeichnen. Kostenlos.",

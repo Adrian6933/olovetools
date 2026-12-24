@@ -15,7 +15,6 @@ export default {
     "diceware",
     "offline"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "Are the passwords saved anywhere?",

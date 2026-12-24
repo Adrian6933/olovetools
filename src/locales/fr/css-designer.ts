@@ -21,7 +21,6 @@ export default {
     "Bordures Arrondies Élégantes",
     "Éditeur CSS en Ligne"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Comment faire un effet verre en CSS ?",

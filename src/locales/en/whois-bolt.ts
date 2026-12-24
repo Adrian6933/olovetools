@@ -12,7 +12,6 @@ export default {
     "dnssec check",
     "reverse dns lookup"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "Can I see the owner’s name?",

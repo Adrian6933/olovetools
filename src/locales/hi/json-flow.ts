@@ -57,7 +57,6 @@ export default {
     "JSON मरम्मत",
     "JSON Lines"
   ],
-  "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
   "faq": [
     {
       "question": "क्या मेरा डेटा कहीं भेजा जाता है?",

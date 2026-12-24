@@ -73,7 +73,6 @@ export default {
     "sql lisible",
     "linter sql"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Quelles bases de données comprend-il ?",

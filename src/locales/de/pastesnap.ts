@@ -1,60 +1,10 @@
 export default {
-  "resetHint": "Neu anfangen",
   "pasteBtn": "Einfügen",
-  "selectImage": "Bild auswählen",
   "dropPrompt": "Ziehen & ablegen, einfügen oder Bild auswählen",
-  "copyBtn": "Kopieren",
-  "copiedBtn": "Kopiert!",
   "title": "PasteSnap",
-  "description": "Der schnellste Weg, Bilder aus der Zwischenablage zu speichern.",
-  "pastePrompt": "Drücken Sie Strg + V, um ein Bild einzufügen",
-  "downloadBtn": "Herunterladen",
-  "moreFormats": "Herunterladen als…",
-  "dropHere": "Bilder hier ablegen, um sie hinzuzufügen",
-  "downloadAllBtn": "Alle herunterladen",
-  "clearBtn": "Alles löschen",
-  "convertBtn": "Format ändern",
-  "noImageFound": "Kein Bild gefunden.",
-  "pastedAt": "Eingefügt um",
-  "onlineClipboardUtility": "Online-Zwischenablage-Tool",
-  "autoPasteActive": "Auto-Einfügen aktiv",
-  "windowInactive": "Fenster inaktiv",
-  "waitingForImage": "Warte auf Bild...",
-  "imagesInCollection": "Bilder in Ihrer Sammlung",
-  "pasteMore": "Fügen Sie weitere Bilder ein, um sie hinzuzufügen",
-  "features": [
-    {
-      "title": "Einfügen nur auf Zuruf",
-      "text": "Strg+V, Ablegen oder der Einfügen-Knopf. Die alte Fassung las die Zwischenablage beim Laden und danach bei jedem Fokuswechsel; jetzt wird nichts gelesen, bevor du etwas drückst."
-    },
-    {
-      "title": "Formate, die er wirklich schreiben kann",
-      "text": "PNG, JPG, WebP und AVIF, jedes geprüft, indem ein echtes Pixel kodiert wird — ein Browser ohne AVIF-Encoder liefert ein falsch etikettiertes PNG statt zu scheitern, und nur dieser Test fängt das ab."
-    },
-    {
-      "title": "Den Stapel umwandeln, ohne einzufrieren",
-      "text": "Die Kodierung läuft in einem Web Worker auf übertragenen Bitmaps, die Seite bleibt bedienbar und der Fortschritt ist echt. Wähle einzelne oder alle."
-    },
-    {
-      "title": "Liest, was dein Handy wirklich aufnimmt",
-      "text": "HEIC und HEIF vom iPhone, TIFF, SVG, GIF und AVIF, mit angewandter EXIF-Drehung, damit Hochformatfotos nicht liegend umgewandelt werden."
-    }
-  ],
-  "footerCredit": "Teil der oLoveTools-Suite",
-  "seoHeroTitle": "In Sekunden aus der Zwischenablage einfügen und speichern.",
   "seo_title": "Bild aus Zwischenablage einfügen und als PNG, JPG, WebP speichern | PasteSnap",
   "seoH1": "Bild aus der Zwischenablage einfügen und speichern",
-  "seoHeroText": "Drücken Sie einfach Strg+V und laden Sie Ihr Bild sofort herunter.",
-  "seo_description": "Screenshot mit Strg+V einfügen und in Sekunden als PNG, JPG oder WebP herunterladen. Kostenlos, privat, ohne Uploads und ohne Registrierung.",
-  "seoHeroList": [
-    "PNG, JPG, WebP und AVIF, in der Qualität deiner Wahl",
-    "HEIC, TIFF, SVG und GIF werden beim Import gelesen",
-    "Nichts wird hochgeladen, nichts ungefragt aus der Zwischenablage gelesen"
-  ],
-  "seoBrowserSpeedTitle": "Browser-basierte Geschwindigkeit",
-  "seoBrowserSpeedText": "Alles wird lokal verarbeitet. Sicher, schnell und kostenlos.",
-  "seoSecondaryTitle": "Das ultimative Tool für Designer und Entwickler.",
-  "seoKeywordsTitle": "Schlüsselwörter",
+  "seo_description": "Strg+V drücken und der Screenshot wird zur PNG-, JPG- oder WebP-Datei. Daten verdecken, Pfeile und Hintergrund ergänzen, mehrere verbinden. Gratis, ohne Upload.",
   "seoKeywords": [
     "Bild einfügen",
     "Zwischenablage speichern",
@@ -71,86 +21,36 @@ export default {
     "Zwischenablage-Bild-Speicher",
     "Sofortiger PNG-Download"
   ],
-  "seoUseCaseTitle": "Anwendungsfall",
-  "seoUseCaseText": "Screenshots von Slack oder Teams direkt als PNG speichern.",
-  "seoPrivacyTitle": "Privatsphäre",
-  "seoPrivacyText": "Ihre Bilder gehören Ihnen. Wir speichern nichts.",
-  "faqTitle": "Häufig gestellte Fragen",
   "faq": [
     {
-      "question": "Liest PasteSnap meine Zwischenablage von selbst?",
-      "answer": "Nicht mehr. Die alte Fassung rief die Clipboard-API beim Laden und bei jedem Fensterfokus auf, sodass die Rückkehr zum Tab holte, was du kopiert hattest. Jetzt wird die Zwischenablage nur gelesen, wenn du auf Einfügen drückst oder selbst Strg+V machst."
+      "question": "Wie sichere ich ein Bild aus der Zwischenablage?",
+      "answer": "Seite öffnen, Strg+V drücken und herunterladen. Mit automatischem Download wird die Datei gleich beim Einfügen gesichert."
     },
     {
-      "question": "In welche Formate kann ich umwandeln?",
-      "answer": "PNG, JPG, WebP und, wo der Browser es kann, AVIF. Die Unterstützung wird geprüft, indem tatsächlich ein Ein-Pixel-Bild kodiert und der zurückgegebene Typ kontrolliert wird — ein Browser ohne AVIF-Encoder liefert ein als AVIF etikettiertes PNG, statt einen Fehler zu werfen."
+      "question": "Wie mache ich einen Screenshot?",
+      "answer": "Windows: Windows + Umschalt + S. Mac: Ctrl + Cmd + Umschalt + 4. Beide legen ihn in die Zwischenablage."
     },
     {
-      "question": "Warum ging mein iPhone-Foto vorher nicht?",
-      "answer": "HEIC besteht eine naive `image/*`-Prüfung, aber kein Desktop-Browser dekodiert es, also legte die alte Fassung kommentarlos einen kaputten Eintrag an. HEIC und HEIF laufen jetzt beim Import durch einen Konverter, ebenso TIFF und SVG."
+      "question": "Lässt sich Verdecktes wiederherstellen?",
+      "answer": "Nein. Die Blöcke darüber sind zufällig gezeichnet und enthalten nichts von dem, was darunter war. In der Datei gibt es nichts wiederherzustellen."
     },
     {
-      "question": "Werden meine Bilder irgendwohin hochgeladen?",
-      "answer": "Nein. Dekodierung, Umwandlung und ZIP-Packen passieren in deinem Browser. Zu keinem Zeitpunkt gibt es einen Serveraufruf, und beim Schließen des Tabs ist alles weg."
-    },
-    {
-      "question": "Friert ein großer Stapel die Seite ein?",
-      "answer": "Nein. Die Kodierung läuft in einem Web Worker, und jedes Bild wird als übertragene Bitmap übergeben: zwischen den Threads werden keine Pixel kopiert, und die Seite bleibt bedienbar, während der Zähler läuft."
-    },
-    {
-      "question": "Welche Qualität soll ich nehmen?",
-      "answer": "Für Screenshots zum Teilen wiegt WebP bei etwa 80% meist einen Bruchteil des entsprechenden JPEG, ohne sichtbaren Unterschied. Bleib bei PNG, wenn du exakte Pixel oder Transparenz brauchst."
+      "question": "Geht das am Handy?",
+      "answer": "Ja. Bild kopieren, auf Einfügen tippen und erlauben oder den Screenshot aus der Galerie wählen."
     }
   ],
-  "footerTagline": "Helfen beim Bauen, Designen und Erstellen.",
-  "privacyPolicy": "Datenschutzrichtlinie",
-  "termsOfService": "Nutzungsbedingungen",
-  "cookiePolicy": "Cookie-Richtlinie",
-  "cookieConsentMessage": "Wir verwenden Cookies, um Ihre Erfahrung zu verbessern.",
-  "acceptCookies": "Akzeptieren",
-  "contactForIdeas": "Kontakt für Ideen und Feedback:",
-  "emailCopied": "E-Mail in die Zwischenablage kopiert!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "Ihre Privatsphäre ist uns wichtig.\n\nWir sammeln nur Informationen, die zur Bereitstellung unseres Dienstes erforderlich sind. Dazu gehören technische Daten über Ihren Browser und Ihr Gerät, um sicherzustellen, dass das Tool korrekt funktioniert.\n\nWir speichern, verfolgen oder analysieren niemals Ihre Bilder. Die gesamte Verarbeitung erfolgt lokal in Ihrem Browser, sodass Ihre Daten niemals Ihr Gerät verlassen.",
-  "termsContent": "Durch die Nutzung von PasteSnap stimmen Sie diesen Bedingungen zu.\n\n1. Dieses Tool wird \"wie besehen\" ohne jegliche Garantie bereitgestellt.\n2. Wir sind nicht verantwortlich für Datenverluste oder Probleme, die sich aus der Nutzung dieses Tools ergeben.\n3. Sie sind für die Inhalte verantwortlich, die Sie mit diesem Tool verarbeiten.\n4. Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern.",
-  "cookiesContent": "Wir verwenden Cookies, um Ihre Erfahrung zu verbessern.\n\n1. Essentielle Cookies: Erforderlich für die grundlegende Funktionalität der Website.\n2. Präferenz-Cookies: Werden verwendet, um Ihre Sprach- und Cookie-Zustimmungseinstellungen zu speichern.\n\nSie können Cookies jederzeit über Ihre Browsereinstellungen verwalten oder deaktivieren.",
-  "contact": "Kontakt",
-  "heroBadge": "Zwischenablage zu Bilddatei",
-  "acceptedHint": "PNG · JPG · WebP · AVIF · GIF · HEIC · TIFF · SVG",
-  "clipboardUnsupported": "Dieser Browser kann die Zwischenablage nicht lesen. Nutze Strg+V.",
   "clipboardEmpty": "Kein Bild in der Zwischenablage.",
   "clipboardDenied": "Dein Browser hat den Zugriff auf die Zwischenablage blockiert. Nutze Strg+V.",
-  "rejectedTitle": "Nicht hinzugefügt",
   "rejectUnsupported": "ist kein Bild",
   "rejectDecode": "konnte nicht dekodiert werden",
-  "rejectTooBig": "ist größer als 40 MB",
-  "selectAll": "Alle auswählen",
   "removeBtn": "Entfernen",
-  "expand": "Vergrößern",
   "close": "Schließen",
-  "decodedNote": "Beim Import umgewandelt",
   "copyFail": "Dein Browser hat die Zwischenablage blockiert.",
-  "backToTop": "Nach oben",
-  "labelFormat": "Ausgabeformat",
-  "formatUnavailable": "Dein Browser kann dieses Format nicht kodieren",
   "labelQuality": "Qualität",
-  "qualityHint": "Unter 85% sieht man kaum einen Unterschied, die Datei ist aber viel kleiner.",
   "labelMaxSize": "Längste Seite",
   "sizeOriginal": "Original",
-  "labelFlatten": "Transparenz auflösen auf",
-  "flattenHint": "JPEG hat keinen Alphakanal, transparente Pixel brauchen also eine Farbe.",
-  "convertedLabel": "umgewandelt",
-  "howTitle": "So funktioniert es",
-  "howStep1Title": "Einfügen, ablegen oder wählen",
-  "howStep1Text": "Strg+V mit einem Screenshot, Dateien ablegen oder auf Einfügen klicken. Aus deiner Zwischenablage wird nichts gelesen, bis du es willst: PasteSnap bedient sich nicht mehr selbst, sobald der Tab wieder aktiv wird.",
-  "howStep2Title": "Format und Qualität wählen",
-  "howStep2Text": "PNG, JPG, WebP und AVIF, wenn dein Browser es wirklich kodieren kann — geprüft wird das, indem ein Pixel kodiert wird, denn ein Browser ohne AVIF-Encoder liefert still ein PNG statt zu scheitern. Stelle Qualität und längste Seite ein und sieh das Gewicht vorher und nachher.",
-  "howStep3Title": "Herunterladen oder weiterschicken",
-  "howStep3Text": "Ein Bild, eine Auswahl oder die ganze Galerie als ZIP. Direkt in die Zwischenablage kopieren oder das Ergebnis ohne Umweg an CompressSnap, CropSnap oder CleanSnap übergeben.",
   "nextStepTitle": "Weiter geht es",
-  "nextStepHint": "Das Bild reist mit — kein erneuter Upload",
   "nextCompress": "Komprimieren",
-  "nextCrop": "Zuschneiden",
   "nextClean": "Objekte entfernen",
   "nextWatermark": "Wasserzeichen hinzufügen",
   "nextMeme": "Meme daraus machen",
@@ -176,5 +76,19 @@ export default {
   "backdrop": "Hintergrund",
   "margin": "Rand",
   "corners": "Ecken",
-  "shadow": "Schatten"
+  "shadow": "Schatten",
+  "step1Title": "Screenshot einfügen",
+  "step1Text": "Strg+V oder Cmd+V am Mac. Auch mehrere nacheinander.",
+  "step2Title": "Bei Bedarf bearbeiten",
+  "step2Text": "Daten verdecken, zuschneiden, Pfeil zeichnen oder Hintergrund mit runden Ecken geben.",
+  "step3Title": "Als Datei sichern",
+  "step3Text": "Oder erneut kopieren und fertig bearbeitet in einen Chat einfügen.",
+  "feat1Title": "Privates verdecken",
+  "feat1Text": "Namen, Gesichter, Kartennummern: Kasten darüberziehen, und in der gesicherten Datei sind sie endgültig weg.",
+  "feat2Title": "Bereit zum Zeigen",
+  "feat2Text": "Farbiger Hintergrund, Rand und weicher Schatten machen aus einem Screenshot etwas zum Posten.",
+  "feat3Title": "Mehrere in einem",
+  "feat3Text": "Einen langen Chat oder mehrere Schritte zu einem Bild verbinden, untereinander oder nebeneinander.",
+  "feat4Title": "Nur wenn du einfügst",
+  "feat4Text": "Die Seite liest die Zwischenablage nie von selbst, und Eingefügtes bleibt im Browser."
 };

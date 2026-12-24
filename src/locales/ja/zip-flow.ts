@@ -19,7 +19,6 @@ export default {
     "ローカルZIPツール",
     "アップロード不要のZIP"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "WinRARなしでRARを開けますか？",

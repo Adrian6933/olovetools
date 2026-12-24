@@ -10,7 +10,6 @@ export default {
     "kostenloser Videoeditor ohne Wasserzeichen",
     "CapCut-Alternative"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Kommt ein Wasserzeichen auf mein Video?",

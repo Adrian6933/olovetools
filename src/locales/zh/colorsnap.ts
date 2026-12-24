@@ -72,7 +72,6 @@ export default {
     "tailwind 调色板",
     "色盲模拟器"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "可以用哪些图片?",

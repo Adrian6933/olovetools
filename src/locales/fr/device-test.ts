@@ -93,7 +93,6 @@ export default {
     "nextFormat": "Changer de format",
     "nextWatermark": "Ajouter un filigrane"
   },
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Quelqu’un d’autre peut-il voir ma caméra pendant le test ?",

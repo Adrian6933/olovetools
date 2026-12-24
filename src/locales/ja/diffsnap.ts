@@ -29,7 +29,6 @@ export default {
     "ファイル比較",
     "バージョン照合"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "WordやPDFを2つ比較できますか？",

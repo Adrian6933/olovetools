@@ -42,7 +42,6 @@ export default {
     "音節カウンター",
     "無料の文章解析"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "何ページ分になりますか？",

@@ -10,7 +10,6 @@ export default {
     "editor de vídeo grátis sem marca d’água",
     "alternativa ao CapCut"
   ],
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Ele coloca marca d'água no meu vídeo?",

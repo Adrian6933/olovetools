@@ -15,7 +15,6 @@ export default {
     "diceware",
     "офлайн"
   ],
-  "faqTitle": "Часто задаваемые вопросы",
   "faq": [
     {
       "question": "Пароли где-то сохраняются?",

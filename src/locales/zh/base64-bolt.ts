@@ -77,7 +77,6 @@ export default {
     "在线解码 base64",
     "base64 十六进制查看器"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "为什么令牌在别处出错,在这里可以?",

@@ -144,7 +144,6 @@ export default {
     "JavaScript-Regex-Tester",
     "benannte Erfassungsgruppen"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Was ist ein regulärer Ausdruck?",

@@ -35,7 +35,6 @@ export default {
     "rfc-3986-kodierung",
     "tracking-links säubern"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Was sind fbclid, gclid und utm?",

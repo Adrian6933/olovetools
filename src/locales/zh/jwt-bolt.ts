@@ -1,6 +1,5 @@
 export default {
   "title": "JWTBolt",
-  "faqTitle": "常见问题",
   "seo_title": "在线 JWT 解码：读取、验证和生成令牌",
   "seoH1": "JWT 在线解码与验证",
   "seo_description": "粘贴 JWT，查看归属、过期时间以及签名是否真实。还能创建令牌并复制验证代码。数据不离开浏览器。",

@@ -3,7 +3,6 @@ export default {
   "seo_title": "Criar GIF: transforme vídeo e fotos em GIF grátis",
   "seoH1": "Converter vídeo em GIF online",
   "seo_description": "Crie um GIF de um vídeo, fotos ou outro GIF. Corte, enquadre, mude a velocidade, inverta, adicione texto e limite o tamanho. Sem marca d’água.",
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "Quanto o GIF pode durar?",

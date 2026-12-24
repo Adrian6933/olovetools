@@ -49,7 +49,6 @@ export default {
     "WebPメタデータクリーナー",
     "HEICのEXIF削除"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "写真の撮影場所を知るには?",

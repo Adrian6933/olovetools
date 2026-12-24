@@ -1,13 +1,9 @@
 export default {
-  "resetHint": "重新开始",
   "title": "QRBolt",
-  "badge": "二维码生成器",
-  "description": "用渐变、自定义形状和你自己的标志设计二维码，并在打印之前验证它确实能被扫出来。所有内容都不会离开你的浏览器。",
   "seo_title": "免费二维码生成器 – 带 Logo 的个性化二维码 | QRBolt",
   "seoH1": "免费二维码生成器（可加 Logo）",
-  "seo_description": "创建带有自定义Logo、颜色渐变和独特圆点形状的二维码。100%客户端处理，免费且安全。一键下载高品质PNG或SVG格式。",
+  "seo_description": "为链接、WiFi、WhatsApp、联系人、活动或付款制作二维码,可加颜色、标志和边框,永不过期。单个或数百个,PNG 或 SVG。免费。",
   "tabContent": "内容",
-  "tabDesign": "外观",
   "tabLogo": "标志",
   "labelMode": "二维码类型",
   "modeUrl": "链接",
@@ -18,14 +14,9 @@ export default {
   "modeTel": "电话",
   "modeVcard": "联系人",
   "modeGeo": "位置",
-  "placeholderUrl": "https://example.cn",
   "placeholderText": "在这里输入你的内容…",
   "placeholderWifiSsid": "我家的网络",
   "placeholderEmail": "contact@example.cn",
-  "placeholderSubject": "主题",
-  "placeholderBody": "正文…",
-  "placeholderPhone": "+8613800001111",
-  "placeholderSms": "短信内容…",
   "labelWifiSsid": "网络名称（SSID）",
   "labelWifiPassword": "密码",
   "labelWifiSecurity": "加密方式",
@@ -44,8 +35,6 @@ export default {
   "labelJobTitle": "职位",
   "labelWebsite": "网站",
   "labelAddress": "地址",
-  "labelCapacity": "数据量",
-  "unitBytes": "字节",
   "capacityOverflow": "在当前纠错级别下，二维码装不下这么多数据。请缩短内容，或者降低纠错级别。",
   "labelDotType": "码点形状",
   "labelCornerType": "定位角外框",
@@ -57,8 +46,6 @@ export default {
   "shapeClassy": "雅致",
   "shapeClassyRounded": "雅致圆角",
   "shapeExtraRounded": "超圆角",
-  "labelColorType": "填充",
-  "colorSolid": "纯色",
   "colorGradient": "渐变",
   "labelMainColor": "码点颜色",
   "labelBgColor": "背景",
@@ -66,103 +53,41 @@ export default {
   "labelGradientType": "渐变类型",
   "gradLinear": "线性",
   "gradRadial": "径向",
-  "labelGradientColor1": "起始颜色",
   "labelGradientColor2": "结束颜色",
   "labelGradientRotation": "角度",
   "labelCustomCorners": "三个定位角单独着色",
   "labelCornerColor": "定位角颜色",
   "labelUploadLogo": "你自己的图片",
-  "labelPresetLogo": "品牌标志",
   "logoPresetNone": "不用",
-  "browseBtn": "浏览…",
-  "removeBtn": "移除",
   "logoTooLarge": "这张图超过 2 MB，请换一张小一点的。",
   "labelLogoSize": "标志大小",
-  "labelLogoMargin": "标志留白",
   "labelClearDots": "清空标志后面的码点",
   "logoOverEcc": "这个标志遮住的图案超出了纠错能力可以还原的范围。请把级别提到 H，或者把标志缩小。",
-  "encoderTitle": "编码",
   "labelEcc": "纠错级别",
   "eccAuto": "自动",
   "labelExportSize": "导出尺寸",
   "labelQuietZone": "静区",
   "unitModules": "个码元",
-  "statVersion": "版本",
-  "statContrast": "对比度",
-  "statInverted": "反色",
   "previewTitle": "实时预览",
-  "checkScanBtn": "验证能否扫出",
   "scanPass": "已正确读回",
-  "scanFail": "扫不出来",
   "scanLowContrast": "两种颜色太接近了。扫描器会把图像二值化，所以浅背景上的深色图案才管用。",
   "scanInverted": "这是深底浅码。很多读取器不接受反色的二维码——把两种颜色对调一下。",
   "scanMismatch": "解码出来的内容和你输入的不一样。",
   "scanUndecodable": "没有任何读取器能在导出的图里找到二维码。请缩小标志、提高纠错级别，或者加大对比度。",
-  "downloadBtnPng": "PNG",
-  "downloadBtnSvg": "SVG",
-  "downloadBtnJpg": "下载 JPEG",
   "resetBtn": "全部重置",
   "localNote": "在你的浏览器里生成。不统计扫描，也没有跳转服务。",
-  "readerCta": "想读取二维码？打开二维码读取器",
   "readerCtaLong": "改为读取二维码",
   "nextStepTitle": "继续处理",
-  "nextCompress": "压缩它",
-  "nextCrop": "裁剪它",
   "nextFormat": "换个格式",
   "nextWatermark": "加水印",
-  "howItWorksTitle": "工作原理",
-  "step1Title": "选择内容",
-  "step1Text": "链接、文本、Wi-Fi、联系人名片、电话、短信、邮件或地图位置。",
-  "step2Title": "设计外观",
-  "step2Text": "形状、渐变、透明背景，以及中间你自己的标志。",
-  "step3Title": "证明它能扫",
-  "step3Text": "导出的图会用真正的读取器重新解码，并和你输入的内容比对。",
-  "step4Title": "导出大图",
-  "step4Text": "最高 2048 px 的 PNG，或分辨率无限的 SVG，也可以直接送到别的工具。",
-  "scrollTopLabel": "回到顶部",
+  "step1Title": "决定扫码打开什么",
+  "step1Text": "网站、WiFi 网络、WhatsApp、联系人、活动或银行转账。",
+  "step2Title": "个性化",
+  "step2Text": "颜色、形状、标志,以及带「扫一扫」之类文字的边框。",
+  "step3Title": "下载并打印",
+  "step3Text": "打印用 SVG,任意尺寸都清晰;屏幕用 PNG。并会自动测试能否扫描。",
   "statusInit": "输入内容，二维码会随着你打字实时生成。",
-  "statusDone": "你的二维码已经好了。",
   "statusError": "二维码引擎加载失败。请重新加载页面再试。",
-  "features": [
-    {
-      "title": "经得起扫描的设计",
-      "text": "码点形状、渐变、独立着色的定位角，以及中间的标志——纠错级别会随之调整。"
-    },
-    {
-      "title": "100% 本地且私密",
-      "text": "你的链接、Wi-Fi 密码和标志都在浏览器内存里处理。不上传任何东西，也不统计任何扫描。"
-    },
-    {
-      "title": "大到足以印刷",
-      "text": "最高导出 2048 px，或者用在广告牌上依然锐利的 SVG。四周带符合 ISO 的静区。"
-    }
-  ],
-  "extraFeatures": [
-    {
-      "title": "货真价实的可读性检查",
-      "text": "导出的图会被真正的二维码读取器重新解码，所以「能扫出来」是量出来的结论，不是一厢情愿。"
-    },
-    {
-      "title": "大家要的内容类型都有",
-      "text": "vCard 联系人、电话号码、地图坐标、Wi-Fi、短信和邮件，每一种都严格按规范转义。"
-    },
-    {
-      "title": "与整套工具串联",
-      "text": "把二维码直接送去压缩、裁剪、转换或加水印，也可以把抠好的图拿来当标志。"
-    }
-  ],
-  "footerCredit": "oLoveTools 套件的一部分",
-  "seoHeroTitle": "经过验证确实能扫的定制二维码",
-  "seoHeroText": "再好看的二维码，手机读不出来就一文不值，而大多数生成器会让你做出这样的码却从不提醒。QRBolt 会根据标志大小设定纠错级别，保留符合 ISO 的静区，在对比度不足时给出警告，最后再把成品图解码一遍，证明整件事真的成立。",
-  "seoHeroList": [
-    "无需注册，没有上限",
-    "免费且无水印",
-    "永不过期的静态码"
-  ],
-  "seoBrowserSpeedTitle": "唯一算数的那项检查",
-  "seoBrowserSpeedText": "按一下按钮，导出的 PNG 就会经过一个真正的二维码解码器。如果回来的正是你输入的文字，那它就能扫。如果不是，我们会告诉你原因：对比度不够、码是反色的，或者标志超出了纠错能力可以还原的范围。",
-  "seoSecondaryTitle": "一个永远不离开你设备的完整二维码生成器",
-  "seoKeywordsTitle": "关键词",
   "seoKeywords": [
     "自定义二维码生成",
     "Logo二维码在线制作",
@@ -173,52 +98,24 @@ export default {
     "渐变二维码生成",
     "渐变二维码生成器"
   ],
-  "seoUseCaseTitle": "菜单、包装、名片和海报",
-  "seoUseCaseText": "把码放在餐厅的桌牌、产品的包装盒、名片或者活动海报上。因为导出用的是印刷分辨率并且带真正的静区，缩小、过塑、贴上去之后它依然管用。",
-  "seoPrivacyTitle": "静态码，没有中间人",
-  "seoPrivacyText": "很多二维码服务给你的码指向他们自己的域名，好统计你的扫描次数并持续收费。QRBolt 把你的数据直接写进码里。它能永远用下去，离线也行，你的码和扫码的人之间不站着任何人。",
-  "faqTitle": "常见问题解答",
   "faq": [
     {
-      "question": "这些二维码是静态的还是动态的？",
-      "answer": "静态的。数据就在码本身里面，所以它不会过期、不需要订阅，也不经过任何人的跳转服务器。代价是诚实的：印出来之后就没法再改它指向哪里了。"
+      "question": "印好后能改目标吗?",
+      "answer": "不能,内容固定在码里。若可能变动,可指向自己的网页,再修改该网页。"
     },
     {
-      "question": "我怎么知道它真的能扫出来？",
-      "answer": "点「验证能否扫出」。导出的 PNG 会在你的浏览器里经过一个真正的二维码解码器，并和你输入的内容比对。通过就意味着相机读得出来；没通过则会告诉你是对比度、反色还是标志尺寸造成的。"
+      "question": "怎么做 WiFi 二维码?",
+      "answer": "选择 WiFi,准确填写网络名称和密码并打印。客人用相机扫码即可连接。拿到二维码的人也就拿到了密码。"
     },
     {
-      "question": "为什么加了标志码就坏了？",
-      "answer": "标志会遮住一部分图案，而只有纠错块能把它还原回来。H 级大约能恢复 30%，Q 级大约 25%。把级别留在自动，一旦标志需要它就会切到 H；标志大到超出可还原范围时，工具还会给出警告。"
+      "question": "应该印多大?",
+      "answer": "名片上至少 2 厘米。海报取扫描距离的十分之一:2 米远就印 20 厘米。周围要保留白边。"
     },
     {
-      "question": "静区是什么？为什么设成 4？",
-      "answer": "就是码周围那圈空白。ISO 标准要求四个码元，因为扫描器需要这道白边来判断码从哪里开始。导出时不留边距的码，在有纹理或有颜色的背景上经常读不出来。"
-    },
-    {
-      "question": "我该下载哪种格式？",
-      "answer": "要印刷或要改尺寸的一律用 SVG——它是矢量的，多大都清晰。网页用以及不接受 SVG 的应用，用 1024 或 2048 px 的 PNG。JPEG 只在被迫时才用：它有损，而且留不住透明背景。"
-    },
-    {
-      "question": "标志可以用任何格式吗？",
-      "answer": "PNG、JPEG、WebP 和 SVG 都行，最大 2 MB。你也可以挑一个品牌标志，或者把抠图工具里的成品直接送过来，不必先保存。"
-    },
-    {
-      "question": "Wi-Fi 二维码是怎么起作用的？",
-      "answer": "iOS 和 Android 的相机能识别 WIFI: 格式，并提示用码里的凭据加入网络，一个字都不用打。但请记住：拍下这个码的人就拿到了你的密码——把印出来的码当成写在纸上的钥匙来对待。"
+      "question": "商用也免费吗?",
+      "answer": "是的,生成和扫描次数不限,无需账号,没有水印。"
     }
   ],
-  "footerTagline": "完全在您的设备本地运行的免费自定义二维码生成器。",
-  "privacyPolicy": "隐私政策",
-  "termsOfService": "服务条款",
-  "cookiePolicy": "Cookie 政策",
-  "contactForIdeas": "如有建议或反馈，欢迎联系我们:",
-  "emailCopied": "邮箱地址已复制到剪贴板！",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "我们非常重视您的隐私。\n\n所有生成过程均在您的浏览器本地进行。网络名称、密码、链接、邮箱和Logo图片绝对不会发送到我们的服务器。我们不追踪任何扫码数据。\n\n生成的二维码完全归您所有。",
-  "termsContent": "使用 QRBolt 即表示您同意以下条款：\n\n1. 本工具按“原样”提供，不包含任何形式的保证。\n2. 我们对扫码失败、数据错误或因此造成的业务损失不承担任何责任。\n3. 您需自行对所编码内容的合法性负责。\n4. 我们保留随时修改这些条款的权利。",
-  "cookiesContent": "我们使用 Cookie 来提升使用体验。\n\n1. 维持技术运行所必需的必要 Cookie。\n2. 用于保存您的语言和偏好的偏好 Cookie。\n\n您可以在浏览器设置中进行管理。",
-  "contact": "联系我们",
   "oneTab": "单个",
   "bulkTab": "批量生成",
   "bulkHint": "每行一个，最多 500 个。用逗号加名称可指定文件名。",
@@ -251,5 +148,14 @@ export default {
   "qualityTitle": "质量与尺寸",
   "copyImage": "复制图片",
   "svgHint": "适合印刷",
-  "scanChecking": "正在检查能否扫描…"
+  "scanChecking": "正在检查能否扫描…",
+  "siteLead": "为链接、WiFi、联系人或付款制作二维码,可用自己的颜色和标志,永不过期。",
+  "feat1Title": "永不过期",
+  "feat1Text": "内容直接写在码里,没有中间商能停用它或事后收费。",
+  "feat2Title": "打印前先测试",
+  "feat2Text": "设计时有真正的扫码器在检查。若颜色或过大的标志导致无法识别,你现在就会知道,而不是印完 500 张传单之后。",
+  "feat3Title": "一次生成数百个",
+  "feat3Text": "粘贴列表,每行一个,同款样式的二维码打包 ZIP 下载,适合餐桌、商品或宾客。",
+  "feat4Title": "数据留在本地",
+  "feat4Text": "WiFi 密码或电话号码不会被发送,二维码在浏览器中生成。"
 };

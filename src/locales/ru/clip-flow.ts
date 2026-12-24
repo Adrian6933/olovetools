@@ -14,7 +14,6 @@ export default {
     "обрезка vod twitch",
     "видеоредактор twitch онлайн"
   ],
-  "faqTitle": "Часто Задаваемые Вопросы",
   "faq": [
     {
       "question": "Подойдёт любой канал?",

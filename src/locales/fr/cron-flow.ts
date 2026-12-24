@@ -160,7 +160,6 @@ export default {
     "prochaine exécution",
     "validateur cron"
   ],
-  "faqTitle": "Questions Fréquentes",
   "faq": [
     {
       "question": "Que signifient les cinq parties ?",

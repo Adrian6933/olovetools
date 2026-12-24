@@ -14,7 +14,6 @@ export default {
     "trouver event.code",
     "carte de disposition clavier"
   ],
-  "faqTitle": "Questions Fréquentes",
   "faq": [
     {
       "question": "Pourquoi la touche Fn ne s’allume-t-elle pas ?",

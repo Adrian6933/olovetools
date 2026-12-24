@@ -25,7 +25,6 @@ export default {
     "Hörbuchstimme",
     "Sprachsynthese"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Darf ich das Audio in meinen Videos nutzen?",

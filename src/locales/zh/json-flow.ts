@@ -57,7 +57,6 @@ export default {
     "JSON 修复",
     "JSON Lines"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "我的数据会被发送出去吗？",

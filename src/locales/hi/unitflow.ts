@@ -179,7 +179,6 @@ export default {
   "u_rem": "rem (16 px आधार)",
   "close": "बंद करें",
   "nextStepTitle": "आगे बढ़ें",
-  "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
   "faq": [
     {
       "question": "सेंटीमीटर को इंच में कैसे बदलें?",

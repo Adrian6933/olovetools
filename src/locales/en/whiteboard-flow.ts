@@ -12,7 +12,6 @@ export default {
     "online canvas",
     "offline"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "Can several people draw at once?",

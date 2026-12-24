@@ -29,7 +29,6 @@ export default {
     "Recortes con IA local",
     "Fotos para tienda online"
   ],
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "¿De verdad es gratis?",

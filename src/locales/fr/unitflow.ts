@@ -179,7 +179,6 @@ export default {
   "u_rem": "Rem (racine de 16 px)",
   "close": "Fermer",
   "nextStepTitle": "Continuez",
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Comment convertir des centimètres en pouces ?",

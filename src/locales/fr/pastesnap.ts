@@ -1,60 +1,10 @@
 export default {
-  "resetHint": "Recommencer",
   "pasteBtn": "Coller",
-  "selectImage": "Choisir une image",
   "dropPrompt": "Glissez-déposez, collez ou choisissez une image",
-  "copyBtn": "Copier",
-  "copiedBtn": "Copié !",
   "title": "PasteSnap",
-  "description": "Le moyen le plus rapide de sauvegarder des images du presse-papiers.",
-  "pastePrompt": "Appuyez sur Ctrl + V pour coller une image",
-  "downloadBtn": "Télécharger",
-  "moreFormats": "Télécharger en…",
-  "dropHere": "Déposez les images pour les ajouter",
-  "downloadAllBtn": "Tout télécharger",
-  "clearBtn": "Tout effacer",
-  "convertBtn": "Changer le format",
-  "noImageFound": "Aucune image trouvée.",
-  "pastedAt": "Collé à",
-  "onlineClipboardUtility": "Utilitaire de presse-papiers en ligne",
-  "autoPasteActive": "Auto-collage actif",
-  "windowInactive": "Fenêtre inactive",
-  "waitingForImage": "En attente d'image...",
-  "imagesInCollection": "Images dans votre collection",
-  "pasteMore": "Collez plus d'images pour les ajouter",
-  "features": [
-    {
-      "title": "Colle seulement quand vous le demandez",
-      "text": "Ctrl+V, glisser-déposer ou le bouton Coller. L'ancienne version lisait le presse-papiers au chargement puis à chaque retour sur l'onglet ; plus rien n'est lu sans une action de votre part."
-    },
-    {
-      "title": "Des formats qu'il sait vraiment écrire",
-      "text": "PNG, JPG, WebP et AVIF, chacun vérifie en encodant un vrai pixel : un navigateur sans encodeur AVIF renvoie un PNG mal étiqueté au lieu d'échouer, et ce test est le seul moyen de le détecter."
-    },
-    {
-      "title": "Convertit le lot sans figer la page",
-      "text": "L'encodage tourne dans un Web Worker sur des bitmaps transférés : la page reste réactive et le compteur de progression est réel. Choisissez-en quelques-unes ou tout sélectionner."
-    },
-    {
-      "title": "Lit ce que votre téléphone produit vraiment",
-      "text": "HEIC et HEIF d'iPhone, TIFF, SVG, GIF et AVIF, avec la rotation EXIF appliquée pour que les photos verticales ne soient pas converties couchées."
-    }
-  ],
-  "footerCredit": "Fait partie de la suite oLoveTools",
-  "seoHeroTitle": "Collez et enregistrez depuis votre presse-papiers en quelques secondes.",
   "seo_title": "Coller une image du presse-papiers et l'enregistrer en PNG, JPG, WebP | PasteSnap",
   "seoH1": "Coller une image du presse-papiers et l'enregistrer",
-  "seoHeroText": "Appuyez simplement sur Ctrl+V et téléchargez votre image instantanément.",
-  "seo_description": "Collez une capture avec Ctrl+V et téléchargez-la en PNG, JPG ou WebP en quelques secondes. Gratuit, privé, sans envoi de fichiers ni inscription.",
-  "seoHeroList": [
-    "PNG, JPG, WebP et AVIF, à la qualité que vous choisissez",
-    "HEIC, TIFF, SVG et GIF lus à l'import",
-    "Rien n'est envoyé, rien n'est lu dans le presse-papiers sans votre accord"
-  ],
-  "seoBrowserSpeedTitle": "Vitesse du navigateur",
-  "seoBrowserSpeedText": "Tout est traité localement, vos données ne sont jamais téléchargées.",
-  "seoSecondaryTitle": "L'outil ultime pour designers et développeurs.",
-  "seoKeywordsTitle": "Mots-clés",
+  "seo_description": "Faites Ctrl+V et votre capture devient un fichier PNG, JPG ou WebP. Masquez des données, ajoutez flèches et fond, assemblez-en plusieurs. Gratuit, sans envoi.",
   "seoKeywords": [
     "Coller une image",
     "Enregistrer le presse-papiers",
@@ -71,86 +21,36 @@ export default {
     "Sauvegarde image presse-papiers",
     "Téléchargement PNG instantané"
   ],
-  "seoUseCaseTitle": "Cas d'utilisation",
-  "seoUseCaseText": "Enregistrez vos captures Slack ou Teams en PNG.",
-  "seoPrivacyTitle": "Confidentialité",
-  "seoPrivacyText": "Vos images vous appartiennent. Nous ne stockons rien.",
-  "faqTitle": "Questions Fréquentes",
   "faq": [
     {
-      "question": "PasteSnap lit-il mon presse-papiers tout seul ?",
-      "answer": "Plus maintenant. L'ancienne version appelait la Clipboard API au chargement puis à chaque focus de la fenêtre : revenir sur l'onglet importait ce que vous aviez copié. Désormais le presse-papiers n'est lu que si vous cliquez sur Coller, ou si vous faites Ctrl+V vous-même."
+      "question": "Comment enregistrer une image du presse-papiers ?",
+      "answer": "Ouvrez cette page, faites Ctrl+V puis téléchargez. Avec le téléchargement automatique, le fichier est enregistré dès le collage."
     },
     {
-      "question": "Vers quels formats puis-je convertir ?",
-      "answer": "PNG, JPG, WebP et, quand le navigateur le permet, AVIF. La prise en charge est testée en encodant réellement une image d'un pixel et en vérifiant le type renvoyé, car un navigateur sans encodeur AVIF renvoie un PNG étiqueté AVIF au lieu de lever une erreur."
+      "question": "Comment faire une capture d'écran ?",
+      "answer": "Windows : Windows + Maj + S. Mac : Ctrl + Cmd + Maj + 4. Les deux la placent dans le presse-papiers."
     },
     {
-      "question": "Pourquoi ma photo iPhone ne marchait pas avant ?",
-      "answer": "Un HEIC passe un test naïf `image/*` mais aucun navigateur de bureau ne le décode : l'ancienne version ajoutait donc une entrée cassée sans explication. HEIC et HEIF passent maintenant par un convertisseur à l'import, comme TIFF et SVG."
+      "question": "Peut-on retrouver la partie masquée ?",
+      "answer": "Non. Les blocs qui la couvrent sont tracés au hasard et ne contiennent rien de ce qu'il y avait dessous : le fichier n'a rien à révéler."
     },
     {
-      "question": "Mes images sont-elles envoyées quelque part ?",
-      "answer": "Non. Le décodage, la conversion et la mise en ZIP se font dans votre navigateur. Aucun appel serveur a aucun moment, et fermer l'onglet efface tout."
-    },
-    {
-      "question": "Convertir un gros lot figé-t-il la page ?",
-      "answer": "Non. L'encodage tourne dans un Web Worker et chaque image est transmise comme bitmap transféré : aucun pixel n'est copié entre les threads et la page reste réactive pendant que le compteur avance."
-    },
-    {
-      "question": "Quelle qualité choisir ?",
-      "answer": "Pour des captures a partager, WebP autour de 80% pese généralement une fraction du JPEG équivalent sans différence visible. Restez en PNG s'il vous faut des pixels exacts ou de la transparence."
+      "question": "Ça marche sur téléphone ?",
+      "answer": "Oui. Copiez une image, touchez Coller et autorisez, ou choisissez la capture dans votre galerie."
     }
   ],
-  "footerTagline": "Vous aider à construire, concevoir et créer.",
-  "privacyPolicy": "Politique de confidentialité",
-  "termsOfService": "Conditions d'utilisation",
-  "cookiePolicy": "Politique des cookies",
-  "cookieConsentMessage": "Nous utilisons des cookies pour améliorer votre expérience.",
-  "acceptCookies": "Accepter",
-  "contactForIdeas": "Contact pour des idées et des commentaires :",
-  "emailCopied": "E-mail copié dans le presse-papiers !",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "Votre vie privée est importante pour nous.\n\nNous ne collectons que les informations nécessaires pour fournir notre service. Cela inclut des données techniques sur votre navigateur et votre appareil pour garantir que l'outil fonctionne correctement.\n\nNous ne stockons, ne suivons et n'analysons jamais vos images. Tout le traitement se fait localement dans votre navigateur, garantissant que vos données ne quittent jamais votre appareil.",
-  "termsContent": "En utilisant PasteSnap, vous acceptez ces conditions.\n\n1. Cet outil est fourni \"tel quel\" sans aucune garantie.\n2. Nous ne sommes pas responsables de toute perte de données ou problème découlant de l'utilisation de cet outil.\n3. Vous êtes responsable du contenu que vous traitez à l'aide de cet outil.\n4. Nous nous réservons le droit de modifier ces conditions à tout moment.",
-  "cookiesContent": "Nous utilisons des cookies pour améliorer votre expérience.\n\n1. Cookies essentiels : Nécessaires au fonctionnement de base du site.\n2. Cookies de préférence : Utilisés pour mémoriser vos paramètres de langue et de consentement aux cookies.\n\nVous pouvez gérer ou désactiver les cookies via les paramètres de votre navigateur à tout moment.",
-  "contact": "Contact",
-  "heroBadge": "Du presse-papiers à un fichier",
-  "acceptedHint": "PNG · JPG · WebP · AVIF · GIF · HEIC · TIFF · SVG",
-  "clipboardUnsupported": "Ce navigateur ne peut pas lire le presse-papiers. Utilisez Ctrl+V.",
   "clipboardEmpty": "Aucune image dans le presse-papiers.",
   "clipboardDenied": "Votre navigateur a bloque l'accès au presse-papiers. Utilisez Ctrl+V.",
-  "rejectedTitle": "Non ajoutées",
   "rejectUnsupported": "n'est pas une image",
   "rejectDecode": "n'a pas pu être décodée",
-  "rejectTooBig": "dépasse 40 Mo",
-  "selectAll": "Tout sélectionner",
   "removeBtn": "Retirer",
-  "expand": "Agrandir",
   "close": "Fermer",
-  "decodedNote": "Convertie à l'import",
   "copyFail": "Votre navigateur a bloque le presse-papiers.",
-  "backToTop": "Retour en haut",
-  "labelFormat": "Format de sortie",
-  "formatUnavailable": "Votre navigateur ne sait pas encoder ce format",
   "labelQuality": "Qualité",
-  "qualityHint": "En dessous de 85% la différence est invisible et le fichier bien plus léger.",
   "labelMaxSize": "Côté le plus long",
   "sizeOriginal": "Original",
-  "labelFlatten": "Aplatir la transparence sur",
-  "flattenHint": "JPEG n'a pas de canal alpha : les pixels transparents ont besoin d'une couleur.",
-  "convertedLabel": "converties",
-  "howTitle": "Comment ça marche",
-  "howStep1Title": "Collez, déposez ou choisissez",
-  "howStep1Text": "Ctrl+V pour une capture, déposez des fichiers ou cliquez sur Coller. Rien n'est lu dans votre presse-papiers sans votre accord : PasteSnap ne se sert plus tout seul à chaque retour sur l'onglet.",
-  "howStep2Title": "Choisissez format et qualité",
-  "howStep2Text": "PNG, JPG, WebP et AVIF quand votre navigateur sait vraiment l'encoder : on le vérifie en encodant un pixel, car un navigateur sans encodeur AVIF renvoie discretement un PNG au lieu d'échouer. Réglez la qualité et le côté le plus long, et comparez le poids avant/après.",
-  "howStep3Title": "Téléchargez ou envoyez plus loin",
-  "howStep3Text": "Une image, une sélection, ou toute la galerie en ZIP. Copiez dans le presse-papiers, ou transmettez le résultat a CompressSnap, CropSnap ou CleanSnap sans le télécharger puis le renvoyer.",
   "nextStepTitle": "Continuez",
-  "nextStepHint": "Votre image vous suit, sans réenvoi",
   "nextCompress": "Compressez-la",
-  "nextCrop": "Recadrez-la",
   "nextClean": "Effacez des objets",
   "nextWatermark": "Ajoutez un filigrane",
   "nextMeme": "Faites un même",
@@ -176,5 +76,19 @@ export default {
   "backdrop": "Arrière-plan",
   "margin": "Marge",
   "corners": "Coins",
-  "shadow": "Ombre"
+  "shadow": "Ombre",
+  "step1Title": "Collez votre capture",
+  "step1Text": "Ctrl+V, ou Cmd+V sur Mac. Vous pouvez en coller plusieurs à la suite.",
+  "step2Title": "Retouchez si besoin",
+  "step2Text": "Masquez des données, recadrez, dessinez une flèche ou ajoutez un fond aux coins arrondis.",
+  "step3Title": "Enregistrez en fichier",
+  "step3Text": "Ou recopiez-la pour la coller dans une discussion, déjà retouchée.",
+  "feat1Title": "Masquez le privé",
+  "feat1Text": "Noms, visages, numéros de carte : tracez un cadre dessus et ils disparaissent du fichier enregistré.",
+  "feat2Title": "Prête à montrer",
+  "feat2Text": "Un fond coloré, une marge et une ombre douce transforment une capture banale en image à publier.",
+  "feat3Title": "Plusieurs en une",
+  "feat3Text": "Réunissez une longue conversation ou des étapes en une seule image, l'une sous l'autre ou côte à côte.",
+  "feat4Title": "Seulement quand vous collez",
+  "feat4Text": "La page ne lit jamais votre presse-papiers d'elle-même, et ce que vous collez reste dans le navigateur."
 };

@@ -1,5 +1,4 @@
 export default {
-  "resetHint": "Recommencer",
   "title": "QR Reader",
   "manualLabel": "Collez le contenu brut d'un QR code",
   "analyseBtn": "Analyser",
@@ -47,46 +46,18 @@ export default {
   "verdictCleanHint": "Nous n'ouvrons toujours rien à votre place : la décision reste la vôtre.",
   "verdictCaution": "Mérite un second regard",
   "verdictSevere": "À traiter avec méfiance",
-  "warnInsecure": "Ce lien est en http simple : tout ce que vous y envoyez circule sans chiffrement.",
-  "warnPunycode": "Le domaine utilise du punycode. Ce peut être un nom accentué légitime, ou l'imitation d'un nom en qui vous avez confiance.",
-  "warnMixedScript": "Le domaine mélange les alphabets — le grand classique pour se faire passer pour un vrai site.",
-  "warnShortener": "C'est un raccourcisseur de liens : la vraie destination est cachée derrière une redirection.",
-  "warnIpHost": "Le lien pointe vers une adresse IP brute plutôt que vers un nom de domaine.",
-  "warnCredentials": "Le lien transporte un identifiant et un mot de passe à l'intérieur.",
-  "warnLongUrl": "Le lien est anormalement long, ce qui sert souvent à noyer la vraie destination.",
-  "warnOpenWifi": "Ce réseau n'a pas de mot de passe : le trafic qui y circule n'est pas chiffré.",
-  "warnExecutable": "Le lien pointe directement vers un fichier installable.",
   "errorBadImage": "Ce fichier n'a pas pu être lu comme une image.",
   "errorClipboardBlocked": "Votre navigateur a bloqué l'accès au presse-papiers. Appuyez plutôt sur Ctrl+V sur la page.",
-  "makerCtaLong": "Créer un QR code",
-  "footerCredit": "Part of the oLoveTools suite",
-  "faqTitle": "Questions fréquentes",
-  "privacyPolicy": "Politique de Confidentialité",
-  "termsOfService": "Conditions d'Utilisation",
-  "cookiePolicy": "Politique de Cookies",
-  "contactForIdeas": "Contact for ideas and comments:",
-  "emailCopied": "Copied!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "termsContent": "En utilisant QR Reader, vous acceptez ces conditions.\n\n1. Cet outil est fourni « en l'état », sans garantie.\n2. Les avertissements de sécurité sont des heuristiques, pas une garantie : un code sans avertissement peut malgré tout être malveillant.\n3. Vous êtes responsable de ce que vous choisissez d'ouvrir.\n4. Nous nous réservons le droit de modifier ces conditions à tout moment.",
-  "cookiesContent": "Nous utilisons des cookies pour améliorer votre expérience.\n\n1. Cookies essentiels : nécessaires au fonctionnement du site.\n2. Cookies de préférences : mémorisent votre langue et vos choix de cookies.\n\nVous pouvez les configurer dans les réglages de votre navigateur.",
   "contact": "Contact",
   "seo_title": "Lecteur QR code en ligne gratuit : caméra, image, écran ou PDF",
-  "seo_title_exact": true,
   "seo_description": "Scannez QR codes et codes-barres en ligne gratuitement : avec la caméra du téléphone ou la webcam, depuis une photo, une capture, un PDF ou votre écran. Affiche le mot de passe d'un QR WiFi, les contacts et les liens, signale les arnaques. Rien n'est envoyé.",
   "h1": "Lecteur de QR code en ligne",
-  "subtitle": "Scannez QR codes et codes-barres avec la caméra, depuis une photo, une capture, un PDF ou votre propre écran. Gratuit, sans appli, rien n'est envoyé.",
-  "heroPoints": [
-    "Sans appli ni inscription",
-    "Rien ne quitte votre appareil",
-    "N'ouvre jamais un lien tout seul"
-  ],
   "srcCamera": "Scanner avec la caméra",
   "srcCameraHint": "Visez le code, il se lit tout seul.",
   "srcWebcam": "Utiliser la webcam",
   "srcUpload": "Photo ou PDF",
   "srcPaste": "Coller une image",
   "srcScreen": "Lire un QR sur mon écran",
-  "srcScreenHint": "Pour un code dans une autre fenêtre, une visio ou une page web",
   "srcText": "J'ai déjà le texte du code",
   "dropTitle": "Déposez ici une image ou un PDF",
   "dropHint": "ou appuyez sur Ctrl+V pour coller une capture",
@@ -103,7 +74,6 @@ export default {
   "errorCameraMissing": "Aucune caméra trouvée sur cet appareil. Utilisez une photo ou une capture.",
   "errorInsecure": "La caméra ne fonctionne qu'avec une connexion sécurisée (https).",
   "errorNoClipboardImage": "Il n'y a pas d'image dans le presse-papiers. Copiez d'abord une capture du code.",
-  "emptyResult": "Le contenu du code s'affichera ici, en entier, avant que quoi que ce soit ne s'ouvre.",
   "resultTitle": "Résultat",
   "foundCount": "{n} codes trouvés",
   "pageLabel": "p. {n}",
@@ -147,27 +117,6 @@ export default {
   "keepHistoryLabel": "Garder un historique sur cet appareil",
   "historyPrivacy": "Il reste dans ce navigateur et n'est jamais envoyé nulle part.",
   "makerCardTitle": "Besoin de créer un QR code ?",
-  "makerCardText": "QRBolt crée des QR codes stylés et vérifie qu'ils se lisent avant l'impression.",
-  "guideTitle": "Comment lire un QR code en ligne",
-  "guideIntro": "Quatre façons de faire, selon l'endroit où se trouve le code. Toutes fonctionnent dans le navigateur, sur Android, iPhone, Windows et Mac, sans rien installer.",
-  "guideSteps": [
-    {
-      "title": "Sur téléphone : avec la caméra",
-      "text": "Touchez « Scanner avec la caméra », autorisez l'accès la première fois et visez le code. Il se lit tout seul, le téléphone vibre et le contenu s'affiche. La lampe aide dans le noir et le zoom pour les codes petits ou éloignés."
-    },
-    {
-      "title": "Sur ordinateur : déposez ou collez une image",
-      "text": "Le QR est dans un e-mail, une conversation ou une photo ? Glissez le fichier dans le cadre, ou faites une capture et appuyez sur Ctrl+V sur cette page. Il trouve aussi les codes petits, tournés ou inversés."
-    },
-    {
-      "title": "Un code affiché à l'écran",
-      "text": "Pour un QR montré dans une visio, une page web ou un autre logiciel, touchez « Lire un QR sur mon écran », choisissez la fenêtre et il est lu directement. Pas besoin de téléphone."
-    },
-    {
-      "title": "Dans un PDF",
-      "text": "Billets, factures et cartes d'embarquement arrivent souvent en PDF. Déposez le fichier et toutes les pages sont analysées ; s'il y a plusieurs codes, chacun est listé avec sa page."
-    }
-  ],
   "sections": [
     {
       "title": "Voir le mot de passe d'un QR code WiFi",
@@ -186,10 +135,6 @@ export default {
       "text": "Le décodage se fait dans votre navigateur, avec un moteur qui tourne sur votre appareil. Photos, images de la caméra, PDF et contenu des codes ne partent vers aucun serveur, et une fois la page chargée elle fonctionne même hors connexion.\n\nL'historique reste dans ce navigateur. Vous pouvez le désactiver ou l'effacer à tout moment."
     }
   ],
-  "formatsTitle": "Codes pris en charge",
-  "formatsText": "Tous les codes 2D et codes-barres courants, sous n'importe quel angle, foncés sur clair comme clairs sur foncé.",
-  "formats2d": "Codes 2D",
-  "formats1d": "Codes-barres",
   "faq": [
     {
       "question": "Comment scanner un QR code sur un ordinateur ?",
@@ -228,9 +173,28 @@ export default {
       "answer": "Non. Il fonctionne dans tout navigateur récent, sur téléphone ou ordinateur, gratuitement et sans inscription. Vous pouvez ajouter la page à l'écran d'accueil pour l'ouvrir comme une appli."
     }
   ],
-  "footerTagline": "Lecteur de QR codes et codes-barres en ligne et gratuit qui vous montre le contenu au lieu de l'ouvrir.",
-  "privacyContent": "Votre vie privée nous importe.\n\nTout le décodage se fait localement dans votre navigateur. Aucune image, image de caméra, PDF, texte décodé ni lien n'est envoyé à nos serveurs, et nous n'enregistrons pas ce que vous scannez.\n\nSi l'historique est activé, vos scans sont enregistrés uniquement dans le stockage local de ce navigateur. Vous pouvez les effacer ou désactiver l'historique à tout moment depuis l'outil.",
   "chooseFiles": "Choisir des fichiers",
   "busyFile": "Lecture du fichier {n} sur {total}…",
-  "copyClean": "Copier sans traceurs"
+  "copyClean": "Copier sans traceurs",
+  "siteLead": "Lisez un QR ou code-barres avec la caméra, une photo ou votre écran, et voyez ce qu'il cache avant de l'ouvrir.",
+  "guideTitle": "Comment lire un QR code en ligne",
+  "guideSteps": [
+    {
+      "title": "Sur téléphone : avec la caméra",
+      "text": "Touchez « Scanner avec la caméra », autorisez l'accès la première fois et visez le code. Il se lit tout seul, le téléphone vibre et le contenu s'affiche. La lampe aide dans le noir et le zoom pour les codes petits ou éloignés."
+    },
+    {
+      "title": "Sur ordinateur : déposez ou collez une image",
+      "text": "Le QR est dans un e-mail, une conversation ou une photo ? Glissez le fichier dans le cadre, ou faites une capture et appuyez sur Ctrl+V sur cette page. Il trouve aussi les codes petits, tournés ou inversés."
+    },
+    {
+      "title": "Un code affiché à l'écran",
+      "text": "Pour un QR montré dans une visio, une page web ou un autre logiciel, touchez « Lire un QR sur mon écran », choisissez la fenêtre et il est lu directement. Pas besoin de téléphone."
+    },
+    {
+      "title": "Dans un PDF",
+      "text": "Billets, factures et cartes d'embarquement arrivent souvent en PDF. Déposez le fichier et toutes les pages sont analysées ; s'il y a plusieurs codes, chacun est listé avec sa page."
+    }
+  ],
+  "seo_title_exact": true
 };

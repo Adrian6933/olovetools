@@ -49,7 +49,6 @@ export default {
     "Limpiador de metadatos WebP",
     "Eliminar EXIF de HEIC"
   ],
-  "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
       "question": "¿Cómo sé dónde se hizo una foto?",

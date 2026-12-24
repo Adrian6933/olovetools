@@ -179,7 +179,6 @@ export default {
   "u_rem": "Rem (16 px root)",
   "close": "Close",
   "nextStepTitle": "Keep going",
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "How do I convert centimetres to inches?",

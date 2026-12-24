@@ -19,7 +19,6 @@ export default {
     "local ZIP tool",
     "no upload ZIP"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "Can I open a RAR file without WinRAR?",

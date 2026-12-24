@@ -14,7 +14,6 @@ export default {
     "consultar event.code",
     "mapa de disposição do teclado"
   ],
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "Por que a tecla Fn não acende?",

@@ -11,7 +11,6 @@ export default {
     "conversor base 36",
     "calculadora bit a bit"
   ],
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "Como passo um número para binário à mão?",

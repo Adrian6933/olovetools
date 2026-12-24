@@ -179,7 +179,6 @@ export default {
   "u_rem": "rem（以 16 px 为基准）",
   "close": "关闭",
   "nextStepTitle": "继续处理",
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "如何把厘米换算成英寸？",

@@ -1,13 +1,9 @@
 export default {
-  "resetHint": "最初からやり直す",
   "title": "QRBolt",
-  "badge": "QR コード生成",
-  "description": "グラデーション、独自の形、自分のロゴを入れた QR コードを作り、印刷する前に本当に読み取れるかを確かめられます。データはブラウザから出ません。",
   "seo_title": "QRコード作成（無料・ロゴ入り・登録不要）| QRBolt",
   "seoH1": "QRコード作成（無料・ロゴ入り）",
-  "seo_description": "ロゴ、グラデーションカラー、独自ドット形状を備えたカスタムQRコードを簡単に作成できます。100%ローカル処理で安全。高画質のPNGまたはSVGで保存できます。",
+  "seo_description": "リンク、WiFi、WhatsApp、連絡先、予定、支払い用のQRコードを、色・ロゴ・枠付きで作成。期限なし。1個でも数百個でも、PNG・SVGで保存。無料。",
   "tabContent": "内容",
-  "tabDesign": "デザイン",
   "tabLogo": "ロゴ",
   "labelMode": "QR コードの種類",
   "modeUrl": "リンク",
@@ -18,14 +14,9 @@ export default {
   "modeTel": "電話",
   "modeVcard": "連絡先",
   "modeGeo": "位置",
-  "placeholderUrl": "https://example.jp",
   "placeholderText": "ここにメッセージを入力…",
   "placeholderWifiSsid": "自宅のネットワーク",
   "placeholderEmail": "contact@example.jp",
-  "placeholderSubject": "件名",
-  "placeholderBody": "本文…",
-  "placeholderPhone": "+819012345678",
-  "placeholderSms": "テキストメッセージ…",
   "labelWifiSsid": "ネットワーク名（SSID）",
   "labelWifiPassword": "パスワード",
   "labelWifiSecurity": "セキュリティ",
@@ -44,8 +35,6 @@ export default {
   "labelJobTitle": "肩書き",
   "labelWebsite": "ウェブサイト",
   "labelAddress": "住所",
-  "labelCapacity": "データ量",
-  "unitBytes": "バイト",
   "capacityOverflow": "この誤り訂正レベルでは QR コードに収まらないデータ量です。内容を短くするか、レベルを下げてください。",
   "labelDotType": "モジュールの形",
   "labelCornerType": "隅の枠",
@@ -57,8 +46,6 @@ export default {
   "shapeClassy": "クラシー",
   "shapeClassyRounded": "クラシー角丸",
   "shapeExtraRounded": "大きく角丸",
-  "labelColorType": "塗り",
-  "colorSolid": "単色",
   "colorGradient": "グラデーション",
   "labelMainColor": "モジュールの色",
   "labelBgColor": "背景",
@@ -66,103 +53,41 @@ export default {
   "labelGradientType": "グラデーションの種類",
   "gradLinear": "線形",
   "gradRadial": "放射状",
-  "labelGradientColor1": "開始色",
   "labelGradientColor2": "終了色",
   "labelGradientRotation": "角度",
   "labelCustomCorners": "3 つの隅を個別に着色する",
   "labelCornerColor": "隅の色",
   "labelUploadLogo": "自分の画像",
-  "labelPresetLogo": "ブランドロゴ",
   "logoPresetNone": "なし",
-  "browseBtn": "選択…",
-  "removeBtn": "削除",
   "logoTooLarge": "この画像は 2 MB を超えています。もっと小さいものを使ってください。",
   "labelLogoSize": "ロゴの大きさ",
-  "labelLogoMargin": "ロゴの余白",
   "labelClearDots": "ロゴの背後のモジュールを消す",
   "logoOverEcc": "このロゴは誤り訂正で復元できる以上にパターンを覆っています。レベルを H に上げるか、ロゴを小さくしてください。",
-  "encoderTitle": "エンコード",
   "labelEcc": "誤り訂正",
   "eccAuto": "自動",
   "labelExportSize": "書き出しサイズ",
   "labelQuietZone": "クワイエットゾーン",
   "unitModules": "モジュール",
-  "statVersion": "バージョン",
-  "statContrast": "コントラスト",
-  "statInverted": "反転",
   "previewTitle": "ライブプレビュー",
-  "checkScanBtn": "読み取れるか確認",
   "scanPass": "正しく読み戻せました",
-  "scanFail": "読み取れません",
   "scanLowContrast": "色が近すぎます。スキャナーは画像を二値化するので、明るい背景に暗いパターンという組み合わせが有効です。",
   "scanInverted": "暗い背景に明るいコードです。反転したコードを受け付けない読み取り機は多いので、2 色を入れ替えてください。",
   "scanMismatch": "入力した内容とは違うものがデコードされました。",
   "scanUndecodable": "書き出した画像からコードを見つけられた読み取り機はありませんでした。ロゴを小さくするか、誤り訂正を上げるか、コントラストを強めてください。",
-  "downloadBtnPng": "PNG",
-  "downloadBtnSvg": "SVG",
-  "downloadBtnJpg": "JPEG をダウンロード",
   "resetBtn": "すべてリセット",
   "localNote": "ブラウザ内で生成。スキャンの追跡もリダイレクトサービスもありません。",
-  "readerCta": "読み取りたいですか？ QR リーダーを開く",
   "readerCtaLong": "QR コードを読み取る",
   "nextStepTitle": "続けて作業",
-  "nextCompress": "圧縮する",
-  "nextCrop": "切り抜く",
   "nextFormat": "形式を変える",
   "nextWatermark": "透かしを入れる",
-  "howItWorksTitle": "使い方",
-  "step1Title": "内容を選ぶ",
-  "step1Text": "リンク、テキスト、Wi-Fi、連絡先カード、電話、SMS、メール、地図上の位置。",
-  "step2Title": "見た目を整える",
-  "step2Text": "形、グラデーション、透明背景、そして中央に自分のロゴ。",
-  "step3Title": "読み取れることを証明する",
-  "step3Text": "書き出した画像を実際の読み取り機でデコードし直し、入力内容と照合します。",
-  "step4Title": "大きく書き出す",
-  "step4Text": "最大 2048 px の PNG か、解像度無制限の SVG。そのまま別のツールへ送ることもできます。",
-  "scrollTopLabel": "ページ先頭へ",
+  "step1Title": "開く内容を入力",
+  "step1Text": "Webサイト、WiFi、WhatsApp、連絡先、予定、銀行振込など。",
+  "step2Title": "デザインする",
+  "step2Text": "色、形、ロゴ、そして「スキャンしてね」のような文字入りの枠。",
+  "step3Title": "保存して印刷",
+  "step3Text": "印刷はどの大きさでもきれいなSVG、画面用はPNG。読み取れることも確認します。",
   "statusInit": "内容を入力すると、打ちながらコードができあがります。",
-  "statusDone": "QR コードができました。",
   "statusError": "QR エンジンを読み込めませんでした。ページを再読み込みしてお試しください。",
-  "features": [
-    {
-      "title": "スキャナーに耐えるデザイン",
-      "text": "モジュールの形、グラデーション、隅だけ別色、中央のロゴ。そのすべてに合わせて誤り訂正を調整します。"
-    },
-    {
-      "title": "100% ローカルで非公開",
-      "text": "リンクも Wi-Fi のパスワードもロゴも、ブラウザのメモリ内で処理されます。アップロードもスキャンの計測もありません。"
-    },
-    {
-      "title": "印刷に足る大きさ",
-      "text": "最大 2048 px、または看板でも鮮明なままの SVG で書き出せます。周囲には ISO 準拠のクワイエットゾーン付き。"
-    }
-  ],
-  "extraFeatures": [
-    {
-      "title": "本物の可読性チェック",
-      "text": "書き出した画像を実際の QR 読み取り機でデコードし直すので、「読み取れる」は願望ではなく測定結果になります。"
-    },
-    {
-      "title": "求められる内容はひと通り",
-      "text": "vCard の連絡先、電話番号、地図座標、Wi-Fi、SMS、メール。どれも規格どおりにエスケープします。"
-    },
-    {
-      "title": "スイートと連携",
-      "text": "コードをそのまま圧縮・切り抜き・変換・透かしへ送れますし、切り抜いた画像をロゴとして持ち込めます。"
-    }
-  ],
-  "footerCredit": "oLoveToolsスイートの一部",
-  "seoHeroTitle": "読み取れることを証明できるカスタム QR コード",
-  "seoHeroText": "どれだけ凝った QR コードでも、スマホが読めなければ無価値です。それでも多くの生成ツールは、読めないコードを作らせたまま何も言いません。QRBolt はロゴの大きさに合わせて誤り訂正を設定し、ISO のクワイエットゾーンを保ち、コントラストが低ければ警告し、最後に完成画像をデコードし直して全体が機能することを示します。",
-  "seoHeroList": [
-    "登録も上限もなし",
-    "無料、透かしなし",
-    "期限切れのない静的コード"
-  ],
-  "seoBrowserSpeedTitle": "意味のある唯一のチェック",
-  "seoBrowserSpeedText": "ボタンを押すと、書き出した PNG が本物の QR デコーダーを通ります。入力したとおりの文字列が返ってくれば、それは読み取れるということです。返ってこない場合は理由を示します。コントラスト不足、反転、あるいは誤り訂正で復元できる範囲を超えたロゴです。",
-  "seoSecondaryTitle": "端末から一歩も出ない、本格的な QR 生成ツール",
-  "seoKeywordsTitle": "キーワード",
   "seoKeywords": [
     "カスタムQRコード作成",
     "ロゴ入りQRコード",
@@ -173,52 +98,24 @@ export default {
     "グラデーションQRコード",
     "グラデーションQRコードメーカー"
   ],
-  "seoUseCaseTitle": "メニュー、パッケージ、名刺、ポスター",
-  "seoUseCaseText": "飲食店のテーブル札、商品の箱、名刺、イベントのポスターにコードを載せてください。印刷解像度と本物のクワイエットゾーンで書き出すので、縮小してラミネートして貼った後でも機能します。",
-  "seoPrivacyTitle": "静的コード、仲介者なし",
-  "seoPrivacyText": "多くの QR サービスは、スキャン数を数えて課金を続けるために自社ドメインを指すコードを渡します。QRBolt はあなたのデータをコードそのものに書き込みます。オフラインでも永久に機能し、あなたのコードと読み取る人の間には誰も入りません。",
-  "faqTitle": "よくある質問",
   "faq": [
     {
-      "question": "このコードは静的ですか、動的ですか？",
-      "answer": "静的です。データはコード自体の中にあるので、期限切れも購読も不要で、誰かのリダイレクトサーバーを経由することもありません。その代わり、印刷した後で遷移先を変えることはできません。"
+      "question": "印刷後にリンク先を変えられますか?",
+      "answer": "いいえ、内容はコードに固定されます。変更の可能性があるなら、自分のページにリンクしてそのページを書き換えてください。"
     },
     {
-      "question": "本当に読み取れるかどうかはどう分かりますか？",
-      "answer": "「読み取れるか確認」を押してください。書き出した PNG がブラウザ内で本物の QR デコーダーを通り、入力内容と照合されます。合格ならカメラで読めるということで、不合格ならコントラスト・反転・ロゴの大きさのどれが原因かが示されます。"
+      "question": "WiFi用QRの作り方は?",
+      "answer": "WiFiを選び、ネットワーク名とパスワードを正確に入力して印刷します。来客はカメラで読むだけで接続できます。コードを持つ人はパスワードも知ることになります。"
     },
     {
-      "question": "ロゴを入れるとなぜコードが壊れるのですか？",
-      "answer": "ロゴはパターンの一部を隠し、それを復元できるのは誤り訂正ブロックだけです。レベル H は約 30%、レベル Q は約 25% を回復します。設定を自動のままにしておけば、ロゴが必要とした時点で H に切り替わり、復元できる範囲を超えた場合は警告も出ます。"
+      "question": "印刷サイズの目安は?",
+      "answer": "名刺なら2cm以上。ポスターは距離の10分の1が目安で、2m先から読むなら20cm。周囲の白い余白は残してください。"
     },
     {
-      "question": "クワイエットゾーンとは何ですか。なぜ 4 なのですか？",
-      "answer": "コードの周囲にある空白の余白のことです。ISO 規格は 4 モジュールを求めています。スキャナーはその白い縁でコードの始まりを見つけるからです。余白なしで書き出したコードは、模様や色のある背景の上でしばしば読み取りに失敗します。"
-    },
-    {
-      "question": "どの形式をダウンロードすべきですか？",
-      "answer": "印刷やサイズ変更をするものには SVG を。ベクターなのでどの大きさでも鮮明です。ウェブ用や SVG を受け付けないアプリ向けには 1024 か 2048 px の PNG を。JPEG は何かに強いられたときだけにしてください。非可逆で、透明背景も保持できません。"
-    },
-    {
-      "question": "ロゴはどの形式でも使えますか？",
-      "answer": "PNG、JPEG、WebP、SVG が 2 MB まで使えます。ブランドロゴを選ぶこともできますし、背景除去ツールから切り抜きを保存せずに直接送ることもできます。"
-    },
-    {
-      "question": "Wi-Fi の QR コードはどう動きますか？",
-      "answer": "iOS と Android のカメラは WIFI: 形式を認識し、コード内の認証情報でネットワークに接続するかを尋ねます。入力は不要です。ただし、コードを撮影した人はあなたのパスワードを手にします。印刷したコードは、紙に書いた鍵と同じものとして扱ってください。"
+      "question": "商用でも無料ですか?",
+      "answer": "はい。作成数も読み取り回数も無制限で、登録も透かしもありません。"
     }
   ],
-  "footerTagline": "デバイス上で100%ローカルに動作する無料のカスタムQRコードジェネレーター。",
-  "privacyPolicy": "プライバシーポリシー",
-  "termsOfService": "利用規約",
-  "cookiePolicy": "クッキーポリシー",
-  "contactForIdeas": "ご意見やフィードバックはこちらから:",
-  "emailCopied": "メールアドレスをコピーしました！",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "プライバシーは極めて重要です。\n\nすべてのQRコード生成はブラウザ上でローカルに行われます。URL、パスワード、メール、ロゴ画像などがサーバーに送信されることはありません。スキャン数の追跡も行いません。\n\n生成されたコードはお客様に帰属します。",
-  "termsContent": "QRBoltをご利用になることで、以下の規約に同意したとみなされます。\n\n1. このツールは「現状有姿」で提供され、いかなる保証も行いません。\n2. スキャンの失敗やデータの誤り、その他によるいかなる損害についても一切の責任を負いません。\n3. コード化するコンテンツの合法性に関する責任はユーザーにあります。\n4. 当サイトは規約をいつでも変更できる権利を有します。",
-  "cookiesContent": "利便性の向上のためクッキーを使用しています。\n\n1. サイト運営に必要な必須クッキー。\n2. 言語設定や同意状態を保存するための設定クッキー。\n\nブラウザの設定でいつでも管理できます。",
-  "contact": "お問い合わせ",
   "oneTab": "1つ作成",
   "bulkTab": "まとめて作成",
   "bulkHint": "1行に1コード、最大500件。カンマの後に名前を書くとファイル名になります。",
@@ -251,5 +148,14 @@ export default {
   "qualityTitle": "品質とサイズ",
   "copyImage": "画像をコピー",
   "svgHint": "印刷用",
-  "scanChecking": "読み取れるか確認中…"
+  "scanChecking": "読み取れるか確認中…",
+  "siteLead": "リンク、WiFi、連絡先、支払い用のQRコードを作成。色やロゴも自由で、有効期限はありません。",
+  "feat1Title": "期限切れなし",
+  "feat1Text": "内容はコード自体に入っています。後から止めたり課金を求めたりする仲介者はいません。",
+  "feat2Title": "印刷前に確認",
+  "feat2Text": "作成中に実際の読み取り機能で確認。色や大きなロゴで読めなくなっても、500枚刷る前に気づけます。",
+  "feat3Title": "数百個を一度に",
+  "feat3Text": "1行に1つずつリストを貼れば、同じデザインの全コードをZIPで保存。席、商品、招待客に便利です。",
+  "feat4Title": "データは手元のまま",
+  "feat4Text": "WiFiのパスワードや電話番号は送信されません。コードはブラウザ内で描かれます。"
 };

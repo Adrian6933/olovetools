@@ -49,7 +49,6 @@ export default {
     "Limpador de metadados WebP",
     "Removedor de EXIF em HEIC"
   ],
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Como sei onde uma foto foi tirada?",

@@ -35,7 +35,6 @@ export default {
     "rfc 3986 エンコード",
     "トラッキングリンクの掃除"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "fbclid、gclid、utmとは？",

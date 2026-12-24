@@ -42,7 +42,6 @@ export default {
     "音节统计",
     "免费文本分析"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "我的文字有多少页？",

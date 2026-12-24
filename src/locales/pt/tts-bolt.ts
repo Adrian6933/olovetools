@@ -25,7 +25,6 @@ export default {
     "voz para audiolivro",
     "síntese de voz"
   ],
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Posso usar o áudio nos meus vídeos?",

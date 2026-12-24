@@ -26,7 +26,6 @@ export default {
     "Bild beschriften",
     "Textkontur für Memes"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Gibt es ein Wasserzeichen?",

@@ -25,7 +25,6 @@ export default {
     "Liste nummerieren",
     "entdoppeln"
   ],
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Wie sortiere ich eine Liste alphabetisch?",

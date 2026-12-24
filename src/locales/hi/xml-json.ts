@@ -1,6 +1,5 @@
 export default {
   "title": "XML to JSON",
-  "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
   "sample_bookstore": "बुकस्टोर (सरल)",
   "sample_rss": "CDATA वाला RSS फ़ीड",
   "sample_mixed": "मिश्रित सामग्री",

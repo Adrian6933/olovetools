@@ -19,7 +19,6 @@ export default {
     "локальный инструмент ZIP",
     "ZIP без выгрузки"
   ],
-  "faqTitle": "Частые вопросы",
   "faq": [
     {
       "question": "Можно ли открыть RAR без WinRAR?",

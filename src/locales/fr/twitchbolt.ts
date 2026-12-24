@@ -17,7 +17,6 @@ export default {
   "ready": "PRÊT",
   "howTitle": "Comment ça marche",
   "featuresTitle": "Ce qu'il fait vraiment",
-  "faqTitle": "Questions fréquentes",
   "step1Title": "Colle ou choisis",
   "step1Text": "Colle les liens ou écris le nom d'une chaîne pour voir ses clips les plus vus du jour, de la semaine ou depuis toujours.",
   "step2Title": "Mets-le à ton goût",

@@ -50,7 +50,6 @@ export default {
     "converter heic para jpeg localmente",
     "recortar imagem em píxeis exatos"
   ],
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "Recortar reduz a qualidade?",

@@ -10,7 +10,6 @@ export default {
     "vídeo a jpg",
     "extractor de fotogramas"
   ],
-  "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
       "question": "¿Hay límite de duración del vídeo?",

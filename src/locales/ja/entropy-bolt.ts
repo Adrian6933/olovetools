@@ -15,7 +15,6 @@ export default {
     "diceware",
     "オフライン"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "パスワードはどこかに保存されますか？",

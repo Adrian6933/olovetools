@@ -20,13 +20,31 @@ export function layoutOf(w: number, h: number, look: Look): Layout {
   return { width, height, x: Math.round((width - w) / 2), y: Math.round((height - h) / 2), w, h };
 }
 
+/** Averages an area into a tiny canvas by halving, so that every pixel counts. */
+function shrink(src: CanvasImageSource, x: number, y: number, w: number, h: number, to: HTMLCanvasElement) {
+  let cw = Math.max(to.width, Math.ceil(w)), ch = Math.max(to.height, Math.ceil(h)), from: CanvasImageSource = src, box = [x, y, w, h];
+  while (cw > to.width || ch > to.height) {
+    cw = Math.max(to.width, Math.ceil(cw / 2)); ch = Math.max(to.height, Math.ceil(ch / 2));
+    const next = Object.assign(document.createElement('canvas'), { width: cw, height: ch });
+    next.getContext('2d')!.drawImage(from, box[0], box[1], box[2], box[3], 0, 0, cw, ch);
+    from = next; box = [0, 0, cw, ch];
+  }
+  to.getContext('2d')!.drawImage(from, box[0], box[1], box[2], box[3], 0, 0, to.width, to.height);
+}
+
 function mosaic(g: CanvasRenderingContext2D, src: CanvasImageSource, m: Box, c: Box, at: { x: number; y: number }) {
   const x = Math.max(c.x, Math.min(m.x, m.x + m.w)), y = Math.max(c.y, Math.min(m.y, m.y + m.h)), w = Math.min(c.x + c.w, Math.max(m.x, m.x + m.w)) - x, h = Math.min(c.y + c.h, Math.max(m.y, m.y + m.h)) - y;
   if (w < 1 || h < 1) return;
-  // At most 6 blocks across the short side: few enough that text cannot be reconstructed.
+  // The blocks are noise around four averaged colours: they look like a mosaic but say nothing about the text below,
+  // so letters and digits cannot be worked out from them. The noise hangs on the block's place, so preview and file match.
   const cell = Math.max(8, Math.min(w, h) / 3), cols = Math.max(1, Math.round(w / cell)), rows = Math.max(1, Math.round(h / cell));
-  const tiny = Object.assign(document.createElement('canvas'), { width: cols, height: rows }), tg = tiny.getContext('2d')!;
-  tg.imageSmoothingQuality = 'high'; tg.drawImage(src, x, y, w, h, 0, 0, cols, rows);
+  const tiny = Object.assign(document.createElement('canvas'), { width: cols, height: rows }), tg = tiny.getContext('2d', { willReadFrequently: true })!;
+  const four = Object.assign(document.createElement('canvas'), { width: 2, height: 2 });
+  shrink(src, x, y, w, h, four);
+  tg.drawImage(four, 0, 0, cols, rows);
+  const px = tg.getImageData(0, 0, cols, rows);
+  for (let i = 0; i < cols * rows; i++) { const n = Math.sin((i + 1) * 78.233 + cols * 12.9898) * 43758.5453, d = (n - Math.floor(n) - 0.5) * 90; for (let k = 0; k < 3; k++) px.data[i * 4 + k] += d; }
+  tg.putImageData(px, 0, 0);
   g.save(); g.imageSmoothingEnabled = false; g.drawImage(tiny, at.x + x - c.x, at.y + y - c.y, w, h); g.restore();
 }
 

@@ -160,7 +160,6 @@ export default {
     "next run time",
     "cron validator"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "What do the five parts mean?",

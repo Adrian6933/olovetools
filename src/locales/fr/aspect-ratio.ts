@@ -56,7 +56,6 @@ export default {
   "nextFormat": "Changer de format",
   "nextWatermark": "Ajouter un filigrane",
   "nextSocial": "L’adapter aux réseaux",
-  "faqTitle": "Questions fréquentes",
   "footerCredit": "Fait partie de la suite oLoveTools",
   "privacyPolicy": "Politique de confidentialité",
   "termsOfService": "Conditions d’utilisation",

@@ -4,7 +4,6 @@ export default {
   "seo_title": "Supprimer un filigrane ou un objet d'une photo en ligne | CleanSnap",
   "seoH1": "Supprimer filigranes et objets d'une photo",
   "seo_description": "Supprimez filigranes, personnes, textes et objets de vos photos en ligne. Peignez dessus et le fond se reconstruit en une seconde. Gratuit, sans inscription, sans envoi.",
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Ma photo est-elle envoyée quelque part ?",

@@ -31,7 +31,6 @@ export default {
   "feat3Text": "Crop it, leave it whole over a blurred background or put the camera above the game. You see it before saving.",
   "feat4Title": "Only the sound",
   "feat4Text": "For a ringtone, a meme or a soundboard: switch it on and every clip comes out as an MP3 with its name.",
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "How do I download a Kick clip?",

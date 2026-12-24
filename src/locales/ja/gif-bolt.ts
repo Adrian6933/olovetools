@@ -3,7 +3,6 @@ export default {
   "seo_title": "GIF作成：動画や写真をGIFに変換、無料",
   "seoH1": "動画をGIFに変換",
   "seo_description": "動画、写真、別のGIFからGIFを作成。カット、切り抜き、速度変更、逆再生、文字入れ、容量指定に対応。透かしなし、アップロードなし。",
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "GIFの長さに制限はありますか？",

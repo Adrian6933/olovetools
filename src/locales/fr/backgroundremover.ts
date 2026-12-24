@@ -29,7 +29,6 @@ export default {
     "IA détourage locale",
     "Photo e-commerce"
   ],
-  "faqTitle": "Foire aux questions",
   "faq": [
     {
       "question": "Est-ce vraiment gratuit ?",

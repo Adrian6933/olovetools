@@ -144,7 +144,6 @@ export default {
     "javascript regex tester",
     "named capture groups"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "What is a regular expression?",

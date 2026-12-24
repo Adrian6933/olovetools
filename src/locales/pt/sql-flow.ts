@@ -73,7 +73,6 @@ export default {
     "sql legível",
     "linter sql"
   ],
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Quais bancos de dados ele entende?",

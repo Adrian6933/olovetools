@@ -12,7 +12,6 @@ export default {
     "在线画布",
     "离线"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "可以多人同时绘制吗？",

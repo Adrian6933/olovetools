@@ -1,11 +1,8 @@
 export default {
-  "resetHint": "Neu anfangen",
   "title": "RecordSnap",
-  "badge": "Lokaler Bildschirmrekorder",
-  "description": "Nimm deinen Bildschirm, deine Webcam oder beides gleichzeitig auf – vollständig im Browser. Nichts wird hochgeladen, und die Bitrate bestimmst du.",
   "seo_title": "Bildschirm aufnehmen online – kostenlos, mit Webcam | RecordSnap",
   "seoH1": "Bildschirm online aufnehmen – kostenlos",
-  "seo_description": "Nehmen Sie Bildschirm, Fenster oder Webcam direkt im Browser auf. 100 % lokal, sicher, kein Software-Download oder Registrierung nötig. Laden Sie Ihre Videos sofort herunter.",
+  "seo_description": "Bildschirm mit Webcam, Mikrofon und Systemton direkt im Browser aufnehmen. Ohne Zeitlimit und Wasserzeichen. Kürzen und als MP4, GIF oder M4A sichern. Gratis.",
   "modeScreen": "Nur Bildschirm",
   "modeScreenDesc": "Ein Monitor, ein Anwendungsfenster oder ein Browser-Tab.",
   "modeCamera": "Nur Webcam",
@@ -30,70 +27,35 @@ export default {
   "res1080p": "Full HD (1080p)",
   "res720p": "HD (720p)",
   "labelFps": "Bilder pro Sekunde",
-  "fps60": "60 fps · ultraflüssig",
-  "fps30": "30 fps · Standard",
-  "fps24": "24 fps · Kino",
-  "fps15": "15 fps · sparsam",
   "labelQuality": "Qualität",
   "qualityEco": "Öko",
   "qualityBalanced": "Ausgewogen",
   "qualityHigh": "Hoch",
   "qualityMax": "Maximal",
   "labelFormat": "Dateiformat",
-  "labelCodec": "Codec",
   "labelCountdown": "Countdown",
   "countdownOff": "Keiner",
-  "idleTitle": "Es wird nichts aufgenommen",
-  "idleText": "Wähle rechts deine Quellen und erteile den Zugriff. Zuerst siehst du eine Live-Vorschau – die Aufnahme startet erst auf dein Kommando.",
   "armBtn": "Aufnahmequelle wählen",
   "armingBtn": "Warte auf die Berechtigungsabfrage des Browsers…",
-  "recordNowBtn": "Vorschau überspringen und sofort aufnehmen",
   "skipCountdownBtn": "Sofort aufnehmen",
   "changeSourcesBtn": "Quellen ändern",
-  "cancelBtn": "Abbrechen",
   "startBtn": "Aufnahme starten",
   "pauseBtn": "Pause",
   "resumeBtn": "Fortsetzen",
   "stopBtn": "Stopp",
   "downloadBtn": "Video herunterladen",
-  "resetBtn": "Erneut aufnehmen",
   "recordAgainBtn": "Erneut aufnehmen",
-  "discardBtn": "Verwerfen",
-  "retryBtn": "Erneut versuchen",
-  "statusInit": "Richte deine Quellen ein und starte, wenn du bereit bist.",
-  "statusArmed": "Bereit – es wird noch nichts aufgenommen",
-  "statusCountdown": "Start in…",
-  "statusRecording": "Aufnahme läuft… zum Beenden auf Stopp drücken",
-  "statusPaused": "Aufnahme pausiert",
   "statusProcessing": "Deine Aufnahme wird zusammengesetzt…",
-  "statusDone": "Aufnahme bereit zum Download",
-  "statusError": "Die Aufnahme konnte nicht gestartet werden",
-  "labelRecording": "Aufnahme",
-  "labelPaused": "Pausiert",
-  "doneTitle": "Aufnahme fertig",
-  "errorTitle": "Die Aufnahme konnte nicht gestartet werden",
   "errorDenied": "Du hast den Freigabedialog des Browsers geschlossen, oder die Berechtigung wurde verweigert.",
   "errorNoDevice": "Keine Kamera und kein Mikrofon passt zum ausgewählten Gerät.",
   "errorNoTrack": "Der Browser hat keine Videoquelle zurückgegeben.",
   "unsupportedText": "Dein Browser kann keine Medien aufnehmen. Für die Bildschirmaufnahme brauchst du einen Desktop-Browser wie Chrome, Edge, Firefox oder Opera.",
-  "permissionRequired": "Berechtigungen erforderlich",
-  "permissionMessage": "Erteile im Browser die Berechtigungen für Bildschirmfreigabe und Kamera, um dieses Werkzeug zu nutzen.",
-  "surfaceMonitor": "Gesamter Bildschirm",
-  "surfaceWindow": "Anwendungsfenster",
-  "surfaceBrowser": "Browser-Tab",
   "monitorWarning": "Du teilst den gesamten Bildschirm, deshalb bleibt die Vorschau aus – sie würde sich selbst filmen.",
   "previewToggle": "Vorschau trotzdem anzeigen",
-  "previewHide": "Vorschau ausblenden",
-  "levelLabel": "Eingangspegel",
   "micMuteBtn": "Mikrofon an",
   "micUnmuteBtn": "Mikrofon stumm",
   "sysMuteBtn": "System an",
   "sysUnmuteBtn": "System stumm",
-  "statLength": "Länge",
-  "statSize": "Größe",
-  "statBitrate": "Bitrate",
-  "statResolution": "Auflösung",
-  "shortcutsTitle": "Tastenkürzel",
   "shortcutPause": "Leertaste — Pause / Fortsetzen",
   "shortcutStop": "Esc — Stopp",
   "shortcutMute": "M — Mikrofon stumm",
@@ -104,60 +66,15 @@ export default {
   "overlayMirror": "Spiegeln",
   "overlayRing": "Rand",
   "overlayDragHint": "Zieh die Webcam-Blase in der Vorschau, um sie zu verschieben – auch während der Aufnahme.",
-  "howItWorksTitle": "So funktioniert es",
-  "step1Title": "Wähle, was aufgenommen wird",
-  "step1Text": "Bildschirm, Webcam oder beides, dazu Mikrofon und Systemton nach Wunsch.",
-  "step2Title": "Quellen prüfen",
-  "step2Text": "Der Browser fragt nach der Berechtigung und du siehst den exakten Bildausschnitt. Aufgenommen wird noch nichts.",
-  "step3Title": "Aufnahme starten",
-  "step3Text": "Pausieren, fortsetzen, dich stummschalten und die Webcam-Blase verschieben – alles im Laufen.",
-  "step4Title": "Speichern oder weitermachen",
-  "step4Text": "Lade die MP4- oder WebM-Datei herunter oder schicke sie direkt an ein anderes Werkzeug der Suite.",
+  "step1Title": "Auswählen, was aufgenommen wird",
+  "step1Text": "Ganzer Bildschirm, Fenster oder Tab, Kamera oder Bildschirm mit dir in der Ecke.",
+  "step2Title": "Aufnehmen",
+  "step2Text": "Pausieren, Mikrofon stummschalten und beim Sprechen dein Skript vom Bildschirm ablesen.",
+  "step3Title": "Kürzen und sichern",
+  "step3Text": "Anfang und Ende abschneiden und Video, GIF oder nur den Ton laden.",
   "nextStepTitle": "Weitermachen",
-  "nextStepHint": "Deine Aufnahme reist mit – kein erneuter Upload",
   "nextGif": "In ein GIF umwandeln",
   "nextFrames": "Einzelbilder herausholen",
-  "scrollTopLabel": "Nach oben",
-  "features": [
-    {
-      "title": "100 % lokale Aufnahme",
-      "text": "Jedes Einzelbild wird im Arbeitsspeicher deines Browsers kodiert. Deine Aufnahmen berühren keinen Server."
-    },
-    {
-      "title": "Bewegliche Webcam-Blase",
-      "text": "Setze deine Kamera auf den geteilten Bildschirm und zieh sie, skaliere sie oder ändere ihre Form während der Aufnahme."
-    },
-    {
-      "title": "Ohne Limits und Wasserzeichen",
-      "text": "Kein Zeitlimit, keine erzwungene Skalierung, kein Logo in der Ecke. Alles kostenlos."
-    }
-  ],
-  "extraFeatures": [
-    {
-      "title": "Eine Bitrate, die du steuerst",
-      "text": "Vier Voreinstellungen, die eine echte Encoder-Bitrate setzen statt des pauschalen Browserwerts, der aus 1080p Matsch macht."
-    },
-    {
-      "title": "Audiopult in Echtzeit",
-      "text": "Wähle das Mikrofon, misch den Systemton dazu und schalte dich mitten in der Aufnahme stumm, ohne sie zu stoppen."
-    },
-    {
-      "title": "Verkettet mit der Suite",
-      "text": "Schick die Aufnahme an den GIF-Ersteller oder den Einzelbild-Extraktor, ohne sie herunter- und wieder hochzuladen."
-    }
-  ],
-  "footerCredit": "Teil der oLoveTools-Suite",
-  "seoHeroTitle": "100 % lokale, private Bildschirmaufnahme ohne Installation",
-  "seoHeroText": "Die meisten Online-Bildschirmrekorder zwingen dich, riesige Videodateien in die Cloud zu laden, oder eine Desktop-App zu installieren, nach der du nie gefragt hast. RecordSnap nimmt Bildschirm, Kamera und Ton in der Browser-Sandbox auf und schreibt die Datei direkt auf deine Festplatte.",
-  "seoHeroList": [
-    "Keine Registrierung, kein Login",
-    "Komplett kostenlos, ohne Wasserzeichen",
-    "Läuft nach dem Laden auch offline"
-  ],
-  "seoBrowserSpeedTitle": "MP4 oder WebM, mit der Bitrate deiner Wahl",
-  "seoBrowserSpeedText": "Der Browser-Rekorder begnügt sich mit rund 2,5 Mbit/s – unabhängig von der Auflösung. Genau deshalb sehen kostenlose Rekorder in 1080p verwaschen aus. RecordSnap berechnet die Bitrate aus Auflösung, Bildrate und Qualitätsstufe und schreibt H.264-MP4, sobald dein Browser es kann.",
-  "seoSecondaryTitle": "Ein vollwertiger Bildschirmrekorder, der dein Gerät nie verlässt",
-  "seoKeywordsTitle": "Schlüsselwörter",
   "seoKeywords": [
     "Bildschirm online aufnehmen",
     "Webcam aufnehmen kostenlos",
@@ -169,52 +86,24 @@ export default {
     "Kostenloser Video Capture",
     "Desktop online aufnehmen"
   ],
-  "seoUseCaseTitle": "Perfekt für Creator, Lehrende und Profis",
-  "seoUseCaseText": "Software-Tutorials, Online-Unterricht, Folienpräsentationen, Fehlerberichte, Feedback an Kolleginnen und Kollegen: RecordSnap nimmt Bildschirm und Gesicht lokal auf und liefert dir eine Datei, die du überall weiterbearbeiten kannst.",
-  "seoPrivacyTitle": "Datenschutz von Grund auf",
-  "seoPrivacyText": "Die gesamte Aufnahme bleibt im Arbeitsspeicher, bis du sie herunterlädst. Es gibt keinen Upload-Endpunkt, kein Konto und keine Analyse der Medien selbst. Was du aufnimmst, gehört dir und bleibt auf deinem Rechner.",
-  "faqTitle": "Häufig gestellte Fragen",
   "faq": [
     {
-      "question": "Ist dieses Werkzeug sicher?",
-      "answer": "Ja. Aufnahme, Mischung und Kodierung passieren alle in deinem Browser. Nichts wird hochgeladen, deine Aufnahmen bleiben also vollständig privat."
+      "question": "Kann ich den Computerton aufnehmen?",
+      "answer": "Ja, in Chrome, Edge und Opera: im Auswahlfenster Audio teilen ankreuzen. Am Mac meist nur beim Teilen eines Tabs. Safari und Firefox erlauben es nicht."
     },
     {
-      "question": "Wie lange kann ich aufnehmen?",
-      "answer": "Wir setzen kein Zeitlimit. Die praktische Grenze ist dein freier Speicherplatz und der Arbeitsspeicher deines Browsers, denn die Datei entsteht lokal."
-    },
-    {
-      "question": "Kann ich den Systemton aufnehmen?",
-      "answer": "Ja, in Chrome, Edge und Opera auf dem Desktop: Setze im Freigabedialog des Browsers den Haken bei „Audio teilen“. Du kannst ihn mit deinem Mikrofon mischen. Wegen Systembeschränkungen ist Systemton in Safari und auf Mobilgeräten nicht verfügbar."
-    },
-    {
-      "question": "Welches Format bekomme ich?",
-      "answer": "MP4 mit H.264, sobald dein Browser es schreiben kann – das Format, das Schnittprogramme und Smartphones erwarten. Sonst WebM mit VP9. Den Container wählst du im Qualitätsbereich, und der tatsächlich verwendete Codec steht direkt daneben."
-    },
-    {
-      "question": "Warum sehen andere Browser-Rekorder verwaschen aus?",
-      "answer": "Weil sie den Encoder auf seiner Standardbitrate von etwa 2,5 Mbit/s belassen, egal bei welcher Auflösung. Text und feine Linien leiden zuerst. Hier ergibt sich die Bitrate aus Auflösung, Bildrate und Qualitätsstufe – und sie steht vor dem Start im Panel."
+      "question": "Kann ich den Handybildschirm aufnehmen?",
+      "answer": "Nicht über eine Website, mobile Browser erlauben das nicht. Nutze die eingebaute Aufnahme von iPhone oder Android. Hier gehen am Handy Kamera und Mikrofon."
     },
     {
       "question": "Läuft die Aufnahme weiter, wenn ich das Fenster wechsle?",
-      "answer": "Ja. Die Komposition läuft über einen Worker-Timer statt über den Animation-Callback, den Browser in Hintergrund-Tabs einfrieren. Genau darin befindest du dich, während du etwas anderes präsentierst."
+      "answer": "Ja. Tab offen lassen und zeigen, was du willst. Die schwebenden Bedienelemente bleiben oben."
     },
     {
-      "question": "Kann ich auf dem Handy aufnehmen?",
-      "answer": "Kamera und Mikrofon ja. Bildschirmaufnahme bieten mobile Browser nicht an – dafür brauchst du einen Desktop-Browser."
+      "question": "Welches Format bekomme ich?",
+      "answer": "MP4, das überall läuft, wenn dein Browser es schreiben kann, sonst WebM. Auch als GIF oder nur als Ton."
     }
   ],
-  "footerTagline": "Kostenloser, browserbasierter Bildschirm- und Webcam-Recorder, der vollständig auf Ihrem eigenen Gerät ausgeführt wird.",
-  "privacyPolicy": "Datenschutzerklärung",
-  "termsOfService": "Nutzungsbedingungen",
-  "cookiePolicy": "Cookie-Richtlinie",
-  "contactForIdeas": "Kontakt für Ideen und Feedback:",
-  "emailCopied": "E-Mail in die Zwischenablage kopiert!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "privacyContent": "Ihr Datenschutz ist uns wichtig.\n\nAlle Aufnahmefunktionen werden lokal in Ihrem Webbrowser ausgeführt. Es werden keine Audio-, Video- oder Bilddaten an unsere Server gesendet. Wir erfassen nur grundlegende technische Daten Ihres Browsers zur Funktionsprüfung.\n\nIhre Aufnahmen gehören Ihnen und verbleiben vollständig auf Ihrem Gerät.",
-  "termsContent": "Durch die Nutzung von RecordSnap stimmen Sie diesen Bedingungen zu.\n\n1. Dieses Tool wird \"wie besehen\" ohne jegliche Gewährleistung bereitgestellt.\n2. Wir sind nicht verantwortlich für Datenverluste, Fehler oder Datenschutzprobleme, die sich aus der Nutzung dieses Tools ergeben.\n3. Sie sind für die Urheberrechte des von Ihnen aufgenommenen Inhalts verantwortlich.\n4. Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern.",
-  "cookiesContent": "Wir verwenden Cookies, um Ihre Erfahrung zu verbessern.\n\n1. Essenzielle Cookies: Für den grundlegenden Betrieb der Website erforderlich.\n2. Präferenz-Cookies: Werden verwendet, um Ihre Sprachauswahl und Cookie-Einwilligung zu speichern.\n\nSie können Cookies in Ihren Browsereinstellungen verwalten.",
-  "contact": "Kontakt",
   "cutStart": "Schnittanfang",
   "cutEnd": "Schnittende",
   "downloadCut": "Ausschnitt laden",
@@ -226,5 +115,14 @@ export default {
   "scriptTitle": "Text zum Ablesen",
   "scriptHint": "Läuft bei der Aufnahme neben der Kamera mit. Im Video ist er nicht zu sehen.",
   "scriptPlaceholder": "Füge ein, was du sagen willst…",
-  "nextSubs": "Untertitel hinzufügen"
+  "nextSubs": "Untertitel hinzufügen",
+  "siteLead": "Bildschirm, Kamera oder beides mit Ton aufnehmen. Ohne Zeitlimit, ohne Wasserzeichen, ohne Installation.",
+  "feat1Title": "Du in einer Blase",
+  "feat1Text": "Kamera als Kreis oder abgerundetes Quadrat, auch während der Aufnahme verschiebbar und skalierbar.",
+  "feat2Title": "Scharfer Text",
+  "feat2Text": "Die Qualität passt sich der Bildschirmgröße an, Code und kleine Schrift bleiben lesbar.",
+  "feat3Title": "Ohne Limit und Wasserzeichen",
+  "feat3Text": "Fünf Minuten oder zwei Stunden. Keine Bezahlversion versteckt das Beste.",
+  "feat4Title": "Nur du hast sie",
+  "feat4Text": "Die Aufnahme entsteht und bleibt auf deinem Computer, ohne Server dazwischen."
 };

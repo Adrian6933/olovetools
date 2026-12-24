@@ -35,7 +35,6 @@ export default {
     "encodage rfc 3986",
     "nettoyer liens de suivi"
   ],
-  "faqTitle": "Questions fréquentes",
   "faq": [
     {
       "question": "Que sont fbclid, gclid et utm ?",

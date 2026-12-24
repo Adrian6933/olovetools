@@ -144,7 +144,6 @@ export default {
     "probador regex javascript",
     "grupos de captura con nombre"
   ],
-  "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
       "question": "¿Qué es una expresión regular?",

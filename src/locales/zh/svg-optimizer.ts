@@ -1,7 +1,6 @@
 export default {
   "title": "SVG Optimizer",
   "copied": "已复制！",
-  "faqTitle": "常见问题解答",
   "faq": [
     {
       "question": "我的 SVG 会被上传吗？",

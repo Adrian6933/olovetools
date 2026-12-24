@@ -42,7 +42,6 @@ export default {
     "contador de sílabas",
     "analisador de texto grátis"
   ],
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Quantas páginas tem meu texto?",

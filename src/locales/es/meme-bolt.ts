@@ -26,7 +26,6 @@ export default {
     "añadir texto a una foto",
     "contorno de texto para memes"
   ],
-  "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
       "question": "¿Lleva marca de agua?",

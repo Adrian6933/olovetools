@@ -112,7 +112,7 @@ html[data-theme="light"] :is(.site-ambient--halo, .site-ambient--duo, .site-ambi
 @media (min-width: 640px) { .site-how--row, .site-feat--columns, .site-feat--bento { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) {
   .site-how--row { grid-template-columns: repeat(var(--n, 4), 1fr); }
-  .site-feat--columns { grid-template-columns: repeat(3, 1fr); }
+  .site-feat--columns:not(:has(> li:nth-child(4):last-child)) { grid-template-columns: repeat(3, 1fr); }
   .site-feat--list > li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .site-feat--bento { grid-template-columns: repeat(6, 1fr); }
   .site-feat--bento > li { grid-column: span 2; padding: 1.75rem; }

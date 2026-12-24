@@ -21,7 +21,6 @@ export default {
     "Border Radius Estiloso",
     "Editor CSS Online"
   ],
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "Como faço o efeito vidro em CSS?",

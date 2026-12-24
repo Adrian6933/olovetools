@@ -1,7 +1,6 @@
 export default {
   "title": "SVG Optimizer",
   "copied": "¡Copiado!",
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "¿Se sube mi SVG?",

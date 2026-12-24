@@ -73,7 +73,6 @@ export default {
     "sql リンター",
     "sql チェック"
   ],
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "どのデータベースに対応していますか？",

@@ -11,7 +11,6 @@ export default {
     "date série excel",
     "décalage de fuseau"
   ],
-  "faqTitle": "Questions Fréquentes",
   "faq": [
     {
       "question": "Qu’est-ce qu’un timestamp Unix ?",

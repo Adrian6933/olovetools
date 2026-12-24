@@ -14,7 +14,6 @@ export default {
     "Extraire des pages PDF",
     "Convertisseur PDF sans envoi"
   ],
-  "faqTitle": "Foire Aux Questions",
   "faq": [
     {
       "question": "Comment signer un PDF ?",

@@ -41,7 +41,6 @@ export default {
     "editor de subtítulos online",
     "editor srt"
   ],
-  "faqTitle": "Preguntas Frecuentes",
   "faq": [
     {
       "question": "Mis subtítulos empiezan bien y se van desfasando. ¿Por qué?",

@@ -1,6 +1,5 @@
 export default {
   "title": "MorseFlow",
-  "faqTitle": "Perguntas Frequentes",
   "listenIntro": "Aproxime o morse do microfone e leia o que ele diz.",
   "nextStepTitle": "Continue",
   "seo_description": "Traduza texto em morse e vice-versa, ouça, envie com a luz da tela ou baixe o som. Aprenda de ouvido, decifre com o microfone e desenhe para uma pulseira ou tatuagem. Grátis.",

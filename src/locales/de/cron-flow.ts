@@ -160,7 +160,6 @@ export default {
     "nächste Ausführung",
     "Cron Validierung"
   ],
-  "faqTitle": "Häufig gestellte Fragen",
   "faq": [
     {
       "question": "Was bedeuten die fünf Teile?",

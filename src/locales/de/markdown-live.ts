@@ -61,7 +61,6 @@ export default {
   "step2Text": "Rechts siehst du die Seite, wie sie aussehen wird. Hake dort Aufgaben ab, springe zwischen Überschriften und wähle das Papier.",
   "step3Title": "Mitnehmen",
   "step3Text": "Lade Word, PDF, HTML oder Markdown herunter oder kopiere den Text formatiert für eine E-Mail oder einen Chat.",
-  "faqTitle": "Häufige Fragen",
   "faq": [
     {
       "question": "Wie mache ich aus Markdown ein Word-Dokument?",

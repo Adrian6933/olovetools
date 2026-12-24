@@ -29,7 +29,6 @@ export default {
     "Lokale KI-Ausschnitte",
     "E-Commerce-Fototool"
   ],
-  "faqTitle": "Häufig gestellte Fragen",
   "faq": [
     {
       "question": "Ist das wirklich kostenlos?",

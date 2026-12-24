@@ -29,7 +29,6 @@ export default {
     "merge review",
     "file comparison"
   ],
-  "faqTitle": "Frequently asked questions",
   "faq": [
     {
       "question": "Can I compare two Word or PDF files?",

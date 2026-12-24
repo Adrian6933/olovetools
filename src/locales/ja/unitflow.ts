@@ -179,7 +179,6 @@ export default {
   "u_rem": "rem（基準16 px）",
   "close": "閉じる",
   "nextStepTitle": "次のステップ",
-  "faqTitle": "よくある質問",
   "faq": [
     {
       "question": "センチをインチに直すには？",

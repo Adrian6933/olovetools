@@ -61,7 +61,6 @@ export default {
   "step2Text": "À direita está a página como vai ficar. Marque tarefas ali mesmo, pule entre títulos e escolha o papel.",
   "step3Title": "Leve com você",
   "step3Text": "Baixe em Word, PDF, HTML ou Markdown, ou copie com a formatação para um e-mail ou chat.",
-  "faqTitle": "Perguntas frequentes",
   "faq": [
     {
       "question": "Como converter Markdown em documento do Word?",

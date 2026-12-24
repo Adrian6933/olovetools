@@ -14,7 +14,6 @@ export default {
     "event.code nachschlagen",
     "tastaturlayout map"
   ],
-  "faqTitle": "Häufig Gestellte Fragen",
   "faq": [
     {
       "question": "Warum leuchtet die Fn-Taste nicht?",

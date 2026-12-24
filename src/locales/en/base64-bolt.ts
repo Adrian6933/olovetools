@@ -77,7 +77,6 @@ export default {
     "decode base64 online",
     "base64 hex viewer"
   ],
-  "faqTitle": "Frequently Asked Questions",
   "faq": [
     {
       "question": "Why does my token fail elsewhere and work here?",

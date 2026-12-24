@@ -56,7 +56,6 @@ export default {
   "nextFormat": "Сменить формат",
   "nextWatermark": "Добавить водяной знак",
   "nextSocial": "Подогнать под соцсети",
-  "faqTitle": "Частые вопросы",
   "footerCredit": "Часть набора oLoveTools",
   "privacyPolicy": "Политика конфиденциальности",
   "termsOfService": "Условия использования",

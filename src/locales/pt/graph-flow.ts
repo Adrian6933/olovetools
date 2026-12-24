@@ -13,7 +13,6 @@ export default {
     "ferramenta de gráficos local",
     "gráficos sem upload"
   ],
-  "faqTitle": "Perguntas Frequentes",
   "faq": [
     {
       "question": "Qual gráfico devo usar?",

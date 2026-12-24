@@ -20,7 +20,6 @@ export default {
     "HMAC 生成器",
     "文件完整性检查"
   ],
-  "faqTitle": "常见问题",
   "faq": [
     {
       "question": "什么是哈希？",

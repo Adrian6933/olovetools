@@ -11,7 +11,6 @@ export default {
     "ics termin export",
     "sommerzeit prüfen"
   ],
-  "faqTitle": "Häufig Gestellte Fragen",
   "faq": [
     {
       "question": "Wie rechne ich New Yorker Zeit in meine um?",
