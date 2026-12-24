@@ -333,5 +333,29 @@ await test('klipy', async () => {
   assert.equal(category.id, 'just-chatting');
 });
 
+await test('portada', async () => {
+  const m = await load('src/hub/match.ts'), { APPS, GROUPS } = await load('src/hub/apps.ts');
+  const slugs = Object.values(GROUPS).flat(); assert.equal(new Set(slugs).size, slugs.length); assert.deepEqual([...slugs].sort(), Object.keys(APPS).sort());
+  for (const lang of ['en', 'es', 'fr', 'de', 'pt', 'ru', 'hi', 'ja', 'zh']) {
+    const hub = (await load(`src/locales/${lang}/hub.ts`)).default; assert.deepEqual(Object.keys(hub.tasks).sort(), Object.keys(APPS).sort(), lang);
+    const find = m.indexOf(Object.values(APPS).map(a => ({ slug: a.slug, name: a.name, task: hub.tasks[a.slug], words: '' })));
+    for (const a of Object.values(APPS)) { assert.equal(find(hub.tasks[a.slug])[0], a.slug, `${lang}: ${hub.tasks[a.slug]}`); assert.equal(find(a.name)[0], a.slug, a.name); }
+  }
+  const es = (await load('src/locales/es/hub.ts')).default, find = m.indexOf(Object.values(APPS).map(a => ({ slug: a.slug, name: a.name, task: es.tasks[a.slug], words: '' })));
+  assert.equal(find('contrasena')[0], 'entropy-bolt'); assert.equal(find('unir pdfs')[0], 'pdf-flow'); assert.equal(find('compresor de imagenes')[0], 'compresssnap'); assert.deepEqual(find('zzzz'), []); assert.deepEqual(find('  '), []);
+  const first = s => { const r = m.matchText(s)[0]; return r ? `${r.slug}${r.query ? `?${r.query}` : ''}` : ''; };
+  assert.equal(first('https://clips.twitch.tv/BraveOne-abc_1'), 'twitchbolt?clip=BraveOne-abc_1'); assert.equal(first('twitch.tv/ibai/clip/Hey-1'), 'twitchbolt?clip=Hey-1');
+  assert.equal(first('https://www.twitch.tv/videos/2301'), 'clip-flow?v=2301'); assert.equal(first('twitch.tv/ibai'), 'twitchbolt?c=ibai'); assert.equal(first('https://kick.com/x/clips/clip_01'), 'kickbolt?url=https%3A%2F%2Fkick.com%2Fx%2Fclips%2Fclip_01');
+  assert.equal(first('https://vm.tiktok.com/ZM1/'), 'socialbolt?url=https%3A%2F%2Fvm.tiktok.com%2FZM1%2F'); assert.equal(first('https://example.com/a?utm_source=x'), 'url-bolt'); assert.equal(m.matchText('example.com')[2].query, 'd=example.com');
+  assert.equal(first('#ff8800'), 'hex-to-rgb'); assert.equal(first('0190f1b2-7c3e-7abc-8def-0123456789ab'), 'uuid-generator'); assert.equal(first('eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc'), 'jwt-bolt');
+  assert.equal(first('1700000000'), 'epoch-flow?t=1700000000'); assert.equal(first('*/5 * * * *'), 'cron-flow?e=*%2F5+*+*+*+*'); assert.equal(first('... --- ...'), 'morse-flow?m=...+---+...'); assert.equal(first('{"a":1}'), 'json-flow');
+  assert.equal(first('<p>hola</p>'), 'html-sanitizer'); assert.equal(first('<nota><a/></nota>'), 'xml-json'); assert.equal(first('select * from t where a=1'), 'sql-flow'); assert.equal(first('10 kg en libras'), 'unitflow');
+  for (const s of ['pdf', 'quitar fondo', 'foto.jpg', 'informe.pdf', '2024', 'a@b.com', 'c++', 'select a tool']) assert.equal(first(s), '', s);
+  const f = (...n) => m.matchFiles(n.map(name => ({ name, type: '' })));
+  assert.equal(f('a.JPG')[0], 'compresssnap'); assert.equal(f('a.pdf')[0], 'pdf-flow'); assert.equal(f('a.srt')[0], 'subtitles-bolt'); assert.equal(f('raro.xyz')[0], 'zip-flow'); assert.equal(m.matchFiles([{ name: 'image', type: 'image/png' }])[0], 'compresssnap');
+  assert.ok(!f('a.jpg', 'b.png').includes('colorsnap')); assert.deepEqual(f('a.mp4', 'b.srt'), ['subtitles-bolt', 'zip-flow']); assert.deepEqual(f(), []); assert.ok(f('a.jpg', 'b.pdf').includes('pdf-flow'));
+  for (const kind of ['a.jpg', 'a.gif', 'a.svg', 'a.mp4', 'a.mp3', 'a.pdf', 'a.srt', 'a.zip', 'a.json', 'a.xml', 'a.html', 'a.css', 'a.csv', 'a.xlsx', 'a.txt', 'a.docx', 'a.py', 'a']) for (const s of f(kind)) assert.ok(APPS[s], s);
+});
+
 console.log(JSON.stringify(results));
 if (results.some(r => !r.passed)) process.exitCode = 1;

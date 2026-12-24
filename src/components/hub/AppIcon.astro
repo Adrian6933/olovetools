@@ -1,0 +1,7 @@
+---
+import { APPS } from '../../hub/apps';
+interface Props { slug: string; class?: string }
+const { slug, class: cls } = Astro.props;
+const a = APPS[slug];
+---
+<span class:list={['app-icon', a.mono && 'app-icon--mono', cls]} style={a.mono ? undefined : `--f:${a.fill};--i:${a.ink}`} aria-hidden="true"><svg viewBox="0 0 24 24"><use href={`#g-${slug}`}></use></svg></span>

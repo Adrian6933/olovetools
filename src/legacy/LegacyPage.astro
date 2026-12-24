@@ -25,8 +25,7 @@ const castLang = lang as Language;
 const { t, dictionary } = useTranslation(castLang, tool as any);
 const hub = useTranslation(castLang, 'hub');
 const navigatorTools = MOCK_PROJECTS.map(project => {
-  const key = `projects.${project.id}.description`, translated = hub.t(key);
-  return { slug: project.slug, name: project.name, description: translated === key ? project.description : translated, category: project.category as string };
+  return { slug: project.slug, name: project.name, description: hub.dictionary.tasks[project.slug] as string, category: project.category as string };
 });
 const navigatorCategories: Record<string, string> = Object.fromEntries(
   Object.values(ProjectCategory).map(c => { const k = `categories.${c}`, v = hub.t(k); return [c, v === k ? c : v]; }),

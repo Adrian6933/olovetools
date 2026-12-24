@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { hasPendingHandoff, takeHandoff } from './handoff';
+import { hasPendingHandoff, takeHandoff, takeText } from './handoff';
 
 /**
  * Picks up a file handed over by another tool ("compress this cutout") and
@@ -25,4 +25,14 @@ export function useHandoffIntake(onFile: (file: File, from: string, more: File[]
       cancelled = true;
     };
   }, []);
+}
+
+/** Recoge el texto que alguien pegó en la portada eligiendo esta herramienta. */
+export function useTextIntake(slug: string, onText: (text: string) => void): void {
+  const handler = useRef(onText);
+  handler.current = onText;
+  useEffect(() => {
+    const text = takeText(slug);
+    if (text) handler.current(text);
+  }, [slug]);
 }

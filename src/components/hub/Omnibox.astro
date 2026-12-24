@@ -1,0 +1,21 @@
+---
+/** El buscador de la portada: entiende lo que escribes, un enlace o un archivo. El comportamiento está en src/hub/omnibox.ts. */
+interface Props { d: Record<string, any>; choose: string }
+const { d, choose } = Astro.props;
+---
+<form class="omni" role="search" data-omni>
+  <div class="omni__bar">
+    <svg class="omni__glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input type="text" class="omni__in" placeholder={d.ask} aria-label={d.ask} aria-describedby="omni-hint" role="combobox" aria-expanded="false" aria-controls="omni-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" />
+    <button type="button" class="omni__file ui-focus" data-file aria-label={choose} title={choose}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5m0 0L7.5 9.500M12 5l4.5 4.500M4.5 15v2.500A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.500V15"/></svg>
+      <span>{choose}</span>
+    </button>
+    <input type="file" multiple hidden />
+  </div>
+  <div class="omni__panel" hidden>
+    <p class="omni__head" role="status"></p>
+    <ul id="omni-list" role="listbox" aria-label={d.results}></ul>
+  </div>
+</form>
+<p id="omni-hint" class="omni__hint">{d.askHint}</p>

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { FileUp, ShieldAlert, X } from 'lucide-react';
 import type { ToolProps } from '../../sites/props';
 import { Button, Chip, Code, CopyButton, Disclosure, Empty, NextSteps, Pane, Row, Segmented, Switch, TextInput, TextPane, Toaster, cx, downloadBlob, formatBytes, toast, useDebounced, useFilePicker, usePersisted } from '../../components/ui';
-import { useHandoffIntake } from '../../lib/useHandoff';
+import { useHandoffIntake, useTextIntake } from '../../lib/useHandoff';
 import { matchPreset, presetPolicy } from './lib/presets';
 import { sanitize } from './lib/sanitize';
 import { toMarkdown } from './lib/markdown';
@@ -55,6 +55,7 @@ export default function HtmlSanitizer({ lang, t }: ToolProps) {
   const load = async (f?: File) => { if (f) { setName(f.name.replace(/\.[^.]+$/, '')); setInput(await f.text()); setKept(new Set()); } };
   useHandoffIntake(f => void load(f));
   const start = (html: string) => { setInput(html); setKept(new Set()); };
+  useTextIntake('html-sanitizer', start);
 
   // Word, Google Docs and web pages put real HTML next to the plain text in the clipboard.
   const rich = (e: React.ClipboardEvent) => {

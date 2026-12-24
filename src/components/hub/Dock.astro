@@ -1,0 +1,37 @@
+---
+/**
+ * Las herramientas de cada persona: las guardadas, las que ha usado hace poco y,
+ * si aún no tiene, las más útiles. El orden se decide antes de pintar, con el
+ * script de debajo, para que al volver a la portada nada cambie de sitio.
+ */
+import AppIcon from './AppIcon.astro';
+import { APPS, DOCK } from '../../hub/apps';
+interface Props { lang: string; label: string }
+const { lang, label } = Astro.props;
+const map = Object.fromEntries(Object.values(APPS).map((a) => [a.slug, a.mono ? [a.name] : [a.name, a.fill, a.ink]]));
+---
+<nav class="dock" aria-label={label} data-dock>
+  {DOCK.map((slug) => (
+    <a href={`/${lang}/${slug}/`} class="dock__a ui-focus" data-app={slug}>
+      <AppIcon slug={slug} />
+      <span class="dock__tip">{APPS[slug].name}</span>
+    </a>
+  ))}
+</nav>
+<script is:inline define:vars={{ map, lang, first: DOCK }}>
+  (function () {
+    var read = function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+    window.__dock = function (added) {
+      var pins = read('olovetools_favorites', []), last = read('olovetools_tool_visits_last', {}), old = read('olovetools_recent', []);
+      var used = Object.keys(last).sort(function (a, b) { return last[b] - last[a]; });
+      var own = [].concat(pins, used, old).filter(function (s, i, l) { return map[s] && l.indexOf(s) === i; });
+      if (!own.length && !added) return;
+      var list = own.concat(first.filter(function (s) { return own.indexOf(s) < 0; })).slice(0, first.length);
+      document.querySelector('[data-dock]').innerHTML = list.map(function (s) {
+        var a = map[s];
+        return '<a href="/' + lang + '/' + s + '/" class="dock__a ui-focus' + (s === added ? ' dock__a--new' : '') + '" data-app="' + s + '"><span class="app-icon' + (a[1] ? '" style="--f:' + a[1] + ';--i:' + a[2] : ' app-icon--mono') + '" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-' + s + '"></use></svg></span><span class="dock__tip">' + a[0] + '</span></a>';
+      }).join('');
+    };
+    window.__dock();
+  })();
+</script>

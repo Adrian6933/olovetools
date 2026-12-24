@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, Check, Copy, Pipette, Plus, Redo2, Undo2, X } from 'lucide-react';
 import type { ToolProps } from '../../sites/props';
 import { Button, Chip, Code, CopyButton, Group, Menu, MenuItem, NextSteps, Pane, Segmented, Slider, TextPane, Toaster, copyText, cx, downloadBlob, toast, useHashMode, useShortcuts } from '../../components/ui';
-import { useHandoffIntake } from '../../lib/useHandoff';
+import { useHandoffIntake, useTextIntake } from '../../lib/useHandoff';
 import { FORMATTERS, apcaUse, buildRamp, contrastApca, contrastWcag, formatHex, formatRgb, gamutMapOklch, harmony, hslToRgb, mixOklch, nearestCssName, nearestTailwind, parseColor, rgbToHsl, rgbToOklch, simulateCvd, wcagLevel, type CvdType, type FormatId, type HarmonyId, type Rgb } from './lib/color';
 import { serializePalette, type ExportFormat } from './lib/export';
 import { MAX_COLORS, useColorWorkspace } from './lib/useColorWorkspace';
@@ -54,6 +54,7 @@ export default function HexToRgb({ lang, t }: ToolProps) {
     setBad(!rgb && s.length > 0);
     if (rgb) w.setActiveColor(rgb);
   };
+  useTextIntake('hex-to-rgb', type);
   const dropper = async () => { try { const { sRGBHex } = await new (window as any).EyeDropper().open(); const { rgb } = parseColor(sRGBHex); if (rgb) w.setActiveColor(rgb); } catch { /* cancelled */ } };
   const use = (x: Rgb) => { setDraft(null); setBad(false); w.setActiveColor({ ...x }); };
   const copy = async (id: FormatId) => { if (await copyText(FORMATTERS[id](c))) { setDone(id); setTimeout(() => setDone(null), 1400); } else toast.error(t.error_clipboard); };

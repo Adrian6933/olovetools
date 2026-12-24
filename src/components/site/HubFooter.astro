@@ -1,0 +1,30 @@
+---
+import type { UiStrings } from '../../sites/strings';
+import { useTranslation } from '../../locales/dictionary';
+import { CATEGORY_SLUGS, categoryPath } from '../../lib/categories';
+import { legalTranslations } from '../../locales/legal/index';
+import type { ProjectCategory } from '../../types';
+interface Props { lang: string; ui: UiStrings }
+const { lang, ui } = Astro.props;
+const { dictionary: d } = useTranslation(lang as any, 'hub');
+const topics = Object.keys(CATEGORY_SLUGS) as ProjectCategory[];
+const about = (legalTranslations[lang] ?? legalTranslations.en).about.title as string;
+---
+<footer class="relative z-10 border-t border-ui-border">
+  <div class="site-w hub-w py-12 grid gap-10">
+    <nav aria-label={d.topics} class="hub-split">
+      <p class="site-t">{d.topics}</p>
+      <ul class="grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3 text-[15px]">
+        {topics.map((c) => <li><a class="ui-focus inline-flex items-center min-h-9 rounded text-ui-muted hover:text-ui-text" href={categoryPath(lang, c)}>{d.categories[c]}</a></li>)}
+      </ul>
+    </nav>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-ui-subtle border-t border-ui-border pt-6">
+      <li class="me-auto">oLoveTools</li>
+      <li><a class="ui-focus hover:text-ui-text" href={`/${lang}/about/`}>{about}</a></li>
+      <li><a class="ui-focus hover:text-ui-text" href={`/${lang}/privacy/`}>{ui.privacy}</a></li>
+      <li><a class="ui-focus hover:text-ui-text" href={`/${lang}/terms/`}>{ui.terms}</a></li>
+      <li><a class="ui-focus hover:text-ui-text" href={`/${lang}/cookies/`}>{ui.cookies}</a></li>
+      <li><a class="ui-focus hover:text-ui-text" href="mailto:adrian.contact.me.69@gmail.com">{ui.contact}</a></li>
+    </ul>
+  </div>
+</footer>

@@ -106,3 +106,26 @@ export async function sendToTool(
     window.location.href = `/${lang.toLowerCase()}/${targetSlug}/`;
   }
 }
+
+// ── Texto ───────────────────────────────────────────────────────────────────
+// Lo pegado en la portada llega a la herramienta por sessionStorage, no por la
+// dirección: un token o una consulta no deben quedar en el historial.
+const TEXT_KEY = 'olovetools_text';
+
+export function putText(slug: string, text: string): void {
+  try { sessionStorage.setItem(TEXT_KEY, JSON.stringify({ slug, text })); } catch { /* sin almacén: la herramienta se abre vacía */ }
+}
+
+/** Texto pendiente para esta herramienta; se entrega una sola vez. */
+export function takeText(slug: string): string | null {
+  try {
+    const raw = sessionStorage.getItem(TEXT_KEY);
+    if (!raw) return null;
+    const { slug: to, text } = JSON.parse(raw) as { slug: string; text: string };
+    if (to !== slug) return null;
+    sessionStorage.removeItem(TEXT_KEY);
+    return text;
+  } catch {
+    return null;
+  }
+}

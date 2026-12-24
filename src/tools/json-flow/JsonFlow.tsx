@@ -2,7 +2,7 @@ import React, { useCallback, useDeferredValue, useMemo, useRef, useState } from 
 import { ClipboardPaste, Download, FolderOpen, X } from 'lucide-react';
 import type { ToolProps } from '../../sites/props';
 import { Button, Chip, Code, CopyButton, Editor, Lines, Pane, Segmented, Switch, Toaster, cx, downloadBlob, formatBytes, toast, useDebounced, useFilePicker, usePersisted, type EditorHandle } from '../../components/ui';
-import { useHandoffIntake } from '../../lib/useHandoff';
+import { useHandoffIntake, useTextIntake } from '../../lib/useHandoff';
 import { Grid } from './components/Grid';
 import { Tree } from './components/Tree';
 import { TARGETS, type Target } from './lib/code';
@@ -28,6 +28,7 @@ export default function JsonFlow({ lang, t }: ToolProps) {
 
   const load = useCallback(async (f: File | Blob, n = 'data') => { if (f.size > 64 * 1024 * 1024) return toast.error(t.tooBig); setName(n.replace(/\.[^.]+$/, '') || 'data'); setText(await f.text()); }, [t]);
   useHandoffIntake(f => void load(f, f.name));
+  useTextIntake('json-flow', setText);
   const paste = async () => { try { setText(await navigator.clipboard.readText()); } catch { editor.current?.focus(); toast.info('Ctrl + V'); } };
   const out = view === 'convert' ? { text: code, ext: kind.ext } : view === 'table' && table ? { text: toDelimited(table), ext: 'csv' } : root ? { text: view === 'pretty' ? pretty : '', ext: 'json' } : { text: '', ext: 'json' };
   const whole = () => out.text || (root ? print(root) : ''), grab = () => (view === 'table' && table ? toDelimited(table, '\t') : whole());

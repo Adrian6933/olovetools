@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, AtSign, Bitcoin, Calendar, CheckCircle2, ChevronDown, Contact, Euro, Globe, ImagePlus, Loader2, MapPin, MessageCircle, MessageSquare, Phone, Type, Wifi, X } from 'lucide-react';
 import type { ToolProps } from '../../sites/props';
 import { Button, Chip, ColorInput, Disclosure, Field, Group, Menu, MenuItem, NextSteps, Progress, Row, Segmented, Select, Slider, Switch, TextArea, TextInput, Toaster, cx, downloadBlob, toast, useDebounced, useFilePicker, useHashMode, usePersisted } from '../../components/ui';
-import { useHandoffIntake } from '../../lib/useHandoff';
+import { useHandoffIntake, useTextIntake } from '../../lib/useHandoff';
 import { MAX_BYTES, contrastRatio, decodeBlob, isInverted, logoFitsEcc, payloadBytes, resolveEcc } from './lib/qr';
 import { buildPayload, ibanOk, parseBulk, type Mode, type Values } from './lib/payload';
 import { BASE, LOOKS, type Design, type Frame } from './lib/design';
@@ -128,6 +128,7 @@ export default function QrBolt({ lang, t }: ToolProps) {
     r.readAsDataURL(file);
   }, [t.logoTooLarge]);
   useHandoffIntake(takeLogo);
+  useTextIntake('qr-bolt', text => { setMode('url'); setValues(v => ({ ...v, url: text })); });
 
   const file = useCallback(async (r: Rendered, f: Format): Promise<Blob> =>
     f === 'svg' ? new Blob([r.svg], { type: 'image/svg+xml' }) : toRaster(r, Number(size), f === 'jpg' ? 'image/jpeg' : f === 'webp' ? 'image/webp' : 'image/png'), [size]);

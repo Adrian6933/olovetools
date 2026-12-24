@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import type { ToolProps } from '../../sites/props';
 import { Button, Chip, Code, CopyButton, Empty, Field, NextSteps, NumberInput, Pane, Segmented, Select, Switch, TextArea, TextInput, Toaster, copyText, cx, downloadBlob, toast, useHashMode, usePersisted, useShortcuts } from '../../components/ui';
-import { useHandoffIntake } from '../../lib/useHandoff';
+import { useHandoffIntake, useTextIntake } from '../../lib/useHandoff';
 import { CONSTANT_KINDS, DEFAULT_FORMAT, EXPORT_MIME, KINDS, MAX_COUNT, NAMED_KINDS, PRESET_NAMESPACES, bytesToHex, extractIdentifiers, formatAll, formatOne, generateBatch, inspect, parseUuidBytes, randomBytes, serialize, setRfcVariant, setV7Timestamp, setVersion, type BatchResult, type ExportFormat, type FormatOptions, type Kind, type Wrap } from './lib/engine';
 import { useUuidEngine } from './lib/useUuidEngine';
 import { SNIPPETS } from './lib/snippets';
@@ -99,6 +99,7 @@ export default function UuidGenerator({ lang, t }: ToolProps) {
   };
   useShortcuts(mode === 'generate' ? { space: () => void renew(), 'mod+enter': () => void generate() } : {});
   useHandoffIntake(async f => { const found = extractIdentifiers(await f.text()); if (found[0]) { setProbe(found[0]); location.hash = 'inspect'; toast.info(t.imported_summary.replace('{count}', String(found.length)).replace('{from}', f.name)); } });
+  useTextIntake('uuid-generator', text => { setProbe(text.trim()); location.hash = 'inspect'; });
 
   const single = one && one.kind === kind ? formatOne(kind, one.bytes, one.strings, 0, fmt) : '';
   const shown = useMemo(() => (batch ? formatAll(batch, fmt, PREVIEW) : []), [batch, fmt]);

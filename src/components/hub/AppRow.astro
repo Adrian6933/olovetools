@@ -1,0 +1,20 @@
+---
+import AppIcon from './AppIcon.astro';
+import { APPS } from '../../hub/apps';
+interface Props { slug: string; lang: string; task: string; text?: string; pin?: string }
+const { slug, lang, task, text, pin } = Astro.props;
+---
+<li class="app-row">
+  <a href={`/${lang}/${slug}/`} class="app-row__a ui-focus" data-app={slug}>
+    <AppIcon slug={slug} />
+    <span class="min-w-0">
+      <span class="app-row__task">{task}</span>
+      <span class="app-row__name">{text ?? APPS[slug].name}</span>
+    </span>
+  </a>
+  {pin && (
+    <button type="button" class="app-pin ui-focus" data-pin={slug} aria-pressed="false" aria-label={pin} title={pin}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>
+    </button>
+  )}
+</li>

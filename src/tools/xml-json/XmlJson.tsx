@@ -2,7 +2,7 @@ import React, { useCallback, useDeferredValue, useMemo, useRef, useState } from 
 import { ArrowLeftRight, ClipboardPaste, Download, FolderOpen, X } from 'lucide-react';
 import type { ToolProps } from '../../sites/props';
 import { Button, CopyButton, Editor, Group, Lines, NextSteps, Pane, Row, Segmented, Switch, TextInput, Toaster, downloadBlob, toast, useDebounced, useFilePicker, usePersisted, type EditorHandle } from '../../components/ui';
-import { useHandoffIntake } from '../../lib/useHandoff';
+import { useHandoffIntake, useTextIntake } from '../../lib/useHandoff';
 import { SAMPLE_JSON, SAMPLE_XML } from './lib/samples';
 import { CHOICES, readText, speak, translate, type Choices } from './lib/translate';
 import { runXPath } from './lib/xpath';
@@ -22,6 +22,7 @@ export default function XmlJson({ lang, t }: ToolProps) {
     if (bad < files.length) downloadBlob(await z.generateAsync({ type: 'blob', compression: 'DEFLATE' }), 'xml-json.zip'); if (bad) toast.error(t.someBad.replace('{n}', String(bad))); else toast.success(t.manyDone.replace('{n}', String(files.length)));
   }, [set, t]);
   useHandoffIntake((f, _f, more) => void take([f, ...more]));
+  useTextIntake('xml-json', setText);
   const paste = async () => { try { setText(await navigator.clipboard.readText()); } catch { editor.current?.focus(); toast.info('Ctrl + V'); } };
   const note = error ?? warn, says = note && `${t[`issue_${note.code}`]}${note.detail ? ` (${note.detail})` : ''}. ${t.where.replace('{0}', String(note.pos.line)).replace('{1}', String(note.pos.col))}`;
 

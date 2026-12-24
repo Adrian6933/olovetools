@@ -1,0 +1,8 @@
+---
+/** Los dibujos de los iconos, una sola vez por página; AppIcon los usa por su nombre. */
+import { APPS } from '../../hub/apps';
+interface Props { slugs?: string[] }
+const list = (Astro.props.slugs ?? Object.keys(APPS)).map((s) => APPS[s]);
+const symbols = list.map((a) => `<symbol id="g-${a.slug}" viewBox="0 0 24 24">${a.glyph}</symbol>`).join('');
+---
+<svg width="0" height="0" class="absolute" aria-hidden="true" set:html={symbols} />

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, ClipboardPaste, ExternalLink, Share2, ShieldAlert } from 'lucide-react';
 import type { ToolProps } from '../../../sites/props';
 import { Button, CopyButton, Disclosure, TextInput, cx, toast } from '../../../components/ui';
+import { useTextIntake } from '../../../lib/useHandoff';
 import { clean, cleanText, linksIn } from '../lib/clean';
 import { Qr } from './Qr';
 import { analyze, serialize, type ParsedUrl } from '../lib/parse';
@@ -22,6 +23,7 @@ function Inside({ first, t }: { first: ParsedUrl; t: ToolProps['t'] }) {
 export function Clean({ lang, t }: ToolProps) {
   const [text, setText] = useState(''), [keep, setKeep] = useState<ReadonlySet<string>>(new Set()), links = useMemo(() => linksIn(text), [text]), all = useMemo(() => links.slice(0, 2000).map(u => clean(u, keep)), [links, keep]), one = links.length === 1 ? all[0] : null, risks = one ? analyze(one.model).filter(f => (RISK as readonly string[]).includes(f.key)) : [], less = one ? one.from.length - one.to.length : 0;
   const set = (v: string) => { setText(v); setKeep(new Set()); }, paste = async () => { try { set(await navigator.clipboard.readText()); } catch { toast(t.pasteBlocked, 'error'); } }, share = async (url: string) => { try { await navigator.share({ url }); } catch { /* closed */ } }, whole = links.length > 1 ? cleanText(text, keep) : '', changed = all.filter(c => c?.changed).length, back = one ? [...keep] : [];
+  useTextIntake('url-bolt', set);
   return (
     <div className="space-y-5">
       <div className="rounded-ui-xl bg-ui-surface shadow-ui-card p-3 focus-within:outline-2 focus-within:outline-acc"><textarea value={text} onChange={e => set(e.target.value)} rows={text.length > 160 || text.includes('\n') ? 6 : 3} spellCheck={false} dir="ltr" placeholder={t.pasteHint} aria-label={t.pasteHint} className="w-full resize-none bg-transparent outline-none p-3 text-[17px] leading-relaxed break-all placeholder:text-ui-muted" /><div className="flex gap-2 justify-end">{text ? <Button variant="ghost" onClick={() => set('')}>{t.ui.clear}</Button> : <Button variant="ghost" onClick={() => set(EXAMPLE)}>{t.ui.tryExample}</Button>}<Button variant={text ? 'secondary' : 'primary'} icon={<ClipboardPaste />} onClick={() => void paste()}>{t.ui.paste}</Button></div></div>

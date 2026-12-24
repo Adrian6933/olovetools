@@ -1,163 +1,89 @@
 ---
-import { Font } from 'astro:assets';
-import FontAliases from '../../components/FontAliases.astro';
-
-import { Home } from '../../components/Home';
-import { CookieBanner } from '../../components/CookieBanner';
-import { useTranslation, Language } from '../../locales/dictionary';
-import { ClientRouter } from 'astro:transitions';
-import Analytics from '../../components/Analytics.astro';
-import '../../styles/global.css';
-import { resolveOgImage } from '../../lib/ogImage';
-import { isIndexedLang } from '../../config/search-languages.mjs';
-const og = resolveOgImage();
-
+import HubShell from '../../components/site/HubShell.astro';
+import AppSprite from '../../components/hub/AppSprite.astro';
+import AppRow from '../../components/hub/AppRow.astro';
+import Omnibox from '../../components/hub/Omnibox.astro';
+import Dock from '../../components/hub/Dock.astro';
+import { AdSlot } from '../../components/shared/AdSlot';
+import { APPS, GROUPS } from '../../hub/apps';
+import { MOCK_PROJECTS } from '../../constants';
+import { LANGS } from '../../sites/tools';
+import { UI } from '../../sites/strings';
+import { useTranslation } from '../../locales/dictionary';
 
 export const prerender = true;
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 
-export function getStaticPaths() {
-  const languages = ['en', 'es', 'fr', 'de', 'pt', 'ru', 'hi', 'ja', 'zh'];
-  return languages.map(lang => ({
-    params: { lang },
-  }));
-}
+const lang = Astro.params.lang as string;
+const { dictionary: d } = useTranslation(lang as any, 'hub');
+const ui = UI[lang] ?? UI.en;
+const tasks: Record<string, string> = d.tasks;
+const groups = Object.entries(GROUPS) as Array<[keyof typeof GROUPS, readonly string[]]>;
+const faq = d.faq as Array<{ question: string; answer: string }>;
+const BASE = 'https://olovetools.com';
 
-const { lang } = Astro.params;
-const castLang = lang as Language;
-const { t, dictionary } = useTranslation(castLang, 'hub');
-
-const langs = ['en', 'es', 'fr', 'de', 'pt', 'ru', 'hi', 'ja', 'zh'];
-// Solo los idiomas que se ofrecen a Google se anuncian como alternativas.
-const searchLangs = langs.filter(isIndexedLang);
-const baseUrl = 'https://olovetools.com';
-
-const ogLocaleMap: Record<string, string> = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', pt: 'pt_BR', ru: 'ru_RU', hi: 'hi_IN', ja: 'ja_JP', zh: 'zh_CN' };
-const currentOgLocale = ogLocaleMap[lang as string] || 'en_US';
-
-const hubUrl = `${baseUrl}/${lang}/`;
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "oLoveTools",
-  "url": hubUrl,
-  "inLanguage": lang,
-  "description": t('seo_description'),
-  "publisher": { "@type": "Organization", "name": "oLoveTools", "url": baseUrl }
+// Palabras por las que se encuentra cada herramienta además de su nombre y su tarea.
+const words = (slug: string): string => {
+  const x = useTranslation(lang as any, slug as any).dictionary as Record<string, any>;
+  const tags = MOCK_PROJECTS.find((p) => p.slug === slug)?.tags ?? [];
+  return [...new Set([d.tasks[slug], x.seo_title, x.seoH1, x.siteLead, ...tags].filter((v): v is string => typeof v === 'string').join(' ').split(/\s+/))].join(' ');
+};
+const data = {
+  lang,
+  apps: Object.values(APPS).map(({ slug, name, fill, ink, mono }) => ({ slug, name, task: tasks[slug], words: words(slug), ...(mono ? {} : { fill, ink }) })),
+  copy: { withFile: d.withFile, withFiles: d.withFiles, noResults: d.noResults, pin: d.pin, unpin: d.unpin },
 };
 
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "oLoveTools",
-  "url": baseUrl,
-  "logo": `${baseUrl}/icon.svg`,
-  "description": t('seo_description')
-};
+const ld = [
+  { '@type': 'WebSite', name: 'oLoveTools', url: `${BASE}/${lang}/`, inLanguage: lang, description: d.seo_description },
+  { '@type': 'Organization', name: 'oLoveTools', url: BASE, logo: `${BASE}/icon.svg` },
+  {
+    '@type': 'ItemList',
+    name: d.h1,
+    numberOfItems: Object.keys(APPS).length,
+    itemListElement: groups.flatMap(([, s]) => s).map((slug, i) => ({ '@type': 'ListItem', position: i + 1, name: tasks[slug], url: `${BASE}/${lang}/${slug}/` })),
+  },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+];
 ---
+<HubShell lang={lang} title={d.seo_title} description={d.seo_description} path="" ld={ld}>
+  <AppSprite />
+  <section class="site-w hub-w hub-hero">
+    <h1 class="site-h">{d.h1}</h1>
+    <p class="hub-hero__lead">{d.lead}</p>
+    <Omnibox d={d} choose={ui.chooseFile} />
+    <Dock lang={lang} label={d.dockLabel} />
+  </section>
 
-<html lang={lang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="theme-color" content="#060609" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t('seo_title')}</title>
-    <ClientRouter />
-    <meta name="description" content={t('seo_description')} />
-    <meta property="og:title" content={t('seo_title')} />
-    <meta property="og:description" content={t('seo_description')} />
-    <meta property="og:url" content={hubUrl} />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content={`${baseUrl}/${og.file}`} />
-    {og.width && <meta property="og:image:width" content={String(og.width)} />}
-    {og.height && <meta property="og:image:height" content={String(og.height)} />}
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={t('seo_title')} />
-    <meta name="twitter:description" content={t('seo_description')} />
-    <meta name="twitter:image" content={`${baseUrl}/og-image.png`} />
-    <link rel="canonical" href={hubUrl} />
-    <meta name="robots" content={isIndexedLang(lang) ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow'} />
-    <meta name="author" content="oLoveTools" />
-    <meta property="og:site_name" content="oLoveTools" />
-    <meta property="og:locale" content={currentOgLocale} />
-    {searchLangs.filter(l => l !== lang).map(l => (
-      <meta property="og:locale:alternate" content={ogLocaleMap[l] || l} />
+  <div class="site-w hub-w">
+    {groups.map(([id, slugs]) => (
+      <section class="hub-group" id={id} aria-labelledby={`h-${id}`}>
+        <div class="hub-split">
+          <h2 id={`h-${id}`} class="site-h">{d.groups[id]}</h2>
+          <ul class="app-list">
+            {slugs.map((slug) => <AppRow slug={slug} lang={lang} task={tasks[slug]} pin={d.pin.replace('{tool}', APPS[slug].name)} />)}
+          </ul>
+        </div>
+      </section>
     ))}
-    <meta name="twitter:site" content="@olovetools" />
-    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-    <meta name="google-adsense-account" content="ca-pub-4601581729676999">
-    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
-    <!-- AdSense se carga al primer gesto (scroll, toque, tecla) o 3,5 s después
-         de cargar: su script (~150 KB y mucho trabajo en el hilo principal) ya
-         no compite con la herramienta por pintar. Los push() que lleguen antes
-         esperan en la cola window.adsbygoogle. -->
-    <script is:inline>
-      (function () {
-        var done = false, evs = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
-        function load() {
-          if (done) return; done = true;
-          evs.forEach(function (e) { removeEventListener(e, load); });
-          var s = document.createElement('script');
-          s.async = true; s.crossOrigin = 'anonymous';
-          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4601581729676999';
-          document.head.appendChild(s);
-        }
-        evs.forEach(function (e) { addEventListener(e, load, { passive: true, once: true }); });
-        addEventListener('load', function () { setTimeout(load, 3500); });
-      })();
-    </script>
-    
-    <link rel="icon" type="image/svg+xml" href="/icon.svg">
-    <link rel="apple-touch-icon" href="/icon.svg">
-    <link rel="manifest" href="/manifest.json">
-
-    <Font cssVariable="--ff-inter" preload={[{ weight: 400, subset: 'latin' }]} />
-    <Font cssVariable="--ff-outfit" preload={[{ weight: 800, subset: 'latin' }]} />
-    <style is:inline>html:root { --ff-sans: var(--ff-inter); }</style>
-    <FontAliases />
-    
-    {searchLangs.map(l => (
-      <link rel="alternate" hreflang={l} href={`${baseUrl}/${l}/`} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={`${baseUrl}/en/`} />
-
-    <script type="application/ld+json" is:inline set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "oLoveTools Collection",
-      "applicationCategory": "BrowserApplication",
-      "operatingSystem": "All",
-      "description": t('seo_description'),
-      "url": hubUrl
-    })} />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(organizationSchema)} />
-    
-    <style is:global>
-      /* Reset leaking styles from other pages */
-      body {
-        background-image: none !important;
-        background-attachment: scroll !important;
-        background-color: #060609 !important;
-        margin: 0;
-        overflow-x: hidden !important;
-        width: 100% !important;
-      }
-      body::before {
-        display: none !important;
-      }
-    </style>
-    <Analytics />
-  </head>
-  <body class="bg-[#060609]">
-    <Home lang={lang || 'en'} dictionary={dictionary} client:load />
-
-    <script is:inline>
-      // Force scroll to top on view transitions
-      document.addEventListener('astro:after-navigation', () => {
-        window.scrollTo(0, 0);
-      });
-    </script>
-    <CookieBanner lang={castLang} client:load />
-  </body>
-</html>
+    <div class="py-10"><AdSlot position="content" lang={lang} client:idle={{ timeout: 2000 }} /></div>
+    <section id="faq" class="hub-group" aria-labelledby="h-faq">
+      <div class="hub-split">
+        <h2 id="h-faq" class="site-h">{ui.faq}</h2>
+        <div class="site-faq">
+          {faq.map((f) => (
+            <details>
+              <summary class="ui-focus">{f.question}</summary>
+              <p class="site-p pb-6 max-w-[68ch]">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="hub-data" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</HubShell>
+<script>
+  import '../../hub/omnibox';
+  import '../../hub/dock';
+</script>
