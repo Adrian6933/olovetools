@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Cut, Shape, Source } from './types';
-import { film } from './film';
-import { open, type Opened } from './media';
-import { place } from './save';
+import type { Shape } from '../../../lib/film/types';
+import { film } from '../../../lib/film/film';
+import { open, type Opened } from '../../../lib/film/media';
+import { place } from '../../../lib/film/save';
+import type { Cut, Source } from './types';
 import { downloadBlob } from '../../../components/ui';
-import { fileSafe, stamp } from './time';
+import { fileSafe, stamp } from '../../../lib/film/time';
 
 export interface Task { /** A cut's id, or 'joined'. */ what: number | 'joined'; fraction: number }
 interface Settings { quality: number; shape: Shape; exact: boolean }
@@ -19,7 +20,7 @@ export function useExport(source: Source, { quality, shape, exact }: Settings, o
 
   const media = useCallback(() => {
     const key = `${source.key}/${quality}`;
-    if (opened.current?.key !== key) { release(); opened.current = { key, media: open(source, quality) }; opened.current.media.catch(() => { opened.current = null; }); }
+    if (opened.current?.key !== key) { release(); opened.current = { key, media: open(source.blob ?? { list: source.qualities![quality].url }) }; opened.current.media.catch(() => { opened.current = null; }); }
     return opened.current!.media;
   }, [source, quality, release]);
 
@@ -31,7 +32,8 @@ export function useExport(source: Source, { quality, shape, exact }: Settings, o
     setTask({ what, fraction: 0 });
     let shown = 0;
     try {
-      await film(await media(), { cuts: list, shape, exact, target: spot.target, streamed: spot.streamed, signal, onProgress: fraction => { const t = performance.now(); if (t - shown > 80) { shown = t; setTask({ what, fraction }); } } });
+      const from = await media();
+      await film({ parts: list.map(c => ({ from, start: c.start, end: c.end, shape })), exact, target: spot.target, streamed: spot.streamed, signal, onProgress: fraction => { const t = performance.now(); if (t - shown > 80) { shown = t; setTask({ what, fraction }); } } });
       const blob = await spot.done();
       if (blob) { downloadBlob(blob, `${name}.mp4`); setLast({ blob, name: `${name}.mp4` }); }
     } catch (e) { await spot.drop(); throw e; }

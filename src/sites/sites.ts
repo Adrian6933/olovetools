@@ -382,6 +382,18 @@ export const SITES: Record<string, Site> = {
     nav: [HOW, WHAT, FAQ],
     story: { how: 'split', features: 'bento' },
   },
+  'twitchbolt': {
+    name: 'TwitchBolt', palette: 'violet', font: 'onest', header: 'island', hero: 'center', width: 'xl', studio: true,
+    glyph: '<path d="M4 5.500A2.500 2.500 0 0 1 6.500 3h11A2.500 2.500 0 0 1 20 5.500V13l-4 4h-3.500L9 20v-3H4z"/><path d="M12 6.500v6m-2.500-2.300l2.500 2.500 2.500-2.500"/>',
+    nav: [HOW, WHAT, FAQ],
+    story: { how: 'row', features: 'columns' },
+  },
+  'kickbolt': {
+    name: 'KickBolt', palette: 'green', font: 'unbounded', header: 'corner', hero: 'left', width: 'xl', studio: true,
+    glyph: '<path d="M5 4v16M5 12h4l6-8h5M9 12l6 8h5"/>',
+    nav: [HOW, WHAT, FAQ],
+    story: { how: 'rail', features: 'bento' },
+  },
 };
 
 export function getSite(slug: string): Site | undefined {
@@ -390,7 +402,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt', 'regex-flow', 'diffsnap', 'sql-flow', 'hash-bolt', 'entropy-bolt', 'key-doctor', 'time-bolt', 'epoch-flow', 'cron-flow', 'unitflow', 'url-bolt', 'morse-flow', 'list-mixer', 'whois-bolt', 'wordflow', 'binary-flow', 'markdown-live', 'zip-flow', 'pdf-flow', 'graph-flow', 'codecard', 'css-designer', 'tts-bolt', 'subtitles-bolt', 'device-test', 'framebolt', 'socialbolt', 'clip-flow', 'whiteboard-flow']);
+  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt', 'regex-flow', 'diffsnap', 'sql-flow', 'hash-bolt', 'entropy-bolt', 'key-doctor', 'time-bolt', 'epoch-flow', 'cron-flow', 'unitflow', 'url-bolt', 'morse-flow', 'list-mixer', 'whois-bolt', 'wordflow', 'binary-flow', 'markdown-live', 'zip-flow', 'pdf-flow', 'graph-flow', 'codecard', 'css-designer', 'tts-bolt', 'subtitles-bolt', 'device-test', 'framebolt', 'socialbolt', 'clip-flow', 'whiteboard-flow', 'twitchbolt', 'kickbolt']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {

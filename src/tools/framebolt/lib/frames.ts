@@ -1,3 +1,4 @@
+import type { Out } from '../../../lib/zip/out';
 import type { VideoSample } from 'mediabunny';
 import { baseNameOf, seekExact, timecodeSlug } from './video';
 
@@ -10,7 +11,6 @@ export const PLAN: Plan = { want: 'every', nth: 5, every: 1, spread: 24, sharp: 
 export const LOOK: Look = { format: 'jpeg', quality: 92, side: 0, shape: 'full', stamp: false };
 export interface Info { duration: number; width: number; height: number; fps: number; /** The browser can decode it frame by frame; if not, it goes jumping. */ direct: boolean; keys: number | null }
 export interface Range { from: number; to: number }
-export interface Out { add: (name: string, bytes: Uint8Array) => Promise<void>; finish: () => Promise<Blob | null>; abort: () => Promise<void> }
 export interface Tick { seen: number; written: number; skipped: number; bytes: number; at: number; thumb?: string }
 
 type Ctx = OffscreenCanvasRenderingContext2D;

@@ -61,6 +61,8 @@ import Framebolt from '../tools/framebolt/Framebolt';
 import SocialBolt from '../tools/socialbolt/SocialBolt';
 import ClipFlow from '../tools/clip-flow/ClipFlow';
 import WhiteboardFlow from '../tools/whiteboard-flow/WhiteboardFlow';
+import TwitchBolt from '../tools/twitchbolt/TwitchBolt';
+import KickBolt from '../tools/kickbolt/KickBolt';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -124,3 +126,5 @@ const p = { lang, t } as any;
 {tool === 'socialbolt' && <SocialBolt {...p} client:load />}
 {tool === 'clip-flow' && <ClipFlow {...p} client:load />}
 {tool === 'whiteboard-flow' && <WhiteboardFlow {...p} client:load />}
+{tool === 'twitchbolt' && <TwitchBolt {...p} client:load />}
+{tool === 'kickbolt' && <KickBolt {...p} client:load />}

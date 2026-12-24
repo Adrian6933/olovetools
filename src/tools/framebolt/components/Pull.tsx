@@ -5,7 +5,7 @@ import { Button, Dial, Disclosure, DropZone, NumberInput, Progress, Segmented, S
 import { thumbnails } from '../../../lib/video';
 import { useHandoffIntake } from '../../../lib/useHandoff';
 import { LOOK, PLAN, WANTS, count, extract, keyTimes, outSize, readInfo, weigh, type Info, type Look, type Plan, type Shape, type Tick, type Want } from '../lib/frames';
-import { canFolder, folderOut, zipOut } from '../lib/out';
+import { canFolder, folderOut, zipOut } from '../../../lib/zip/out';
 import { baseNameOf } from '../lib/video';
 
 interface Clip { id: number; file: File; info: Info }

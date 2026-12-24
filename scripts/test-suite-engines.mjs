@@ -277,12 +277,12 @@ await test('codecard', async () => {
   for (const window of y.WINDOWS) for (const shape of Object.keys(y.SHAPES)) { const sc = l.dress({ ...y.blank('a'), title: 'T', by: '@me', name: 'a.ts', shape, style: { ...y.STYLE, window, numbers: true } }, a), r = y.SHAPES[shape]; assert.ok(!JSON.stringify(sc.items).includes('null')); if (r) assert.ok(Math.abs(sc.w / sc.h - r) < 0.02); }
 });
 await test('clip-flow', async () => {
-  const w = await load('src/tools/clip-flow/lib/twitch.ts'), t = await load('src/tools/clip-flow/lib/time.ts'), l = await load('src/tools/clip-flow/lib/loud.ts'), n = await load('src/tools/clip-flow/lib/net.ts'), f = await load('src/tools/clip-flow/lib/frame.ts');
+  const w = await load('src/tools/clip-flow/lib/twitch.ts'), t = await load('src/lib/film/time.ts'), l = await load('src/tools/clip-flow/lib/loud.ts'), n = await load('src/lib/film/net.ts'), f = await load('src/lib/film/frame.ts'), ms = await load('src/lib/film/master.ts');
   assert.deepEqual(w.parseLink('https://www.twitch.tv/videos/2345678901?t=1h2m3s'), { vod: '2345678901', from: 3723 });
   assert.deepEqual(w.parseLink('twitch.tv/marta/video/2345678901'), { vod: '2345678901', from: undefined });
   assert.deepEqual(w.parseLink(' @Marta '), { channel: 'marta' }); assert.deepEqual(w.parseLink('https://m.twitch.tv/Marta/videos'), { channel: 'marta' }); assert.deepEqual(w.parseLink('v2345678901'), { vod: '2345678901' });
   for (const [bad, key] of [['https://clips.twitch.tv/Abc', 'clip'], ['https://www.twitch.tv/marta/clip/Abc', 'clip'], ['https://twitch.tv.evil.com/videos/1', 'link'], ['https://twitch.tv/directory', 'link'], ['hola que tal', 'link']]) assert.throws(() => w.parseLink(bad), e => e.key === key);
-  const q = w.parseMaster('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=600000,RESOLUTION=640x360,FRAME-RATE=30.000\nlow/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=8000000,CODECS="avc1.64002A,mp4a.40.2",RESOLUTION=1920x1080,FRAME-RATE=60.000\nhttps://b.net/index.m3u8\n', 'https://a.net/x/master.m3u8');
+  const q = ms.parseMaster('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=600000,RESOLUTION=640x360,FRAME-RATE=30.000\nlow/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=8000000,CODECS="avc1.64002A,mp4a.40.2",RESOLUTION=1920x1080,FRAME-RATE=60.000\nhttps://b.net/index.m3u8\n', 'https://a.net/x/master.m3u8');
   assert.deepEqual(q.map(x => [x.height, Math.round(x.fps), x.url]), [[1080, 60, 'https://b.net/index.m3u8'], [360, 30, 'https://a.net/x/low/index.m3u8']]);
   const m = (start, views) => ({ start, end: start + 30, title: '', weight: 0, views }); assert.deepEqual(w.strongest([m(10, 5), m(20, 100), m(90, 50)]).map(x => [x.start, x.weight]), [[20, 1], [90, 0.5]]);
   assert.equal(t.stamp(3723.4, true), '1:02:03.4'); assert.equal(t.stamp(59.96, true), '1:00.0'); assert.equal(t.stamp(65), '1:05');
@@ -291,6 +291,23 @@ await test('clip-flow', async () => {
   assert.equal(n.readable('https://a/4-unmuted.ts'), 'https://a/4-muted.ts');
   const drawn = []; f.layout({}, (_, ...b) => drawn.push(b), 1920, 1080, 1080, 1920, { kind: 'cam', x: 0.5, cam: { x: 0, y: 0, w: 0.25, h: 0.25 }, share: 0.35 });
   assert.equal(drawn[0][7] + drawn[1][7], 1920); for (const [x, y, sw, sh, , , dw, dh] of drawn) { assert.ok(x >= 0 && y >= 0 && x + sw <= 1920.01 && y + sh <= 1080.01); assert.ok(Math.abs(sw / sh - dw / dh) < 0.01); }
+});
+await test('twitchbolt', async () => {
+  const { twitch } = await load('src/lib/clips/twitch.ts'), m = await load('src/lib/clips/make.ts');
+  assert.deepEqual(twitch.find('mira clips.twitch.tv/Uno-a_1, https://www.twitch.tv/marta/clip/Dos?filter=clips y https://clips.twitch.tv/Uno-a_1/ https://clips.twitch.tv/embed?clip=Tres https://twitch.tv.evil.com/marta/clip/No https://www.twitch.tv/videos/123'), ['Uno-a_1', 'Dos', 'Tres']);
+  assert.equal(twitch.channel(' @Marta '), 'marta'); assert.equal(twitch.channel('https://m.twitch.tv/Marta/clips?range=7d'), 'marta'); assert.equal(twitch.channel('twitch.tv/videos/1'), null); assert.equal(twitch.channel('dos palabras'), null);
+  const q = [[1080], [720], [360], [1080, true]].map(([height, hevc]) => ({ name: `${height}`, height, fps: 60, rate: 0, url: '', hevc }));
+  assert.equal(m.choose(q, 'best'), q[0]); assert.equal(m.choose(q, 'sharp'), q[3]); assert.equal(m.choose(q, 720), q[1]); assert.equal(m.choose(q, 480), q[2]); assert.equal(m.choose(q, 100), q[2]); assert.equal(m.choose(q.slice(0, 2), 'sharp'), q[0]);
+  const e = (who, title, start, end) => ({ id: title, state: 'ready', start, end, shape: null, clip: { who, login: who, title, seconds: 30 } });
+  assert.equal(m.chapters([e('Marta', 'A', 0, null), e('Luis', 'B', 5, 20), e('Marta', 'C', 0, null)], s => String(s)), '0 Marta - A\n30 Luis - B\n45 Marta - C');
+  const full = { kind: 'full', x: .5, cam: {}, share: .3 }, look = { want: 'best', shape: full, known: {}, sound: false, label: { on: false, text: '{canal}' } };
+  assert.ok(m.untouched(e('a', 'b', 0, null), look)); assert.ok(!m.untouched(e('a', 'b', 0, 10), look)); assert.ok(!m.untouched(e('a', 'b', 0, null), { ...look, label: { on: true, text: '{canal}' } }));
+  assert.deepEqual(m.shapeOf(e('ana', 'b', 0, null), { ...look, shape: { ...full, kind: 'cam' }, known: { ana: { ...full, kind: 'crop', x: 1 } } }), { ...full, kind: 'cam', x: 1 }); assert.equal(m.labelText(e('Ana', 'b', 0, null), { text: 'twitch.tv/{channel}' }), 'twitch.tv/Ana');
+});
+await test('kickbolt', async () => {
+  const { kick } = await load('src/lib/clips/kick.ts');
+  assert.deepEqual(kick.find('kick.com/sara/clips/clip_A1 https://kick.com/sara?clip=clip_B2&x=1 https://www.kick.com/clips/clip_A1 https://kick.com/sara https://notkick.com/sara/clips/clip_C'), ['clip_A1', 'clip_B2']);
+  assert.equal(kick.channel('kick.com/Sara-1'), 'sara-1'); assert.equal(kick.channel('kick.com/browse'), null);
 });
 await test('klipy', async () => {
   const m = await load('src/tools/klipy/services/kickService.ts'), a = await load('src/tools/klipy/services/adapt.ts');

@@ -3,7 +3,7 @@ import { Film, LoaderCircle, Search } from 'lucide-react';
 import type { ToolProps } from '../../../sites/props';
 import { Button, DropZone, cx } from '../../../components/ui';
 import type { Channel } from '../lib/types';
-import { stamp } from '../lib/time';
+import { stamp } from '../../../lib/film/time';
 
 interface Props {
   t: ToolProps['t']; lang: string; busy: boolean; error: string; channel: Channel | null;

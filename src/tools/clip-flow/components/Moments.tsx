@@ -4,7 +4,7 @@ import type { ToolProps } from '../../../sites/props';
 import { Button, Progress, toast } from '../../../components/ui';
 import type { Cut, Moment, Source } from '../lib/types';
 import { loudest } from '../lib/loud';
-import { stamp } from '../lib/time';
+import { stamp } from '../../../lib/film/time';
 
 interface Props { t: ToolProps['t']; lang: string; source: Source; moments: Moment[]; cuts: Cut[]; onMoments: (m: Moment[]) => void; onPlay: (m: Moment) => void; onAdd: (m: Moment) => void }
 

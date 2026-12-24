@@ -3,8 +3,8 @@ import { ZoomIn, ZoomOut } from 'lucide-react';
 import type { ToolProps } from '../../../sites/props';
 import { Button, cx } from '../../../components/ui';
 import type { Cut, Moment } from '../lib/types';
-import type { Player } from '../lib/usePlayer';
-import { stamp } from '../lib/time';
+import type { Player } from '../../../lib/film/usePlayer';
+import { stamp } from '../../../lib/film/time';
 
 const STEPS = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600];
 interface Props { t: ToolProps['t']; length: number; player: Player; cuts: Cut[]; moments: Moment[]; mark: number | null; active: number | null; onActive: (id: number | null) => void; onChange: (id: number, next: Partial<Cut>) => void }

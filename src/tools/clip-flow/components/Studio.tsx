@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, FastForward, Flag, Pause, Play, Rewind, StepBack, StepForward, Volume2, VolumeX } from 'lucide-react';
 import type { ToolProps } from '../../../sites/props';
-import { Button, Select, cx, toast, useShortcuts } from '../../../components/ui';
-import { SHAPE, type Cut, type Moment, type Shape, type Source } from '../lib/types';
-import { stamp } from '../lib/time';
+import { Button, Select, Switch, cx, toast, useShortcuts } from '../../../components/ui';
+import { SHAPE, type Shape } from '../../../lib/film/types';
+import type { Cut, Moment, Source } from '../lib/types';
+import { stamp } from '../../../lib/film/time';
 import { useExport } from '../lib/useExport';
-import { usePlayer } from '../lib/usePlayer';
-import { CamBox } from './CamBox';
+import { usePlayer } from '../../../lib/film/usePlayer';
+import { CamBox } from '../../../components/film/CamBox';
 import { CutList } from './CutList';
 import { Moments } from './Moments';
-import { ShapePanel } from './ShapePanel';
-import { TallView } from './TallView';
+import { ShapePanel } from '../../../components/film/ShapePanel';
+import { TallView } from '../../../components/film/TallView';
 import { Timeline } from './Timeline';
 
 const SPEEDS = ['0.5', '1', '1.5', '2', '4'], LAST = 30, SHORTEST = 0.2;
@@ -22,7 +23,7 @@ export function Studio({ t, lang, source, moments, onMoments, onClose }: Props) 
   const [quality, setQuality] = useState(0), [before] = useState(() => saved(source.key));
   const [cuts, setCuts] = useState<Cut[]>(before?.cuts ?? []), [shape, setShape] = useState<Shape>(before?.shape ?? SHAPE), [exact, setExact] = useState(false);
   const [active, setActive] = useState<number | null>(null), [mark, setMark] = useState<number | null>(null), [speed, setSpeed] = useState('1'), [muted, setMuted] = useState(false);
-  const player = usePlayer(source, quality), clock = useRef<HTMLSpanElement>(null), length = source.seconds;
+  const player = usePlayer(source.blob ? { blob: source.blob } : { list: source.qualities![quality].url }, source.from), clock = useRef<HTMLSpanElement>(null), length = source.seconds;
   const out = useExport(source, { quality, shape, exact }, useCallback(() => toast(t.ui.failed, 'error'), [t]));
   const { watch, now, seek, ref } = player;
 
@@ -97,7 +98,9 @@ export function Studio({ t, lang, source, moments, onMoments, onClose }: Props) 
         </div>
 
         <div className="space-y-5 lg:sticky lg:top-18">
-          <ShapePanel t={t} lang={lang} shape={shape} onChange={setShape} exact={exact} onExact={setExact} />
+          <ShapePanel t={t} lang={lang} shape={shape} onChange={setShape}>
+            <label className="flex items-center justify-between gap-4 text-[15px]"><span>{t.exact}<span className="block text-[13px] text-ui-muted">{t.exactHint}</span></span><Switch label={t.exact} checked={exact} onChange={setExact} /></label>
+          </ShapePanel>
           <CutList t={t} lang={lang} cuts={cuts} active={active} out={out} onActive={c => { setActive(c.id); seek(c.start); }} onPlay={c => { setActive(c.id); player.play(c.start, c.end); }} onChange={change} onRemove={id => setCuts(all => all.filter(c => c.id !== id))} />
         </div>
       </div>

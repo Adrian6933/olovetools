@@ -4,7 +4,7 @@ import type { ToolProps } from '../../../sites/props';
 import { Button, NextSteps, Progress, cx } from '../../../components/ui';
 import type { Cut } from '../lib/types';
 import type { useExport } from '../lib/useExport';
-import { stamp, unstamp } from '../lib/time';
+import { stamp, unstamp } from '../../../lib/film/time';
 
 interface Props {
   t: ToolProps['t']; lang: string; cuts: Cut[]; active: number | null; out: ReturnType<typeof useExport>;
