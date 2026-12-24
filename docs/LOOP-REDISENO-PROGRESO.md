@@ -13,9 +13,11 @@ Encargo: rehacer de cero todas las herramientas menos Clipy, cada una con aspect
 - `npm run test:tools`, `tsc`, textos completos en 9 idiomas y `npm run build`.
 - Las 63 páginas compiladas, en escritorio y móvil, claro y oscuro: sin errores, sin desbordes y sin archivos perdidos.
 - Uso real con la versión compilada de QR, imágenes, PDF, ZIP/RAR/7z, gráficos, tarjetas de código, subtítulos, GIF, vídeo, audio y pizarra.
+- Con datos reales: los DNS de WhoisBolt y la lista de clips de un canal en TwitchBolt.
 
 ## Sin comprobar
-- Contra las webs de verdad: Twitch, Kick, TikTok, X y WHOIS solo se han probado con respuestas de mentira.
+- Descargar de verdad desde Twitch, Kick, TikTok y X, y la búsqueda de Clipy y Klipy: solo con respuestas simuladas.
+- Las fechas de registro de WhoisBolt con un registro real (los DNS sí).
 - Safari, iPhone y Android reales; lápiz y mando físicos.
 - M4A y AVIF: el navegador de pruebas no sabe crearlos.
 - Vídeos de más de 600 MB y ZIP de más de 400 MB.
