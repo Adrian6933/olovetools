@@ -58,6 +58,7 @@ import TtsBolt from '../tools/tts-bolt/TtsBolt';
 import SubtitlesBolt from '../tools/subtitles-bolt/SubtitlesBolt';
 import DeviceTest from '../tools/device-test/DeviceTest';
 import Framebolt from '../tools/framebolt/Framebolt';
+import SocialBolt from '../tools/socialbolt/SocialBolt';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -118,3 +119,4 @@ const p = { lang, t } as any;
 {tool === 'subtitles-bolt' && <SubtitlesBolt {...p} client:load />}
 {tool === 'device-test' && <DeviceTest {...p} client:load />}
 {tool === 'framebolt' && <Framebolt {...p} client:load />}
+{tool === 'socialbolt' && <SocialBolt {...p} client:load />}

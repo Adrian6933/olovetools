@@ -4,7 +4,6 @@ import FontAliases from '../components/FontAliases.astro';
 import { Clipy as ClipyApp } from '../tools/clipy/Clipy';
 import Twitchbolt from '../tools/twitchbolt/Twitchbolt';
 import Kickbolt from '../tools/kickbolt/Kickbolt';
-import { SocialBolt } from '../tools/socialbolt/SocialBolt';
 import WhiteboardFlow from '../tools/whiteboard-flow/WhiteboardFlow';
 import Klipy from '../tools/klipy/Klipy';
 import ClipFlow from '../tools/clip-flow/ClipFlow';
@@ -2089,7 +2088,6 @@ const appSchema = {
         {tool === 'clipy' && <ClipyApp lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'twitchbolt' && <Twitchbolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'kickbolt' && <Kickbolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
-        {tool === 'socialbolt' && <SocialBolt lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'whiteboard-flow' && <WhiteboardFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'klipy' && <Klipy lang={castLang} dictionary={dictionary} client:load transition:persist />}
         {tool === 'clip-flow' && <ClipFlow lang={castLang} dictionary={dictionary} client:load transition:persist />}

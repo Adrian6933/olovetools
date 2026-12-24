@@ -7,27 +7,30 @@ export interface ResolveOptions {
   quality: 'max' | '2160' | '1080' | '720' | '480' | '360';
 }
 
-/** Una descarga concreta ofrecida por un enlace ya resuelto. */
+/** Dictionary keys the server names its files with. */
+export type Label = 'assetVideo' | 'assetVideoHd' | 'assetVideoNoWatermark' | 'assetVideoWatermark' | 'assetGif' | 'assetAudio' | 'assetCover' | 'assetAvatar' | 'assetSlide' | 'assetPhoto' | 'assetPoster' | 'assetThumbnail' | 'assetThumbnailAlt' | 'assetDirect';
+
+/** One file offered by a resolved link. */
 export interface Asset {
   id: string;
   kind: AssetKind;
-  /** Clave del diccionario con el nombre humano ("Vídeo sin marca de agua"). */
-  labelKey: string;
-  /** Número que se añade al nombre cuando hay varios del mismo tipo. */
+  /** Dictionary key of its name. */
+  labelKey: Label;
+  /** Tells apart several of the same kind. */
   labelIndex?: number;
   url: string;
   ext: string;
   mime: string;
-  /** Tamaño declarado por el resolutor, cuando lo da (TikTok sí). */
+  /** Declared size, when the resolver knows it (TikTok does). */
   bytes?: number;
-  /** Etiqueta corta: HD, 720p, MAX… */
+  /** Short tag: HD, 720p, MAX… */
   badge?: string;
   note?: string;
   width?: number;
   height?: number;
   primary?: boolean;
   thumb?: string;
-  /** Servido por un túnel de Cobalt, no por el CDN original. */
+  /** Served by a Cobalt tunnel instead of the original CDN. */
   external?: boolean;
 }
 
@@ -35,7 +38,7 @@ export interface ResolvedMedia {
   platform: Platform;
   id: string;
   title: string;
-  /** Base ya saneada para los nombres de archivo. */
+  /** Clean base for file names. */
   baseName: string;
   author: { name: string; handle: string; avatar: string };
   thumbnail: string;
@@ -50,29 +53,26 @@ export interface ResolvedMedia {
   warnings: string[];
 }
 
-export type JobStatus = 'queued' | 'resolving' | 'ready' | 'error';
+export type PostState = 'waiting' | 'reading' | 'ready' | 'failed';
 
-/** Un enlace en la cola, con su resultado o su error. */
-export interface Job {
-  /** Identificador estable del trabajo; no cambia al reintentar. */
-  key: string;
+/** One pasted link with what came out of it. */
+export interface Post {
+  id: number;
   url: string;
   platform: Platform;
-  status: JobStatus;
-  result?: ResolvedMedia;
-  /** Clave de error del diccionario (no texto ya renderizado). */
-  errorKey?: string;
-  errorDetail?: string;
-  /** Ids de los assets marcados para descargar. */
-  selected: string[];
+  state: PostState;
+  media?: ResolvedMedia;
+  /** `err_<error>` in the dictionary. */
+  error?: string;
   options?: ResolveOptions;
 }
 
-export interface Transfer {
-  /** `${job.key}:${asset.id}` */
-  id: string;
-  name: string;
-  received: number;
-  total: number;
-  status: 'active' | 'done' | 'error' | 'cancelled';
+/** Files of a post by how they are offered. */
+export interface Offer {
+  /** Each video (or cover, on YouTube) with its versions, best first. */
+  main: Asset[][];
+  /** Photos of a carousel. */
+  photos: Asset[];
+  /** Song, cover, author's picture. */
+  more: Asset[];
 }

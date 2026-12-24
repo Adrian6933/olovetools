@@ -1,15 +1,14 @@
-// Capa de red de SocialBolt.
-//
-// Regla de oro aquí: el navegador descarga DIRECTO del CDN siempre que el CDN
-// mande CORS (TikTok y Twitter lo hacen), y solo cae a nuestra función
-// serverless cuando no. Así la mayoría de las descargas no gastan ni un byte
-// de ancho de banda del despliegue, que es el recurso caro del plan gratis.
+/**
+ * Network layer. The browser downloads straight from the CDN whenever the CDN
+ * sends CORS headers (TikTok and X do) and falls back to our own relay only
+ * when it does not, so most downloads cost the deployment no bandwidth.
+ */
 
 import type { Asset, Platform, ResolvedMedia, ResolveOptions } from '../types';
 
 const API = '/api/social';
 
-/** Espejo ligero de la detección del servidor, para pintar la UI al teclear. */
+/** Light mirror of the detection the server does. */
 export function detectPlatform(rawUrl: string): Platform {
   const value = rawUrl.trim();
   if (!value) return 'unknown';
@@ -29,7 +28,7 @@ export function detectPlatform(rawUrl: string): Platform {
   return 'unknown';
 }
 
-/** Los mismos sufijos que acepta el relay del servidor (server/socialResolve.mjs). */
+/** The same suffixes the server relay accepts (server/socialResolve.mjs). */
 const MEDIA_HOST_SUFFIXES = [
   'tikwm.com', 'tiktokcdn.com', 'tiktokcdn-us.com', 'tiktokcdn-eu.com', 'tiktokv.com',
   'byteoversea.com', 'ibyteimg.com', 'muscdn.com', 'ttwstatic.com',
@@ -48,7 +47,7 @@ export function isDirectMediaUrl(value: string): boolean {
 }
 
 export class ResolveError extends Error {
-  /** Clave del diccionario; el componente decide el texto. */
+  /** `err_<key>` in the dictionary. */
   key: string;
   constructor(key: string, message?: string) {
     super(message || key);
@@ -72,19 +71,19 @@ export async function resolveLink(url: string, signal?: AbortSignal, options?: R
   return data as ResolvedMedia;
 }
 
-/** URL del relay propio, con el nombre de archivo ya puesto. */
+/** Our own relay, with the file name already set. */
 export function proxyUrl(mediaUrl: string, filename: string): string {
   return `${API}?action=media&url=${encodeURIComponent(mediaUrl)}&name=${encodeURIComponent(filename)}`;
 }
 
-/** Modo manual: una URL de CDN pegada a mano se convierte en un resultado sin resolver nada. */
+/** The address of a file itself becomes a result without asking anyone. */
 export function directResult(url: string): ResolvedMedia {
   let ext = '';
   try {
     const parsed = new URL(url);
     ext = (parsed.searchParams.get('format') || parsed.pathname.match(/\.([a-z0-9]+)$/i)?.[1] || '').toLowerCase();
   } catch {
-    /* ya validado por isDirectMediaUrl */
+    /* already checked by isDirectMediaUrl */
   }
   const mimes: Record<string, string> = {mp4:'video/mp4', mov:'video/quicktime', webm:'video/webm', m4v:'video/mp4', mp3:'audio/mpeg', m4a:'audio/mp4', aac:'audio/aac', wav:'audio/wav', ogg:'audio/ogg', jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', webp:'image/webp', gif:'image/gif', heic:'image/heic', avif:'image/avif'};
   if (!mimes[ext]) ext = 'mp4';
@@ -120,10 +119,11 @@ export function directResult(url: string): ResolvedMedia {
   };
 }
 
-export function filenameFor(result: ResolvedMedia, asset: Asset): string {
-  const suffix = asset.id.replace(/^(video|photo|audio|thumb)-?/, '') || asset.kind;
-  const parts = [result.platform, result.baseName || result.id, suffix].filter(Boolean);
-  return `${parts.join('-')}.${asset.ext}`.replace(/\s+/g, '-').replace(/-+/g, '-').toLowerCase();
+/** "author - title (2).mp4": readable in the phone's gallery. `tag` tells apart files of one post. */
+export function filenameFor(result: ResolvedMedia, asset: Asset, tag = ''): string {
+  const who = result.author.handle.replace(/^@/, '') || result.author.name;
+  const base = [who, result.baseName || result.id].filter(Boolean).join(' - ').replace(/[<>:"/\\|?*#\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90).trim();
+  return `${base || 'socialbolt'}${tag ? ` (${tag})` : ''}.${asset.ext}`;
 }
 
 export interface FetchOptions {
@@ -131,10 +131,7 @@ export interface FetchOptions {
   signal?: AbortSignal;
 }
 
-/**
- * Descarga un asset a memoria. Intenta el CDN directo (rápido y gratis) y solo
- * si CORS lo impide vuelve a intentarlo por el relay propio.
- */
+/** Straight from the CDN first; through the relay if CORS forbids it. */
 export async function fetchAsset(asset: Asset, filename: string, opts: FetchOptions = {}): Promise<Blob> {
   opts.signal?.throwIfAborted();
   const attempts = asset.external ? [proxyUrl(asset.url, filename)] : [asset.url, proxyUrl(asset.url, filename)];
@@ -184,62 +181,7 @@ async function readWithProgress(res: Response, onProgress?: FetchOptions['onProg
   return new Blob(chunks as BlobPart[], { type });
 }
 
-/** Guarda un Blob revocando siempre la object URL (el fallo clásico de fuga). */
-export function saveBlob(blob: Blob, filename: string): void {
-  const href = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = href;
-  a.download = filename;
-  a.rel = 'noopener';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  // El click es síncrono pero la descarga la arranca el navegador después;
-  // revocar en el mismo tick la aborta en Firefox.
-  setTimeout(() => URL.revokeObjectURL(href), 60_000);
-}
-
-export async function zipFiles(files: { name: string; blob: Blob }[], zipName: string): Promise<void> {
-  const { default: JSZip } = await import('jszip');
-  const zip = new JSZip();
-  const used = new Set<string>();
-  for (const file of files) {
-    let name = file.name;
-    let n = 2;
-    while (used.has(name)) {
-      const dot = file.name.lastIndexOf('.');
-      name = dot > 0 ? `${file.name.slice(0, dot)}-${n}${file.name.slice(dot)}` : `${file.name}-${n}`;
-      n += 1;
-    }
-    used.add(name);
-    zip.file(name, file.blob);
-  }
-  const blob = await zip.generateAsync({ type: 'blob' });
-  saveBlob(blob, zipName);
-}
-
-export function formatBytes(bytes?: number): string {
-  if (!bytes || bytes < 0) return '';
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-export function formatDuration(seconds?: number): string {
-  if (!seconds || seconds <= 0) return '';
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${m}:${String(s).padStart(2, '0')}`;
-}
-
-export function formatCount(value: number | null | undefined): string {
-  if (value === null || value === undefined) return '';
-  if (value < 1000) return String(value);
-  if (value < 1_000_000) return `${(value / 1000).toFixed(value < 10_000 ? 1 : 0)}K`;
-  return `${(value / 1_000_000).toFixed(1)}M`;
-}
-
-/** Separa un pegado multilínea en enlaces individuales. */
+/** Every link found in a pasted text. */
 export function splitLinks(raw: string): string[] {
   return inspectLinks(raw).links;
 }
@@ -272,7 +214,8 @@ export function inspectLinks(raw: string): { links: string[]; invalid: string[];
   const seen = new Set<string>();
   let duplicates = 0;
   for (const line of raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean)) {
-    const candidates = line.match(/https?:\/\/[^\s<>"\u201c\u201d]+/gi) || [];
+    // Apps share "look at this https://…", and people type "x.com/…" without the scheme.
+    const candidates = line.match(/https?:\/\/[^\s<>"\u201c\u201d]+/gi) || line.match(/(?:[\w-]+\.)+[a-z]{2,}\/[^\s<>"\u201c\u201d]+/gi)?.map(c => `https://${c}`) || [];
     if (!candidates.length) { invalid.push(line); continue; }
     for (const candidate of candidates) {
       const value = candidate.replace(/[)\].;]+$/, '');
