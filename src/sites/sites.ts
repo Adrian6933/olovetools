@@ -376,7 +376,7 @@ export const SITES: Record<string, Site> = {
     story: { how: 'row', features: 'bento' },
   },
   'clip-flow': {
-    name: 'ClipFlow', palette: 'violet', font: 'sora', header: 'bar', hero: 'center', width: 'xl',
+    name: 'ClipFlow', palette: 'violet', font: 'geist', header: 'bar', hero: 'center', width: 'full',
     glyph: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.500M14 14l6 6M8.5 8.500L12 12"/>',
     nav: [HOW, WHAT, FAQ],
     story: { how: 'split', features: 'bento' },
@@ -389,7 +389,7 @@ export function getSite(slug: string): Site | undefined {
 
 /** Herramientas ya rehechas: usan el armazón nuevo. Las demás siguen en src/legacy. */
 export const READY = new Set<string>([
-  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt', 'regex-flow', 'diffsnap', 'sql-flow', 'hash-bolt', 'entropy-bolt', 'key-doctor', 'time-bolt', 'epoch-flow', 'cron-flow', 'unitflow', 'url-bolt', 'morse-flow', 'list-mixer', 'whois-bolt', 'wordflow', 'binary-flow', 'markdown-live', 'zip-flow', 'pdf-flow', 'graph-flow', 'codecard', 'css-designer', 'tts-bolt', 'subtitles-bolt', 'device-test', 'framebolt', 'socialbolt']);
+  'qr-bolt', 'qr-reader', 'aspect-ratio', 'lottie-viewer', 'html-sanitizer', 'drawsnap', 'uuid-generator', 'lorem-flow', 'base64-bolt', 'recordsnap', 'hex-to-rgb', 'framesnap', 'audiosnap', 'pastesnap', 'exif-clear', 'backgroundremover', 'compresssnap', 'cropsnap', 'formatflow', 'watermark-snap', 'favicon-bolt', 'colorsnap', 'cleansnap', 'meme-bolt', 'gif-bolt', 'svg-optimizer', 'json-flow', 'xml-json', 'jwt-bolt', 'regex-flow', 'diffsnap', 'sql-flow', 'hash-bolt', 'entropy-bolt', 'key-doctor', 'time-bolt', 'epoch-flow', 'cron-flow', 'unitflow', 'url-bolt', 'morse-flow', 'list-mixer', 'whois-bolt', 'wordflow', 'binary-flow', 'markdown-live', 'zip-flow', 'pdf-flow', 'graph-flow', 'codecard', 'css-designer', 'tts-bolt', 'subtitles-bolt', 'device-test', 'framebolt', 'socialbolt', 'clip-flow']);
 
 /** Icono de la web (favicon, app instalada, tarjeta de la portada): el logo sobre su color. */
 export function siteIcon(slug: string, fill: string, ink: string): string {

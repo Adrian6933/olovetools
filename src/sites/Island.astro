@@ -59,6 +59,7 @@ import SubtitlesBolt from '../tools/subtitles-bolt/SubtitlesBolt';
 import DeviceTest from '../tools/device-test/DeviceTest';
 import Framebolt from '../tools/framebolt/Framebolt';
 import SocialBolt from '../tools/socialbolt/SocialBolt';
+import ClipFlow from '../tools/clip-flow/ClipFlow';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -120,3 +121,4 @@ const p = { lang, t } as any;
 {tool === 'device-test' && <DeviceTest {...p} client:load />}
 {tool === 'framebolt' && <Framebolt {...p} client:load />}
 {tool === 'socialbolt' && <SocialBolt {...p} client:load />}
+{tool === 'clip-flow' && <ClipFlow {...p} client:load />}

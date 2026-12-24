@@ -271,13 +271,20 @@ await test('codecard', async () => {
   for (const window of y.WINDOWS) for (const shape of Object.keys(y.SHAPES)) { const sc = l.dress({ ...y.blank('a'), title: 'T', by: '@me', name: 'a.ts', shape, style: { ...y.STYLE, window, numbers: true } }, a), r = y.SHAPES[shape]; assert.ok(!JSON.stringify(sc.items).includes('null')); if (r) assert.ok(Math.abs(sc.w / sc.h - r) < 0.02); }
 });
 await test('clip-flow', async () => {
-  const m = await load('src/tools/clip-flow/services/route.ts');
-  assert.equal(m.classifyRoute('/proxy?url=x').kind, 'own');
-  assert.equal(m.classifyRoute('https://cdn.ttvnw.net/a.ts').kind, 'direct');
-  assert.equal(m.classifyRoute('https://fake-twitch.tv/a.ts').kind, 'thirdParty');
-  assert.equal(m.classifyRoute('/proxy-evil').kind, 'thirdParty');
-  m.setAllowThirdParty(false);
-  assert.equal(m.usableProxies([url=>url, url=>'/proxy?url='+url, url=>'https://third.example/'+url]).length, 2);
+  const w = await load('src/tools/clip-flow/lib/twitch.ts'), t = await load('src/tools/clip-flow/lib/time.ts'), l = await load('src/tools/clip-flow/lib/loud.ts'), n = await load('src/tools/clip-flow/lib/net.ts'), f = await load('src/tools/clip-flow/lib/frame.ts');
+  assert.deepEqual(w.parseLink('https://www.twitch.tv/videos/2345678901?t=1h2m3s'), { vod: '2345678901', from: 3723 });
+  assert.deepEqual(w.parseLink('twitch.tv/marta/video/2345678901'), { vod: '2345678901', from: undefined });
+  assert.deepEqual(w.parseLink(' @Marta '), { channel: 'marta' }); assert.deepEqual(w.parseLink('https://m.twitch.tv/Marta/videos'), { channel: 'marta' }); assert.deepEqual(w.parseLink('v2345678901'), { vod: '2345678901' });
+  for (const [bad, key] of [['https://clips.twitch.tv/Abc', 'clip'], ['https://www.twitch.tv/marta/clip/Abc', 'clip'], ['https://twitch.tv.evil.com/videos/1', 'link'], ['https://twitch.tv/directory', 'link'], ['hola que tal', 'link']]) assert.throws(() => w.parseLink(bad), e => e.key === key);
+  const q = w.parseMaster('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=600000,RESOLUTION=640x360,FRAME-RATE=30.000\nlow/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=8000000,CODECS="avc1.64002A,mp4a.40.2",RESOLUTION=1920x1080,FRAME-RATE=60.000\nhttps://b.net/index.m3u8\n', 'https://a.net/x/master.m3u8');
+  assert.deepEqual(q.map(x => [x.height, Math.round(x.fps), x.url]), [[1080, 60, 'https://b.net/index.m3u8'], [360, 30, 'https://a.net/x/low/index.m3u8']]);
+  const m = (start, views) => ({ start, end: start + 30, title: '', weight: 0, views }); assert.deepEqual(w.strongest([m(10, 5), m(20, 100), m(90, 50)]).map(x => [x.start, x.weight]), [[20, 1], [90, 0.5]]);
+  assert.equal(t.stamp(3723.4, true), '1:02:03.4'); assert.equal(t.stamp(59.96, true), '1:00.0'); assert.equal(t.stamp(65), '1:05');
+  assert.equal(t.unstamp('1:02:03,5'), 3723.5); assert.equal(t.unstamp('1h2m3s'), 3723); assert.equal(t.unstamp('62:03'), 3723); assert.equal(t.unstamp('a'), null); assert.equal(t.unstamp(''), null);
+  const levels = new Float32Array(600).fill(0.1); levels.fill(0.9, 300, 304); const p = l.peaks(levels); assert.equal(p.length, 1); assert.ok(p[0].start < 300 && p[0].end > 304); assert.equal(l.peaks(new Float32Array(300).fill(0.2)).length, 0);
+  assert.equal(n.readable('https://a/4-unmuted.ts'), 'https://a/4-muted.ts');
+  const drawn = []; f.layout({}, (_, ...b) => drawn.push(b), 1920, 1080, 1080, 1920, { kind: 'cam', x: 0.5, cam: { x: 0, y: 0, w: 0.25, h: 0.25 }, share: 0.35 });
+  assert.equal(drawn[0][7] + drawn[1][7], 1920); for (const [x, y, sw, sh, , , dw, dh] of drawn) { assert.ok(x >= 0 && y >= 0 && x + sw <= 1920.01 && y + sh <= 1080.01); assert.ok(Math.abs(sw / sh - dw / dh) < 0.01); }
 });
 await test('klipy', async () => {
   const m = await load('src/tools/klipy/services/kickService.ts'), a = await load('src/tools/klipy/services/adapt.ts');
