@@ -309,6 +309,22 @@ await test('kickbolt', async () => {
   assert.deepEqual(kick.find('kick.com/sara/clips/clip_A1 https://kick.com/sara?clip=clip_B2&x=1 https://www.kick.com/clips/clip_A1 https://kick.com/sara https://notkick.com/sara/clips/clip_C'), ['clip_A1', 'clip_B2']);
   assert.equal(kick.channel('kick.com/Sara-1'), 'sara-1'); assert.equal(kick.channel('kick.com/browse'), null);
 });
+await test('clip-editor', async () => {
+  const m = await load('src/tools/clip-editor/lib/model.ts'), near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} != ${b}`);
+  const p = (id, x = {}) => ({ ...m.PIECE, id, src: 'v', kind: 'video', end: 10, ...x }), film = (pieces, x = {}) => ({ ...m.EMPTY, pieces, ...x });
+  let s = m.lay([p('a'), p('b', { speed: 2, join: 'fade', joinFor: 1 }), p('c', { start: 4, end: 5, join: 'fade', joinFor: 2 })]);
+  near(s[1].at, 9); near(s[1].end, 14); near(s[2].over, 0.5); near(s[2].at, 13.5); near(s.at(-1).end, 14.5);
+  assert.deepEqual(m.onAt(s, 9.5).map(x => x.piece.id), ['a', 'b']); assert.deepEqual(m.onAt(s, 12).map(x => x.piece.id), ['b']);
+  const cut = m.split(film([p('a'), p('b', { start: 2, speed: 2 })]), 11); near(cut.film.pieces[1].end, 4); near(cut.film.pieces[2].start, 4); near(cut.film.pieces[2].end, 10); near(m.total(cut.film), 14);
+  const photo = m.split(film([p('f', { kind: 'image', end: 4 })]), 1.5); near(photo.film.pieces[0].end, 1.5); near(photo.film.pieces[1].end, 2.5); assert.equal(m.split(film([p('a')]), 0.05), null);
+  near(m.trim(p('a'), 'start', -3, 10).start, 0); near(m.trim(p('a'), 'end', 99, 12).end, 12); near(m.trim(p('a'), 'start', 11, 12).start, 9.9);
+  assert.deepEqual(m.reorder(['a', 'b', 'c'], 0, 2), ['b', 'c', 'a']);
+  const song = { id: 's', src: 'm', at: 2, start: 1, end: 4, volume: 0.5, fadeIn: 1, fadeOut: 2, loop: true }, sounds = m.trackSounds(film([p('a')], { tracks: [song] }));
+  assert.deepEqual(sounds.map(x => [x.at, x.end, x.from]), [[2, 5, 1], [5, 8, 1], [8, 10, 1]]); near(sounds[0].gain(2.5), 0.25); near(sounds[2].gain(9), 0.25);
+  s = m.pieceSounds(m.lay([p('a'), p('b', { join: 'fade', joinFor: 1 }), p('c', { mute: true })])); assert.equal(s.length, 2); near(s[0].gain(9.5), 0.5); near(s[1].gain(9.5), 0.5);
+  assert.ok(m.asItIs(film([p('a'), p('b', { start: 3 })]), { w: 1920, h: 1080 })); assert.ok(!m.asItIs(film([p('a')]), { w: 1080, h: 1920 })); assert.ok(!m.asItIs(film([p('a', { speed: 2 })]), { w: 1920, h: 1080 }));
+  assert.equal(m.nearest(1080, 1920), '9:16'); assert.deepEqual(m.sheetOf('4:5', 1080), { width: 1080, height: 1350 }); assert.equal(m.revive({ name: 'x' }), null); assert.equal(m.revive({ name: 'x', ratio: '1:1', pieces: [{ id: 'a' }, p('b')], titles: [], tracks: [] }).pieces.length, 1);
+});
 await test('klipy', async () => {
   const m = await load('src/tools/klipy/services/kickService.ts'), a = await load('src/tools/klipy/services/adapt.ts');
   assert.equal(m.categorySlug('Grand Theft Auto V'), 'grand-theft-auto-v');

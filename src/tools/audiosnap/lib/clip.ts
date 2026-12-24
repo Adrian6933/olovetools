@@ -1,3 +1,5 @@
+import { stretch } from '../../../lib/sound';
+
 /** The edit is a list of pieces of the sources, so undo is free and the originals are never touched. */
 export interface Piece { src: number; from: number; to: number; mute?: boolean }
 export const lengthOf = (p: Piece[]): number => p.reduce((s, x) => s + x.to - x.from, 0);
@@ -59,34 +61,6 @@ export function loudParts(b: AudioBuffer, minPause: number, pad = 0.12): Array<[
 
 export interface Fx { volume: number; fadeIn: number; fadeOut: number; speed: number; pitch: number; even: boolean; voice: boolean; reverse: boolean; mono: boolean }
 export const NO_FX: Fx = { volume: 0, fadeIn: 0, fadeOut: 0, speed: 1, pitch: 0, even: false, voice: false, reverse: false, mono: false };
-
-/** Changes the length without changing the pitch (WSOLA: overlapping grains placed where they line up best). */
-function stretch(b: AudioBuffer, factor: number): AudioBuffer {
-  const rate = b.sampleRate, win = Math.round(rate * 0.06) & ~1, hop = win / 2, seek = Math.round(rate * 0.012), n = Math.round(b.length * factor);
-  const out = new AudioBuffer({ length: Math.max(1, n), numberOfChannels: b.numberOfChannels, sampleRate: rate });
-  const chans = Array.from({ length: b.numberOfChannels }, (_, c) => b.getChannelData(c)), lead = chans[0];
-  const w = Float32Array.from({ length: win }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / win));
-  let prev = 0;
-  for (let o = 0; o < n; o += hop) {
-    const ideal = Math.round(o / factor);
-    let best = ideal;
-    if (o > 0) {
-      const natural = prev + hop;
-      let top = -Infinity;
-      for (let k = -seek; k <= seek; k += 4) {
-        const s = ideal + k;
-        if (s < 0 || s + hop >= lead.length || natural + hop >= lead.length) continue;
-        let r = 0;
-        for (let i = 0; i < hop; i += 8) r += lead[s + i] * lead[natural + i];
-        if (r > top) { top = r; best = s; }
-      }
-    }
-    best = Math.max(0, best);
-    chans.forEach((s, c) => { const d = out.getChannelData(c); for (let i = 0; i < win && o + i < n && best + i < s.length; i++) d[o + i] += s[best + i] * (o === 0 && i < hop ? 1 : w[i]); });
-    prev = best;
-  }
-  return out;
-}
 
 /** Same chain for listening and for exporting, so what is heard is what is saved. */
 export async function applyFx(input: AudioBuffer, fx: Fx): Promise<AudioBuffer> {

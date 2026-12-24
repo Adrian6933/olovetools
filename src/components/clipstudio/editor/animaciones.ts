@@ -599,6 +599,10 @@ export const dibujarCapa = (ctx: CanvasRenderingContext2D, capa: Capa, t: number
   ctx.restore();
 };
 
+/** Lo que ocupa la capa con ese alto de referencia. Las de pantalla completa no tienen medida propia. */
+export const medirCapa = (ctx: CanvasRenderingContext2D, capa: Capa, alto: number): { w: number; h: number } | null =>
+  plantilla(capa.plantilla).pantalla ? null : DIBUJOS[capa.plantilla].medir(ctx, TEXTOS[capa.idioma] || TEXTOS.en, (alto / 760) * (capa.escala || 1), capa);
+
 /** Todas las capas que se ven en el segundo T del vídeo final. */
 export const dibujarCapas = (ctx: CanvasRenderingContext2D, capas: Capa[], T: number, W: number, H: number) => {
   for (const c of capas) if (T >= c.inicio && T <= c.inicio + c.dur) dibujarCapa(ctx, c, T - c.inicio, W, H);

@@ -63,6 +63,7 @@ import ClipFlow from '../tools/clip-flow/ClipFlow';
 import WhiteboardFlow from '../tools/whiteboard-flow/WhiteboardFlow';
 import TwitchBolt from '../tools/twitchbolt/TwitchBolt';
 import KickBolt from '../tools/kickbolt/KickBolt';
+import ClipEditor from '../tools/clip-editor/ClipEditor';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -128,3 +129,4 @@ const p = { lang, t } as any;
 {tool === 'whiteboard-flow' && <WhiteboardFlow {...p} client:load />}
 {tool === 'twitchbolt' && <TwitchBolt {...p} client:load />}
 {tool === 'kickbolt' && <KickBolt {...p} client:load />}
+{tool === 'clip-editor' && <ClipEditor {...p} client:load />}
