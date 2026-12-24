@@ -1,80 +1,25 @@
 export default {
-  "resetHint": "Empezar de nuevo",
   "title": "ColorSnap",
-  "badge": "Laboratorio de paletas",
-  "description": "Saca una paleta de verdad de cualquier imagen y corrígela a mano. El agrupamiento trabaja en un espacio de color perceptual, el cuentagotas llega al píxel, y nada sale nunca de tu navegador.",
   "seo_title": "Extraer colores de una imagen online – paleta gratis | ColorSnap",
   "seoH1": "Extraer la paleta de colores de una imagen",
-  "seo_description": "Extrae los colores dominantes de una imagen con agrupamiento perceptual OKLab, refínalos a mano con el cuentagotas, comprueba el contraste WCAG y exporta a CSS, SCSS, Tailwind, JSON, GIMP o una lámina PNG. Todo dentro de tu navegador.",
+  "seo_description": "Saca los colores de cualquier foto, mira cómo quedan juntos y copia la paleta en CSS, Tailwind o JSON, o como imagen para compartir. Comprueba si se lee bien. Gratis.",
   "dropzonePrompt": "Suelta aquí una foto",
-  "dropzoneSubtitle": "PNG, JPG, WebP, AVIF, GIF, BMP, HEIC, TIFF y SVG — hasta 80 MB, leídos en tu navegador",
   "changeImage": "Cambiar imagen",
-  "resetBtn": "Empezar de nuevo",
-  "error_size": "Ese archivo pasa de 80 MB. Prueba con una exportación más pequeña.",
-  "error_format": "Ese archivo no es una imagen.",
-  "error_heic": "No se ha podido convertir este HEIC en el navegador. Expórtalo como JPG e inténtalo otra vez.",
-  "error_tiff": "No se ha podido decodificar este TIFF; puede usar una compresión que el navegador no lee.",
   "error_decode": "El navegador no ha podido decodificar esta imagen.",
-  "settingsTitle": "Ajustes de extracción",
   "sizeLabel": "Colores",
-  "qualityLabel": "Profundidad de muestreo",
-  "quality_fast": "Rápida",
-  "quality_balanced": "Equilibrada",
-  "quality_precise": "Precisa",
-  "minChromaLabel": "Saturación mínima",
-  "minChromaHint": "Súbela para saltarte los grises y quedarte solo con los colores que sostienen la imagen.",
-  "skipWhites": "Saltar casi blancos",
-  "skipBlacks": "Saltar casi negros",
-  "extractBtn": "Extraer la paleta",
-  "extracting": "Extrayendo…",
-  "manualBtn": "Sáltatelo: la elijo a mano",
-  "reextractBtn": "Volver a extraer, ignorando mis cambios",
-  "paletteTitle": "Paleta",
-  "paletteEmpty": "Carga una imagen para construir su paleta.",
-  "paletteReady": "Imagen cargada. Ajusta lo que quieras y pulsa el botón cuando estés listo.",
-  "paletteManualEmpty": "El cuentagotas está activo. Haz clic en cualquier punto de la imagen para empezar la paleta.",
-  "modePan": "Mover",
-  "modePick": "Cuentagotas",
   "undo": "Deshacer",
   "redo": "Rehacer",
-  "zoomIn": "Acercar",
-  "zoomOut": "Alejar",
-  "zoomFit": "Ajustar a la vista",
-  "toggleRecolored": "Reconstruir la imagen con la paleta",
-  "holdCompare": "Mantén pulsado para comparar",
-  "stageHint": "Rueda para zoom · arrastra para mover · Alt+clic quita la muestra más cercana",
-  "viewRecolored": "Vista con la paleta",
-  "viewOriginal": "Original",
-  "editColor": "Editar este color",
-  "editShort": "Editar",
   "copy": "Copiar",
   "copied": "Copiado",
   "lock": "Fijar este color",
   "unlock": "Soltar",
-  "moveUp": "Subir",
-  "moveDown": "Bajar",
-  "removeColor": "Quitar",
-  "fidelityLabel": "Desviación",
-  "fidelityHigh": "Fiel",
-  "fidelityMid": "Cercana",
-  "fidelityLow": "Suelta",
-  "sampledLabel": "Píxeles leídos",
-  "timeLabel": "Tiempo",
-  "copyPalette": "Copiar",
-  "paletteCopied": "Copiada",
-  "downloadPalette": "Descargar el archivo",
-  "downloadSheet": "Descargar la paleta en PNG",
-  "contrastTitle": "Comprobación de contraste",
-  "contrastHint": "Ratio WCAG 2.1 del color seleccionado frente al blanco, al negro y al resto de muestras.",
   "onWhite": "sobre blanco",
   "onBlack": "sobre negro",
-  "gradeFail": "No pasa",
   "cvdTitle": "Visión del color",
   "cvdNormal": "Normal",
   "cvd_protanopia": "Protanopía",
   "cvd_deuteranopia": "Deuteranopía",
   "cvd_tritanopia": "Tritanopía",
-  "harmonyTitle": "Armonías",
   "harmony_complementary": "Complementaria",
   "harmony_analogous": "Análoga",
   "harmony_triadic": "Tríada",
@@ -108,58 +53,13 @@ export default {
     "pale": "pálido"
   },
   "nextStepTitle": "Sigue trabajando",
-  "nextStepHint": "La lámina de la paleta viaja contigo — sin volver a subirla",
   "nextCompress": "Comprimirla",
-  "nextCrop": "Recortarla",
-  "nextFormat": "Cambiar el formato",
-  "nextWatermark": "Ponerle marca de agua",
-  "nextMeme": "Ponerle texto",
-  "howItWorksTitle": "Cómo funciona",
-  "step1Title": "Trae una imagen",
-  "step1Text": "Suéltala, elígela, pégala o mándala desde otra herramienta de oLoveTools. Todavía no se ejecuta nada.",
-  "step2Title": "Primero, configúralo",
-  "step2Text": "Elige cuántos colores quieres, con qué profundidad muestrear y qué tonos ignorar.",
-  "step3Title": "Extrae cuando tú lo digas",
-  "step3Text": "El corte por mediana acota el terreno y luego k-means lo refina en OKLab, donde la distancia coincide con lo que ves.",
-  "step4Title": "Corrígelo a mano",
-  "step4Text": "Fija lo que funciona, quita lo que no, y coge con el cuentagotas lo que las matemáticas se dejaron.",
-  "features": [
-    {
-      "title": "Ve el color como lo ves tú",
-      "text": "El agrupamiento ocurre en OKLab, así que dos azules idénticos a la vista nunca entran los dos mientras el único naranja de la foto se queda fuera."
-    },
-    {
-      "title": "Cuentagotas con lupa",
-      "text": "Amplía hasta el píxel, pasa el cursor para ver el valor y haz clic para quedártelo. Alt+clic quita la muestra más parecida a lo que señalas."
-    },
-    {
-      "title": "Fija lo que ya te vale",
-      "text": "Bloquea una muestra y el resto de la paleta se reconstruye a su alrededor, en vez de empezar de cero y perder la que te gustaba."
-    },
-    {
-      "title": "Legibilidad comprobada",
-      "text": "Ratios de contraste WCAG 2.1 reales frente al blanco, al negro y a cada muestra, más simulación de protanopía, deuteranopía y tritanopía."
-    },
-    {
-      "title": "100% en tu navegador",
-      "text": "Sin subidas, sin modelos descargados de un CDN, sin ninguna llamada de red. La imagen se queda en la pestaña y desaparece al cerrarla."
-    },
-    {
-      "title": "Exportaciones que se usan de verdad",
-      "text": "Propiedades personalizadas CSS, SCSS, un bloque @theme de Tailwind v4, JSON, una paleta .gpl de GIMP, muestras SVG y una lámina PNG."
-    }
-  ],
-  "seoHeroTitle": "Una paleta que coincide con la imagen, no un promedio borroso de ella",
-  "seoHeroText": "Casi todos los extractores encogen tu foto a una miniatura y cuentan píxeles en una rejilla fija, lo que mezcla colores vecinos e inventa tonos que nunca estuvieron ahí. ColorSnap muestrea la imagen a resolución completa, guarda la media exacta de cada casilla de color que llena y agrupa esas casillas en OKLab, un espacio donde la distancia numérica coincide con la diferencia percibida. La diferencia es la que hay entre una paleta de cuatro azules casi iguales y otra que sí contiene el naranja de la esquina.",
-  "seoHeroList": [
-    "Nada se ejecuta hasta que pulsas el botón",
-    "Agrupamiento perceptual en OKLab",
-    "Cuentagotas, fijado y deshacer",
-    "Contraste WCAG y pruebas de daltonismo",
-    "Siete formatos de exportación",
-    "También lee HEIC, AVIF y TIFF"
-  ],
-  "seoKeywordsTitle": "Búsquedas relacionadas",
+  "step1Title": "Suelta una foto",
+  "step1Text": "Un paisaje, un logo, una captura o un cuadro. La paleta aparece al momento.",
+  "step2Title": "Hazla tuya",
+  "step2Text": "Elige otro color sobre la foto, fija los que te gusten y pide más o menos.",
+  "step3Title": "Llévatela",
+  "step3Text": "Cópiala como código o descarga una imagen de la paleta para compartir.",
   "seoKeywords": [
     "colorsnap",
     "selector de color de imagen",
@@ -172,44 +72,25 @@ export default {
     "paleta tailwind",
     "simulador de daltonismo"
   ],
-  "seoBrowserSpeedTitle": "La pasada pesada corre fuera del hilo principal",
-  "seoBrowserSpeedText": "El barrido de píxeles ocurre en un Web Worker sobre un OffscreenCanvas, así que la interfaz sigue respondiendo con una foto de 50 MP. Lo que vuelve es un histograma compacto, y cada cambio posterior — tamaño de paleta, mínimo de saturación, muestras fijadas — se resuelve a partir de él en milisegundos, sin volver a tocar la imagen.",
-  "seoUseCaseTitle": "Automático primero, manual cuando quieras",
-  "seoUseCaseText": "Soltar un archivo no lanza nada: la imagen espera mientras eliges los ajustes. También puedes saltarte por completo la pasada automática y construir la paleta a mano desde el primer clic, con zoom, lupa, fijado y deshacer. Todos los colores son editables después, y volver a extraer respeta lo que hayas fijado.",
-  "seoPrivacyTitle": "100% privado, y esto es literal",
-  "seoPrivacyText": "No hay subida, ni API, ni modelo descargado de un CDN, ni analítica sobre tu imagen. Todo — decodificar, muestrear, agrupar, exportar — pasa con APIs del navegador dentro de tu pestaña. Tu imagen vive solo en memoria y desaparece en cuanto cierras la página.",
   "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
-      "question": "¿Se envía mi imagen a algún servidor?",
-      "answer": "No. Decodificar, muestrear y agrupar ocurre todo con APIs de canvas y Web Worker dentro de tu navegador. No hay subida ni ninguna petición de red que involucre tu imagen en ningún momento."
+      "question": "¿Qué imágenes puedo usar?",
+      "answer": "JPG, PNG, WebP, AVIF, GIF, SVG y las fotos HEIC del iPhone. También puedes pegar una captura."
     },
     {
-      "question": "¿Qué formatos puedo abrir?",
-      "answer": "PNG, JPG, WebP, AVIF, GIF, BMP y SVG se abren de forma nativa. Los HEIC y HEIF del iPhone se convierten en el navegador, y el TIFF también se decodifica en local. El límite es de 80 MB por archivo. Puedes soltar, examinar, pegar del portapapeles o recibir una imagen desde otra herramienta de oLoveTools."
+      "question": "¿Cómo saco el color exacto de un punto?",
+      "answer": "Pasa por encima de la foto: una lupa enseña los píxeles y un clic añade ese color a la paleta."
     },
     {
-      "question": "¿Por qué no extrae la paleta nada más soltar el archivo?",
-      "answer": "Porque los ajustes cambian el resultado. El número de colores, la profundidad de muestreo y el mínimo de saturación moldean lo que obtienes, y ejecutar antes de fijarlos solo desperdicia una pasada. La imagen espera; tú pulsas el botón. Y si prefieres no usar la pasada automática, hay un botón que va directo al cuentagotas."
+      "question": "¿En qué puedo copiar la paleta?",
+      "answer": "Como códigos HEX, variables CSS o SCSS, tema de Tailwind, JSON, archivo de paleta para GIMP o Krita, SVG o imagen."
     },
     {
-      "question": "¿Qué significa el número de desviación?",
-      "answer": "Es la distancia perceptual media, en OKLab, entre los colores de tu imagen y el color de la paleta al que se ha asignado cada uno. Por debajo de 3 la paleta describe la imagen con fidelidad; por encima de 6 estás viendo una impresión suelta de ella. Añadir colores lo baja, y es la forma honesta de saber si cinco muestras eran suficientes."
-    },
-    {
-      "question": "¿Qué hace fijar un color?",
-      "answer": "Una muestra fijada se trata como inamovible. Cuando cambias el tamaño de la paleta o repites la extracción, los colores fijados se quedan exactamente como están y el resto de huecos se recalcula a su alrededor, así que nunca pierdes la muestra que ya te gustaba."
-    },
-    {
-      "question": "¿Puedo exportar directo a mi proyecto?",
-      "answer": "Sí. Propiedades personalizadas CSS, variables SCSS con su mapa, un bloque @theme de Tailwind v4, JSON con HEX/RGB/HSL/OKLCH y cobertura, una paleta .gpl para GIMP, Inkscape y Krita, muestras SVG, texto plano y una lámina PNG. Los nombres de variable salen de los propios colores, así que obtienes --deep-teal en vez de --color-4."
+      "question": "¿Se sube mi foto?",
+      "answer": "No. Los colores se calculan en tu navegador y la foto se queda en tu dispositivo."
     }
   ],
-  "footerTagline": "Extrae paletas de color de cualquier imagen, refínalas a mano y expórtalas, todo dentro de tu navegador.",
-  "footerCredit": "Parte de la suite oLoveTools",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "emailCopied": "¡Copiado!",
-  "contactForIdeas": "Contacto para ideas y comentarios:",
   "siteLead": "Saca los colores de cualquier foto y mira al momento cómo quedan juntos.",
   "dropHint": "Un paisaje, un logo, una captura. También puedes pegarla. No sale de tu dispositivo.",
   "photoHint": "Arrastra un punto para cambiar su color. Pulsa en cualquier sitio para añadir otro.",
@@ -242,5 +123,13 @@ export default {
   "card_polaroid": "Polaroid",
   "downloadCard": "Descargar la imagen",
   "nextHex": "Explorar un color",
-  "nextCss": "Diseñar con CSS"
+  "nextCss": "Diseñar con CSS",
+  "feat1Title": "Míralos en uso",
+  "feat1Text": "Un cartel, una app y una web se pintan con tus colores, para saber si funcionan antes de usarlos.",
+  "feat2Title": "Cuáles se leen bien",
+  "feat2Text": "Cada pareja se prueba como texto sobre fondo y se marca: para cualquier texto, solo para texto grande o mejor no.",
+  "feat3Title": "Con otros ojos",
+  "feat3Text": "Mira la paleta como la ve una persona con daltonismo y descubre qué colores se confunden.",
+  "feat4Title": "Colores como los ves",
+  "feat4Text": "Agrupa los colores por lo parecidos que son a la vista, y así un detalle pequeño y vivo no se pierde en la media."
 };

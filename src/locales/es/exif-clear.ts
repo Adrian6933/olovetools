@@ -1,51 +1,13 @@
 export default {
-  "cleanBtn_one": "Limpiar {n} archivo",
-  "badgeTags_one": "{n} etiqueta",
-  "resetHint": "Empezar de nuevo",
   "title": "EXIF Cleaner",
-  "badge": "Limpiador de metadatos de imagen",
-  "description": "Mira todas las etiquetas escondidas dentro de una foto —coordenadas, números de serie, historial de edición— y borra exactamente las que quieras. Los píxeles nunca se vuelven a comprimir.",
   "seo_title": "Borrar metadatos EXIF y GPS de fotos online gratis | EXIF Cleaner",
   "seoH1": "Borrar metadatos EXIF y GPS de tus fotos",
-  "seo_description": "Inspecciona y elimina metadatos EXIF, GPS, XMP e IPTC de fotos JPEG, PNG, WebP y HEIC de iPhone. Control etiqueta por etiqueta, sin pérdida de calidad, todo en tu navegador.",
-  "dropTitle": "Suelta aquí tus fotos",
-  "dropHint": "JPEG, PNG, WebP y HEIC de iPhone — o pulsa Ctrl+V en cualquier parte de esta página",
-  "browseBtn": "Elegir archivos",
-  "pasteBtn": "Pegar",
-  "filesTitle": "Cola",
-  "clearAllBtn": "Vaciar",
-  "noFiles": "Todavía no hay nada en la cola",
-  "noFilesHint": "Añadir una foto solo lee sus cabeceras. No se reescribe nada hasta que pulses el botón.",
+  "seo_description": "Mira lo que revelan tus fotos, vídeos, PDF y archivos de Office, como dónde se hizo una foto, y bórralo sin perder calidad. Gratis y sin subir nada.",
   "removeFile": "Quitar de la cola",
-  "badgeGps": "GPS",
-  "badgeTags": "{n} etiquetas",
-  "badgeClean": "Limpio",
-  "customBadge": "a medida",
-  "doneBadge": "hecho",
   "errSize": "Ese archivo supera los {max}.",
-  "errFormat": "Solo los archivos JPEG, PNG, WebP y HEIC llevan los metadatos que esta herramienta lee.",
   "errHeic": "No se ha podido convertir ese HEIC. Expórtalo como JPEG desde el móvil e inténtalo otra vez.",
   "errRead": "No se ha podido leer ese archivo.",
   "errClean": "Uno de los archivos no se ha podido reescribir y se ha dejado intacto.",
-  "errNoClipboardImage": "No hay ninguna imagen en el portapapeles.",
-  "errClipboardBlocked": "Tu navegador ha bloqueado el acceso al portapapeles. Pulsa Ctrl+V sobre la página.",
-  "statFiles": "Archivos",
-  "statTags": "Etiquetas",
-  "statMetadata": "Metadatos",
-  "statCleaned": "Limpiados",
-  "statSaved": "Bytes fuera",
-  "statLeftover": "Etiquetas restantes",
-  "metaSize": "metadatos {n}",
-  "inspectorTitle": "Lo que hay dentro",
-  "afterLabel": "Después de limpiar",
-  "compareBtn": "Mantén pulsado para ver el resultado",
-  "undoLabel": "Deshacer",
-  "redoLabel": "Rehacer",
-  "emptyInspector": "Añade una foto y aquí aparecerá cada etiqueta escondida dentro de ella, antes de cambiar nada.",
-  "convertedNote": "Los archivos HEIC hay que recodificarlos a JPEG antes de poder reescribirlos, así que este no es idéntico byte a byte al original.",
-  "partialScan": "El barrido de bytes se ha parado antes de tiempo en este archivo, así que la lista de abajo puede estar incompleta.",
-  "verifiedTitle": "{n} de metadatos eliminados",
-  "verifiedText": "Esto no es lo que pretendíamos borrar: es lo que ha encontrado de verdad un nuevo análisis del archivo terminado.",
   "presetTitle": "Qué eliminar",
   "presetFull": "Borrarlo todo",
   "presetFullDesc": "EXIF, GPS, XMP, IPTC, comentarios y la miniatura incrustada.",
@@ -55,39 +17,11 @@ export default {
   "presetIdentityDesc": "Quita coordenadas, números de serie, nombres de propietario e historial de edición; mantiene exposición, objetivo y fechas.",
   "presetCustom": "Manual",
   "presetCustomDesc": "No se borra nada hasta que lo marques tú, etiqueta a etiqueta.",
-  "resetSelection": "Volver al preajuste",
-  "optKeepOrientation": "Conservar la marca de rotación",
-  "optKeepOrientationHint": "Escribe de vuelta un bloque EXIF de 30 bytes que solo contiene Orientation, para que las fotos verticales no salgan tumbadas.",
   "optRemoveIcc": "Eliminar también el perfil de color",
   "optRemoveIccHint": "El perfil ICC no es un dato personal y quitarlo puede cambiar los colores de forma visible, así que por defecto se queda.",
-  "cleanBtn": "Limpiar {n} archivos",
   "cleaningLabel": "Limpiando…",
-  "downloadBtn": "Descargar",
-  "downloadZipBtn": "Descargar .zip",
-  "shortcutsHint": "Ctrl+Intro limpia, Ctrl+Z y Ctrl+Mayús+Z deshacen y rehacen tus marcas, ↑ ↓ recorren la cola, Supr quita un archivo y Ctrl+V pega uno.",
-  "alreadyCleanTitle": "No hay nada que borrar",
-  "alreadyCleanText": "Este archivo no lleva EXIF, ni XMP, ni IPTC, ni comentarios incrustados. Ya es todo lo anónimo que permite el formato.",
   "gpsFoundTitle": "Esta foto sabe dónde estabas",
-  "gpsAltitude": "Altitud",
-  "gpsTime": "Reloj del GPS",
-  "copyCoords": "Copiar coordenadas",
-  "copiedLabel": "Copiado",
-  "openMap": "Abrir en OpenStreetMap",
   "mapWarning": "Ese enlace abre una web ajena y le entrega estas coordenadas. No se envía nada si no haces clic.",
-  "blocksTitle": "Bloques de metadatos del archivo",
-  "selectAll": "Todo",
-  "selectNone": "Nada",
-  "blockExif": "Bloque EXIF: todo lo que registró la cámara",
-  "blockXmp": "XMP: historial de edición y campos de autoría",
-  "blockIptc": "IPTC / Photoshop: pies de foto, créditos, palabras clave",
-  "blockIcc": "Perfil de color ICC: quitarlo puede alterar los colores",
-  "blockComment": "Comentario de texto incrustado en el archivo",
-  "blockTime": "Marca de última modificación",
-  "blockOther": "Bloque no estándar",
-  "iccWarnBadge": "afecta al color",
-  "thumbnailTitle": "Miniatura incrustada",
-  "thumbnailText": "Una segunda copia de la imagen guardada dentro del bloque EXIF. Muchas veces es la versión anterior al recorte o al retoque.",
-  "wholeBlockNotice": "El bloque EXIF entero está marcado para borrarse, así que todas las etiquetas de abajo se van con él. Desmárcalo para elegirlas una a una.",
   "catLocation": "Dónde se hizo",
   "catIdentity": "Quién y con qué máquina",
   "catTime": "Cuándo se hizo",
@@ -96,62 +30,15 @@ export default {
   "catCapture": "Ajustes de exposición",
   "catImage": "La propia imagen",
   "nextStepTitle": "Sigue trabajando",
-  "nextStepHint": "El archivo limpio viaja contigo, sin volver a subirlo",
   "nextCompress": "Comprimirlo",
   "nextCrop": "Recortarlo",
   "nextWatermark": "Poner marca de agua",
-  "nextFormat": "Cambiar de formato",
-  "nextCutout": "Quitar el fondo",
-  "howItWorksTitle": "Cómo funciona",
-  "step1Title": "Trae las fotos",
-  "step1Text": "Suelta un lote, elígelas del disco o pega una captura. Los HEIC de iPhone se convierten al llegar.",
-  "step2Title": "Lee lo que hay dentro",
-  "step2Text": "Cada etiqueta se descodifica y se agrupa: coordenadas, números de serie, exposición, historial, miniaturas ocultas.",
-  "step3Title": "Elige qué se va",
-  "step3Text": "Coge un preajuste o marca etiquetas de una en una. No se escribe nada hasta que pulsas el botón.",
-  "step4Title": "Limpia y comprueba",
-  "step4Text": "El archivo terminado se vuelve a analizar desde cero y la herramienta te enseña qué ha sobrevivido de verdad.",
-  "features": [
-    {
-      "title": "Borrado real de solo la ubicación",
-      "text": "Quitar las coordenadas no significa borrar el bloque EXIF entero. El árbol de etiquetas se reconstruye sin el directorio GPS, así que la apertura, el objetivo y la fecha se quedan donde estaban."
-    },
-    {
-      "title": "Etiqueta a etiqueta, si quieres",
-      "text": "Cada campo tiene su propia casilla. Tira el número de serie del cuerpo y conserva la velocidad de obturación, o empieza de cero y elige a mano."
-    },
-    {
-      "title": "Los píxeles no se tocan",
-      "text": "Solo se reescriben los segmentos de cabecera. Los datos de imagen comprimidos se copian byte a byte, así que no hay una segunda pérdida de JPEG."
-    },
-    {
-      "title": "Nada sale de la pestaña",
-      "text": "No hay subida, ni servidor, ni cuenta. El analizador es JavaScript ejecutándose en tu máquina y funciona con la red desconectada."
-    },
-    {
-      "title": "JPEG, PNG, WebP y HEIC",
-      "text": "Incluidos los trozos de WebP y los bloques de texto de PNG que casi ningún limpiador mira. El HEIC se convierte antes a JPEG, y la herramienta lo dice en vez de disimularlo."
-    },
-    {
-      "title": "Revisa su propio trabajo",
-      "text": "El resultado se vuelve a analizar después de escribirlo y se muestra cuántas etiquetas quedan. Si algo ha sobrevivido, lo ves, en lugar de que te digan que todo ha ido bien."
-    }
-  ],
-  "seoHeroTitle": "Cada foto que envías lleva mucho más que la imagen",
-  "seoHeroText": "Un móvil escribe las coordenadas de la habitación en la que estabas, el segundo exacto, el modelo del teléfono y muchas veces su número de serie. Un archivo editado añade el programa, el campo de autor que rellenaste hace años en tu editor y una miniatura de la toma tal como estaba antes de que recortaras nada. Nada de eso se ve al mirar la imagen, y todo viaja con el archivo. Esta herramienta descodifica esos bloques, te los enseña en palabras claras y reescribe el archivo sin las partes que decidas perder.",
-  "seoHeroList": [
-    "Te enseña las coordenadas antes de borrarlas",
-    "Sin recodificar, sin pérdida de calidad",
-    "Funciona sin conexión una vez cargada la página"
-  ],
-  "seoBrowserSpeedTitle": "Cirugía de cabeceras, no recompresión",
-  "seoBrowserSpeedText": "Casi todas las herramientas quitan los metadatos cargando la foto en un canvas y volviéndola a guardar, lo que recomprime en silencio cada píxel y puede añadir varios megas o tirar detalle a la basura. Aquí el archivo se recorre segmento a segmento y los que conservas se copian sin tocarlos, así que los datos de imagen que salen son idénticos a los que entraron.",
-  "seoSecondaryTitle": "Un limpiador de metadatos que te cuenta lo que ha encontrado",
-  "seoUseCaseTitle": "Anuncios, portfolios, perfiles de citas, foros",
-  "seoUseCaseText": "El accidente clásico es la foto de algo que vendes, hecha en casa y publicada con las coordenadas del portal pegadas detrás. Lo mismo pasa con la foto de portfolio que todavía nombra al cliente, la captura que delata el editor con el que se hizo, o la imagen compartida en un hilo público con el número de serie de la cámara dentro: el mismo número que aparece en todas las demás fotos de esa cámara.",
-  "seoPrivacyTitle": "No puede filtrar lo que nunca envía",
-  "seoPrivacyText": "El archivo lo lee la propia API de ficheros del navegador, se analiza en memoria y se vuelve a escribir en memoria. No hay servidor ni analítica sobre el contenido. Las coordenadas encontradas en una foto se te muestran y solo se copian si lo pides; el enlace al mapa es un enlace normal en el que tienes que hacer clic.",
-  "seoKeywordsTitle": "Palabras clave",
+  "step1Title": "Suelta tus archivos",
+  "step1Text": "Fotos, vídeos, audio, PDF y documentos de Word, Excel o PowerPoint.",
+  "step2Title": "Mira lo que cuentan",
+  "step2Text": "El sitio en un mapa, el móvil, la fecha, el autor. Lo más delicado sale primero.",
+  "step3Title": "Limpia y comparte",
+  "step3Text": "Bórralo todo, solo la ubicación o lo que tú marques. Descargas el mismo archivo sin eso.",
   "seoKeywords": [
     "Quitar datos EXIF online",
     "Borrar GPS de una foto",
@@ -165,43 +52,22 @@ export default {
   "faqTitle": "Preguntas frecuentes",
   "faq": [
     {
-      "question": "¿Quitar los metadatos empeora la calidad de la imagen?",
-      "answer": "No. Los datos de píxel comprimidos se copian sin tocarlos; solo se reescriben los bloques de cabecera que los rodean. Esa es la diferencia con cualquier herramienta que vuelve a guardar la foto a través de un canvas, porque eso recomprime todo lo que toca."
+      "question": "¿Cómo sé dónde se hizo una foto?",
+      "answer": "Suéltala aquí. Si lleva ubicación, la ves arriba con un enlace al mapa. Las fotos recibidas por WhatsApp o descargadas de redes sociales ya no suelen tenerla."
     },
     {
-      "question": "¿Por qué otra herramienta me dejó la foto tumbada?",
-      "answer": "Porque la rotación de casi todas las fotos de móvil no está en los píxeles, sino en una etiqueta EXIF, y al borrar el bloque entero se borra también. Aquí la opción de conservar la marca de rotación escribe de vuelta un bloque EXIF mínimo que solo contiene Orientation: unas decenas de bytes que no revelan nada."
+      "question": "¿Empeora la calidad?",
+      "answer": "No, salvo en las fotos HEIC del iPhone, que se convierten a JPG por el camino. La herramienta las marca para que lo sepas."
     },
     {
-      "question": "¿Qué diferencia hay entre los preajustes?",
-      "answer": "«Borrarlo todo» elimina todos los bloques de metadatos del archivo. «Solo la ubicación» reconstruye el árbol de etiquetas EXIF sin el directorio GPS y deja el resto en paz. «Conservar la fotografía» quita coordenadas, números de serie, nombres de propietario, historial y miniatura, pero mantiene exposición, objetivo y fechas. «Manual» no borra nada hasta que lo marcas."
+      "question": "¿Por qué otras herramientas me dejan la foto tumbada?",
+      "answer": "Porque el móvil guarda el giro como un dato oculto más y al borrarlo todo también se va. Aquí puedes conservar solo ese dato, que no dice nada de ti."
     },
     {
-      "question": "¿Qué formatos admite?",
-      "answer": "JPEG, PNG y WebP se reescriben byte a byte. Los HEIC y HEIF de iPhone se convierten primero a JPEG, lo que sí recodifica la imagen, y la herramienta marca esos archivos para que lo sepas. AVIF y los RAW de cámara no están admitidos."
-    },
-    {
-      "question": "¿Qué es la miniatura incrustada y por qué importa?",
-      "answer": "Las cámaras guardan una copia pequeña en JPEG de la toma dentro del bloque EXIF para que las vistas previas carguen rápido. Algunos editores nunca la regeneran, así que esa miniatura puede seguir mostrando el original sin recortar ni retocar de una foto que editaste con cuidado antes de publicarla."
-    },
-    {
-      "question": "¿Se sube algo?",
-      "answer": "No. Todo ocurre en tu navegador: el archivo se lee en local, se analiza en memoria y se vuelve a escribir en memoria. Puedes desconectarte de la red después de cargar la página y la herramienta sigue funcionando."
-    },
-    {
-      "question": "¿Debería quitar también el perfil de color ICC?",
-      "answer": "Normalmente no. Describe cómo hay que interpretar los colores, no quién eres, y quitarlo puede cambiar de forma visible los colores de una foto de gama amplia en otras pantallas. Se ofrece como casilla aparte para los casos en que quieras el archivo lo más pelado posible."
-    },
-    {
-      "question": "¿Cómo sé que ha funcionado de verdad?",
-      "answer": "Después de escribirlo, el archivo terminado se vuelve a analizar desde cero y lo que ves en el panel es ese resultado. El contador de etiquetas restantes es una relectura real, no un registro de lo que la herramienta pretendía hacer, y puedes mantener pulsado el botón de comparar para ver el estado final en el mismo inspector."
+      "question": "¿WhatsApp e Instagram no borran ya esto?",
+      "answer": "Suelen hacerlo cuando envías la foto como foto. Como documento, por correo, en la nube o en una web de ventas puede llegar con todo dentro."
     }
   ],
-  "footerTagline": "Inspector y limpiador de metadatos de imagen, gratis, privado y local.",
-  "footerCredit": "Forma parte de la suite oLoveTools",
-  "contactForIdeas": "Contacto para ideas y sugerencias:",
-  "emailCopied": "¡Correo copiado al portapapeles!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
   "siteLead": "Mira lo que tus archivos cuentan de ti, como dónde se hizo una foto, y bórralo antes de compartirlos.",
   "dropAny": "Suelta fotos, vídeos o documentos",
   "dropAnyHint": "JPEG, PNG, WebP, HEIC, PDF, Word, Excel, PowerPoint, MP4, MOV, MP3 y más. No se sube nada.",
@@ -219,5 +85,13 @@ export default {
   "seeAll": "Ver los {n} datos",
   "namesYou": "Lleva datos que señalan a una persona o a un aparato.",
   "cleanGet": "Limpiar y descargar ({n})",
-  "randomNames": "Cambiar los nombres por otros al azar"
+  "randomNames": "Cambiar los nombres por otros al azar",
+  "feat1Title": "La imagen no se toca",
+  "feat1Text": "En JPG, PNG y WebP los píxeles son exactamente los mismos, porque solo se quitan los datos ocultos de alrededor.",
+  "feat2Title": "No solo fotos",
+  "feat2Text": "Un contrato en Word puede llevar tu nombre y un vídeo el sitio de tu casa. También se limpian.",
+  "feat3Title": "Revisa su propio trabajo",
+  "feat3Text": "Tras limpiar, el archivo se vuelve a leer desde cero y ves lo que queda, así no tienes que fiarte de la palabra de nadie.",
+  "feat4Title": "Privado, como debe ser",
+  "feat4Text": "Enviar tus fotos privadas a una web para protegerlas no tiene sentido. Aquí no salen de tu dispositivo."
 };

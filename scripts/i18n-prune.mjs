@@ -19,7 +19,7 @@ let gone = new Set();
 for (const lang of ['en', 'es', 'fr', 'de', 'pt', 'ru', 'hi', 'ja', 'zh']) {
   const p = `src/locales/${lang}/${slug}.ts`;
   const d = new Function('return (' + fs.readFileSync(p, 'utf8').replace(/^\uFEFF?\s*export\s+default\s*/, '').trim().replace(/;\s*$/, '') + ')')();
-  for (const k of Object.keys(d)) if (!used(k) || EXTRA.test(k) || (d.siteLead && d.step1Title && OLD.test(k))) { delete d[k]; gone.add(k); }
+  for (const k of Object.keys(d)) if (!used(k) || EXTRA.test(k) || (d.siteLead && d.step1Title && OLD.test(k) && !new RegExp(`\\bt\\.${k}\\b`).test(code))) { delete d[k]; gone.add(k); }
   fs.writeFileSync(p, 'export default ' + JSON.stringify(d, null, 2) + ';\n');
 }
 console.log(`${slug}: ${gone.size} claves fuera`);

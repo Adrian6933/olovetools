@@ -1,80 +1,25 @@
 export default {
-  "resetHint": "Neu anfangen",
   "title": "ColorSnap",
-  "badge": "Paletten-Labor",
-  "description": "Hol eine echte Palette aus jedem Bild und korrigiere sie danach von Hand. Die Gruppierung läuft in einem wahrnehmungsgetreuen Farbraum, die Pipette arbeitet pixelgenau, und nichts verlässt jemals deinen Browser.",
   "seo_title": "Farben aus Bild extrahieren online – kostenlose Farbpalette | ColorSnap",
   "seoH1": "Farbpalette aus einem Bild extrahieren",
-  "seo_description": "Extrahiere die dominanten Farben eines Bildes mit wahrnehmungsgetreuem OKLab-Clustering, verfeinere sie von Hand mit der Pipette, prüfe den WCAG-Kontrast und exportiere nach CSS, SCSS, Tailwind, JSON, GIMP oder als PNG-Bogen. Läuft vollständig im Browser.",
+  "seo_description": "Hol die Farben aus jedem Foto, sieh sie zusammen und kopiere die Palette als CSS, Tailwind oder JSON oder als Bild zum Teilen. Mit Lesbarkeitstest. Gratis.",
   "dropzonePrompt": "Foto hier ablegen",
-  "dropzoneSubtitle": "PNG, JPG, WebP, AVIF, GIF, BMP, HEIC, TIFF und SVG — bis 80 MB, im Browser gelesen",
   "changeImage": "Bild wechseln",
-  "resetBtn": "Neu anfangen",
-  "error_size": "Diese Datei ist größer als 80 MB. Versuch es mit einem kleineren Export.",
-  "error_format": "Diese Datei ist kein Bild.",
-  "error_heic": "Dieses HEIC ließ sich im Browser nicht umwandeln. Exportiere es als JPG und versuch es erneut.",
-  "error_tiff": "Dieses TIFF ließ sich nicht dekodieren — womöglich nutzt es eine Kompression, die der Browser nicht liest.",
   "error_decode": "Der Browser konnte dieses Bild nicht dekodieren.",
-  "settingsTitle": "Extraktions-Einstellungen",
   "sizeLabel": "Farben",
-  "qualityLabel": "Abtasttiefe",
-  "quality_fast": "Schnell",
-  "quality_balanced": "Ausgewogen",
-  "quality_precise": "Genau",
-  "minChromaLabel": "Mindestsättigung",
-  "minChromaHint": "Höher stellen, um Grautöne zu überspringen und nur die Farben zu behalten, die das Bild tragen.",
-  "skipWhites": "Fast-Weiß überspringen",
-  "skipBlacks": "Fast-Schwarz überspringen",
-  "extractBtn": "Palette extrahieren",
-  "extracting": "Wird extrahiert…",
-  "manualBtn": "Überspringen — ich wähle von Hand",
-  "reextractBtn": "Neu extrahieren, meine Änderungen ignorieren",
-  "paletteTitle": "Palette",
-  "paletteEmpty": "Lade ein Bild, um daraus eine Palette zu bauen.",
-  "paletteReady": "Bild geladen. Stell alles ein und drück den Knopf, wenn du so weit bist.",
-  "paletteManualEmpty": "Die Pipette ist aktiv. Klick irgendwo ins Bild, um die Palette zu beginnen.",
-  "modePan": "Verschieben",
-  "modePick": "Pipette",
   "undo": "Rückgängig",
   "redo": "Wiederholen",
-  "zoomIn": "Vergrößern",
-  "zoomOut": "Verkleinern",
-  "zoomFit": "Einpassen",
-  "toggleRecolored": "Bild aus der Palette neu aufbauen",
-  "holdCompare": "Zum Vergleichen gedrückt halten",
-  "stageHint": "Scrollen zoomt · ziehen verschiebt · Alt+Klick entfernt das nächstliegende Feld",
-  "viewRecolored": "Paletten-Ansicht",
-  "viewOriginal": "Original",
-  "editColor": "Diese Farbe bearbeiten",
-  "editShort": "Bearbeiten",
   "copy": "Kopieren",
   "copied": "Kopiert",
   "lock": "Farbe festpinnen",
   "unlock": "Lösen",
-  "moveUp": "Nach oben",
-  "moveDown": "Nach unten",
-  "removeColor": "Entfernen",
-  "fidelityLabel": "Abweichung",
-  "fidelityHigh": "Originalgetreu",
-  "fidelityMid": "Nah dran",
-  "fidelityLow": "Grob",
-  "sampledLabel": "Gelesene Pixel",
-  "timeLabel": "Dauer",
-  "copyPalette": "Kopieren",
-  "paletteCopied": "Kopiert",
-  "downloadPalette": "Datei herunterladen",
-  "downloadSheet": "Palette als PNG herunterladen",
-  "contrastTitle": "Kontrastprüfung",
-  "contrastHint": "WCAG-2.1-Verhältnis der gewählten Farbe gegen Weiß, Schwarz und jedes andere Feld.",
   "onWhite": "auf Weiß",
   "onBlack": "auf Schwarz",
-  "gradeFail": "Durchgefallen",
   "cvdTitle": "Farbsehen",
   "cvdNormal": "Normal",
   "cvd_protanopia": "Protanopie",
   "cvd_deuteranopia": "Deuteranopie",
   "cvd_tritanopia": "Tritanopie",
-  "harmonyTitle": "Harmonien",
   "harmony_complementary": "Komplementär",
   "harmony_analogous": "Analog",
   "harmony_triadic": "Triade",
@@ -108,58 +53,13 @@ export default {
     "pale": "blass"
   },
   "nextStepTitle": "Weitermachen",
-  "nextStepHint": "Der Palettenbogen reist mit — kein erneutes Hochladen",
   "nextCompress": "Komprimieren",
-  "nextCrop": "Zuschneiden",
-  "nextFormat": "Format ändern",
-  "nextWatermark": "Wasserzeichen setzen",
-  "nextMeme": "Text daraufsetzen",
-  "howItWorksTitle": "So funktioniert es",
-  "step1Title": "Bring ein Bild herein",
-  "step1Text": "Zieh es herein, wähl es aus, füg es ein oder schick es aus einem anderen oLoveTools-Werkzeug herüber. Noch läuft nichts.",
-  "step2Title": "Erst einstellen",
-  "step2Text": "Wähle, wie viele Farben du willst, wie tief abgetastet wird und welche Töne ignoriert werden.",
-  "step3Title": "Extrahieren, wenn du es sagst",
-  "step3Text": "Der Median-Schnitt engt das Feld ein, dann verfeinert k-means es in OKLab, wo Abstand dem entspricht, was du siehst.",
-  "step4Title": "Von Hand korrigieren",
-  "step4Text": "Pinne fest, was passt, wirf raus, was nicht passt, und hol dir mit der Pipette, was die Mathematik übersehen hat.",
-  "features": [
-    {
-      "title": "Sieht Farbe wie du",
-      "text": "Geclustert wird in OKLab, damit nie zwei optisch identische Blautöne beide durchkommen, während das einzige Orange im Bild rausfliegt."
-    },
-    {
-      "title": "Pipette mit Lupe",
-      "text": "Bis auf den Pixel zoomen, zum Ablesen darüberfahren, klicken zum Behalten. Alt+Klick entfernt das Feld, das dem Zielpunkt am nächsten liegt."
-    },
-    {
-      "title": "Pinne fest, was schon passt",
-      "text": "Sperre ein Feld, und der Rest der Palette baut sich darum herum neu auf, statt von vorn anzufangen und deinen Favoriten zu verlieren."
-    },
-    {
-      "title": "Lesbarkeit geprüft",
-      "text": "Echte WCAG-2.1-Kontrastwerte gegen Weiß, Schwarz und jedes andere Feld, dazu Protan-, Deutan- und Tritan-Simulation."
-    },
-    {
-      "title": "100% im Browser",
-      "text": "Kein Upload, kein Modell von einem CDN, überhaupt kein Netzwerkaufruf. Das Bild bleibt im Tab und ist beim Schließen weg."
-    },
-    {
-      "title": "Exporte, die man wirklich nutzt",
-      "text": "CSS-Custom-Properties, SCSS, ein Tailwind-v4-@theme-Block, JSON, eine GIMP-.gpl-Palette, SVG-Felder und ein PNG-Bogen."
-    }
-  ],
-  "seoHeroTitle": "Eine Palette, die zum Bild passt — kein verwaschener Durchschnitt davon",
-  "seoHeroText": "Die meisten Extraktoren schrumpfen dein Foto zum Vorschaubild und zählen Pixel in einem festen Raster; dabei verschmelzen benachbarte Farben und es entstehen Töne, die nie da waren. ColorSnap tastet das Bild in voller Auflösung ab, behält den exakten Mittelwert jedes gefüllten Farbfachs und clustert diese Fächer in OKLab — einem Raum, in dem numerischer Abstand dem wahrgenommenen Unterschied entspricht. Das ist der Unterschied zwischen einer Palette aus vier fast gleichen Blautönen und einer, die das Orange in der Ecke wirklich enthält.",
-  "seoHeroList": [
-    "Nichts läuft, bevor du den Knopf drückst",
-    "Wahrnehmungsgetreues OKLab-Clustering",
-    "Pipette, Festpinnen und Rückgängig",
-    "WCAG-Kontrast und Farbsehschwäche-Test",
-    "Sieben Exportformate",
-    "HEIC, AVIF und TIFF werden auch gelesen"
-  ],
-  "seoKeywordsTitle": "Verwandte Suchanfragen",
+  "step1Title": "Foto ablegen",
+  "step1Text": "Landschaft, Logo, Screenshot oder Gemälde. Die Palette erscheint sofort.",
+  "step2Title": "Anpassen",
+  "step2Text": "Nimm eine andere Farbe aus dem Foto, fixiere deine Favoriten und wähle mehr oder weniger.",
+  "step3Title": "Mitnehmen",
+  "step3Text": "Als Code kopieren oder ein Bild der Palette zum Teilen herunterladen.",
   "seoKeywords": [
     "colorsnap",
     "bild-farbwähler",
@@ -172,44 +72,25 @@ export default {
     "tailwind-palette",
     "farbenblindheits-simulator"
   ],
-  "seoBrowserSpeedTitle": "Der schwere Durchlauf läuft abseits des Hauptthreads",
-  "seoBrowserSpeedText": "Der Pixel-Scan passiert in einem Web Worker auf einem OffscreenCanvas, damit die Oberfläche auch bei einem 50-MP-Foto reagiert. Zurück kommt ein kompaktes Histogramm, und jede spätere Änderung — Palettengröße, Sättigungsschwelle, gepinnte Felder — wird daraus in Millisekunden neu gelöst, ohne das Bild noch einmal anzufassen.",
-  "seoUseCaseTitle": "Erst automatisch, manuell wann immer du willst",
-  "seoUseCaseText": "Eine Datei abzulegen startet nichts: Das Bild wartet, während du die Einstellungen wählst. Du kannst den automatischen Durchlauf auch komplett überspringen und die Palette ab dem ersten Klick von Hand bauen — mit Zoom, Lupe, Festpinnen und Rückgängig. Jede Farbe bleibt danach änderbar, und eine neue Extraktion behält alles Gepinnte.",
-  "seoPrivacyTitle": "100% privat, und zwar wörtlich",
-  "seoPrivacyText": "Kein Upload, keine API, kein von einem CDN geladenes Modell und keine Analyse deines Bildes. Alles — Dekodieren, Abtasten, Clustern, Exportieren — geschieht mit Browser-APIs in deinem Tab. Dein Bild liegt nur im Arbeitsspeicher und ist weg, sobald du die Seite schließt.",
   "faqTitle": "Häufige Fragen",
   "faq": [
     {
-      "question": "Wird mein Bild an einen Server geschickt?",
-      "answer": "Nein. Dekodieren, Abtasten und Clustern laufen alle über Canvas- und Web-Worker-APIs in deinem Browser. Es gibt keinen Upload und zu keinem Zeitpunkt eine Netzwerkanfrage, die dein Bild betrifft."
+      "question": "Welche Bilder gehen?",
+      "answer": "JPG, PNG, WebP, AVIF, GIF, SVG und HEIC-Fotos vom iPhone. Screenshots lassen sich auch einfügen."
     },
     {
-      "question": "Welche Formate kann ich öffnen?",
-      "answer": "PNG, JPG, WebP, AVIF, GIF, BMP und SVG öffnen nativ. HEIC und HEIF vom iPhone werden im Browser umgewandelt, und TIFF wird ebenfalls lokal dekodiert. Die Grenze liegt bei 80 MB pro Datei. Du kannst ablegen, durchsuchen, aus der Zwischenablage einfügen oder ein Bild aus einem anderen oLoveTools-Werkzeug empfangen."
+      "question": "Wie bekomme ich die genaue Farbe eines Punkts?",
+      "answer": "Fahr über das Foto: Eine Lupe zeigt die Pixel, ein Klick nimmt die Farbe in die Palette auf."
     },
     {
-      "question": "Warum wird die Palette nicht sofort beim Ablegen extrahiert?",
-      "answer": "Weil die Einstellungen das Ergebnis verändern. Farbanzahl, Abtasttiefe und Sättigungsschwelle prägen, was herauskommt; vorher zu starten verschwendet nur einen Durchlauf. Das Bild wartet, du drückst den Knopf. Und wer den automatischen Durchlauf gar nicht will, geht per Knopf direkt zur Pipette."
+      "question": "In welchen Formaten kann ich kopieren?",
+      "answer": "Als HEX-Codes, CSS- oder SCSS-Variablen, Tailwind-Theme, JSON, Palettendatei für GIMP oder Krita, SVG oder Bild."
     },
     {
-      "question": "Was bedeutet der Abweichungswert?",
-      "answer": "Es ist der mittlere wahrnehmungsbezogene Abstand in OKLab zwischen den Farben deines Bildes und der ihnen jeweils zugewiesenen Palettenfarbe. Unter etwa 3 beschreibt die Palette das Bild originalgetreu; über 6 siehst du nur noch einen groben Eindruck davon. Mehr Farben senken den Wert — die ehrliche Art zu prüfen, ob fünf Felder gereicht haben."
-    },
-    {
-      "question": "Was bewirkt das Festpinnen einer Farbe?",
-      "answer": "Ein gepinntes Feld gilt als unverrückbar. Wenn du die Palettengröße änderst oder neu extrahierst, bleiben die gepinnten Farben exakt so, wie sie sind, und die übrigen Plätze werden um sie herum neu berechnet — so verlierst du nie das Feld, das dir schon gefiel."
-    },
-    {
-      "question": "Kann ich direkt in mein Projekt exportieren?",
-      "answer": "Ja. CSS-Custom-Properties, SCSS-Variablen samt Map, ein Tailwind-v4-@theme-Block, JSON mit HEX/RGB/HSL/OKLCH und Anteil, eine .gpl-Palette für GIMP, Inkscape und Krita, SVG-Felder, reiner Text und ein PNG-Bogen. Die Variablennamen stammen aus den Farben selbst, du bekommst also --deep-teal statt --color-4."
+      "question": "Wird mein Foto hochgeladen?",
+      "answer": "Nein. Die Farben werden im Browser berechnet, das Foto bleibt auf deinem Gerät."
     }
   ],
-  "footerTagline": "Farbpaletten aus jedem Bild extrahieren, von Hand verfeinern und exportieren — komplett im Browser.",
-  "footerCredit": "Teil der oLoveTools-Suite",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "emailCopied": "Kopiert!",
-  "contactForIdeas": "Kontakt für Ideen und Kommentare:",
   "siteLead": "Hol die Farben aus jedem Foto und sieh sofort, wie sie zusammen wirken.",
   "dropHint": "Eine Landschaft, ein Logo, ein Screenshot. Einfügen geht auch. Alles bleibt auf deinem Gerät.",
   "photoHint": "Zieh einen Punkt, um seine Farbe zu ändern. Tippe irgendwo, um einen hinzuzufügen.",
@@ -242,5 +123,13 @@ export default {
   "card_polaroid": "Polaroid",
   "downloadCard": "Bild herunterladen",
   "nextHex": "Eine Farbe erkunden",
-  "nextCss": "Mit CSS gestalten"
+  "nextCss": "Mit CSS gestalten",
+  "feat1Title": "In Aktion sehen",
+  "feat1Text": "Plakat, App und Website erscheinen in deinen Farben, damit du vorher weißt, ob sie passen.",
+  "feat2Title": "Was gut lesbar ist",
+  "feat2Text": "Jedes Paar wird als Text auf Hintergrund geprüft: für jeden Text, nur für großen oder lieber nicht.",
+  "feat3Title": "Mit anderen Augen",
+  "feat3Text": "Sieh die Palette wie Menschen mit Farbfehlsichtigkeit und entdecke verwechselbare Farben.",
+  "feat4Title": "Farben, wie du sie siehst",
+  "feat4Text": "Farben werden nach ihrer sichtbaren Ähnlichkeit gruppiert, sodass kleine kräftige Details nicht untergehen."
 };

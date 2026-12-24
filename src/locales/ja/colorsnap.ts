@@ -1,80 +1,25 @@
 export default {
-  "resetHint": "最初からやり直す",
   "title": "ColorSnap",
-  "badge": "パレット・ラボ",
-  "description": "どんな画像からも本物のパレットを取り出し、そのあと手作業で直せます。クラスタリングは知覚的な色空間で行われ、スポイトはピクセル単位で効き、データがブラウザの外に出ることは一度もありません。",
   "seo_title": "画像から色を抽出・カラーパレット作成（無料）| ColorSnap",
   "seoH1": "画像からカラーパレットを抽出",
-  "seo_description": "知覚的なOKLabクラスタリングで画像の主要色を抽出し、スポイトで手作業で仕上げ、WCAGコントラストを確認して、CSS・SCSS・Tailwind・JSON・GIMP・PNGシートに書き出せます。すべてブラウザ内で動作します。",
+  "seo_description": "写真から色を取り出し、組み合わせを確認して、CSS・Tailwind・JSONや共有用画像で保存。文字の読みやすさもチェック。無料。",
   "dropzonePrompt": "写真をここにドロップ",
-  "dropzoneSubtitle": "PNG、JPG、WebP、AVIF、GIF、BMP、HEIC、TIFF、SVG — 80 MBまで、ブラウザ内で読み込みます",
   "changeImage": "画像を変える",
-  "resetBtn": "最初からやり直す",
-  "error_size": "このファイルは80 MBを超えています。もう少し小さく書き出したものをお試しください。",
-  "error_format": "このファイルは画像ではありません。",
-  "error_heic": "このHEICはブラウザで変換できませんでした。JPGで書き出してからもう一度お試しください。",
-  "error_tiff": "このTIFFはデコードできませんでした。ブラウザが読めない圧縮方式かもしれません。",
   "error_decode": "ブラウザがこの画像をデコードできませんでした。",
-  "settingsTitle": "抽出の設定",
   "sizeLabel": "色数",
-  "qualityLabel": "サンプリングの深さ",
-  "quality_fast": "高速",
-  "quality_balanced": "バランス",
-  "quality_precise": "厳密",
-  "minChromaLabel": "最小彩度",
-  "minChromaHint": "上げるとグレーを飛ばし、画像を支えている色だけが残ります。",
-  "skipWhites": "白に近い色を除く",
-  "skipBlacks": "黒に近い色を除く",
-  "extractBtn": "パレットを抽出する",
-  "extracting": "抽出中…",
-  "manualBtn": "使わない — 自分で選ぶ",
-  "reextractBtn": "編集を無視して抽出しなおす",
-  "paletteTitle": "パレット",
-  "paletteEmpty": "画像を読み込むと、そこからパレットを作れます。",
-  "paletteReady": "画像を読み込みました。設定を決めて、準備ができたらボタンを押してください。",
-  "paletteManualEmpty": "スポイトが有効です。画像のどこかをクリックしてパレットを作り始めてください。",
-  "modePan": "移動",
-  "modePick": "スポイト",
   "undo": "元に戻す",
   "redo": "やり直す",
-  "zoomIn": "拡大",
-  "zoomOut": "縮小",
-  "zoomFit": "画面に合わせる",
-  "toggleRecolored": "パレットで画像を組み立て直す",
-  "holdCompare": "長押しで見比べる",
-  "stageHint": "スクロールで拡大縮小 · ドラッグで移動 · Alt+クリックで最も近い色を外す",
-  "viewRecolored": "パレット表示",
-  "viewOriginal": "元の画像",
-  "editColor": "この色を編集",
-  "editShort": "編集",
   "copy": "コピー",
   "copied": "コピーしました",
   "lock": "この色を固定",
   "unlock": "固定を解除",
-  "moveUp": "上へ",
-  "moveDown": "下へ",
-  "removeColor": "外す",
-  "fidelityLabel": "ずれ",
-  "fidelityHigh": "忠実",
-  "fidelityMid": "近い",
-  "fidelityLow": "大まか",
-  "sampledLabel": "読んだピクセル",
-  "timeLabel": "時間",
-  "copyPalette": "コピー",
-  "paletteCopied": "コピーしました",
-  "downloadPalette": "ファイルをダウンロード",
-  "downloadSheet": "パレットをPNGでダウンロード",
-  "contrastTitle": "コントラスト確認",
-  "contrastHint": "選んだ色の、白・黒・ほかのすべての色に対するWCAG 2.1コントラスト比。",
   "onWhite": "白の上",
   "onBlack": "黒の上",
-  "gradeFail": "不合格",
   "cvdTitle": "色覚",
   "cvdNormal": "通常",
   "cvd_protanopia": "1型色覚",
   "cvd_deuteranopia": "2型色覚",
   "cvd_tritanopia": "3型色覚",
-  "harmonyTitle": "配色",
   "harmony_complementary": "補色",
   "harmony_analogous": "類似色",
   "harmony_triadic": "トライアド",
@@ -108,58 +53,13 @@ export default {
     "pale": "淡い"
   },
   "nextStepTitle": "続けて作業する",
-  "nextStepHint": "パレットシートはそのまま持ち運べます — 再アップロード不要",
   "nextCompress": "圧縮する",
-  "nextCrop": "切り抜く",
-  "nextFormat": "形式を変える",
-  "nextWatermark": "透かしを入れる",
-  "nextMeme": "文字を入れる",
-  "howItWorksTitle": "使い方",
-  "step1Title": "画像を持ってくる",
-  "step1Text": "ドロップ、選択、貼り付け、またはoLoveToolsの別のツールから送る。この時点ではまだ何も動きません。",
-  "step2Title": "まず設定する",
-  "step2Text": "欲しい色数、サンプリングの深さ、無視したい色調を決めます。",
-  "step3Title": "あなたの合図で抽出",
-  "step3Text": "メディアンカットで範囲を絞り、そのあとk-meansがOKLabで仕上げます。この空間では距離が見た目の違いと一致します。",
-  "step4Title": "手で直す",
-  "step4Text": "気に入った色は固定し、いらない色は外し、計算が取りこぼしたものはスポイトで拾います。",
-  "features": [
-    {
-      "title": "人の目と同じように色を見る",
-      "text": "クラスタリングはOKLabで行うので、見分けのつかない青が2つとも採用されて、写真にひとつだけあるオレンジが落ちる、ということが起きません。"
-    },
-    {
-      "title": "ルーペ付きスポイト",
-      "text": "ピクセルまで拡大し、カーソルを乗せて値を確かめ、クリックで採用。Alt+クリックは、狙っている色にいちばん近い色を外します。"
-    },
-    {
-      "title": "気に入った色は固定できる",
-      "text": "ひとつ固定すれば、残りのパレットはその色を中心に組み直されます。ゼロからやり直して、気に入っていた色を失うことはありません。"
-    },
-    {
-      "title": "読みやすさを検証",
-      "text": "白・黒・ほかのすべての色に対する本物のWCAG 2.1コントラスト比に加えて、1型・2型・3型色覚のシミュレーション。"
-    },
-    {
-      "title": "100%ブラウザ内で完結",
-      "text": "アップロードなし、CDNから落とすモデルもなし、ネットワーク通信そのものがありません。画像はタブの中だけにあり、閉じれば消えます。"
-    },
-    {
-      "title": "実際に使う形式で書き出せる",
-      "text": "CSSカスタムプロパティ、SCSS、Tailwind v4の@themeブロック、JSON、GIMPの.gplパレット、SVGスウォッチ、PNGシート。"
-    }
-  ],
-  "seoHeroTitle": "画像そのものに合ったパレットを。ぼやけた平均値ではなく",
-  "seoHeroText": "多くの抽出ツールは写真をサムネイルまで縮めてから、固定のグリッドでピクセルを数えます。その過程で隣り合う色が混ざり、もとの画像には存在しなかった色合いが生まれます。ColorSnapはフル解像度でサンプリングし、埋まった色の区画ごとに正確な平均値を保ち、その区画をOKLabでクラスタリングします。OKLabでは数値上の距離が、見た目の違いとそのまま一致します。結果として、ほとんど同じ青が4つ並んだパレットと、隅にあるオレンジがきちんと入ったパレットほどの差が出ます。",
-  "seoHeroList": [
-    "ボタンを押すまで何も動きません",
-    "OKLabによる知覚的クラスタリング",
-    "スポイト・固定・元に戻す",
-    "WCAGコントラストと色覚の確認",
-    "7種類の書き出し形式",
-    "HEIC・AVIF・TIFFも読めます"
-  ],
-  "seoKeywordsTitle": "関連する検索",
+  "step1Title": "写真をドロップ",
+  "step1Text": "風景、ロゴ、スクリーンショット、絵など。すぐに配色が出ます。",
+  "step2Title": "好みに調整",
+  "step2Text": "写真から別の色を選び、気に入った色を固定し、色数を増減できます。",
+  "step3Title": "持ち帰る",
+  "step3Text": "コードとしてコピー、または共有用の画像をダウンロード。",
   "seoKeywords": [
     "colorsnap",
     "画像カラーピッカー",
@@ -172,44 +72,25 @@ export default {
     "tailwindパレット",
     "色覚シミュレーター"
   ],
-  "seoBrowserSpeedTitle": "重い処理はメインスレッドの外で走ります",
-  "seoBrowserSpeedText": "ピクセルの走査はWeb Worker内のOffscreenCanvasで行われるので、5000万画素の写真でも操作が固まりません。戻ってくるのはコンパクトなヒストグラムで、その後の変更 — 色数、彩度のしきい値、固定した色 — はすべて、画像に触れ直すことなくミリ秒で解き直されます。",
-  "seoUseCaseTitle": "まず自動、手作業はいつでも",
-  "seoUseCaseText": "ファイルをドロップしても何も始まりません。設定を選ぶあいだ、画像は待っています。自動処理をまるごと飛ばして、最初のクリックから手作業でパレットを組むこともできます。ズーム、ルーペ、固定、元に戻すが使えます。抽出後もすべての色は編集でき、抽出しなおしても固定した色はそのまま残ります。",
-  "seoPrivacyTitle": "100%プライベート、文字どおりの意味で",
-  "seoPrivacyText": "アップロードも、APIも、CDNから取得するモデルも、画像に対する解析もありません。デコード、サンプリング、クラスタリング、書き出し — すべてタブの中でブラウザのAPIだけを使って行われます。画像はメモリ上にしか存在せず、ページを閉じた瞬間に消えます。",
   "faqTitle": "よくある質問",
   "faq": [
     {
-      "question": "画像はサーバーに送られますか?",
-      "answer": "いいえ。デコード、サンプリング、クラスタリングはすべて、ブラウザ内のcanvasとWeb WorkerのAPIで行われます。どの段階でもアップロードはなく、画像に関わるネットワーク通信も発生しません。"
+      "question": "どんな画像が使えますか?",
+      "answer": "JPG、PNG、WebP、AVIF、GIF、SVG、iPhoneのHEIC写真。スクリーンショットの貼り付けもできます。"
     },
     {
-      "question": "どの形式を開けますか?",
-      "answer": "PNG、JPG、WebP、AVIF、GIF、BMP、SVGはそのまま開けます。iPhoneのHEICとHEIFはブラウザ内で変換され、TIFFもローカルでデコードされます。上限は1ファイルあたり80 MBです。ドロップ、ファイル選択、クリップボードから貼り付け、あるいはoLoveToolsの別のツールから受け取ることもできます。"
+      "question": "一点の正確な色を取るには?",
+      "answer": "写真の上に重ねると拡大鏡で画素が見え、クリックでその色が配色に加わります。"
     },
     {
-      "question": "なぜファイルを置いた瞬間に抽出しないのですか?",
-      "answer": "設定によって結果が変わるからです。色数、サンプリングの深さ、彩度のしきい値が出来上がりを左右するので、決める前に走らせても一回分が無駄になります。画像は待ちます。ボタンを押すのはあなたです。自動処理をまったく使いたくない場合は、スポイトへ直行するボタンがあります。"
+      "question": "配色はどんな形式でコピーできますか?",
+      "answer": "HEXコード、CSS・SCSS変数、Tailwindテーマ、JSON、GIMPやKrita用ファイル、SVG、画像に対応します。"
     },
     {
-      "question": "「ずれ」の数値は何を表していますか?",
-      "answer": "画像の色と、それぞれに割り当てられたパレット色との、OKLab上の平均的な知覚距離です。おおよそ3を下回れば、そのパレットは画像を忠実に言い表しています。6を超えると、大まかな印象を見ていることになります。色を足せば下がるので、5色で足りていたかどうかを正直に判断できます。"
-    },
-    {
-      "question": "色を固定すると何が起きますか?",
-      "answer": "固定した色は動かないものとして扱われます。色数を変えたり抽出しなおしたりしても、固定した色はそのまま残り、空いた枠だけがその色を前提に計算し直されます。すでに気に入っていた色を失うことはありません。"
-    },
-    {
-      "question": "そのままプロジェクトに書き出せますか?",
-      "answer": "はい。CSSカスタムプロパティ、SCSS変数とマップ、Tailwind v4の@themeブロック、HEX/RGB/HSL/OKLCHと占有率を含むJSON、GIMP・Inkscape・Krita用の.gplパレット、SVGスウォッチ、プレーンテキスト、PNGシート。変数名は色そのものから作られるので、--color-4ではなく--deep-tealが手に入ります。"
+      "question": "写真はアップロードされますか?",
+      "answer": "いいえ。色はブラウザ内で計算され、写真は端末に残ります。"
     }
   ],
-  "footerTagline": "どんな画像からもカラーパレットを抽出し、手作業で仕上げて書き出す — すべてブラウザの中で。",
-  "footerCredit": "oLoveToolsスイートの一部",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "emailCopied": "コピーしました!",
-  "contactForIdeas": "ご意見・ご感想はこちらへ:",
   "siteLead": "写真から色を取り出して、組み合わせをすぐに確かめられます。",
   "dropHint": "風景、ロゴ、スクリーンショットなど。貼り付けもできます。端末の外には出ません。",
   "photoHint": "点を動かすと色が変わります。好きな場所を押すと追加できます。",
@@ -242,5 +123,13 @@ export default {
   "card_polaroid": "ポラロイド",
   "downloadCard": "画像を保存",
   "nextHex": "1色を詳しく見る",
-  "nextCss": "CSS でデザイン"
+  "nextCss": "CSS でデザイン",
+  "feat1Title": "使った姿を確認",
+  "feat1Text": "ポスター、アプリ、サイトがその色で表示され、使う前に合うかどうか分かります。",
+  "feat2Title": "読みやすい組み合わせ",
+  "feat2Text": "文字と背景として全組み合わせを判定。どの文字にも可、大きな文字のみ、避けるべき、で示します。",
+  "feat3Title": "見え方の違いも確認",
+  "feat3Text": "色覚の違いによる見え方を再現し、区別しにくい色を見つけられます。",
+  "feat4Title": "目で見た印象のまま",
+  "feat4Text": "見た目の近さで色をまとめるので、小さく鮮やかな差し色も平均に埋もれません。"
 };

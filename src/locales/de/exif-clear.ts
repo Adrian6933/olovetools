@@ -1,51 +1,13 @@
 export default {
-  "cleanBtn_one": "{n} Datei reinigen",
-  "badgeTags_one": "{n} Feld",
-  "resetHint": "Neu anfangen",
   "title": "EXIF Cleaner",
-  "badge": "Metadaten-Reiniger für Bilder",
-  "description": "Sieh jedes Feld, das in einem Foto steckt — Koordinaten, Seriennummern, Bearbeitungsverlauf — und lösche genau die, die du loswerden willst. Die Pixel werden nie neu komprimiert.",
   "seo_title": "EXIF-Daten und GPS aus Fotos entfernen – online & kostenlos | EXIF Cleaner",
   "seoH1": "EXIF-Daten und GPS aus Fotos entfernen",
-  "seo_description": "EXIF-, GPS-, XMP- und IPTC-Metadaten aus JPEG-, PNG-, WebP- und iPhone-HEIC-Fotos ansehen und entfernen. Feldgenaue Kontrolle, ohne Qualitätsverlust, komplett im Browser.",
-  "dropTitle": "Fotos hier ablegen",
-  "dropHint": "JPEG, PNG, WebP und iPhone-HEIC — oder irgendwo auf dieser Seite Strg+V drücken",
-  "browseBtn": "Dateien wählen",
-  "pasteBtn": "Einfügen",
-  "filesTitle": "Warteschlange",
-  "clearAllBtn": "Leeren",
-  "noFiles": "Noch nichts in der Warteschlange",
-  "noFilesHint": "Ein Foto hinzuzufügen liest nur seine Kopfdaten. Geschrieben wird erst, wenn du den Knopf drückst.",
+  "seo_description": "Sieh, was Fotos, Videos, PDF und Office-Dateien verraten, etwa den Aufnahmeort, und lösche es ohne Qualitätsverlust. Gratis, ohne Upload.",
   "removeFile": "Aus der Warteschlange nehmen",
-  "badgeGps": "GPS",
-  "badgeTags": "{n} Felder",
-  "badgeClean": "Sauber",
-  "customBadge": "eigene Auswahl",
-  "doneBadge": "fertig",
   "errSize": "Diese Datei ist größer als {max}.",
-  "errFormat": "Nur JPEG-, PNG-, WebP- und HEIC-Dateien enthalten die Metadaten, die dieses Werkzeug liest.",
   "errHeic": "Dieses HEIC ließ sich nicht umwandeln. Exportiere es auf dem Handy als JPEG und versuch es noch einmal.",
   "errRead": "Diese Datei ließ sich nicht lesen.",
   "errClean": "Eine der Dateien ließ sich nicht neu schreiben und blieb unangetastet.",
-  "errNoClipboardImage": "In der Zwischenablage ist kein Bild.",
-  "errClipboardBlocked": "Dein Browser hat den Zugriff auf die Zwischenablage blockiert. Drück stattdessen Strg+V auf der Seite.",
-  "statFiles": "Dateien",
-  "statTags": "Felder",
-  "statMetadata": "Metadaten",
-  "statCleaned": "Gereinigt",
-  "statSaved": "Entfernte Bytes",
-  "statLeftover": "Felder übrig",
-  "metaSize": "Metadaten {n}",
-  "inspectorTitle": "Was drinsteckt",
-  "afterLabel": "Nach der Reinigung",
-  "compareBtn": "Gedrückt halten für das Ergebnis",
-  "undoLabel": "Rückgängig",
-  "redoLabel": "Wiederherstellen",
-  "emptyInspector": "Füge ein Foto hinzu und jedes darin versteckte Feld erscheint hier — bevor irgendetwas verändert wird.",
-  "convertedNote": "HEIC-Dateien müssen vor dem Neuschreiben nach JPEG umkodiert werden, deshalb ist diese hier nicht Byte für Byte identisch mit dem Original.",
-  "partialScan": "Der Byte-Durchlauf brach bei dieser Datei früh ab, die Liste unten kann also unvollständig sein.",
-  "verifiedTitle": "{n} Metadaten entfernt",
-  "verifiedText": "Das ist nicht, was wir entfernen wollten — es ist, was ein frischer Durchlauf durch die fertige Datei tatsächlich gefunden hat.",
   "presetTitle": "Was entfernt wird",
   "presetFull": "Alles entfernen",
   "presetFullDesc": "EXIF, GPS, XMP, IPTC, Kommentare und die eingebettete Vorschau.",
@@ -55,39 +17,11 @@ export default {
   "presetIdentityDesc": "Wirft Koordinaten, Seriennummern, Besitzernamen und Bearbeitungsverlauf weg; behält Belichtung, Objektiv und Datum.",
   "presetCustom": "Manuell",
   "presetCustomDesc": "Es wird nichts entfernt, bis du es selbst ankreuzt, Feld für Feld.",
-  "resetSelection": "Zurück zur Voreinstellung",
-  "optKeepOrientation": "Drehungs-Kennzeichen behalten",
-  "optKeepOrientationHint": "Schreibt einen 30 Byte kleinen EXIF-Block zurück, der nur Orientation enthält, damit Hochformat-Aufnahmen nicht quer landen.",
   "optRemoveIcc": "Auch das Farbprofil entfernen",
   "optRemoveIccHint": "Das ICC-Profil ist kein personenbezogenes Datum und sein Entfernen kann Farben sichtbar verschieben, deshalb bleibt es standardmäßig drin.",
-  "cleanBtn": "{n} Dateien reinigen",
   "cleaningLabel": "Wird gereinigt…",
-  "downloadBtn": "Herunterladen",
-  "downloadZipBtn": ".zip herunterladen",
-  "shortcutsHint": "Strg+Eingabe reinigt, Strg+Z und Strg+Umschalt+Z nehmen deine Auswahl zurück und wieder vor, ↑ ↓ gehen durch die Liste, Entf entfernt eine Datei, Strg+V fügt eine ein.",
-  "alreadyCleanTitle": "Nichts zu entfernen",
-  "alreadyCleanText": "Diese Datei enthält kein EXIF, kein XMP, kein IPTC und keine eingebetteten Kommentare. Sie ist bereits so anonym, wie das Format es zulässt.",
   "gpsFoundTitle": "Dieses Foto weiß, wo du warst",
-  "gpsAltitude": "Höhe",
-  "gpsTime": "GPS-Uhr",
-  "copyCoords": "Koordinaten kopieren",
-  "copiedLabel": "Kopiert",
-  "openMap": "In OpenStreetMap öffnen",
   "mapWarning": "Dieser Link öffnet eine fremde Seite und übergibt ihr diese Koordinaten. Ohne deinen Klick wird nichts gesendet.",
-  "blocksTitle": "Metadaten-Blöcke in der Datei",
-  "selectAll": "Alle",
-  "selectNone": "Keine",
-  "blockExif": "EXIF-Block — alles, was die Kamera aufgezeichnet hat",
-  "blockXmp": "XMP — Bearbeitungsverlauf und Autorenfelder",
-  "blockIptc": "IPTC / Photoshop — Bildunterschriften, Credits, Schlagwörter",
-  "blockIcc": "ICC-Farbprofil — Entfernen kann die Farben verschieben",
-  "blockComment": "In der Datei eingebetteter Textkommentar",
-  "blockTime": "Zeitstempel der letzten Änderung",
-  "blockOther": "Nicht standardisierter Block",
-  "iccWarnBadge": "wirkt auf Farben",
-  "thumbnailTitle": "Eingebettete Vorschau",
-  "thumbnailText": "Eine zweite Kopie des Bildes im EXIF-Block. Sehr oft ist es die Fassung von vor dem Zuschneiden oder Retuschieren.",
-  "wholeBlockNotice": "Der ganze EXIF-Block ist zum Entfernen markiert, alle Felder darunter gehen also mit. Nimm den Haken weg, um sie einzeln zu wählen.",
   "catLocation": "Wo es aufgenommen wurde",
   "catIdentity": "Wer und welche Maschine",
   "catTime": "Wann es aufgenommen wurde",
@@ -96,62 +30,15 @@ export default {
   "catCapture": "Belichtungseinstellungen",
   "catImage": "Das Bild selbst",
   "nextStepTitle": "Weitermachen",
-  "nextStepHint": "Die gereinigte Datei reist mit — kein erneutes Hochladen",
   "nextCompress": "Komprimieren",
   "nextCrop": "Zuschneiden",
   "nextWatermark": "Wasserzeichen setzen",
-  "nextFormat": "Format wechseln",
-  "nextCutout": "Hintergrund freistellen",
-  "howItWorksTitle": "So funktioniert es",
-  "step1Title": "Fotos hereinholen",
-  "step1Text": "Einen Stapel ablegen, von der Festplatte wählen oder einen Screenshot einfügen. iPhone-HEICs werden beim Ankommen umgewandelt.",
-  "step2Title": "Lesen, was drinsteckt",
-  "step2Text": "Jedes Feld wird dekodiert und einsortiert: Koordinaten, Seriennummern, Belichtung, Bearbeitungsverlauf, versteckte Vorschauen.",
-  "step3Title": "Aussuchen, was geht",
-  "step3Text": "Nimm eine Voreinstellung oder kreuze Felder einzeln an. Geschrieben wird erst, wenn du den Knopf drückst.",
-  "step4Title": "Reinigen und prüfen",
-  "step4Text": "Die fertige Datei wird von Grund auf neu gelesen und das Werkzeug zeigt dir, was tatsächlich übrig geblieben ist.",
-  "features": [
-    {
-      "title": "Wirklich nur den Standort löschen",
-      "text": "Koordinaten zu entfernen heißt nicht, den ganzen EXIF-Block zu löschen. Der Feldbaum wird ohne das GPS-Verzeichnis neu aufgebaut, also bleiben Blende, Objektiv und Datum genau dort, wo sie waren."
-    },
-    {
-      "title": "Feld für Feld, wenn du willst",
-      "text": "Jedes Feld hat sein eigenes Kästchen. Wirf die Gehäuse-Seriennummer weg und behalte die Verschlusszeit, oder fang bei null an und wähle von Hand."
-    },
-    {
-      "title": "Die Pixel bleiben unberührt",
-      "text": "Nur Kopf-Segmente werden neu geschrieben. Die komprimierten Bilddaten werden Byte für Byte kopiert, es gibt also keinen zweiten JPEG-Verlust."
-    },
-    {
-      "title": "Nichts verlässt den Tab",
-      "text": "Kein Upload, kein Endpunkt, kein Konto. Der Parser ist JavaScript auf deinem Rechner und arbeitet auch mit abgeschaltetem Netz."
-    },
-    {
-      "title": "JPEG, PNG, WebP und HEIC",
-      "text": "Samt der WebP-Chunks und PNG-Textblöcke, die die meisten Reiniger übergehen. HEIC wird vorher nach JPEG umgewandelt, und das Werkzeug sagt es, statt so zu tun, als wäre nichts."
-    },
-    {
-      "title": "Es prüft seine eigene Arbeit",
-      "text": "Das Ergebnis wird nach dem Schreiben neu gelesen und die Zahl der übrigen Felder angezeigt. Wenn etwas überlebt hat, siehst du es, statt zu hören, alles sei gut gegangen."
-    }
-  ],
-  "seoHeroTitle": "Jedes Foto, das du verschickst, trägt mehr als das Bild",
-  "seoHeroText": "Ein Handy schreibt die Koordinaten des Raums hinein, in dem du gestanden hast, die genaue Sekunde, das Modell des Geräts und oft dessen Seriennummer. Eine bearbeitete Datei ergänzt die Software, das Autorenfeld, das dein Bildbearbeiter vor Jahren einmal ausgefüllt hat, und eine Miniatur der Aufnahme, wie sie aussah, bevor du irgendetwas weggeschnitten hast. Nichts davon sieht man dem Bild an, und alles reist mit der Datei mit. Dieses Werkzeug dekodiert jene Blöcke, zeigt sie dir in klaren Worten und schreibt die Datei ohne die Teile neu, die du loswerden willst.",
-  "seoHeroList": [
-    "Zeigt die Koordinaten, bevor sie gelöscht werden",
-    "Kein Umkodieren, kein Qualitätsverlust",
-    "Läuft offline, sobald die Seite geladen ist"
-  ],
-  "seoBrowserSpeedTitle": "Chirurgie am Kopf, keine Neukompression",
-  "seoBrowserSpeedText": "Die meisten Werkzeuge entfernen Metadaten, indem sie das Foto in ein Canvas laden und neu speichern, was still und leise jeden Pixel neu komprimiert und dabei mehrere Megabyte anhängen oder Details wegwerfen kann. Hier wird die Datei Segment für Segment durchlaufen und die, die du behältst, werden unverändert kopiert: Die Bilddaten, die herauskommen, sind identisch mit denen, die hineingegangen sind.",
-  "seoSecondaryTitle": "Ein Metadaten-Reiniger, der dir sagt, was er gefunden hat",
-  "seoUseCaseTitle": "Kleinanzeigen, Portfolios, Dating-Profile, Foren",
-  "seoUseCaseText": "Der klassische Unfall ist das Foto von etwas, das man verkauft, zu Hause aufgenommen und mit den Koordinaten der Haustür im Anhang veröffentlicht. Dasselbe gilt für die Portfolio-Aufnahme, die den Kunden noch namentlich nennt, den Screenshot, der das benutzte Programm verrät, oder das Bild in einem öffentlichen Thread mit der Seriennummer der Kamera darin — derselben Nummer wie in jedem anderen Bild dieser Kamera.",
-  "seoPrivacyTitle": "Es kann nicht verraten, was es nie sendet",
-  "seoPrivacyText": "Die Datei wird von der Datei-Schnittstelle des Browsers gelesen, im Arbeitsspeicher zerlegt und dort wieder zusammengesetzt. Es gibt keinen Serverteil und keine Auswertung der Inhalte. Koordinaten, die in einem Foto gefunden werden, zeigen wir dir und kopieren sie nur auf Wunsch; der Kartenlink ist ein ganz normaler Link, den du selbst anklicken musst.",
-  "seoKeywordsTitle": "Schlagwörter",
+  "step1Title": "Dateien ablegen",
+  "step1Text": "Fotos, Videos, Audio, PDF sowie Word-, Excel- und PowerPoint-Dateien.",
+  "step2Title": "Sieh, was sie verraten",
+  "step2Text": "Ort auf der Karte, Handy, Datum, Autor. Das Heikelste zuerst.",
+  "step3Title": "Bereinigen und teilen",
+  "step3Text": "Alles löschen, nur den Ort oder was du markierst. Du lädst dieselbe Datei ohne diese Daten.",
   "seoKeywords": [
     "EXIF-Daten online entfernen",
     "GPS aus Foto löschen",
@@ -165,43 +52,22 @@ export default {
   "faqTitle": "Häufige Fragen",
   "faq": [
     {
-      "question": "Verschlechtert das Entfernen der Metadaten die Bildqualität?",
-      "answer": "Nein. Die komprimierten Pixeldaten werden unangetastet übernommen, nur die Kopfblöcke drumherum werden neu geschrieben. Genau das ist der Unterschied zu jedem Werkzeug, das das Bild über ein Canvas neu speichert und damit alles neu komprimiert, was es anfasst."
+      "question": "Wie sehe ich, wo ein Foto entstand?",
+      "answer": "Hier ablegen. Enthält es einen Ort, steht er oben mit Kartenlink. Fotos aus WhatsApp oder sozialen Netzen haben ihn meist nicht mehr."
     },
     {
-      "question": "Warum lag mein Foto nach dem Reinigen woanders quer?",
-      "answer": "Weil die Drehung der meisten Handyfotos nicht in den Pixeln steckt, sondern in einem EXIF-Feld, und wer den ganzen Block löscht, löscht sie mit. Die Option zum Behalten des Drehungs-Kennzeichens schreibt hier einen minimalen EXIF-Block zurück, der nur Orientation enthält: ein paar Dutzend Bytes, die nichts verraten."
+      "question": "Wird die Qualität schlechter?",
+      "answer": "Nein, außer bei HEIC-Fotos vom iPhone, die dabei in JPG umgewandelt werden. Sie sind markiert."
     },
     {
-      "question": "Worin unterscheiden sich die Voreinstellungen?",
-      "answer": "„Alles entfernen“ löscht jeden Metadaten-Block der Datei. „Nur den Standort“ baut den EXIF-Feldbaum ohne das GPS-Verzeichnis neu auf und lässt den Rest in Ruhe. „Die Fotografie behalten“ wirft Koordinaten, Seriennummern, Besitzernamen, Verlauf und Vorschau weg, behält aber Belichtung, Objektiv und Datum. „Manuell“ entfernt nichts, bis du es ankreuzt."
+      "question": "Warum liegt mein Foto bei anderen Tools quer?",
+      "answer": "Handys speichern die Drehung als versteckte Notiz, und wer alles löscht, löscht auch sie. Hier kannst du nur diese behalten. Sie verrät nichts über dich."
     },
     {
-      "question": "Welche Formate werden unterstützt?",
-      "answer": "JPEG, PNG und WebP werden Byte für Byte neu geschrieben. HEIC und HEIF vom iPhone werden zuerst nach JPEG umgewandelt, was das Bild tatsächlich neu kodiert; das Werkzeug markiert solche Dateien, damit du es weißt. AVIF und Kamera-RAW werden nicht unterstützt."
-    },
-    {
-      "question": "Was ist die eingebettete Vorschau und warum ist sie wichtig?",
-      "answer": "Kameras legen eine kleine JPEG-Kopie der Aufnahme im EXIF-Block ab, damit Vorschauen schnell erscheinen. Manche Programme erneuern sie nie, deshalb kann diese Vorschau noch das unbeschnittene, unretuschierte Original eines Fotos zeigen, das du vor der Veröffentlichung sorgfältig bearbeitet hattest."
-    },
-    {
-      "question": "Wird irgendetwas hochgeladen?",
-      "answer": "Nein. Alles passiert in deinem Browser: Die Datei wird lokal gelesen, im Arbeitsspeicher zerlegt und dort wieder geschrieben. Du kannst nach dem Laden der Seite die Verbindung trennen, und das Werkzeug arbeitet weiter."
-    },
-    {
-      "question": "Soll ich das ICC-Farbprofil auch entfernen?",
-      "answer": "Normalerweise nicht. Es beschreibt, wie Farben zu deuten sind, nicht wer du bist, und sein Entfernen kann die Farben eines Fotos mit großem Farbraum auf anderen Bildschirmen sichtbar verschieben. Es steht als eigenes Kästchen bereit, für die Fälle, in denen die Datei so nackt wie möglich sein soll."
-    },
-    {
-      "question": "Woher weiß ich, dass es wirklich funktioniert hat?",
-      "answer": "Nach dem Schreiben wird die fertige Datei von Grund auf neu gelesen, und dieses Ergebnis meldet die Anzeige. Der Zähler der übrigen Felder ist ein echtes erneutes Lesen und kein Protokoll dessen, was das Werkzeug vorhatte; halte den Vergleichsknopf gedrückt, um den Endzustand im selben Fenster zu sehen."
+      "question": "Löschen WhatsApp und Instagram das nicht schon?",
+      "answer": "Meist ja, wenn du es als Foto sendest. Als Dokument, per E-Mail, in der Cloud oder auf Verkaufsportalen kann alles noch drin sein."
     }
   ],
-  "footerTagline": "Kostenloser, privater, lokaler Metadaten-Betrachter und -Reiniger für Bilder.",
-  "footerCredit": "Teil der oLoveTools-Suite",
-  "contactForIdeas": "Kontakt für Ideen und Rückmeldungen:",
-  "emailCopied": "E-Mail in die Zwischenablage kopiert!",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
   "siteLead": "Sieh, was deine Dateien verraten, etwa den Ort eines Fotos, und entferne es vor dem Teilen.",
   "dropAny": "Fotos, Videos oder Dokumente ablegen",
   "dropAnyHint": "JPEG, PNG, WebP, HEIC, PDF, Word, Excel, PowerPoint, MP4, MOV, MP3 und mehr. Nichts wird hochgeladen.",
@@ -219,5 +85,13 @@ export default {
   "seeAll": "Alle {n} Angaben ansehen",
   "namesYou": "Enthält Angaben, die auf eine Person oder ein Gerät hinweisen.",
   "cleanGet": "Bereinigen und laden ({n})",
-  "randomNames": "Dateinamen durch zufällige ersetzen"
+  "randomNames": "Dateinamen durch zufällige ersetzen",
+  "feat1Title": "Das Bild bleibt unberührt",
+  "feat1Text": "Bei JPG, PNG und WebP bleiben die Pixel identisch, denn nur die versteckten Daten drumherum verschwinden.",
+  "feat2Title": "Nicht nur Fotos",
+  "feat2Text": "Ein Word-Vertrag kann deinen Namen enthalten, ein Video den Ort deiner Wohnung. Auch das wird bereinigt.",
+  "feat3Title": "Prüft sich selbst",
+  "feat3Text": "Nach dem Bereinigen wird die Datei neu gelesen und du siehst, was übrig ist. Du musst niemandem glauben.",
+  "feat4Title": "Privat, wie es sein soll",
+  "feat4Text": "Private Fotos zum Schutz an eine Website zu schicken ergibt keinen Sinn. Hier verlassen sie dein Gerät nie."
 };

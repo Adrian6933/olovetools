@@ -1,80 +1,25 @@
 export default {
-  "resetHint": "重新开始",
   "title": "ColorSnap",
-  "badge": "调色板实验室",
-  "description": "从任何图片里取出一份真正的调色板，再用手动方式修正它。聚类在感知均匀的色彩空间中进行，取色器精确到像素，而且没有任何数据离开过你的浏览器。",
   "seo_title": "从图片提取颜色 – 在线免费配色板 | ColorSnap",
   "seoH1": "从图片中提取配色板",
-  "seo_description": "用感知均匀的 OKLab 聚类提取图片主色，用取色器手动打磨，检查 WCAG 对比度，并导出为 CSS、SCSS、Tailwind、JSON、GIMP 或 PNG 色卡。全部在浏览器内运行。",
+  "seo_description": "从任意照片提取配色,查看搭配效果,可复制为 CSS、Tailwind、JSON 或分享图片,并检查文字是否易读。免费。",
   "dropzonePrompt": "把照片拖到这里",
-  "dropzoneSubtitle": "PNG、JPG、WebP、AVIF、GIF、BMP、HEIC、TIFF 和 SVG — 最大 80 MB，在你的浏览器里读取",
   "changeImage": "换一张图",
-  "resetBtn": "重新开始",
-  "error_size": "这个文件超过 80 MB。换一个导出得更小的版本试试。",
-  "error_format": "这个文件不是图片。",
-  "error_heic": "这张 HEIC 在浏览器里转换失败。把它导出成 JPG 再试一次。",
-  "error_tiff": "这张 TIFF 无法解码 — 它可能用了浏览器读不了的压缩方式。",
   "error_decode": "浏览器无法解码这张图片。",
-  "settingsTitle": "提取设置",
   "sizeLabel": "颜色数",
-  "qualityLabel": "采样深度",
-  "quality_fast": "快速",
-  "quality_balanced": "均衡",
-  "quality_precise": "精确",
-  "minChromaLabel": "最低饱和度",
-  "minChromaHint": "调高它就能跳过灰调，只留下真正撑起这张图的颜色。",
-  "skipWhites": "跳过接近白色",
-  "skipBlacks": "跳过接近黑色",
-  "extractBtn": "提取调色板",
-  "extracting": "正在提取…",
-  "manualBtn": "跳过 — 我自己手动挑",
-  "reextractBtn": "重新提取，忽略我的改动",
-  "paletteTitle": "调色板",
-  "paletteEmpty": "载入一张图片，就能从中构建调色板。",
-  "paletteReady": "图片已载入。设定好之后，准备好了再按按钮。",
-  "paletteManualEmpty": "取色器已开启。在图片上任意位置点击，开始搭建调色板。",
-  "modePan": "平移",
-  "modePick": "取色器",
   "undo": "撤销",
   "redo": "重做",
-  "zoomIn": "放大",
-  "zoomOut": "缩小",
-  "zoomFit": "适应视图",
-  "toggleRecolored": "用调色板重建这张图",
-  "holdCompare": "按住对比",
-  "stageHint": "滚轮缩放 · 拖动平移 · Alt+点击移除最接近的色块",
-  "viewRecolored": "调色板视图",
-  "viewOriginal": "原图",
-  "editColor": "编辑这个颜色",
-  "editShort": "编辑",
   "copy": "复制",
   "copied": "已复制",
   "lock": "固定这个颜色",
   "unlock": "取消固定",
-  "moveUp": "上移",
-  "moveDown": "下移",
-  "removeColor": "移除",
-  "fidelityLabel": "偏差",
-  "fidelityHigh": "忠实",
-  "fidelityMid": "接近",
-  "fidelityLow": "粗略",
-  "sampledLabel": "已读像素",
-  "timeLabel": "耗时",
-  "copyPalette": "复制",
-  "paletteCopied": "已复制",
-  "downloadPalette": "下载文件",
-  "downloadSheet": "把调色板下载为 PNG",
-  "contrastTitle": "对比度检查",
-  "contrastHint": "所选颜色相对白色、黑色以及其他每个色块的 WCAG 2.1 对比度。",
   "onWhite": "在白底上",
   "onBlack": "在黑底上",
-  "gradeFail": "不合格",
   "cvdTitle": "色觉",
   "cvdNormal": "正常",
   "cvd_protanopia": "红色盲",
   "cvd_deuteranopia": "绿色盲",
   "cvd_tritanopia": "蓝色盲",
-  "harmonyTitle": "配色关系",
   "harmony_complementary": "互补色",
   "harmony_analogous": "邻近色",
   "harmony_triadic": "三角配色",
@@ -108,58 +53,13 @@ export default {
     "pale": "浅"
   },
   "nextStepTitle": "继续做下去",
-  "nextStepHint": "色卡会跟着你走 — 不用重新上传",
   "nextCompress": "压缩它",
-  "nextCrop": "裁剪它",
-  "nextFormat": "转换格式",
-  "nextWatermark": "加水印",
-  "nextMeme": "加文字",
-  "howItWorksTitle": "它是怎么工作的",
-  "step1Title": "带一张图进来",
-  "step1Text": "拖进来、选进来、粘贴进来，或者从 oLoveTools 的另一个工具直接送过来。此时还什么都不会跑。",
-  "step2Title": "先设定好",
-  "step2Text": "决定你要几个颜色、采样挖多深，以及哪些色调直接忽略。",
-  "step3Title": "你说提取才提取",
-  "step3Text": "中位切分先把范围收窄，然后 k-means 在 OKLab 里做精修 — 在这个空间里，距离和你眼睛看到的差异是一致的。",
-  "step4Title": "再用手修",
-  "step4Text": "把满意的固定住，把不要的丢掉，算法漏掉的就用取色器自己捡回来。",
-  "features": [
-    {
-      "title": "像你一样看颜色",
-      "text": "聚类在 OKLab 里完成，所以不会出现两个看起来一模一样的蓝都被选中、而画面里唯一那抹橙色反被丢掉的情况。"
-    },
-    {
-      "title": "带放大镜的取色器",
-      "text": "放大到像素级，悬停看数值，点击就留下。Alt+点击会移除跟你所指颜色最接近的那个色块。"
-    },
-    {
-      "title": "满意的先固定住",
-      "text": "锁定一个色块，调色板的其余部分会围绕它重新生成，而不是从头再来、把你已经看中的颜色弄丢。"
-    },
-    {
-      "title": "可读性经过核对",
-      "text": "相对白、黑以及其他每个色块的真实 WCAG 2.1 对比度，外加红色盲、绿色盲和蓝色盲的模拟。"
-    },
-    {
-      "title": "100% 在你的浏览器里",
-      "text": "不上传、不从 CDN 拉模型、根本没有网络请求。图片只留在这个标签页里，关掉就没了。"
-    },
-    {
-      "title": "真正用得上的导出格式",
-      "text": "CSS 自定义属性、SCSS、Tailwind v4 的 @theme 区块、JSON、GIMP 的 .gpl 调色板、SVG 色块，以及一张 PNG 色卡。"
-    }
-  ],
-  "seoHeroTitle": "一份贴合图片本身的调色板，而不是它的模糊平均值",
-  "seoHeroText": "多数提取工具会先把照片缩成缩略图，再在固定网格里数像素 — 这个过程把相邻的颜色混在一起，还凭空造出原图里根本不存在的色调。ColorSnap 以完整分辨率采样，为每一个被填满的颜色格保留精确的平均值，然后在 OKLab 里对这些格子做聚类；在这个空间中，数值上的距离与肉眼感知到的差异是对应的。差别就在于：一份是四个几乎分不出来的蓝，另一份里真的有角落那抹橙。",
-  "seoHeroList": [
-    "在你按下按钮之前什么都不会跑",
-    "OKLab 感知聚类",
-    "取色器、固定与撤销",
-    "WCAG 对比度与色盲检查",
-    "七种导出格式",
-    "HEIC、AVIF 和 TIFF 也能读"
-  ],
-  "seoKeywordsTitle": "相关搜索",
+  "step1Title": "拖入照片",
+  "step1Text": "风景、标志、截图或画作都行,配色立即出现。",
+  "step2Title": "调成你想要的",
+  "step2Text": "在照片上另选颜色,锁定喜欢的,数量可多可少。",
+  "step3Title": "带走配色",
+  "step3Text": "复制为代码,或下载配色图片用于分享。",
   "seoKeywords": [
     "colorsnap",
     "图片取色器",
@@ -172,44 +72,25 @@ export default {
     "tailwind 调色板",
     "色盲模拟器"
   ],
-  "seoBrowserSpeedTitle": "重活跑在主线程之外",
-  "seoBrowserSpeedText": "像素扫描在 Web Worker 里的 OffscreenCanvas 上进行，所以面对 5000 万像素的照片界面依然跟手。传回来的是一份紧凑的直方图，之后的每一次改动 — 颜色数量、饱和度下限、固定的色块 — 都直接从它上面在毫秒内重新求解，不必再碰原图。",
-  "seoUseCaseTitle": "先自动，想手动随时手动",
-  "seoUseCaseText": "把文件拖进来并不会启动任何计算：在你挑选设置的时候，图片一直在等。你也可以完全跳过自动这一步，从第一次点击就纯手工搭调色板，配合缩放、放大镜、固定和撤销。之后每个颜色都还能改，重新提取时你固定过的颜色也会原样保留。",
-  "seoPrivacyTitle": "100% 私密，而且是字面意义上的",
-  "seoPrivacyText": "没有上传，没有 API，没有从 CDN 取回的模型，也没有针对你图片的任何统计。解码、采样、聚类、导出 — 全部在你的标签页里用浏览器自带的 API 完成。你的图片只存在于内存中，关掉页面的那一刻就消失了。",
   "faqTitle": "常见问题",
   "faq": [
     {
-      "question": "我的图片会被发到服务器吗？",
-      "answer": "不会。解码、采样和聚类全都通过你浏览器里的 canvas 与 Web Worker API 完成。任何阶段都不存在上传，也没有任何牵涉到你图片的网络请求。"
+      "question": "可以用哪些图片?",
+      "answer": "JPG、PNG、WebP、AVIF、GIF、SVG 和 iPhone 的 HEIC 照片,也可以直接粘贴截图。"
     },
     {
-      "question": "我能打开哪些格式？",
-      "answer": "PNG、JPG、WebP、AVIF、GIF、BMP 和 SVG 可以直接打开。iPhone 的 HEIC 和 HEIF 会在浏览器里转换，TIFF 同样在本地解码。单个文件上限为 80 MB。你可以拖放、浏览选择、从剪贴板粘贴，或者从 oLoveTools 的其他工具接收图片。"
+      "question": "怎么取某一点的准确颜色?",
+      "answer": "在照片上移动,放大镜会显示像素,点一下就把该颜色加入配色。"
     },
     {
-      "question": "为什么不是一放上文件就提取调色板？",
-      "answer": "因为设置会改变结果。颜色数量、采样深度和饱和度下限共同决定你会得到什么，在你定好之前就跑，只是白白浪费一遍。图片会等着，按按钮的是你。如果你压根不想用自动这一步，有一个按钮直接带你到取色器。"
+      "question": "配色可以复制成什么格式?",
+      "answer": "HEX 代码、CSS 或 SCSS 变量、Tailwind 主题、JSON、GIMP/Krita 调色板文件、SVG 或图片。"
     },
     {
-      "question": "偏差这个数字是什么意思？",
-      "answer": "它是在 OKLab 空间里，图片中的颜色与各自被归到的调色板颜色之间的平均感知距离。低于 3 左右，这份调色板就是对图片的忠实描述；高于 6，你看到的只是它的一个粗略印象。加颜色会让它下降 — 这是判断五个色块够不够用的诚实方式。"
-    },
-    {
-      "question": "固定一个颜色会怎样？",
-      "answer": "被固定的色块会被当成不可移动。当你改变调色板数量或重新提取时，固定的颜色原样不动，剩下的位置围绕它们重新计算 — 所以你永远不会弄丢那个已经看中的颜色。"
-    },
-    {
-      "question": "能直接导出到我的项目里吗？",
-      "answer": "可以。CSS 自定义属性、SCSS 变量及其映射、Tailwind v4 的 @theme 区块、含 HEX/RGB/HSL/OKLCH 与占比的 JSON、可用于 GIMP、Inkscape 和 Krita 的 .gpl 调色板、SVG 色块、纯文本，以及一张 PNG 色卡。变量名是从颜色本身生成的，所以你拿到的是 --deep-teal 而不是 --color-4。"
+      "question": "照片会上传吗?",
+      "answer": "不会。颜色在浏览器中计算,照片留在你的设备上。"
     }
   ],
-  "footerTagline": "从任意图片提取配色方案，手动打磨后导出 — 全程在你的浏览器里完成。",
-  "footerCredit": "oLoveTools 工具集的一部分",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
-  "emailCopied": "已复制！",
-  "contactForIdeas": "想法与建议请联系：",
   "siteLead": "从任意照片中取色，马上看到它们搭在一起的效果。",
   "dropHint": "风景、标志、截图都行，也可以粘贴。图片不会离开你的设备。",
   "photoHint": "拖动圆点可换颜色，点击任意位置可添加。",
@@ -242,5 +123,13 @@ export default {
   "card_polaroid": "拍立得",
   "downloadCard": "下载图片",
   "nextHex": "研究单个颜色",
-  "nextCss": "用 CSS 设计"
+  "nextCss": "用 CSS 设计",
+  "feat1Title": "看看实际效果",
+  "feat1Text": "海报、应用和网页会用你的配色上色,使用前就知道是否合适。",
+  "feat2Title": "哪些组合易读",
+  "feat2Text": "每一对都按文字与背景测试并标注:适合所有文字、仅适合大字或不建议。",
+  "feat3Title": "换一双眼睛看",
+  "feat3Text": "模拟色觉障碍者看到的配色,找出容易混淆的颜色。",
+  "feat4Title": "如你所见的颜色",
+  "feat4Text": "按肉眼感受的相似度归类颜色,小而鲜艳的细节不会被平均掉。"
 };

@@ -1,51 +1,13 @@
 export default {
-  "cleanBtn_one": "清理 {n} 个文件",
-  "badgeTags_one": "{n} 个标签",
-  "resetHint": "重新开始",
   "title": "EXIF Cleaner",
-  "badge": "图片元数据清理器",
-  "description": "看清一张照片里藏着的每一个标签——坐标、序列号、修图历史——然后精确删掉你想删的那些。像素永远不会被重新压缩。",
   "seo_title": "在线删除照片 EXIF 和 GPS 元数据 – 免费 | EXIF Cleaner",
   "seoH1": "删除照片的 EXIF 与位置信息",
-  "seo_description": "查看并删除 JPEG、PNG、WebP 以及 iPhone HEIC 照片中的 EXIF、GPS、XMP 和 IPTC 元数据。逐个标签控制，不损失画质，全部在浏览器内完成。",
-  "dropTitle": "把照片拖到这里",
-  "dropHint": "JPEG、PNG、WebP 和 iPhone 的 HEIC——或者在本页任意位置按 Ctrl+V",
-  "browseBtn": "选择文件",
-  "pasteBtn": "粘贴",
-  "filesTitle": "队列",
-  "clearAllBtn": "清空",
-  "noFiles": "队列里还什么都没有",
-  "noFilesHint": "添加照片只会读取它的文件头。在你按下按钮之前，不会改写任何内容。",
+  "seo_description": "查看照片、视频、PDF 和 Office 文件泄露的信息,例如拍摄地点,并无损删除。免费,不上传文件。",
   "removeFile": "从队列中移除",
-  "badgeGps": "GPS",
-  "badgeTags": "{n} 个标签",
-  "badgeClean": "干净",
-  "customBadge": "自定义",
-  "doneBadge": "完成",
   "errSize": "这个文件超过了 {max}。",
-  "errFormat": "只有 JPEG、PNG、WebP 和 HEIC 文件才带有本工具读取的那类元数据。",
   "errHeic": "这个 HEIC 无法转换。请在手机上导出为 JPEG 后再试一次。",
   "errRead": "这个文件读不出来。",
   "errClean": "其中一个文件无法改写，已原样保留。",
-  "errNoClipboardImage": "剪贴板里没有图片。",
-  "errClipboardBlocked": "浏览器拦截了剪贴板访问。请直接在页面上按 Ctrl+V。",
-  "statFiles": "文件",
-  "statTags": "标签",
-  "statMetadata": "元数据",
-  "statCleaned": "已清理",
-  "statSaved": "删掉的字节",
-  "statLeftover": "剩余标签",
-  "metaSize": "元数据 {n}",
-  "inspectorTitle": "里面有什么",
-  "afterLabel": "清理之后",
-  "compareBtn": "按住查看结果",
-  "undoLabel": "撤销",
-  "redoLabel": "重做",
-  "emptyInspector": "添加一张照片，藏在它里面的每个标签都会列在这里——在改动任何东西之前。",
-  "convertedNote": "HEIC 文件必须先重新编码成 JPEG 才能改写，所以这一个和原文件并非逐字节相同。",
-  "partialScan": "这个文件的字节扫描提前停住了，下面的清单可能不完整。",
-  "verifiedTitle": "已删除 {n} 元数据",
-  "verifiedText": "这不是我们打算删掉的内容，而是重新解析成品文件后真正找到的内容。",
   "presetTitle": "要删除什么",
   "presetFull": "全部删除",
   "presetFullDesc": "EXIF、GPS、XMP、IPTC、注释以及内嵌的预览图。",
@@ -55,39 +17,11 @@ export default {
   "presetIdentityDesc": "去掉坐标、序列号、所有者姓名和修图历史；保留曝光、镜头和日期。",
   "presetCustom": "手动",
   "presetCustomDesc": "在你自己逐个勾选之前，什么都不会被删除。",
-  "resetSelection": "回到预设",
-  "optKeepOrientation": "保留旋转标记",
-  "optKeepOrientationHint": "写回一个仅含 Orientation 的 30 字节 EXIF 区块，这样竖拍照片不会变成横躺的。",
   "optRemoveIcc": "同时删除色彩配置文件",
   "optRemoveIccHint": "ICC 配置文件不是个人信息，删掉它可能让颜色明显偏移，所以默认保留。",
-  "cleanBtn": "清理 {n} 个文件",
   "cleaningLabel": "正在清理…",
-  "downloadBtn": "下载",
-  "downloadZipBtn": "下载 .zip",
-  "shortcutsHint": "Ctrl+Enter 开始清理，Ctrl+Z 和 Ctrl+Shift+Z 撤销与重做你的勾选，↑ ↓ 在队列中移动，Del 移除文件，Ctrl+V 粘贴一张。",
-  "alreadyCleanTitle": "没有可删的内容",
-  "alreadyCleanText": "这个文件里没有 EXIF、没有 XMP、没有 IPTC，也没有内嵌注释。在这种格式允许的范围内，它已经足够匿名。",
   "gpsFoundTitle": "这张照片知道你当时在哪里",
-  "gpsAltitude": "海拔",
-  "gpsTime": "GPS 时钟",
-  "copyCoords": "复制坐标",
-  "copiedLabel": "已复制",
-  "openMap": "在 OpenStreetMap 中打开",
   "mapWarning": "这个链接会打开第三方网站并把这组坐标交给它。你不点击就什么都不会发送。",
-  "blocksTitle": "文件里的元数据区块",
-  "selectAll": "全选",
-  "selectNone": "全不选",
-  "blockExif": "EXIF 区块——相机记录下的一切",
-  "blockXmp": "XMP——修图历史和作者字段",
-  "blockIptc": "IPTC / Photoshop——图注、署名、关键词",
-  "blockIcc": "ICC 色彩配置文件——删掉可能让颜色偏移",
-  "blockComment": "嵌在文件里的文字注释",
-  "blockTime": "最后修改时间戳",
-  "blockOther": "非标准区块",
-  "iccWarnBadge": "影响颜色",
-  "thumbnailTitle": "内嵌预览图",
-  "thumbnailText": "存放在 EXIF 区块里的第二份图像副本。它常常还是裁剪或修饰之前的那一版。",
-  "wholeBlockNotice": "整个 EXIF 区块已被勾选删除，下面所有标签都会跟着一起消失。取消勾选该区块即可逐个挑选。",
   "catLocation": "在哪里拍的",
   "catIdentity": "是谁、用哪台机器",
   "catTime": "什么时候拍的",
@@ -96,62 +30,15 @@ export default {
   "catCapture": "曝光设置",
   "catImage": "图像本身",
   "nextStepTitle": "继续处理",
-  "nextStepHint": "清理好的文件跟着你走，不用重新上传",
   "nextCompress": "压缩它",
   "nextCrop": "裁剪它",
   "nextWatermark": "加水印",
-  "nextFormat": "换格式",
-  "nextCutout": "抠掉背景",
-  "howItWorksTitle": "工作原理",
-  "step1Title": "把照片放进来",
-  "step1Text": "整批拖进来、从硬盘里选，或者直接粘贴截图。iPhone 的 HEIC 在进入时就会被转换。",
-  "step2Title": "读出里面有什么",
-  "step2Text": "每个标签都会被解码并归类：坐标、序列号、曝光、修图历史、隐藏的预览图。",
-  "step3Title": "选出要删掉的",
-  "step3Text": "选一个预设，或者一个一个勾选标签。在你按下按钮之前不会写入任何内容。",
-  "step4Title": "清理并核对",
-  "step4Text": "成品文件会被从头重新解析一遍，工具会告诉你实际留下了什么。",
-  "features": [
-    {
-      "title": "真正只删位置信息",
-      "text": "删掉坐标并不等于抹掉整个 EXIF 区块。标签树会在没有 GPS 目录的情况下重建，所以光圈、镜头和日期都还在原处。"
-    },
-    {
-      "title": "愿意的话可以逐个标签处理",
-      "text": "每个字段都有自己的复选框。可以只丢掉机身序列号而保留快门速度，也可以从零开始全部手动挑选。"
-    },
-    {
-      "title": "像素从不被触碰",
-      "text": "只有文件头区段会被重写。压缩后的图像数据逐字节原样复制，因此不会出现第二次 JPEG 损失。"
-    },
-    {
-      "title": "什么都不会离开这个标签页",
-      "text": "没有上传、没有服务端、没有账号。解析器就是运行在你机器上的 JavaScript，断网也照样能用。"
-    },
-    {
-      "title": "JPEG、PNG、WebP 和 HEIC",
-      "text": "包括大多数清理工具忽略的 WebP 数据块和 PNG 文本块。HEIC 会先转成 JPEG，工具会直说，而不是装作没这回事。"
-    },
-    {
-      "title": "它会检查自己的成果",
-      "text": "写入之后会重新解析结果，并显示剩下多少标签。如果有东西活了下来，你会亲眼看到，而不是只被告知一切顺利。"
-    }
-  ],
-  "seoHeroTitle": "你发出去的每张照片，带走的都不只是画面",
-  "seoHeroText": "手机会写下你当时所在房间的坐标、精确到秒的时间、机型，还常常包括机身序列号。修过的文件还会加上所用软件、你多年前在修图软件里填过的作者字段，以及一张在你裁掉任何东西之前的缩略图。看照片时这些都看不见，却全都跟着文件一起旅行。这个工具会解开那些区块，用清楚的话摆在你面前，然后按你决定舍弃的部分把文件重写一遍。",
-  "seoHeroList": [
-    "删除之前先把坐标给你看",
-    "不重新编码，不损失画质",
-    "页面加载完成后可离线使用"
-  ],
-  "seoBrowserSpeedTitle": "做的是文件头手术，不是重新压缩",
-  "seoBrowserSpeedText": "大多数工具删元数据的做法是把照片读进 canvas 再存一遍，这会悄悄地把每个像素重新压缩，可能凭空多出几兆，也可能丢掉细节。这里是逐段遍历文件，你保留的那些原样复制，所以出来的图像数据和进去的完全一致。",
-  "seoSecondaryTitle": "一个会告诉你它发现了什么的元数据清理器",
-  "seoUseCaseTitle": "二手挂售、作品集、交友资料、论坛",
-  "seoUseCaseText": "最经典的意外，是在家里拍下要卖的东西，然后连着家门口的坐标一起发了出去。同样的事也发生在还留着客户名字的作品集照片上、暴露了所用修图软件的截图上，或是公开帖子里那张内含相机序列号的图片上——那串号码和这台相机拍的其他每一张照片里的一模一样。",
-  "seoPrivacyTitle": "从不发送的东西，也就无从泄露",
-  "seoPrivacyText": "文件由浏览器自带的文件接口读取，在内存中解析，也在内存中写回。没有服务端环节，也不对内容做任何统计。照片里找到的坐标只显示给你看，只有你要求时才会复制；地图链接就是一个普通链接，需要你自己点。",
-  "seoKeywordsTitle": "关键词",
+  "step1Title": "拖入文件",
+  "step1Text": "照片、视频、音频、PDF 以及 Word、Excel、PowerPoint 文档。",
+  "step2Title": "看看泄露了什么",
+  "step2Text": "地图上的位置、手机型号、日期、作者,最敏感的排在前面。",
+  "step3Title": "清理后分享",
+  "step3Text": "可全部删除、只删位置或删除勾选项,下载的是同一文件的干净版本。",
   "seoKeywords": [
     "在线删除 EXIF 数据",
     "去掉照片里的 GPS",
@@ -165,43 +52,22 @@ export default {
   "faqTitle": "常见问题",
   "faq": [
     {
-      "question": "删除元数据会让画质变差吗？",
-      "answer": "不会。压缩后的像素数据原样复制，只重写它周围的文件头区块。这正是它和那些把照片经由 canvas 重新保存的工具的区别，后者会把碰到的一切重新压缩一遍。"
+      "question": "怎么知道照片在哪里拍的?",
+      "answer": "拖到这里,若含位置会显示在顶部并附地图链接。通过 WhatsApp 收到或从社交网络下载的照片通常已没有位置。"
     },
     {
-      "question": "为什么我在别处清理完，照片变成横躺的了？",
-      "answer": "因为大多数手机照片的旋转不在像素里，而在一个 EXIF 标签里，整块删掉时它也跟着没了。这里“保留旋转标记”的选项会写回一个只含 Orientation 的最小 EXIF 区块：几十个字节，什么都不会泄露。"
+      "question": "画质会变差吗?",
+      "answer": "不会,但 iPhone 的 HEIC 照片会转换为 JPG,工具会标明。"
     },
     {
-      "question": "几个预设有什么区别？",
-      "answer": "“全部删除”会抹掉文件里所有元数据区块。“只删位置”在没有 GPS 目录的情况下重建 EXIF 标签树，其余不动。“保留摄影信息”去掉坐标、序列号、所有者姓名、修图历史和预览图，但保留曝光、镜头和日期。“手动”在你勾选之前什么都不删。"
+      "question": "为什么其他工具会让照片横过来?",
+      "answer": "手机把旋转方向也存为隐藏数据,全部删除时就丢了。这里可以只保留这一项,它不会透露你的信息。"
     },
     {
-      "question": "支持哪些格式？",
-      "answer": "JPEG、PNG 和 WebP 都是逐字节重写。iPhone 的 HEIC 和 HEIF 会先转成 JPEG，这确实会重新编码图像，工具会给这类文件加上标记让你知道。AVIF 和相机 RAW 不受支持。"
-    },
-    {
-      "question": "内嵌预览图是什么，为什么重要？",
-      "answer": "相机会在 EXIF 区块里存一份小尺寸 JPEG 副本，好让预览加载得快。有些软件从不重新生成它，于是这份预览可能仍然是那张你发布前精心修过的照片——未裁剪、未修饰的原样。"
-    },
-    {
-      "question": "有什么东西会被上传吗？",
-      "answer": "没有。一切都在你的浏览器里发生：文件在本地读取、在内存中解析、在内存中写回。页面加载完之后你可以断网，工具照常运行。"
-    },
-    {
-      "question": "ICC 色彩配置文件也要删吗？",
-      "answer": "通常不用。它描述的是颜色该怎么解读，而不是你是谁；删掉它可能让广色域照片在别人屏幕上出现明显偏色。它被单独做成一个复选项，留给那些希望文件尽可能干净的场合。"
-    },
-    {
-      "question": "我怎么知道真的清干净了？",
-      "answer": "写入之后，成品文件会被从头重新解析一遍，面板显示的就是那次解析的结果。剩余标签的计数是真正的重新读取，而不是工具意图的记录；按住对比按钮，还能在同一个检视面板里看到清理后的状态。"
+      "question": "WhatsApp 和 Instagram 不是会自动删除吗?",
+      "answer": "作为照片发送时通常会删除。但以文件形式、邮件、网盘或二手网站发送时,可能全都保留。"
     }
   ],
-  "footerTagline": "免费、私密、本地运行的图片元数据查看与清理工具。",
-  "footerCredit": "oLoveTools 工具套件的一部分",
-  "contactForIdeas": "意见与建议联系方式：",
-  "emailCopied": "邮箱已复制到剪贴板！",
-  "emailAddress": "adrian.contact.me.69@gmail.com",
   "siteLead": "查看文件泄露了你的哪些信息，比如拍摄地点，并在分享前清除。",
   "dropAny": "拖入照片、视频或文档",
   "dropAnyHint": "支持 JPEG、PNG、WebP、HEIC、PDF、Word、Excel、PowerPoint、MP4、MOV、MP3 等，不会上传。",
@@ -219,5 +85,13 @@ export default {
   "seeAll": "查看全部 {n} 项",
   "namesYou": "包含可指向个人或设备的信息。",
   "cleanGet": "清理并下载 ({n})",
-  "randomNames": "用随机名称替换文件名"
+  "randomNames": "用随机名称替换文件名",
+  "feat1Title": "图像本身不变",
+  "feat1Text": "JPG、PNG、WebP 的像素完全不变,只去掉周围的隐藏数据。",
+  "feat2Title": "不只是照片",
+  "feat2Text": "Word 合同里可能有你的名字,视频里可能有你家的位置,这些也能清除。",
+  "feat3Title": "自我复查",
+  "feat3Text": "清理后会重新读取文件并显示剩余内容,不必只听一面之词。",
+  "feat4Title": "理应如此的私密",
+  "feat4Text": "为了保护隐私却把照片发给网站毫无意义。在这里,它们不会离开你的设备。"
 };
