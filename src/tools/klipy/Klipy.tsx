@@ -1566,7 +1566,7 @@ export const Klipy: React.FC<KlipyProps> = ({ lang = 'en', dictionary }) => {
         <div className="w-full flex flex-wrap md:flex-nowrap items-center justify-between px-4 md:px-4 lg:px-12 max-w-[2200px] mx-auto gap-y-4 gap-x-2 md:gap-8">
 
           <div className="flex items-center gap-1 sm:gap-2 md:flex-1 order-1">
-            <a href={`/${lang}`} className="flex items-center gap-1 sm:gap-3 group px-1 sm:px-4 py-2 hover:bg-white/5 rounded-2xl transition-all">
+            <a href={`/${lang}/`} aria-label="oLoveTools" className="flex items-center gap-1 sm:gap-3 group px-1 sm:px-4 py-2 hover:bg-white/5 rounded-2xl transition-all">
               <div className="flex items-center gap-1 sm:gap-3">
                 <ArrowLeft className="hidden sm:block w-5 h-5 text-gray-500 group-hover:text-white transition-all -translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100" />
                 <div className="bg-[#1c1c24] p-2.5 rounded-xl transition-all group-hover:bg-[#2c2c36] border border-white/5 group-hover:scale-105 shadow-[0_0_25px_rgba(255,255,255,0.05)]">
