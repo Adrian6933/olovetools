@@ -1,132 +1,25 @@
-import { LANE_X, NOTE_H, NOTE_W, type BoardDoc, type ColumnId, type NoteColor } from '../types';
-import { createId, emptyDoc } from './board';
+import { NOTE, type End, type Ink, type Item, type Kind } from './types';
 
-// ============================================================================
-// Starter boards
-// ----------------------------------------------------------------------------
-// The manual route: nothing here runs on its own, a template is only built when
-// the user picks one. Note text comes from the dictionary, so a template is as
-// translated as the rest of the tool.
-// ============================================================================
+export const TEMPLATES = ['ideas', 'tasks', 'flow', 'retro', 'swot', 'week'] as const;
+export type Template = (typeof TEMPLATES)[number];
+type Words = Record<string, string>;
 
-interface Seed {
-  column: ColumnId;
-  color: NoteColor;
-  /** Dictionary key holding the note text. */
-  key: string;
-  fallback: string;
-}
-
-export interface Template {
-  id: string;
-  titleKey: string;
-  titleFallback: string;
-  descKey: string;
-  descFallback: string;
-  layout: BoardDoc['layout'];
-  seeds: Seed[];
-  /** Indexes into `seeds`, joined by a connector. */
-  links?: [number, number][];
-}
-
-export const TEMPLATES: Template[] = [
-  {
-    id: 'kanban',
-    titleKey: 'tplKanbanTitle',
-    titleFallback: 'Kanban',
-    descKey: 'tplKanbanDesc',
-    descFallback: 'Three lanes and a first task, ready to fill.',
-    layout: 'kanban',
-    seeds: [
-      { column: 'todo', color: 'yellow', key: 'tplKanbanA', fallback: 'Write the first task' },
-      { column: 'todo', color: 'blue', key: 'tplKanbanB', fallback: 'Split it into steps' },
-      { column: 'inprogress', color: 'orange', key: 'tplKanbanC', fallback: 'Whatever you are on right now' },
-      { column: 'done', color: 'green', key: 'tplKanbanD', fallback: 'Something already finished' },
-    ],
-  },
-  {
-    id: 'retro',
-    titleKey: 'tplRetroTitle',
-    titleFallback: 'Retrospective',
-    descKey: 'tplRetroDesc',
-    descFallback: 'What went well, what to improve, what to do next.',
-    layout: 'kanban',
-    seeds: [
-      { column: 'todo', color: 'green', key: 'tplRetroA', fallback: 'What went well' },
-      { column: 'inprogress', color: 'orange', key: 'tplRetroB', fallback: 'What slowed us down' },
-      { column: 'done', color: 'blue', key: 'tplRetroC', fallback: 'What we do about it' },
-    ],
-  },
-  {
-    id: 'moscow',
-    titleKey: 'tplMoscowTitle',
-    titleFallback: 'Priorities',
-    descKey: 'tplMoscowDesc',
-    descFallback: 'Must, should and could, so scope stays honest.',
-    layout: 'kanban',
-    seeds: [
-      { column: 'todo', color: 'pink', key: 'tplMoscowA', fallback: 'Must have' },
-      { column: 'inprogress', color: 'yellow', key: 'tplMoscowB', fallback: 'Should have' },
-      { column: 'done', color: 'slate', key: 'tplMoscowC', fallback: 'Could wait' },
-    ],
-  },
-  {
-    id: 'mindmap',
-    titleKey: 'tplMindTitle',
-    titleFallback: 'Mind map',
-    descKey: 'tplMindDesc',
-    descFallback: 'A centre and three branches, joined by connectors.',
-    layout: 'free',
-    seeds: [
-      { column: 'todo', color: 'purple', key: 'tplMindA', fallback: 'Central idea' },
-      { column: 'todo', color: 'blue', key: 'tplMindB', fallback: 'Branch one' },
-      { column: 'todo', color: 'green', key: 'tplMindC', fallback: 'Branch two' },
-      { column: 'todo', color: 'orange', key: 'tplMindD', fallback: 'Branch three' },
-    ],
-    links: [
-      [0, 1],
-      [0, 2],
-      [0, 3],
-    ],
-  },
-];
-
-/** Builds the board for a template, resolving its text through the dictionary. */
-export function buildTemplate(tpl: Template, t: any): BoardDoc {
-  const doc = emptyDoc();
-  doc.layout = tpl.layout;
-
-  const perLane: Record<ColumnId, number> = { todo: 0, inprogress: 0, done: 0 };
-  const ids: string[] = [];
-
-  doc.nodes = tpl.seeds.map((seed, i) => {
-    const id = createId();
-    ids.push(id);
-    let x: number;
-    let y: number;
-    if (tpl.layout === 'kanban') {
-      x = LANE_X[seed.column];
-      y = perLane[seed.column]++ * (NOTE_H + 16);
-    } else {
-      // Centre first, branches fanned out around it.
-      const angle = ((i - 1) / Math.max(1, tpl.seeds.length - 1)) * Math.PI * 2;
-      x = i === 0 ? 0 : Math.round(Math.cos(angle) * 320);
-      y = i === 0 ? 0 : Math.round(Math.sin(angle) * 220);
-    }
-    return {
-      id,
-      kind: 'note' as const,
-      x,
-      y,
-      w: NOTE_W,
-      h: NOTE_H,
-      z: i + 1,
-      text: (t && t[seed.key]) || seed.fallback,
-      color: seed.color,
-      column: seed.column,
-    };
-  });
-
-  doc.edges = (tpl.links || []).map(([a, b]) => ({ id: createId('e'), from: ids[a], to: ids[b] }));
-  return doc;
+/** Builds each template with the words of the reader's language. `t` is the dictionary. */
+export function build(which: Template, t: Words, lang: string): Item[] {
+  let n = 0;
+  const out: Item[] = [], put = (kind: Kind, x: number, y: number, wide: number, high: number, text: string, ink: Ink, more: Partial<Item> = {}) => { const i: Item = { id: `t${n++}`, kind, x, y, w: wide, h: high, ink, size: 2, text, ...more }; out.push(i); return i; };
+  const mid = (i: Item): End => ({ x: i.x + i.w / 2, y: i.y + i.h / 2, on: i.id }), join = (a: Item, b: Item, text = '', more: Partial<Item> = {}) => put('arrow', 0, 0, 0, 0, text, 'grey', { from: mid(a), to: mid(b), route: 'curve', heads: 'end', ...more });
+  const columns = (names: string[], inks: Ink[], samples: string[][], high = 700) => names.forEach((name, k) => { put('frame', k * 300, 0, 276, high, name, 'ink'); samples[k]?.forEach((s, r) => put('note', k * 300 + 38, 32 + r * (NOTE + 20), NOTE, NOTE, s, inks[k], { size: 1 })); });
+  if (which === 'ideas') {
+    const core = put('oval', -130, -65, 260, 130, t.tplMain, 'yellow', { fill: 'solid' }), inks: Ink[] = ['blue', 'green', 'pink', 'violet', 'orange', 'red'];
+    inks.forEach((ink, k) => { const right = k < 3, b = put('box', right ? 270 : -470, (k % 3) * 130 - 170, 200, 80, `${t.tplIdea} ${k + 1}`, ink, { fill: 'soft' }); join(core, b, '', { ink, heads: 'none' }); });
+  } else if (which === 'tasks') columns([t.tplTodo, t.tplDoing, t.tplDone], ['yellow', 'blue', 'green'], [[t.tplTask1, t.tplTask2], [t.tplTask3], []]);
+  else if (which === 'retro') columns([t.tplGood, t.tplBetter, t.tplActions], ['green', 'orange', 'blue'], [[''], [''], ['']]);
+  else if (which === 'swot') ([[t.tplStrong, 'green'], [t.tplWeak, 'red'], [t.tplChances, 'blue'], [t.tplThreats, 'orange']] as [string, Ink][]).forEach(([name, ink], k) => { const x = (k % 2) * 520, y = Math.floor(k / 2) * 400; put('frame', x, y, 496, 350, name, ink); put('note', x + 28, y + 28, 170, 130, '', ink, { size: 1 }); });
+  else if (which === 'week') { const day = new Intl.DateTimeFormat(lang, { weekday: 'long', timeZone: 'UTC' }); for (let k = 0; k < 7; k++) { const name = day.format(new Date(Date.UTC(2024, 0, 1 + k))); put('frame', k * 256, 0, 236, 560, name.charAt(0).toLocaleUpperCase(lang) + name.slice(1), 'ink'); } put('note', 18, 28, NOTE, 110, t.tplTask1, 'yellow', { size: 1 }); }
+  else {
+    const a = put('oval', -90, 0, 180, 80, t.tplStart, 'green', { fill: 'solid' }), b = put('box', -110, 160, 220, 90, t.tplStep, 'blue', { fill: 'soft' }), c = put('diamond', -120, 330, 240, 170, t.tplAsk, 'yellow', { fill: 'soft' }), d = put('box', -110, 590, 220, 90, t.tplStep, 'blue', { fill: 'soft' }), e = put('box', 260, 160, 220, 90, t.tplFix, 'orange', { fill: 'soft' }), f = put('oval', -90, 760, 180, 80, t.tplEnd, 'red', { fill: 'solid' }), square = { route: 'elbow' as const };
+    join(a, b, '', square); join(b, c, '', square); join(c, d, t.yes, square); join(c, e, t.no, square); join(e, b, '', square); join(d, f, '', square);
+  }
+  return out;
 }

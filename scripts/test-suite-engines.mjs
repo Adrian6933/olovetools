@@ -174,13 +174,19 @@ await test('hex-to-rgb', async () => {
   assert.ok(Math.abs(round.r-255)<0.001 && round.g===0 && round.b===0);
 });
 await test('whiteboard-flow', async () => {
-  const m = await load('src/tools/whiteboard-flow/lib/board.ts');
-  const input = '{"layout":"kanban","nodes":[{"id":"a","text":"España","column":"done","x":1,"y":2,"w":200,"h":120}],"edges":[]}';
-  const {doc,error} = m.fromJSON(input); assert.equal(error,'');
-  assert.equal(m.fromJSON(m.toJSON(doc)).doc.nodes[0].text, 'España');
-  assert.match(m.toMarkdown(doc,{todo:'Pendiente',inprogress:'En curso',done:'Hecho'}), /\[x\].*España/);
-  assert.equal(m.fromJSON(input.replace('"x":1','"x":1e309')).error,'shape');
-  assert.equal(m.fromJSON(input.replace('"w":200','"w":999999999')).error,'shape');
+  const io = await load('src/tools/whiteboard-flow/lib/io.ts'), g = await load('src/tools/whiteboard-flow/lib/geo.ts'), l = await load('src/tools/whiteboard-flow/lib/look.ts'), h = await load('src/tools/whiteboard-flow/lib/hand.ts'), tp = await load('src/tools/whiteboard-flow/lib/templates.ts');
+  const item = (id, x, y, more = {}) => ({ id, kind: 'box', x, y, w: 100, h: 60, ink: 'blue', size: 2, text: '', fill: 'soft', ...more }), a = item('a', 0, 0), b = item('b', 300, 200), arrow = item('c', 0, 0, { kind: 'arrow', from: { x: 0, y: 0, on: 'a' }, to: { x: 0, y: 0, on: 'b' }, route: 'straight' }), all = new Map([a, b, arrow].map(i => [i.id, i])), find = id => all.get(id);
+  const back = io.revive(JSON.parse(JSON.stringify(io.slim({ hand: true, items: [a, b, arrow] })))); assert.equal(back.items.length, 3); assert.equal(back.hand, true); assert.equal(back.items[2].to.on, 'b');
+  assert.equal(io.revive({ items: [{ ...a, x: Infinity }] }), null); assert.equal(io.revive({ items: [{ ...a, w: 1e9 }] }), null); assert.equal(io.revive({ items: [{ ...a, kind: 'script' }] }), null); assert.equal(io.revive({ items: [a, a] }).items.length, 1); assert.equal(io.revive({ items: [a, { ...arrow, to: { x: 5, y: 5, on: 'zz' } }] }).items[1].to.on, undefined);
+  const old = io.fromOld({ version: 2, layout: 'kanban', nodes: [{ id: 'n', kind: 'note', x: 0, y: 0, w: 208, h: 132, z: 1, text: 'España', color: 'purple', column: 'done' }], edges: [] }, { todo: 'P', inprogress: 'E', done: 'Hecho' }); assert.deepEqual(old.items.map(i => [i.kind, i.text, i.ink]), [['frame', 'Hecho', 'ink'], ['note', 'España', 'violet']]);
+  assert.deepEqual(io.toLines('- Pan\n\n3) Huevos\n[x] Sal\n• Té'), ['Pan', 'Huevos', 'Sal', 'Té']);
+  assert.equal(io.toText([item('f', -10, -10, { kind: 'frame', w: 200, h: 200, text: 'Uno' }), { ...a, text: 'dentro' }, { ...b, text: 'fuera' }]), '- fuera\n\n## Uno\n\n- dentro\n');
+  for (const route of ['straight', 'curve', 'elbow']) { const p = g.route({ ...arrow, route }, find); assert.ok(!g.holds(a, p.a) && !g.holds(b, p.b)); assert.ok(p.a.x < p.b.x); }
+  assert.equal(g.pick([a, b], { x: 350, y: 230 }, 4, find).id, 'b'); const ring = item('r', -50, -50, { w: 600, h: 600, fill: 'none' }); assert.equal(g.pick([a, ring], { x: 50, y: 30 }, 4, find).id, 'a'); assert.equal(g.pick([a, ring], { x: 250, y: 400 }, 4, find).id, 'r');
+  assert.equal(g.align({ x: 303, y: 0, w: 100, h: 60 }, [b], 6).dx, -3); const neat = g.tidy([item('1', 5, 3), item('2', 130, 9), item('3', 9, 190), item('4', 160, 200)]); assert.equal(new Set(neat.map(i => i.x)).size * new Set(neat.map(i => i.y)).size, 4);
+  const ruler = (s, px) => s.length * px * 0.5; assert.deepEqual(l.fold('hola que tal', 40, 10, ruler), ['hola que', 'tal']); assert.deepEqual(l.fold('abcdefghij', 25, 10, ruler), ['abcde', 'fghij']); const f = l.fit('una nota con bastante texto dentro', 100, 60, 40, ruler); assert.ok(f.lines.length * f.lead <= 60 && f.lines.every(x => ruler(x, f.px) <= 100.5));
+  const around = (n, at) => Array.from({ length: n }, (_, i) => at(i / (n - 1))); assert.equal(h.guess(around(40, k => ({ x: 60 * Math.cos(k * 6.2), y: 60 * Math.sin(k * 6.2) }))), 'oval'); assert.equal(h.guess(around(20, k => ({ x: k * 200, y: k * 3 }))), 'line'); assert.equal(h.guess(around(40, k => { const s = k * 4, e = Math.min(3, Math.floor(s)), u = (s - e) * 100; return [{ x: u, y: 0 }, { x: 100, y: u }, { x: 100 - u, y: 100 }, { x: 0, y: 100 - u }][e]; })), 'box');
+  const words = new Proxy({}, { get: (_, k) => String(k) }); for (const which of tp.TEMPLATES) { const made = tp.build(which, words, 'es'); assert.ok(made.length > 3); assert.equal(io.revive({ items: made }).items.length, made.length); }
 });
 await test('tts-bolt', async () => {
   const m = await load('src/tools/tts-bolt/lib/captions.ts');

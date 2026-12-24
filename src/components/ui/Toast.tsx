@@ -75,11 +75,11 @@ function ToastRow({ item, closeLabel }: { item: ToastItem; closeLabel: string })
 }
 
 /** Renders the toasts. Put one inside each tool island that calls toast(). */
-export function Toaster({ closeLabel = 'Close' }: { closeLabel?: string }) {
+export function Toaster({ closeLabel = 'Close', top }: { closeLabel?: string; /** For tools with their own bar at the bottom. */ top?: boolean }) {
   const list = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   return (
     <div
-      className="fixed z-[400] bottom-4 inset-x-0 flex flex-col items-center gap-2 px-3 pointer-events-none"
+      className={`fixed z-[400] ${top ? 'top-18' : 'bottom-4'} inset-x-0 flex flex-col items-center gap-2 px-3 pointer-events-none`}
       aria-live="polite"
     >
       {list.map(t => (

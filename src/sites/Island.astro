@@ -60,6 +60,7 @@ import DeviceTest from '../tools/device-test/DeviceTest';
 import Framebolt from '../tools/framebolt/Framebolt';
 import SocialBolt from '../tools/socialbolt/SocialBolt';
 import ClipFlow from '../tools/clip-flow/ClipFlow';
+import WhiteboardFlow from '../tools/whiteboard-flow/WhiteboardFlow';
 
 interface Props { tool: string; lang: string; t: Record<string, any> }
 const { tool, lang, t } = Astro.props;
@@ -122,3 +123,4 @@ const p = { lang, t } as any;
 {tool === 'framebolt' && <Framebolt {...p} client:load />}
 {tool === 'socialbolt' && <SocialBolt {...p} client:load />}
 {tool === 'clip-flow' && <ClipFlow {...p} client:load />}
+{tool === 'whiteboard-flow' && <WhiteboardFlow {...p} client:load />}
