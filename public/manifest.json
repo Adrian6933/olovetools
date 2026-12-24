@@ -1,15 +1,15 @@
 {
-  "name": "oLoveTools — 55+ Free Online Tools",
+  "name": "oLoveTools",
   "short_name": "oLoveTools",
-  "description": "A free suite of 55+ privacy-first web tools that run 100% in your browser: image, PDF, audio, developer and productivity utilities. No signup, no uploads.",
+  "description": "Free tools for images, video, PDF, text and code. Most work inside your browser, without uploading anything.",
   "lang": "en",
   "dir": "ltr",
-  "start_url": "/en/",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#060609",
-  "theme_color": "#060609",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "categories": ["utilities", "productivity", "photo", "developer", "tools"],
   "icons": [
     {

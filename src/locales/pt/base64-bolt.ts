@@ -110,5 +110,6 @@ export default {
   "feat3Title": "Pronto para URLs e tokens",
   "feat3Text": "Um botão muda para o alfabeto de URL e outro tira os sinais de igual, como usam tokens e links.",
   "feat4Title": "Arquivos grandes também",
-  "feat4Text": "Um arquivo de muitos megas é convertido sem travar a página e nunca é enviado."
+  "feat4Text": "Um arquivo de muitos megas é convertido sem travar a página e nunca é enviado.",
+  "h1": "Codificar e decodificar Base64"
 };

@@ -105,5 +105,6 @@ export default {
   "whatText2": "Il vient du « De finibus bonorum et malorum » de Cicéron (45 av. J.-C.), passages 1.10.32–33, avec des mots coupés et mélangés : « dolorem ipsum » (« la douleur elle-même ») est devenu « lorem ipsum ». Il s'est répandu avec les planches Letraset dans les années 1960 puis avec la PAO dans les années 1980, et c'est aujourd'hui le faux texte standard des outils de design.",
   "seo_title_exact": true,
   "howTitle": "Comment ça marche",
-  "featuresTitle": "Ce qu'il fait vraiment"
+  "featuresTitle": "Ce qu'il fait vraiment",
+  "h1": "Générateur de lorem ipsum"
 };

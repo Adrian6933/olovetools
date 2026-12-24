@@ -105,5 +105,6 @@ export default {
   "whatText2": "Er stammt aus Ciceros „De finibus bonorum et malorum“ (45 v. Chr.), Abschnitte 1.10.32–33, mit gekürzten und vertauschten Wörtern: Aus „dolorem ipsum“ („den Schmerz selbst“) wurde „lorem ipsum“. Verbreitet hat er sich mit den Letraset-Abreibebögen in den 1960ern und mit Desktop-Publishing-Programmen in den 1980ern; heute ist er der Standard-Blindtext in Designwerkzeugen.",
   "seo_title_exact": true,
   "howTitle": "So funktioniert es",
-  "featuresTitle": "Was es wirklich kann"
+  "featuresTitle": "Was es wirklich kann",
+  "h1": "Blindtext-Generator"
 };

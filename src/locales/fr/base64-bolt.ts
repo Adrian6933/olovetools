@@ -110,5 +110,6 @@ export default {
   "feat3Title": "Prêt pour URL et jetons",
   "feat3Text": "Un interrupteur passe à l'alphabet URL, un autre retire les signes égal, comme dans les jetons et les liens.",
   "feat4Title": "Même les gros fichiers",
-  "feat4Text": "Un fichier de plusieurs mégaoctets se convertit sans figer la page et n'est jamais envoyé."
+  "feat4Text": "Un fichier de plusieurs mégaoctets se convertit sans figer la page et n'est jamais envoyé.",
+  "h1": "Encoder et décoder en Base64"
 };

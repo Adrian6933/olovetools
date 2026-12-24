@@ -51,8 +51,8 @@ function TextMode({ lang, t }: ToolProps) {
       <Pane
         title={<Segmented label={ui.format} value={face} onChange={setFace} options={[{ value: 'serif', label: 'Serif' }, { value: 'sans', label: 'Sans' }, { value: 'mono', label: 'Mono' }]} />}
         actions={<>
-          <Button size="icon-sm" variant="ghost" aria-label={ui.zoomOut} title={ui.zoomOut} disabled={size <= 12} onClick={() => setSize(size - 2)}><span className="text-xs">A</span></Button>
-          <Button size="icon-sm" variant="ghost" aria-label={ui.zoomIn} title={ui.zoomIn} disabled={size >= 40} onClick={() => setSize(size + 2)}><span className="text-lg">A</span></Button>
+          <Button size="icon-sm" variant="ghost" aria-label={ui.zoomOut} title={ui.zoomOut} className="max-sm:hidden" disabled={size <= 12} onClick={() => setSize(size - 2)}><span className="text-xs">A</span></Button>
+          <Button size="icon-sm" variant="ghost" aria-label={ui.zoomIn} title={ui.zoomIn} className="max-sm:hidden" disabled={size >= 40} onClick={() => setSize(size + 2)}><span className="text-lg">A</span></Button>
           <Menu trigger={p => <Button {...p} size="sm" variant="ghost">{ui.export}</Button>}>
             <MenuItem hint={ui.copy} onClick={() => void copy('html')}>HTML</MenuItem>
             <MenuItem hint={ui.copy} onClick={() => void copy('markdown')}>Markdown</MenuItem>

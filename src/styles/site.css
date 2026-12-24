@@ -33,7 +33,7 @@ html[data-theme="light"] .theme-moon { display: none; }
 .site-header--split .site-nav a[aria-current] { background: none; color: var(--ui-accent-text); }
 .site-header--corner .site-header__in { height: 72px; padding-inline: 1.5rem; }
 .site-header--island { position: sticky; top: 12px; padding: 12px 12px 0; pointer-events: none; }
-.site-header--island .site-header__in { pointer-events: auto; max-width: 720px; height: 52px; padding-inline: 1.125rem .5rem; border-radius: 99px; background: color-mix(in srgb, var(--color-ui-surface) 80%, transparent); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); box-shadow: var(--shadow-ui-pop); }
+.site-header--island .site-header__in { pointer-events: auto; width: fit-content; min-width: min(100%, 720px); max-width: 100%; height: 52px; padding-inline: 1.125rem .5rem; border-radius: 99px; background: color-mix(in srgb, var(--color-ui-surface) 80%, transparent); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); box-shadow: var(--shadow-ui-pop); }
 .site-header--stack .site-header__in { max-width: 1240px; height: 72px; }
 
 @media (min-width: 768px) {
@@ -76,7 +76,8 @@ html[data-theme="light"] :is(.site-ambient--halo, .site-ambient--duo, .site-ambi
 .site-hero--compact { padding-block: 1rem .875rem; }
 .site-hero--compact h1 { font-size: clamp(1.25rem, 1.1rem + .7vw, 1.625rem); line-height: 1.2; }
 .site-hero--compact p { font-size: .875rem; margin-top: .25rem; max-width: 110ch; }
-@media (max-width: 639px) { .site-hero p { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } }
+@media (min-width: 768px) and (max-width: 899px) { .site-header--island .site-nav a { padding-inline: .5rem; } }
+@media (max-width: 639px) { .site-header--island { padding-bottom: 12px; } .site-hero p { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } }
 @media (min-width: 768px) {
   .site-hero--center { padding-block: 3.25rem 2.25rem; }
   .site-hero--left { padding-block: 3rem 2rem; }

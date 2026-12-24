@@ -110,5 +110,6 @@ export default {
   "feat3Title": "Ready for URLs and tokens",
   "feat3Text": "One switch changes to the URL alphabet and another drops the equals signs, which is what tokens and links use.",
   "feat4Title": "Big files too",
-  "feat4Text": "A file of many megabytes converts without freezing the page, and it is never uploaded."
+  "feat4Text": "A file of many megabytes converts without freezing the page, and it is never uploaded.",
+  "h1": "Encode and decode Base64"
 };

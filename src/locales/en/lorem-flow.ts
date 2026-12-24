@@ -105,5 +105,6 @@ export default {
   "whatText2": "It comes from Cicero's “De finibus bonorum et malorum” (45 BC), sections 1.10.32–33, with words cut and scrambled: “dolorem ipsum” (“pain itself”) became “lorem ipsum”. It spread with Letraset transfer sheets in the 1960s and with desktop publishing software in the 1980s, and today it is the standard filler in design tools.",
   "seo_title_exact": true,
   "howTitle": "How it works",
-  "featuresTitle": "What it actually does"
+  "featuresTitle": "What it actually does",
+  "h1": "Lorem ipsum generator"
 };

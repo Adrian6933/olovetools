@@ -68,3 +68,7 @@ export function buildStory(d: Dict, ui: Dict, name: string): Story {
     faq: (Array.isArray(d.faq) ? d.faq : []).filter((f: any) => str(f?.question) && str(f?.answer)),
   };
 }
+
+/** Texts that only the page around the tool writes. Sent to the browser too, they would travel twice. */
+const PAGE_ONLY = /^(seo[_A-Z]|footer_|(faq|faqTitle|faq_title|features|featureList|howItWorks|howItWorksTitle|steps|howSteps|guideSteps|sections|siteLead)$)/;
+export const toolTexts = (d: Dict): Dict => Object.fromEntries(Object.entries(d).filter(([key]) => !PAGE_ONLY.test(key)));

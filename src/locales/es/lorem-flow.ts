@@ -105,5 +105,6 @@ export default {
   "whatText2": "Viene de «De finibus bonorum et malorum», de Cicerón (45 a. C.), apartados 1.10.32–33, con palabras cortadas y desordenadas: «dolorem ipsum» («el dolor mismo») acabó en «lorem ipsum». Se popularizó con las láminas de Letraset en los años 60 y con los programas de autoedición en los 80, y hoy es el relleno estándar en las herramientas de diseño.",
   "seo_title_exact": true,
   "howTitle": "Cómo funciona",
-  "featuresTitle": "Lo que hace de verdad"
+  "featuresTitle": "Lo que hace de verdad",
+  "h1": "Generador de lorem ipsum"
 };

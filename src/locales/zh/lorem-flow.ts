@@ -105,5 +105,6 @@ export default {
   "whatText2": "它出自西塞罗的《论善恶之极》（公元前 45 年）第 1.10.32–33 节，单词被截断并打乱：“dolorem ipsum”（“痛苦本身”）变成了“lorem ipsum”。20 世纪 60 年代随 Letraset 转印纸流行，80 年代又随桌面排版软件普及，如今是设计工具里的标准占位文本。",
   "seo_title_exact": true,
   "howTitle": "使用方法",
-  "featuresTitle": "它到底能做什么"
+  "featuresTitle": "它到底能做什么",
+  "h1": "Lorem ipsum 生成器"
 };

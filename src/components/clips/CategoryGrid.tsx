@@ -43,7 +43,7 @@ const CategoryCard: React.FC<{
 
         {/* Ranking Badge - Only shown on initial load/popular categories */}
         {showRank && rank && (
-          <div className="absolute top-2 left-1/2 -translate-x-1/2 md:left-6 md:translate-x-0 md:top-6 z-20 whitespace-nowrap">
+          <div className="absolute top-2 left-1/2 -translate-x-1/2 md:top-4 2xl:left-6 2xl:translate-x-0 2xl:top-6 z-20 whitespace-nowrap">
               <div className="bg-twitch-base text-[var(--color-accent-ink)] px-2 py-1 md:px-4 md:py-1.5 rounded-lg md:rounded-xl text-[10px] md:text-[11px] font-black shadow-[0_4px_20px_rgba(var(--color-accent-rgb),0.5)] border border-white/20 flex items-center gap-1 md:gap-1.5 animate-in slide-in-from-top-4 duration-500">
                   <span>{t('trending_rank')}</span>
                   <span className="text-xs md:text-sm">#{rank}</span>
@@ -97,7 +97,7 @@ const formatoEspectadores = (n: number): string => {
 const CategoryGrid: React.FC<CategoryGridProps> = ({ categories, onCategoryClick, isLoading, t, showRank }) => {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-10">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6 2xl:gap-10">
         {[...Array(12)].map((_, i) => (
           <div key={i} className="flex flex-col gap-3 md:gap-6">
              <div className="aspect-[3/4] glass animate-pulse rounded-3xl sm:rounded-[2rem] md:rounded-[2.5rem]"></div>
@@ -109,7 +109,7 @@ const CategoryGrid: React.FC<CategoryGridProps> = ({ categories, onCategoryClick
   }
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-10 pb-10">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6 2xl:gap-10 pb-10">
       {categories.map((cat, index) => (
         <React.Fragment key={cat.id}>
           <CategoryCard

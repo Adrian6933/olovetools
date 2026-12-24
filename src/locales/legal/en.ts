@@ -69,7 +69,7 @@ export default {
       <ul>
         <li>The Twitch, Kick, TikTok and X clip tools relay requests through this site, because those platforms do not let a browser fetch their videos directly.</li>
         <li>Text to speech sends your text to Microsoft's speech service through this site.</li>
-        <li>WHOIS lookups and some FormatFlow conversions run on this site's server.</li>
+        <li>WHOIS lookups run on this site's server.</li>
       </ul>
       <p>The site keeps no copy of what you process. The only thing it counts is how many times each tool is opened, with no cookie or identifier attached.</p>
       <h2>How it is paid for</h2>

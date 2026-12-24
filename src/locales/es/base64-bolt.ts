@@ -110,5 +110,6 @@ export default {
   "feat3Title": "Listo para URL y tokens",
   "feat3Text": "Un interruptor cambia al alfabeto para URL y otro quita los signos igual, que es lo que usan tokens y enlaces.",
   "feat4Title": "También archivos grandes",
-  "feat4Text": "Un archivo de muchos megas se convierte sin congelar la página y nunca se sube."
+  "feat4Text": "Un archivo de muchos megas se convierte sin congelar la página y nunca se sube.",
+  "h1": "Codificar y decodificar Base64"
 };

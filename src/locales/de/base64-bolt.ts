@@ -110,5 +110,6 @@ export default {
   "feat3Title": "Bereit für URLs und Tokens",
   "feat3Text": "Ein Schalter wechselt zum URL-Alphabet, ein anderer entfernt die Gleichheitszeichen, wie in Tokens und Links.",
   "feat4Title": "Auch große Dateien",
-  "feat4Text": "Auch viele Megabyte werden umgewandelt, ohne dass die Seite hängt, und nie hochgeladen."
+  "feat4Text": "Auch viele Megabyte werden umgewandelt, ohne dass die Seite hängt, und nie hochgeladen.",
+  "h1": "Base64 kodieren und dekodieren"
 };

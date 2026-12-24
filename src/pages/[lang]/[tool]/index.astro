@@ -3,6 +3,7 @@ import ToolSite from '../../../components/site/ToolSite.astro';
 import Island from '../../../sites/Island.astro';
 import LegacyPage from '../../../legacy/LegacyPage.astro';
 import { READY } from '../../../sites/sites';
+import { toolTexts } from '../../../sites/story';
 import { UI } from '../../../sites/strings';
 import { LANGS, TOOL_SLUGS } from '../../../sites/tools';
 import { useTranslation } from '../../../locales/dictionary';
@@ -15,7 +16,7 @@ const { dictionary } = useTranslation(lang as any, tool as any);
 ---
 {READY.has(tool) ? (
   <ToolSite slug={tool} lang={lang} dictionary={dictionary as any}>
-    <Island tool={tool} lang={lang} t={{ ...(dictionary as any), ui: UI[lang] ?? UI.en }} />
+    <Island tool={tool} lang={lang} t={{ ...toolTexts(dictionary), ui: UI[lang] ?? UI.en }} />
   </ToolSite>
 ) : (
   <LegacyPage />
