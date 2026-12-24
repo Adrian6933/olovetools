@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ToolProps } from '../../sites/props';
 import { twitch } from '../../lib/clips/twitch';
+import { arrivals } from '../../lib/clips/arrivals';
 import { isReady, useClips } from '../../lib/clips/useClips';
 import { shapeOf } from '../../lib/clips/make';
 import { useSave } from '../../lib/clips/useSave';
@@ -25,8 +26,8 @@ export default function TwitchBolt({ lang, t }: ToolProps) {
 
   // "?clip=slug" and "?c=channel" open straight away, and so does a link shared from the phone.
   useEffect(() => {
-    const q = new URLSearchParams(location.search), shared = [q.get('text'), q.get('url')].filter(Boolean).join(' '), ids = [...(q.get('clip') ? [q.get('clip')!] : []), ...twitch.find(shared)], name = q.get('c');
-    if (ids.length) take(ids); else if (name) setLogin(twitch.channel(name));
+    const { ids, channel } = arrivals(twitch, 'twitchbolt');
+    if (ids.length) take(ids); else if (channel) setLogin(channel);
   }, [take]);
 
   return (

@@ -1820,11 +1820,10 @@ export const Clipy: React.FC<ClipyProps> = ({ lang = 'en', dictionary }) => {
 
       {/* CONTENIDO PRINCIPAL */}
       {/* Keep the workspace centered within its own maximum width. */}
-      <main className="w-full mx-auto px-4 sm:px-6 pt-44 md:pt-40 flex-grow max-w-[1800px] min-[1400px]:max-w-[min(1800px,calc(100vw-440px))] relative z-10">
-        <AdBanner id="adsense-clipy-top" className="mb-8" />
-        <div className="mb-8 md:mb-14" key={state.mode}>
+      <main className="w-full mx-auto px-4 sm:px-6 pt-44 md:pt-32 flex-grow max-w-[1800px] min-[1400px]:max-w-[min(1800px,calc(100vw-440px))] relative z-10">
+        <div className="mb-6 md:mb-8" key={state.mode}>
           {state.mode === 'categories' && (
-            <div className="relative mb-10">
+            <div className="relative mb-2">
               <div
                 className="flex overflow-x-auto whitespace-nowrap gap-3 py-4 custom-scrollbar animate-in fade-in duration-700 relative z-10 px-0"
                 style={{
@@ -1840,33 +1839,33 @@ export const Clipy: React.FC<ClipyProps> = ({ lang = 'en', dictionary }) => {
           )}
 
           {state.mode === 'clips' && state.activeCategory ? (
-            <div className="flex flex-col gap-6 md:gap-10">
+            <div className="flex flex-col gap-4 md:gap-5">
               <button onClick={goBackToCategories} className="flex items-center gap-2 md:gap-3 text-gray-500 hover:text-twitch-base text-sm sm:text-base md:text-lg font-black transition-all group w-fit cursor-pointer"><ArrowLeft className="w-5 h-5 md:w-6 md:h-6 group-hover:-translate-x-2 transition-transform" /> {t('back_categories')}</button>
-              <div className="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12">
-                <div className="order-2 md:order-1 w-28 h-40 sm:w-32 sm:h-44 md:w-44 md:h-60 flex-shrink-0 bg-twitch-surfaceAlt rounded-3xl md:rounded-[2.5rem] overflow-hidden shadow-2xl border-2 border-white/10 ring-4 md:ring-8 ring-twitch-base/5 animate-float">
+              <div className="flex items-center gap-4 md:gap-7">
+                <div className="w-16 h-22 sm:w-20 sm:h-28 md:w-24 md:h-32 flex-shrink-0 bg-twitch-surfaceAlt rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border-2 border-white/10 ring-4 ring-twitch-base/5 animate-float">
                   <img src={state.activeCategory.box_art_url} className="w-full h-full object-cover" alt={state.activeCategory.name} />
                 </div>
-                <div className="order-1 md:order-2 min-w-0">
+                <div className="min-w-0">
                   {/* break-words: nombres de juego largos ("Counter-Strike 2",
                       "PLAYERUNKNOWN'S BATTLEGROUNDS") no caben en una línea a
                       375px y con tracking-tighter se salían de la caja. */}
-                  <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-black tracking-tighter text-white mb-4 md:mb-6 leading-none break-words">{state.activeCategory.name}</h1>
-                  <div className="flex flex-wrap items-center gap-4 md:gap-8 text-sm md:text-xl text-gray-400 font-bold">
+                  <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white mb-2 md:mb-3 leading-none break-words">{state.activeCategory.name}</h1>
+                  <div className="flex flex-wrap items-center gap-2.5 md:gap-4 text-sm md:text-lg text-gray-400 font-bold">
                     <span className="text-twitch-base flex items-center gap-2 md:gap-3"><Sparkles className="w-5 h-5 md:w-6 md:h-6" /> {t('top_clips')}</span>
                     <ChevronRight className="w-4 h-4 md:w-6 md:h-6 opacity-10" />
-                    <span className="text-gray-400 bg-white/5 px-4 py-2 md:px-6 md:py-3 rounded-2xl">{dayRange ? formatDayRange(dayRange, lang) : customSpan ? formatCustomSpan(customSpan, t) : t(`time_${state.timeFilter}`)}</span>
+                    <span className="text-gray-400 bg-white/5 px-3 py-1.5 md:px-4 md:py-2 rounded-xl">{dayRange ? formatDayRange(dayRange, lang) : customSpan ? formatCustomSpan(customSpan, t) : t(`time_${state.timeFilter}`)}</span>
                   </div>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="py-6 md:py-10 animate-in fade-in slide-in-from-bottom-4 duration-1000 relative z-10 w-full">
+            <div className="py-3 md:py-4 animate-in fade-in slide-in-from-bottom-4 duration-1000 relative z-10 w-full">
               {/* Escalón intermedio en md/lg: saltar de 48px a 128px de golpe
                   dejaba un titular de 128px en pantallas de 768px. */}
-              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[8rem] font-black tracking-tighter text-white mb-5 md:mb-8 leading-[0.95] md:leading-[0.9] break-words">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white mb-2 md:mb-3 leading-none break-words">
                 {state.query && !state.query.includes('clip') && !isTopPopularMode ? `${t('results_for')} "${state.query}"` : t('explore_popular')}
               </h1>
-              <p className="text-gray-500 text-base sm:text-lg md:text-2xl font-medium max-w-2xl leading-relaxed relative z-10">{t('app_subtitle')}</p>
+              <p className="text-gray-500 text-sm sm:text-base md:text-lg font-medium max-w-2xl leading-relaxed relative z-10">{t('app_subtitle')}</p>
             </div>
           )}
         </div>
@@ -2088,6 +2087,7 @@ export const Clipy: React.FC<ClipyProps> = ({ lang = 'en', dictionary }) => {
           </section>
         )}
 
+        <AdBanner id="adsense-clipy-top" className="mb-16" />
       </main>
 
       {playingClip && <FloatingPlayer getVideoSource={getClipVideoSource} clip={playingClip} onClose={() => {

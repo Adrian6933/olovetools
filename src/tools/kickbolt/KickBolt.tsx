@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Crop, Type } from 'lucide-react';
 import type { ToolProps } from '../../sites/props';
 import { kick } from '../../lib/clips/kick';
+import { arrivals } from '../../lib/clips/arrivals';
 import { isReady, useClips } from '../../lib/clips/useClips';
 import { useSave } from '../../lib/clips/useSave';
 import { Button, NextSteps, Popover, Switch, Toaster, toast } from '../../components/ui';
@@ -23,8 +24,8 @@ export default function KickBolt({ lang, t }: ToolProps) {
   const ready = useMemo(() => list.filter(isReady), [list]), chosen = useMemo(() => new Set(list.map(e => e.id)), [list]), edited = ready.find(e => e.id === editing), take = useCallback((ids: string[]) => { add(ids); }, [add]);
 
   useEffect(() => {
-    const q = new URLSearchParams(location.search), shared = [q.get('text'), q.get('url')].filter(Boolean).join(' '), ids = [...(q.get('clip') ? [q.get('clip')!] : []), ...kick.find(shared)], name = q.get('c');
-    if (ids.length) take(ids); else if (name) setLogin(kick.channel(name));
+    const { ids, channel } = arrivals(kick, 'kickbolt');
+    if (ids.length) take(ids); else if (channel) setLogin(channel);
   }, [take]);
 
   return (
