@@ -3,7 +3,7 @@ export default {
   "previewTitle": "Aperçu du HTML nettoyé",
   "title": "HTML Sanitizer",
   "seo_title": "Nettoyer du HTML en ligne : HTML propre depuis Word et Google Docs",
-  "seo_description": "Nettoyeur et sanitizer HTML en ligne gratuit : collez un texte de Word, Google Docs ou d’une page web et obtenez un HTML propre sans styles, spans ni balises vides, ou assainissez du HTML contre le XSS avec DOMPurify. Chaque suppression est listée. Rien n’est envoyé.",
+  "seo_description": "Collez un texte de Word, Google Docs ou d’une page web : HTML propre, sans styles, spans ni balises vides. Ou protégez-le contre le XSS. Gratuit, rien n’est envoyé.",
   "label_input": "HTML source",
   "label_policy": "Politique de nettoyage",
   "placeholder_input": "Collez un texte mis en forme depuis Word, Google Docs ou une page web (il est nettoyé tout de suite), ou collez du code HTML, déposez un fichier .html ou chargez un exemple.",

@@ -2,7 +2,7 @@ export default {
   "title": "WhoisBolt",
   "seo_title": "域名查询：whois、DNS、可注册域名和邮件检查",
   "seoH1": "查询任意域名",
-  "seo_description": "查看域名注册与到期时间、托管商、全部 DNS 记录、名称是否可注册、邮件设置是否正确以及 DNS 更改是否生效。免费。",
+  "seo_description": "查看域名的注册时间、到期时间、托管商和全部 DNS 记录，检查名称是否可注册，以及 DNS 修改是否已生效。免费。",
   "note_doh_privacy": "查询直接通过 HTTPS 发送到 Google DNS。我们的服务器上不存储任何数据。",
   "seoKeywords": [
     "dns 查询",

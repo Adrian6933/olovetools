@@ -2,7 +2,7 @@ export default {
   "title": "HashBolt",
   "seo_title": "Generador y comprobador de hash: SHA-256, MD5 de texto y archivos, bcrypt",
   "seoH1": "Generador y comprobador de hash",
-  "seo_description": "Saca el SHA-256, MD5 y 10 hashes más de un texto o archivo de cualquier tamaño, comprueba que una descarga está intacta y crea hashes bcrypt o Argon2 de contraseñas. Gratis, nada se sube.",
+  "seo_description": "Saca el SHA-256, MD5 y 10 hashes más de un texto o archivo, comprueba que una descarga está intacta y crea hashes bcrypt o Argon2. Gratis, nada se sube.",
   "nextStepTitle": "Sigue con esto",
   "step1Title": "Escribe o abre un archivo",
   "step1Text": "Un archivo, muchos o la imagen de un disco entero. El tamaño da igual.",

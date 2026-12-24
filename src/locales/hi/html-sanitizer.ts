@@ -3,7 +3,7 @@ export default {
   "previewTitle": "साफ़ किए गए HTML का पूर्वावलोकन",
   "title": "HTML Sanitizer",
   "seo_title": "ऑनलाइन HTML साफ़ करें: Word और Google Docs से साफ़ HTML",
-  "seo_description": "मुफ़्त ऑनलाइन HTML क्लीनर और सैनिटाइज़र: Word, Google Docs या किसी वेब पेज से टेक्स्ट पेस्ट करें और बिना स्टाइल, span या खाली टैग के साफ़ HTML पाएँ, या DOMPurify से HTML को XSS से सुरक्षित करें। हर हटाई गई चीज़ दिखाता है। कुछ भी अपलोड नहीं होता।",
+  "seo_description": "Word, Google Docs या वेब पेज से टेक्स्ट पेस्ट करें और बिना स्टाइल, span और खाली टैग वाला साफ़ HTML पाएँ। या उसे XSS से सुरक्षित करें। मुफ़्त, कुछ अपलोड नहीं होता।",
   "label_input": "कच्चा HTML इनपुट",
   "label_policy": "सफ़ाई नीति",
   "placeholder_input": "Word, Google Docs या किसी वेब पेज से फ़ॉर्मैट किया टेक्स्ट पेस्ट करें (यह तुरंत साफ़ होता है), या HTML कोड पेस्ट करें, .html फ़ाइल छोड़ें या उदाहरण लोड करें।",

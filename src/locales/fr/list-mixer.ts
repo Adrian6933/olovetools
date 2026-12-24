@@ -2,7 +2,7 @@ export default {
   "title": "List Mixer",
   "seo_title": "Listes : trier, sans doublons, roue des prénoms et équipes",
   "seoH1": "Que voulez-vous faire de votre liste ?",
-  "seo_description": "Triez une liste de A à Z, retirez les doublons, mélangez, faites tourner la roue des prénoms, formez des équipes, tirez le Père Noël secret ou comparez deux listes. Gratuit, sans inscription.",
+  "seo_description": "Triez une liste, retirez les doublons, mélangez, faites tourner la roue des prénoms, formez des équipes ou tirez le Père Noël secret. Gratuit, sans inscription.",
   "undo": "Annuler",
   "redo": "Rétablir",
   "nextStepTitle": "Continuez",

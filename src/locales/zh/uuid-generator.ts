@@ -1,7 +1,7 @@
 export default {
   "title": "UUID 生成器",
   "seo_title": "在线 UUID 生成器：随机 UUID v4 和 v7，一键复制",
-  "seo_description": "免费在线 UUID 生成器：获取随机 UUID v4 或按时间排序的 v7，一键复制；或一次生成成千上万个 UUID（v1–v7）、ULID、NanoID 和 ObjectId。加密级随机，在浏览器中完成。",
+  "seo_description": "随时复制随机 UUID v4 或按时间排序的 v7，也可一次生成数千个 UUID、ULID、NanoID 和 ObjectId。免费，在浏览器中生成。",
   "kindHelp_v4": "来自浏览器加密随机源的 122 位熵。只要求唯一时的默认选择。",
   "kindHelp_v7": "48 位 Unix 毫秒时间戳后跟随机位，并带有计数器，因此同一毫秒内生成的标识符仍能正确排序。如今数据库主键的首选。",
   "kindHelp_v1": "时间戳加节点标识。本工具使用置了多播位的随机节点，因此绝不会暴露你真实的 MAC 地址。",

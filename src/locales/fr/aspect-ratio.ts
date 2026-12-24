@@ -65,7 +65,7 @@ export default {
   "contactForIdeas": "Contact pour idées et commentaires :",
   "seo_title": "Calculateur de rapport d'aspect : calculer et convertir (16:9, 9:16)",
   "seo_title_exact": true,
-  "seo_description": "Calculateur de rapport d'aspect gratuit : trouvez le ratio de n'importe quelle taille (1920×1080 = 16:9), redimensionnez sans déformer, convertissez une image en 9:16, 1:1 ou 4:5 et voyez la bonne taille pour YouTube, TikTok et Instagram.",
+  "seo_description": "Trouvez le ratio de toute taille (1920×1080 fait 16:9), redimensionnez sans déformer, passez une image en 9:16, 1:1 ou 4:5 et voyez la taille de chaque réseau.",
   "h1": "Calculateur de rapport d'aspect",
   "subtitle": "Trouvez le ratio de n'importe quelle taille, redimensionnez sans déformer et convertissez une image en 16:9, 9:16 ou 1:1. Gratuit, dans votre navigateur.",
   "quickRatios": "Ratios courants",

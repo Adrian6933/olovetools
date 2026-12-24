@@ -3,7 +3,7 @@ export default {
   "previewTitle": "整形済み HTML のプレビュー",
   "title": "HTML Sanitizer",
   "seo_title": "HTMLクリーナー オンライン｜WordやGoogleドキュメントからきれいなHTMLへ",
-  "seo_description": "無料のオンラインHTMLクリーナー・サニタイザー。Word、Googleドキュメント、Webページから貼り付けると、スタイルやspan、空のタグのないきれいなHTMLに。DOMPurifyでXSS対策のサニタイズも。削除した内容をすべて表示。アップロードはありません。",
+  "seo_description": "WordやGoogleドキュメント、Webページの文章を貼るだけで、余分なスタイルや空タグのないHTMLに。XSS対策の無害化も。無料、アップロード不要。",
   "label_input": "元の HTML",
   "label_policy": "洗浄ポリシー",
   "placeholder_input": "Word、Googleドキュメント、Webページの書式付きテキストを貼り付ける（すぐにクリーンになります）か、HTMLコードを貼り付け、.htmlファイルをドロップ、またはサンプルを読み込んでください。",

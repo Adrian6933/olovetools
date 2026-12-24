@@ -2,7 +2,7 @@ export default {
   "title": "BinaryFlow",
   "seo_title": "Convertisseur binaire : nombres, texte, hexa et exercices",
   "seoH1": "Le binaire, interrupteur par interrupteur",
-  "seo_description": "Convertissez entre binaire, décimal et hexadécimal, traduisez du texte en binaire et inversement, additionnez avec les retenues visibles et entraînez-vous avec un jeu. Gratuit.",
+  "seo_description": "Convertissez binaire, décimal et hexadécimal, traduisez du texte en binaire et l’inverse, additionnez avec les retenues et entraînez-vous en jouant. Gratuit.",
   "seoKeywords": [
     "convertisseur binaire",
     "hexadécimal en décimal",

@@ -65,7 +65,7 @@ export default {
   "contactForIdeas": "Contacto para ideas y comentarios:",
   "seo_title": "Calculadora de relación de aspecto: calcula y convierte (16:9, 9:16)",
   "seo_title_exact": true,
-  "seo_description": "Calculadora de relación de aspecto gratis: saca la proporción de cualquier tamaño (1920×1080 = 16:9), cambia el tamaño sin deformar, convierte una imagen a 9:16, 1:1 o 4:5 y mira el tamaño para YouTube, TikTok e Instagram.",
+  "seo_description": "Saca la proporción de cualquier tamaño (1920×1080 es 16:9), cámbialo sin deformar, pasa una imagen a 9:16, 1:1 o 4:5 y mira la medida de cada red social.",
   "h1": "Calculadora de relación de aspecto",
   "subtitle": "Saca la proporción de cualquier tamaño, cambia el tamaño sin deformar y convierte una imagen a 16:9, 9:16 o 1:1. Gratis y en tu navegador.",
   "quickRatios": "Proporciones habituales",

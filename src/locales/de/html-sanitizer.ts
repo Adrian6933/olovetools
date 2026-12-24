@@ -3,7 +3,7 @@ export default {
   "previewTitle": "Vorschau des bereinigten HTML",
   "title": "HTML Sanitizer",
   "seo_title": "HTML bereinigen online: sauberes HTML aus Word und Google Docs",
-  "seo_description": "Kostenloser Online-HTML-Cleaner und Sanitizer: Text aus Word, Google Docs oder einer Webseite einfügen und sauberes HTML ohne Styles, Spans und leere Tags erhalten, oder HTML mit DOMPurify gegen XSS absichern. Jede Entfernung wird aufgelistet. Nichts wird hochgeladen.",
+  "seo_description": "Text aus Word, Google Docs oder einer Webseite einfügen: sauberes HTML ohne Styles, Spans und leere Tags. Oder gegen XSS absichern. Kostenlos, ohne Hochladen.",
   "label_input": "HTML-Eingabe",
   "label_policy": "Säuberungsrichtlinie",
   "placeholder_input": "Füge formatierten Text aus Word, Google Docs oder einer Webseite ein (er wird sofort bereinigt), oder füge HTML-Code ein, lege eine .html-Datei ab oder lade ein Beispiel.",

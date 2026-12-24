@@ -3,7 +3,7 @@ export default {
   "previewTitle": "Preview of the cleaned HTML",
   "title": "HTML Sanitizer",
   "seo_title": "HTML Cleaner & Sanitizer Online: Clean HTML from Word and Google Docs",
-  "seo_description": "Free online HTML cleaner and sanitizer: paste text from Word, Google Docs or a web page and get clean HTML without styles, spans or empty tags, or sanitize HTML against XSS with DOMPurify. Shows every removal. Nothing is uploaded.",
+  "seo_description": "Paste text from Word, Google Docs or a web page and get clean HTML, with no styles, spans or empty tags. Or make it safe against XSS. Free, nothing is uploaded.",
   "label_input": "Raw HTML input",
   "label_policy": "Cleaning policy",
   "placeholder_input": "Paste formatted text from Word, Google Docs or a web page (it is cleaned at once), or paste HTML code, drop a .html file or load a sample.",

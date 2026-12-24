@@ -65,7 +65,7 @@ export default {
   "contactForIdeas": "Contact for ideas and comments:",
   "seo_title": "Aspect Ratio Calculator: Find, Convert and Resize (16:9, 9:16)",
   "seo_title_exact": true,
-  "seo_description": "Free aspect ratio calculator: get the ratio of any size (1920×1080 = 16:9), resize without distorting, convert an image to 9:16, 1:1 or 4:5, and see the right size for YouTube, TikTok and Instagram.",
+  "seo_description": "Get the ratio of any size (1920×1080 is 16:9), resize without distorting, crop an image to 9:16, 1:1 or 4:5, and see the right size for each social network.",
   "h1": "Aspect ratio calculator",
   "subtitle": "Get the ratio of any size, resize without distorting, and convert an image to 16:9, 9:16 or 1:1. Free and in your browser.",
   "quickRatios": "Common ratios",

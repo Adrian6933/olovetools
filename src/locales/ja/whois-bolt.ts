@@ -2,7 +2,7 @@ export default {
   "title": "WhoisBolt",
   "seo_title": "ドメイン検索：whois・DNS・空き確認・メール設定チェック",
   "seoH1": "どんなドメインも調べられる",
-  "seo_description": "ドメインの登録日と有効期限、ホスティング先、全DNSレコード、空き状況、メール設定の良し悪し、DNS変更の反映状況まで無料で確認できます。",
+  "seo_description": "ドメインの登録日と有効期限、ホスティング先、すべてのDNSレコードを確認。名前が空いているか、DNSの変更が反映されたかも調べられます。無料。",
   "note_doh_privacy": "クエリは直接 Google DNS に HTTPS 経由で送信されます。当社サーバーにデータは保存されません。",
   "seoKeywords": [
     "dns 参照",

@@ -2,7 +2,7 @@ export default {
   "title": "WhoisBolt",
   "seo_title": "De quién es un dominio: whois, DNS, nombres libres y correo",
   "seoH1": "Consulta cualquier dominio",
-  "seo_description": "Mira cuándo se registró un dominio y cuándo caduca, dónde está alojado, todos sus registros DNS, si un nombre está libre, si su correo está bien configurado y si un cambio de DNS ya se ha propagado. Gratis.",
+  "seo_description": "Mira cuándo se registró un dominio y cuándo caduca, dónde está alojado y todos sus DNS. Comprueba si un nombre está libre y si un cambio de DNS ya llegó. Gratis.",
   "note_doh_privacy": "Las consultas se envían directamente a Google DNS sobre HTTPS. No se almacenan datos en nuestros servidores.",
   "seoKeywords": [
     "consulta dns",

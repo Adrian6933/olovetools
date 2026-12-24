@@ -3,7 +3,7 @@ export default {
   "previewTitle": "Предпросмотр очищенного HTML",
   "title": "HTML Sanitizer",
   "seo_title": "Очистить HTML онлайн: чистый HTML из Word и Google Docs",
-  "seo_description": "Бесплатный онлайн-очиститель и санитайзер HTML: вставьте текст из Word, Google Docs или с сайта и получите чистый HTML без стилей, span и пустых тегов, либо обезопасьте HTML от XSS с DOMPurify. Показывает каждое удаление. Ничего не загружается.",
+  "seo_description": "Вставьте текст из Word, Google Docs или с сайта и получите чистый HTML без стилей, span и пустых тегов. Или защитите его от XSS. Бесплатно, без загрузки.",
   "label_input": "Исходный HTML",
   "label_policy": "Политика очистки",
   "placeholder_input": "Вставьте отформатированный текст из Word, Google Docs или с сайта (он сразу очистится), либо вставьте HTML-код, перетащите файл .html или загрузите пример.",

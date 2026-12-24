@@ -2,7 +2,7 @@ export default {
   "title": "WhoisBolt",
   "seo_title": "Who owns a domain: whois, DNS, free names and email check",
   "seoH1": "Look up any domain",
-  "seo_description": "See when a domain was registered and when it expires, who hosts it, all its DNS records, whether a name is free, if its email is set up well and if a DNS change has spread. Free.",
+  "seo_description": "See when a domain was registered and when it expires, who hosts it and all its DNS records. Check if a name is free and if a DNS change has spread. Free.",
   "note_doh_privacy": "Queries are sent directly to Google DNS over HTTPS. No data is stored on our servers.",
   "seoKeywords": [
     "dns lookup",

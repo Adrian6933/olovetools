@@ -1,7 +1,7 @@
 export default {
   "title": "Generador de UUID",
   "seo_title": "Generador de UUID online: UUID v4 y v7 aleatorios, copia con un clic",
-  "seo_description": "Generador de UUID online y gratis: obtén un UUID v4 aleatorio o un v7 ordenado por tiempo listo para copiar, o genera miles de UUID (v1–v7), ULID, NanoID y ObjectId de una vez. Aleatorio criptográfico, en tu navegador.",
+  "seo_description": "Copia al momento un UUID v4 aleatorio o un v7 ordenado por tiempo, o genera miles de UUID, ULID, NanoID y ObjectId de una vez. Gratis y en tu navegador.",
   "kindHelp_v4": "122 bits de entropía de la fuente aleatoria criptográfica del navegador. La opción por defecto cuando solo necesitas algo único.",
   "kindHelp_v7": "Una marca de tiempo Unix de 48 bits en milisegundos seguida de bits aleatorios, con un contador para que los identificadores creados en el mismo milisegundo sigan ordenándose bien. La elección moderna para claves de base de datos.",
   "kindHelp_v1": "Marca de tiempo más un identificador de nodo. Esta herramienta usa un nodo aleatorio con el bit multicast activado, así que tu MAC real nunca queda expuesta.",

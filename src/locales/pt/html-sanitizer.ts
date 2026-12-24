@@ -3,7 +3,7 @@ export default {
   "previewTitle": "Pré-visualização do HTML limpo",
   "title": "HTML Sanitizer",
   "seo_title": "Limpar HTML online: HTML limpo a partir do Word e do Google Docs",
-  "seo_description": "Limpador e sanitizador de HTML online grátis: cole texto do Word, Google Docs ou de um site e receba HTML limpo sem estilos, spans ou tags vazias, ou sanitize HTML contra XSS com DOMPurify. Mostra cada remoção. Nada é enviado.",
+  "seo_description": "Cole texto do Word, do Google Docs ou de um site e receba HTML limpo, sem estilos, spans nem tags vazias. Ou proteja-o contra XSS. Grátis, nada é enviado.",
   "label_input": "HTML de entrada",
   "label_policy": "Política de limpeza",
   "placeholder_input": "Cole texto formatado do Word, Google Docs ou de um site (ele é limpo na hora), ou cole código HTML, solte um arquivo .html ou carregue um exemplo.",

@@ -65,7 +65,7 @@ export default {
   "contactForIdeas": "Contato para ideias e comentários:",
   "seo_title": "Calculadora de proporção de tela: calcule e converta (16:9, 9:16)",
   "seo_title_exact": true,
-  "seo_description": "Calculadora de proporção de aspecto grátis: descubra a proporção de qualquer tamanho (1920×1080 = 16:9), redimensione sem distorcer, converta uma imagem para 9:16, 1:1 ou 4:5 e veja o tamanho certo para YouTube, TikTok e Instagram.",
+  "seo_description": "Descubra a proporção de qualquer tamanho (1920×1080 é 16:9), redimensione sem distorcer, passe uma imagem para 9:16, 1:1 ou 4:5 e veja a medida de cada rede.",
   "h1": "Calculadora de proporção de tela",
   "subtitle": "Descubra a proporção de qualquer tamanho, redimensione sem distorcer e converta uma imagem para 16:9, 9:16 ou 1:1. Grátis, no navegador.",
   "quickRatios": "Proporções comuns",

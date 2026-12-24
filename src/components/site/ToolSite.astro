@@ -4,6 +4,7 @@
  * (slot) y el contenido, todo HTML estático salvo la isla. La identidad sale de
  * src/sites/sites.ts y los textos del diccionario de la herramienta.
  */
+import { pageDescription, pageTitle } from '../../lib/seoText';
 import { Font } from 'astro:assets';
 import FontAliases from '../FontAliases.astro';
 import '../../styles/global.css';
@@ -43,7 +44,7 @@ const nav = site.nav
 const BASE = 'https://olovetools.com';
 const url = `${BASE}/${lang}/${slug}/`;
 const rawTitle = String(d.seo_title ?? site.name).replace(/^oLoveTools\s*[|\-]\s*/i, '');
-const title = d.seo_title_exact === true || rawTitle.toLowerCase().includes(site.name.toLowerCase()) ? rawTitle : `${rawTitle} | ${site.name}`;
+const title = d.seo_title_exact === true ? rawTitle : pageTitle(rawTitle, site.name);
 const description = String(d.seo_description ?? story.lead);
 const og = resolveOgImage(`og-${slug}.png`);
 const ogLocale: Record<string, string> = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', pt: 'pt_BR', ru: 'ru_RU', hi: 'hi_IN', ja: 'ja_JP', zh: 'zh_CN' };
@@ -86,7 +87,7 @@ const width = `site-w--${site.width ?? 'lg'}`;
     <meta name="theme-color" content="#000000" />
     <ThemeScript />
     <title>{title}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={pageDescription(description)} />
     <link rel="canonical" href={url} />
     <meta name="robots" content={isIndexedLang(lang) ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow'} />
     {searchLangs.map((l) => <link rel="alternate" hreflang={l} href={`${BASE}/${l}/${slug}/`} />)}

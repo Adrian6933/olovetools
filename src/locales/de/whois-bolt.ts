@@ -2,7 +2,7 @@ export default {
   "title": "WhoisBolt",
   "seo_title": "Wem gehört eine Domain: Whois, DNS, freie Namen, E-Mail",
   "seoH1": "Jede Domain nachschlagen",
-  "seo_description": "Sieh, wann eine Domain registriert wurde und abläuft, wo sie liegt, alle DNS-Einträge, ob ein Name frei ist, ob die E-Mail stimmt und ob eine DNS-Änderung überall ankam. Kostenlos.",
+  "seo_description": "Sieh, wann eine Domain registriert wurde und abläuft, wo sie liegt und alle DNS-Einträge. Prüfe, ob ein Name frei ist und eine DNS-Änderung ankam. Kostenlos.",
   "note_doh_privacy": "Anfragen werden direkt an Google DNS über HTTPS gesendet. Es werden keine Daten auf unseren Servern gespeichert.",
   "seoKeywords": [
     "dns abfrage",

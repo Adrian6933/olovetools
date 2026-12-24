@@ -3,7 +3,7 @@ export default {
   "previewTitle": "清理后 HTML 的预览",
   "title": "HTML Sanitizer",
   "seo_title": "在线清理 HTML：把 Word 和 Google 文档转成干净的 HTML",
-  "seo_description": "免费在线 HTML 清理和净化工具：粘贴来自 Word、Google 文档或网页的文本，得到没有样式、span 和空标签的干净 HTML，或用 DOMPurify 净化 HTML 防止 XSS。列出每一项删除内容。不上传任何内容。",
+  "seo_description": "粘贴来自 Word、Google 文档或网页的文字，得到没有多余样式、span 和空标签的干净 HTML，也可防范 XSS。免费，不上传。",
   "label_input": "原始 HTML 输入",
   "label_policy": "清理策略",
   "placeholder_input": "粘贴来自 Word、Google 文档或网页的带格式文本（会立即清理），或粘贴 HTML 代码、拖入 .html 文件、载入示例。",

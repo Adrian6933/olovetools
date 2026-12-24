@@ -1,7 +1,7 @@
 export default {
   "title": "UUID Generator",
   "seo_title": "UUID Generator Online: Random UUID v4 and v7, Copy in One Click",
-  "seo_description": "Free online UUID generator: get a random UUID v4 or a time-ordered v7 ready to copy, or generate thousands of UUIDs (v1–v7), ULIDs, NanoIDs and ObjectIds at once. Cryptographically random, in your browser.",
+  "seo_description": "Get a random UUID v4 or a time-ordered v7 ready to copy, or make thousands of UUID, ULID, NanoID and ObjectId at once. Free, created in your browser.",
   "kindHelp_v4": "122 bits of entropy from the browser's cryptographic random source. The default when you just need something unique.",
   "kindHelp_v7": "A 48-bit Unix millisecond timestamp followed by random bits, with a counter so ids minted in the same millisecond still sort in order. The modern pick for database keys.",
   "kindHelp_v1": "Timestamp plus a node identifier. This tool uses a random node with the multicast bit set, so your real MAC address is never exposed.",

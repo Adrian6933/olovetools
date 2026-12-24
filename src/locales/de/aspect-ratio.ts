@@ -65,7 +65,7 @@ export default {
   "contactForIdeas": "Kontakt für Ideen und Anmerkungen:",
   "seo_title": "Seitenverhältnis-Rechner: berechnen und umrechnen (16:9, 9:16)",
   "seo_title_exact": true,
-  "seo_description": "Kostenloser Seitenverhältnis-Rechner: Verhältnis jeder Größe berechnen (1920×1080 = 16:9), ohne Verzerren skalieren, ein Bild in 9:16, 1:1 oder 4:5 umwandeln und die richtige Größe für YouTube, TikTok und Instagram finden.",
+  "seo_description": "Berechne das Verhältnis jeder Größe (1920×1080 ist 16:9), skaliere ohne Verzerren, bring ein Bild auf 9:16, 1:1 oder 4:5 und finde das Maß für jedes Netzwerk.",
   "h1": "Seitenverhältnis-Rechner",
   "subtitle": "Berechne das Seitenverhältnis jeder Größe, skaliere ohne Verzerren und wandle ein Bild in 16:9, 9:16 oder 1:1 um. Kostenlos, im Browser.",
   "quickRatios": "Gängige Verhältnisse",
